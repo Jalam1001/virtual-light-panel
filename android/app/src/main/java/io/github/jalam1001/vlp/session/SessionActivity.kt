@@ -399,10 +399,15 @@ class SessionActivity : ComponentActivity() {
                 modifier = Modifier.testTag("hud-time"),
             )
             val parts = mutableListOf<String>()
-            if (!(request.mode == 3 && !request.isMeasurement)) parts += "Light ${(rampTarget * 100).roundToInt()} %"
-            parts += if (hwBrightness < 0) "Screen: system brightness" else "Screen ${(hwBrightness * 100).roundToInt()} %"
             DeviceInfo.battery(this@SessionActivity).percent?.let { parts += "Battery $it %" }
+            parts += "Thermal " + (if (thermalStatus < 0) "unavailable" else DeviceInfo.thermalStatusName(thermalStatus))
             Text(parts.joinToString("  ·  "), color = Color(0xFFD9DCE3), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("hud-status"))
+            if (request.isMeasurement) {
+                Text(
+                    "Screen " + (if (hwBrightness < 0) "system brightness" else "${(hwBrightness * 100).roundToInt()} %") + "  ·  Intensity ${(rampTarget * 100).roundToInt()} %",
+                    color = Color(0xFFD9DCE3), style = MaterialTheme.typography.bodyMedium,
+                )
+            }
             thermalWarning?.let { Text(it, color = Color(0xFFFFB74D), style = MaterialTheme.typography.bodyMedium) }
             if (!request.isMeasurement) {
                 if (request.mode != 3) {

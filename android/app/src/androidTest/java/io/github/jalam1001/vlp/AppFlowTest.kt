@@ -239,6 +239,7 @@ class AppFlowTest {
         onMain { main().state.updatePanel { it.copy(mode = 1, durationMin = 1) } }
         startPanel()
         val sa = session()
+        Thread.sleep(1_000) // let the platform's first thermal callback arrive
         onMain { sa.onThermal(2, Float.NaN) }
         assertNotNull(onMain { sa.thermalWarning })
         assertFalse(onMain { sa.ended })
