@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.os.PowerManager
 import android.os.SystemClock
 import android.view.Choreographer
+import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
@@ -321,6 +322,16 @@ class SessionActivity : ComponentActivity() {
         lastRecordId = rec.id
         setResult(RESULT_OK, Intent().putExtra(RESULT_RECORD, rec.id).putExtra(RESULT_KIND, request.kind).putExtra(RESULT_REASON, how))
         finish()
+    }
+
+    /** Back, Escape and the S key end the session at once, on key down. */
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_BACK || keyCode == KeyEvent.KEYCODE_ESCAPE || keyCode == KeyEvent.KEYCODE_S) {
+            end(if (keyCode == KeyEvent.KEYCODE_BACK) "stopped (Back)" else "stopped (key)")
+            return true
+        }
+        if (keyCode == KeyEvent.KEYCODE_SPACE) { togglePause(); return true }
+        return super.onKeyDown(keyCode, event)
     }
 
     override fun onResume() {
