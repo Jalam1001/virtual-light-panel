@@ -144,6 +144,7 @@ class AppFlowTest {
         val mainBrightness = onMain { ma.window.attributes.screenBrightness }
         onMain { ma.state.updatePanel { it.copy(mode = 1, setHwBrightness = true, hwBrightness = 0.4, durationMin = 1, intensity = 0.3) } }
         compose.waitForIdle()
+        val tStart = SystemClock.elapsedRealtime()
         startPanel()
         val sa = session()
         assertEquals(0.4f, onMain { sa.window.attributes.screenBrightness }, 1e-6f)
@@ -178,7 +179,10 @@ class AppFlowTest {
         assertEquals("session", rec.type)
         assertEquals(0.5, rec.hardwareBrightness!!, 1e-9)
         assertEquals(0.35, rec.softwareIntensity, 1e-9)
-        assertTrue("exposure ${rec.exposureS}", rec.exposureS in 3.0..15.0)
+        // The recorded exposure is the core's elapsed time: more than the 3.8 s
+        // the test waited, and no more than the wall time from Start to here.
+        val wall = (SystemClock.elapsedRealtime() - tStart) / 1000.0
+        assertTrue("exposure ${rec.exposureS}, wall $wall", rec.exposureS > 3.8 && rec.exposureS <= wall + 0.1)
         assertEquals(60.0, rec.plannedS, 0.01)
         waitFor(5_000, "main screen back") { ma.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) }
         shot("05-panel-after-session")
