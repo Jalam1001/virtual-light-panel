@@ -56,6 +56,7 @@ class AppFlowTest {
     @Before fun setUp() {
         device.wakeUp()
         device.executeShellCommand("wm dismiss-keyguard")
+        dismissSystemDialogs()
         onMain { app.store.clearAll() }
         DisplayController.lastReport = null
         scenario = ActivityScenario.launch(MainActivity::class.java)
@@ -74,7 +75,14 @@ class AppFlowTest {
     }
 
     /** Presses a session control with a real touch (UiAutomator), without waiting for Compose to be idle. */
+    /** Dismisses an emulator "isn't responding" dialog about another app, if one is up. */
+    private fun dismissSystemDialogs() {
+        device.findObject(By.text("Wait"))?.click()
+        device.executeShellCommand("am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS")
+    }
+
     private fun press(sa: SessionActivity, tag: String) {
+        dismissSystemDialogs()
         onMain { sa.showHud() }
         val o = device.wait(Until.findObject(By.res(tag)), 5_000) ?: throw AssertionError("control $tag not found")
         o.click()
@@ -82,6 +90,7 @@ class AppFlowTest {
 
     /** Two quick real taps in the middle of the screen. */
     private fun doubleTap() {
+        dismissSystemDialogs()
         val x = device.displayWidth / 2f
         val y = device.displayHeight / 3f
         val ua = inst.uiAutomation
@@ -196,6 +205,7 @@ class AppFlowTest {
         } catch (e: AssertionError) {
             throw AssertionError("session window not focused: " + device.executeShellCommand("dumpsys window").lines().filter { "mCurrentFocus" in it || "mFocusedApp" in it }.joinToString(" | "))
         }
+        dismissSystemDialogs()
         // The system Back key, as the navigation button or gesture sends it.
         device.executeShellCommand("input keyevent KEYCODE_BACK")
         waitEnded(sa)

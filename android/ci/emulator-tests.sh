@@ -24,6 +24,12 @@ adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 1; done'
 # hides the system bars; it takes window focus. Mark it as already seen, as it
 # is on a device where the user has dismissed it once.
 adb shell settings put secure immersive_mode_confirmations confirmed
+# Slow CI emulators sometimes show "<system app> isn't responding" dialogs
+# over everything; they are about the emulator, not this app. Hide them and
+# let the emulator settle before the tests.
+adb shell settings put global hide_error_dialogs 1 || true
+sleep 20
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null || true
 adb logcat -c || true
 adb install -r -g "$APKS/app-debug.apk" | tee "$EVIDENCE/install-debug.txt"
 adb install -r -g "$APKS/app-debug-androidTest.apk" | tee -a "$EVIDENCE/install-debug.txt"
