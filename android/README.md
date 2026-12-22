@@ -1,3 +1,73 @@
-# Android app (v0.2.0)
+# Virtual Light Panel for Android (v0.2.0)
 
-Not started. v0.1.0 is web only. See [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md#v020-android) for the planned design: Kotlin app, the same Rust core over JNI, hardware brightness, immersive display, device, battery and thermal monitoring, no root and no internet requirement.
+A native Kotlin app on the same Rust core as the web app. It adds what a browser cannot do: hardware (window) brightness, immersive full screen, screen-awake control, device, display, battery, thermal and ambient light sensor readings, a measurement mode, and local session and measurement records with JSON and CSV export. It works offline, has no internet permission and needs no account.
+
+- Package: `io.github.jalam1001.vlp` (debug builds: `io.github.jalam1001.vlp.debug`)
+- Android 13 (API 33) and later, targets API 35
+- ABIs: `arm64-v8a` (phones and tablets) and `x86_64` (emulators)
+
+## Install
+
+Download `virtual-light-panel.apk` from the [latest release](https://github.com/Jalam1001/virtual-light-panel/releases/latest) (or the link in the web app's Settings) and open it. Android asks once to allow installs from your browser or file manager. Later versions install over this one because every release is signed with the same key.
+
+## Layout
+
+```
+android/
+  app/src/main/java/io/github/jalam1001/vlp/
+    core/       VlpCore.kt (JNI to libvlp_core.so), mode and measurement metadata
+    data/       Configuration, presets, records (Store.kt), JSON and CSV export (Records.kt)
+    device/     Device, display, battery, thermal and light sensor readings
+    session/    SessionActivity (full-screen light), DisplayController (apply and restore)
+    ui/         MainActivity and the six sections (Compose, Material 3)
+  app/src/test/         JVM unit tests (export, configuration)
+  app/src/androidTest/  Instrumented tests (core golden values, full app flows, screenshots)
+  ci/emulator-tests.sh  What CI runs on each emulator
+```
+
+## How it uses the core
+
+`core/src/jni.rs` exports `Java_io_github_jalam1001_vlp_core_VlpCore_*` functions that wrap the same C ABI the web app calls through WebAssembly. They pass only numbers, so no `jni` crate is needed. `tests/golden/core-golden.json` holds 246 reference values produced by the Rust core; the WASM build (`tests/wasm/golden.test.mjs`) and the Android build (`CoreGoldenTest`) must both return exactly these, so the two apps compute the same colours, limits and timings.
+
+## Native behaviour
+
+- **Hardware brightness.** Set through the session window's `screenBrightness`. No permission, and the system brightness setting is never written: the window's own setting disappears with it, so the screen goes back to the user's brightness when the session ends, the app goes to the background, or the app crashes. Software intensity (linear-light scaling of pixel values) is a separate control and a separate record field.
+- **Immersive full screen.** System bars hidden (swipe from an edge shows them briefly); the light fills the display cutout too.
+- **Screen awake.** `FLAG_KEEP_SCREEN_ON` while a session runs, if enabled in Settings.
+- **Safe interruption.** Going Home, switching apps, the screen turning off or the device locking ends the session at once and records it as interrupted. Back, double tap and STOP end it immediately.
+- **Thermal monitoring.** `PowerManager` thermal status: Moderate shows a warning; Severe or higher, or a headroom forecast of 1.0 or more, ends the session (rule in `core/src/safety.rs`). Headroom is checked every 10 s where the device supports it.
+- **Device information.** Manufacturer, model, Android version, physical resolution, density, refresh rates, HDR and wide colour gamut, brightness setting and mode, ambient light sensor (uncalibrated lux), battery level, charging and temperature. Anything the device does not provide is shown as Unavailable or Not supported.
+
+## Measurement mode
+
+Calibration → Measurement mode: pick red, green, blue, white, cyan, amber or custom RGB, hardware brightness, software intensity and duration (10 s to 60 min). The settings are shown before the full-screen measurement starts. RGB values are requested pixel values, never measured wavelengths; brightness and intensity are settings, never measured irradiance. After a measurement the record opens so external instrument readings, the distance and notes can be added.
+
+## Records and export
+
+Every session and measurement is saved as a record (device identification, times, mode, RGB, hardware brightness, software intensity, planned and actual exposure, ambient light sensor reading if available, battery, thermal status, instrument readings, distance, notes). Experiments → Share JSON / Share CSV uses Android's share sheet; Save JSON / CSV file writes through the system file picker. The JSON format is described by `data/schemas/record.schema.json`.
+
+## Build
+
+Requirements: JDK 17, Android SDK with platform 35, Android NDK (r26 or later), Rust with the Android targets, and `cargo-ndk`.
+
+```sh
+rustup target add aarch64-linux-android x86_64-linux-android
+cargo install cargo-ndk
+export ANDROID_HOME=$HOME/Android/Sdk            # your SDK
+export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/<version>
+cd android
+./gradlew testDebugUnitTest assembleDebug        # unit tests and a debug APK
+./gradlew assembleRelease                        # release APK (unsigned without the key, see below)
+```
+
+Gradle runs `cargo ndk` itself (task `buildRustCore`) and copies the shared data files from `data/` and `calibration/devices/` into the APK's assets. Pass `-PskipRust` if `app/src/main/jniLibs/` already holds the libraries.
+
+Instrumented tests on a connected device or emulator: `./gradlew connectedDebugAndroidTest`.
+
+### Release signing
+
+Release APKs are signed with the project's release key so every update installs over earlier versions. Gradle reads it from `android/signing/signing.properties` (keystore in the same folder), or from the environment variables `VLP_KEYSTORE`, `VLP_STORE_PASSWORD`, `VLP_KEY_ALIAS` and `VLP_KEY_PASSWORD`. Without a key the release APK is built unsigned (CI test builds use the debug key and are never published).
+
+## Continuous integration
+
+`.github/workflows/android.yml` builds the core for both ABIs, runs the host JNI tests, the JVM unit tests, builds the debug, test and release APKs, then runs every instrumented test on three emulators (Android 13 phone, Android 16 tablet, Android 16 phone). It also installs and launches the release APK on each. Results, screenshots and logs are pushed to the `evidence/android-<emulator>` branches. Emulator results are not hardware results; see `docs/VERIFICATION-0.2.0.md`.

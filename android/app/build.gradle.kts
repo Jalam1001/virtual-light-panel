@@ -13,10 +13,17 @@ val repoRoot: File = rootDir.parentFile
 val jniLibsDir = file("src/main/jniLibs")
 val sharedAssets = layout.buildDirectory.dir("generated/sharedAssets")
 
-// Release signing comes from the environment (CI decrypts the project's
-// release key into a temporary file). Without it the release APK is built
-// unsigned; see android/README.md.
-val releaseKeystore: String? = System.getenv("VLP_KEYSTORE")?.takeIf { File(it).exists() }
+// Release signing: the project's release key in android/signing/ (kept for
+// every later version so updates install over earlier ones). Environment
+// variables VLP_KEYSTORE, VLP_STORE_PASSWORD, VLP_KEY_ALIAS, VLP_KEY_PASSWORD
+// override it.
+val signingProps = java.util.Properties().apply {
+    val f = rootProject.file("signing/signing.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+val releaseKeystore: String? = (System.getenv("VLP_KEYSTORE")
+    ?: signingProps.getProperty("storeFile")?.let { rootProject.file("signing/$it").path })
+    ?.takeIf { File(it).exists() }
 
 android {
     namespace = "io.github.jalam1001.vlp"
@@ -36,9 +43,9 @@ android {
         if (releaseKeystore != null) {
             create("release") {
                 storeFile = File(releaseKeystore)
-                storePassword = System.getenv("VLP_STORE_PASSWORD")
-                keyAlias = System.getenv("VLP_KEY_ALIAS") ?: "vlp"
-                keyPassword = System.getenv("VLP_KEY_PASSWORD") ?: System.getenv("VLP_STORE_PASSWORD")
+                storePassword = System.getenv("VLP_STORE_PASSWORD") ?: signingProps.getProperty("storePassword")
+                keyAlias = System.getenv("VLP_KEY_ALIAS") ?: signingProps.getProperty("keyAlias", "vlp")
+                keyPassword = System.getenv("VLP_KEY_PASSWORD") ?: signingProps.getProperty("keyPassword")
             }
         }
     }
@@ -48,8 +55,8 @@ android {
             isMinifyEnabled = false
             signingConfig = when {
                 releaseKeystore != null -> signingConfigs.getByName("release")
-                // CI test builds only: lets the emulator install a release
-                // build. Such an APK is never published.
+                // CI test builds only, when the release key is absent: lets
+                // the emulator install a release build. Never published.
                 project.hasProperty("ciDebugSign") -> signingConfigs.getByName("debug")
                 else -> null
             }
