@@ -20,6 +20,10 @@ adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 1; done'
   echo "emulator=yes"
 } | tee "$EVIDENCE/device.txt"
 
+# Android shows a one-time "viewing full screen" notice the first time an app
+# hides the system bars; it takes window focus. Mark it as already seen, as it
+# is on a device where the user has dismissed it once.
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb logcat -c || true
 adb install -r -g "$APKS/app-debug.apk" | tee "$EVIDENCE/install-debug.txt"
 adb install -r -g "$APKS/app-debug-androidTest.apk" | tee -a "$EVIDENCE/install-debug.txt"

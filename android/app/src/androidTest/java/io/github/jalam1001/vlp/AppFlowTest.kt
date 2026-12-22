@@ -191,7 +191,11 @@ class AppFlowTest {
         waitFor(3_000, "running") { sa.state == VlpCore.STATE_RUNNING }
         Thread.sleep(1_000)
         assertTrue(onMain { sa.remainingMs } < frozen - 500)
-        waitFor(3_000, "session window focused") { sa.hasWindowFocus() }
+        try {
+            waitFor(3_000, "session window focused") { sa.hasWindowFocus() }
+        } catch (e: AssertionError) {
+            throw AssertionError("session window not focused: " + device.executeShellCommand("dumpsys window").lines().filter { "mCurrentFocus" in it || "mFocusedApp" in it }.joinToString(" | "))
+        }
         // The system Back key, as the navigation button or gesture sends it.
         device.executeShellCommand("input keyevent KEYCODE_BACK")
         waitEnded(sa)
