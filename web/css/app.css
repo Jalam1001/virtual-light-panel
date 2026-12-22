@@ -108,3 +108,4 @@ button.danger { background: #3a1d14; border-color: var(--warn); color: #ffd7c9; 
 #common-controls { margin-top: 14px; }
 #controls:empty + #common-controls { margin-top: 0; }
 @media (max-width: 860px) { .tabs button { padding: 10px 11px; font-size: 0.9rem; } }
+html.lit, html.lit body { overflow: hidden; }

@@ -268,6 +268,7 @@ async function startSession() {
   live.plannedMs = core.session.start(totalMs(), now);
   light.style.backgroundColor = '#000';
   light.hidden = false;
+  document.documentElement.classList.add('lit');
   light.focus();
   $('#hud-mode').textContent = `${MODES.find((m) => m.id === live.mode).code} ${MODES.find((m) => m.id === live.mode).name}`;
   $('#hud-dim').hidden = $('#hud-bright').hidden = $('#hud-int').hidden = live.mode === 3;
@@ -375,6 +376,7 @@ function endSession(how) {
   const light = $('#light');
   light.style.backgroundColor = '#000';
   light.hidden = true;
+  document.documentElement.classList.remove('lit');
   $('#hud').hidden = true;
   clearTimeout(hudTimer);
   const ended = live;

@@ -74,3 +74,39 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  live-check:
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Browser tests against the live site
+        env:
+          VLP_BASE_URL: https://jalam1001.github.io/virtual-light-panel/
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          sleep 30
+          curl -sf "${VLP_BASE_URL}version.json"
+          npx playwright test 2>&1 | tee live-tests.log
+      - name: Publish live-site evidence
+        if: always()
+        run: |
+          set -e
+          git fetch -q origin ci-evidence:ci-evidence || exit 0
+          git worktree add -q /tmp/ev ci-evidence
+          mkdir -p /tmp/ev/live
+          cp live-tests.log /tmp/ev/live/ 2>/dev/null || true
+          cp -r test-results/screens /tmp/ev/live/ 2>/dev/null || true
+          cp test-results/e2e.json /tmp/ev/live/ 2>/dev/null || true
+          curl -s "https://jalam1001.github.io/virtual-light-panel/core/vlp_core.wasm" | sha256sum > /tmp/ev/live/wasm.sha256
+          cd /tmp/ev
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Live-site evidence for ${GITHUB_SHA}" || exit 0
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-evidence

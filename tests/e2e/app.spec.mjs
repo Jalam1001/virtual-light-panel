@@ -202,8 +202,10 @@ test('full screen is requested when a session starts', async ({ page }) => {
   const fs = await page.evaluate(() => document.fullscreenElement && document.fullscreenElement.id);
   test.info().annotations.push({ type: 'fullscreen', description: String(fs) });
   expect(fs).toBe('light');
+  await expect(page.locator('html.lit')).toHaveCount(1); // page behind cannot scroll
   await page.keyboard.press('Escape');
   await expect(page.locator('#light')).toBeHidden();
+  await expect(page.locator('html.lit')).toHaveCount(0);
 });
 
 test('placeholder sections are labelled and references are listed', async ({ page }) => {
