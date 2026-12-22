@@ -70,3 +70,11 @@ All 12 instrumented test classes and methods (11 app flows plus the golden test)
 - The signing key is public (owner's choice, as in his earlier projects): anyone could sign an APK with it. Install only from this repository's releases or website.
 - The web app gained version 0.2.0 and the APK link; the measurement mode and record export are Android-only in this release.
 - The website's APK link (`releases/latest/download/virtual-light-panel.apk`) works once the v0.2.0 release is published and its assets are attached.
+
+## Recommendations for v0.3.0
+
+- Run the Tab A9+ steps in TABLET-TESTING.md first and record the real results here; then the Galaxy S26 and OnePlus 8 Pro.
+- Optical characterisation: measure each test device with a reference instrument (luminance meter or spectroradiometer) across the measurement targets and hardware brightness steps, and store the values with provenance in `calibration/devices/` against `calibration/schema.json`.
+- Use those calibration values in the core's planned `spectral` module (blue fraction, melanopic EDI, irradiance) and only then enable exposure calculations in the app.
+- Bring the measurement mode and JSON/CSV record export to the web app, sharing the record schema.
+- Optional BLE sensor (ESP32 with AS7341) feeding raw channel counts into measurement records, labelled relative until calibrated.
