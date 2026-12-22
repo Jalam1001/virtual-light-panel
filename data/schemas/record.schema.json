@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jalam1001.github.io/virtual-light-panel/data/sci/schemas/record.schema.json",
+  "title": "VLP session and measurement records export (vlp-records/1)",
+  "description": "Written by the Android app (Experiments, Share or Save JSON). Holds settings and the device's own sensor readings only: RGB values are requested pixel values, not wavelengths; brightness settings are not irradiance; no optical calibration has been applied.",
+  "type": "object",
+  "required": ["schema", "exported_at", "app_version", "records"],
+  "properties": {
+    "schema": { "const": "vlp-records/1" },
+    "exported_at": { "type": "string", "format": "date-time" },
+    "app_version": { "type": "string" },
+    "disclaimer": { "type": "string" },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/record" } }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "type", "device", "started_at", "ended_at", "end_reason", "light_mode", "rgb", "hardware_brightness", "software_intensity", "planned_duration_s", "exposure_duration_s", "ambient_light_lux", "instrument_readings", "distance_cm", "notes"],
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "enum": ["session", "measurement"] },
+        "app_version": { "type": "string" },
+        "core_version": { "type": "string" },
+        "device": {
+          "type": "object",
+          "description": "Android Build values and the display mode at the time of the record.",
+          "properties": {
+            "manufacturer": { "type": "string" }, "brand": { "type": "string" }, "model": { "type": "string" },
+            "device": { "type": "string" }, "product": { "type": "string" }, "android_release": { "type": "string" },
+            "sdk": { "type": "string" }, "display_px": { "type": "string" }, "refresh_hz": { "type": "string" }
+          }
+        },
+        "started_at": { "type": "string", "format": "date-time" },
+        "ended_at": { "type": "string", "format": "date-time" },
+        "end_reason": { "type": "string", "description": "completed, stopped, stopped (Back), stopped (double tap), interrupted: ..., stopped: device too warm (...)" },
+        "light_mode": { "type": "object", "properties": { "code": { "type": "string" }, "name": { "type": "string" } } },
+        "rgb": {
+          "type": "object",
+          "required": ["r", "g", "b"],
+          "properties": { "r": { "type": "integer", "minimum": 0, "maximum": 255 }, "g": { "type": "integer", "minimum": 0, "maximum": 255 }, "b": { "type": "integer", "minimum": 0, "maximum": 255 }, "note": { "type": "string" } }
+        },
+        "displayed_color": { "type": "string", "pattern": "^#[0-9A-F]{6}$" },
+        "hardware_brightness": { "type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "Android window brightness setting; null when the system brightness was left unchanged." },
+        "hardware_brightness_note": { "type": "string" },
+        "software_intensity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "planned_duration_s": { "type": "number" },
+        "exposure_duration_s": { "type": "number" },
+        "ambient_light_lux": { "type": ["number", "null"], "description": "Device ambient light sensor, uncalibrated; null when unavailable." },
+        "ambient_light_note": { "type": "string" },
+        "battery_percent": { "type": ["integer", "null"] },
+        "charging": { "type": ["boolean", "null"] },
+        "thermal_status": { "type": "string" },
+        "instrument": { "type": "string" },
+        "instrument_readings": {
+          "type": "array",
+          "items": { "type": "object", "properties": { "quantity": { "type": "string" }, "value": { "type": "string", "description": "As typed by the user; never converted." }, "unit": { "type": "string" } } }
+        },
+        "distance_cm": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

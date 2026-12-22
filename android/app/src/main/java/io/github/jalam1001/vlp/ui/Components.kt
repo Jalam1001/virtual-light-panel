@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import io.github.jalam1001.vlp.device.Availability
 import io.github.jalam1001.vlp.ui.theme.Accent
@@ -68,8 +67,7 @@ fun ValueRow(label: String, value: String, modifier: Modifier = Modifier, valueT
         Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
         Text(
             value,
-            style = MaterialTheme.typography.bodyLarge,
-            fontFamily = FontFamily.Monospace,
+            style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = "tnum"),
             color = Accent,
             modifier = if (valueTag != null) Modifier.testTag(valueTag) else Modifier,
         )

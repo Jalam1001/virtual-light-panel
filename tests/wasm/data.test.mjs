@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 const j = (p) => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8'));
 
 test('schemas parse and declare draft 2020-12', () => {
-  for (const s of ['common', 'knowledge-entry', 'protocol']) {
+  for (const s of ['common', 'knowledge-entry', 'protocol', 'record']) {
     assert.equal(j(`data/schemas/${s}.schema.json`).$schema, 'https://json-schema.org/draft/2020-12/schema');
   }
 });
@@ -32,4 +32,11 @@ test('protocols are not recommendations by default', () => {
 test('no scientific records ship in v0.1.0', () => {
   assert.deepEqual(j('data/knowledge/index.json').entries, []);
   assert.deepEqual(j('data/protocols/index.json').entries, []);
+});
+
+test('record schema matches the fields the Android app writes', () => {
+  const s = j('data/schemas/record.schema.json');
+  const kt = readFileSync(new URL('../../android/app/src/main/java/io/github/jalam1001/vlp/data/Records.kt', import.meta.url), 'utf8');
+  assert.match(kt, new RegExp(`SCHEMA = "${s.properties.schema.const}"`));
+  for (const k of s.$defs.record.required) assert.match(kt, new RegExp(`"${k}"`), k);
 });

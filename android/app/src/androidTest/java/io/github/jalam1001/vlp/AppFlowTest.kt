@@ -7,18 +7,18 @@ import android.net.Uri
 import android.os.SystemClock
 import android.view.WindowManager
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
-import androidx.compose.ui.test.performTouchInput
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
 import io.github.jalam1001.vlp.TestUtil.app
 import io.github.jalam1001.vlp.TestUtil.inst
 import io.github.jalam1001.vlp.TestUtil.onMain
@@ -67,7 +67,34 @@ class AppFlowTest {
         scenario.close()
     }
 
-    private fun main(): MainActivity = onMain { var a: MainActivity? = null; scenario.onActivity { a = it }; a!! }
+    private fun main(): MainActivity {
+        var a: MainActivity? = null
+        scenario.onActivity { a = it }
+        return a!!
+    }
+
+    /** Presses a session control with a real touch (UiAutomator), without waiting for Compose to be idle. */
+    private fun press(sa: SessionActivity, tag: String) {
+        onMain { sa.showHud() }
+        val o = device.wait(Until.findObject(By.res(tag)), 5_000) ?: throw AssertionError("control $tag not found")
+        o.click()
+    }
+
+    /** Two quick real taps in the middle of the screen. */
+    private fun doubleTap() {
+        val x = device.displayWidth / 2f
+        val y = device.displayHeight / 3f
+        val ua = inst.uiAutomation
+        fun ev(action: Int, t: Long, down: Long) = android.view.MotionEvent.obtain(down, t, action, x, y, 0).also { it.source = android.view.InputDevice.SOURCE_TOUCHSCREEN }
+        repeat(2) {
+            val d = SystemClock.uptimeMillis()
+            ua.injectInputEvent(ev(android.view.MotionEvent.ACTION_DOWN, d, d), true)
+            ua.injectInputEvent(ev(android.view.MotionEvent.ACTION_UP, d + 40, d), true)
+            Thread.sleep(90)
+        }
+    }
+
+    private fun waitGone(sa: SessionActivity) = waitFor(8_000, "session closed") { sa.isDestroyed }
 
     private fun session(): SessionActivity {
         waitFor(10_000, "session to start") { SessionActivity.current?.let { !it.ended && it.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) } == true }
@@ -115,7 +142,6 @@ class AppFlowTest {
         waitFor(3_000, "system bars hidden") { ViewCompat.getRootWindowInsets(sa.window.decorView)?.isVisible(WindowInsetsCompat.Type.systemBars()) == false }
         shot("03-session-hud")
         Thread.sleep(3_800)
-        onMain { sa.frame() }
         val p = onMain { ma.state.params(1) }
         assertEquals(hex(VlpCore.modeColor(1, p[0], p[1], p[2], 0.3)), hex(onMain { sa.color }))
         onMain { sa.hudVisible = false }
@@ -127,8 +153,9 @@ class AppFlowTest {
         onMain { sa.nudgeIntensity(0.05) }
         assertEquals(0.35, onMain { sa.rampTarget }, 1e-9)
         assertEquals(0.5f, onMain { sa.window.attributes.screenBrightness }, 1e-6f)
-        compose.onNodeWithTag("hud-stop").performClick()
+        press(sa, "hud-stop")
         waitEnded(sa)
+        waitGone(sa)
         val r = DisplayController.lastReport
         assertNotNull(r)
         assertEquals(0.5f, r!!.appliedBrightness, 1e-6f)
@@ -153,19 +180,16 @@ class AppFlowTest {
         startPanel()
         val sa = session()
         Thread.sleep(1_500)
-        compose.onNodeWithTag("hud-pause").performClick()
-        assertEquals(VlpCore.STATE_PAUSED, onMain { sa.state })
-        onMain { sa.frame() }
+        press(sa, "hud-pause")
+        waitFor(3_000, "paused") { sa.state == VlpCore.STATE_PAUSED }
         val frozen = onMain { sa.remainingMs }
         Thread.sleep(2_000)
-        onMain { sa.frame() }
-        assertEquals(frozen, onMain { sa.remainingMs }, 1.0)
+        assertEquals(frozen, onMain { sa.remainingMs }, 50.0)
         assertEquals(0, onMain { sa.color })
         shot("06-session-paused")
-        compose.onNodeWithTag("hud-pause").performClick()
-        assertEquals(VlpCore.STATE_RUNNING, onMain { sa.state })
+        press(sa, "hud-pause")
+        waitFor(3_000, "running") { sa.state == VlpCore.STATE_RUNNING }
         Thread.sleep(1_000)
-        onMain { sa.frame() }
         assertTrue(onMain { sa.remainingMs } < frozen - 500)
         device.pressBack()
         waitEnded(sa)
@@ -178,7 +202,8 @@ class AppFlowTest {
         startPanel()
         val sa = session()
         onMain { sa.hudVisible = false }
-        compose.onNodeWithTag("light").performTouchInput { doubleClick() }
+        Thread.sleep(500)
+        doubleTap()
         waitEnded(sa)
         assertEquals("stopped (double tap)", lastRecord().endReason)
     }
@@ -239,11 +264,11 @@ class AppFlowTest {
         val sa = session()
         assertEquals(0.6f, onMain { sa.window.attributes.screenBrightness }, 1e-6f)
         Thread.sleep(4_000)
-        onMain { sa.frame() }
         assertEquals(hex(VlpCore.measureColor(1, 0.0, 0.0, 0.0, 0.5)), hex(onMain { sa.color }))
         onMain { sa.hudVisible = false }
         shot("10-measure-red")
         waitEnded(sa, 15_000)
+        waitGone(sa)
         val wall = (SystemClock.elapsedRealtime() - t0) / 1000.0
         assertTrue("wall time $wall", wall in 9.5..13.0)
         val rec = lastRecord()
@@ -322,8 +347,7 @@ class AppFlowTest {
             startPanel()
             val sa = session()
             Thread.sleep(3_500)
-            onMain { sa.frame() }
-            val c = onMain { sa.color }
+                val c = onMain { sa.color }
             assertTrue("mode ${m.code} is lit", c != 0)
             if (m.id != 3) {
                 val p = onMain { ma.state.params(m.id) }
@@ -337,6 +361,7 @@ class AppFlowTest {
             }
             onMain { sa.end("stopped") }
             waitEnded(sa)
+            waitGone(sa)
             waitFor(5_000, "main resumed") { ma.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) }
         }
         assertEquals(6, app.store.records().size)

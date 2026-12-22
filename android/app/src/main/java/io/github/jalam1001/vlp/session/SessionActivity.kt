@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.PowerManager
 import android.os.SystemClock
+import android.view.Choreographer
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
@@ -38,12 +39,15 @@ import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -112,6 +116,16 @@ class SessionActivity : ComponentActivity() {
     private lateinit var light: LightSensorReader
     private val thermalListener = PowerManager.OnThermalStatusChangedListener { onThermal(it, Float.NaN) }
 
+    // The light is driven by the display's own vsync, independently of
+    // Compose, so timing and completion never depend on UI recomposition.
+    private val frameCallback = object : Choreographer.FrameCallback {
+        override fun doFrame(frameTimeNanos: Long) {
+            if (ended) return
+            frame()
+            if (!ended) Choreographer.getInstance().postFrameCallback(this)
+        }
+    }
+
     fun now(): Double = SystemClock.elapsedRealtimeNanos() / 1e6
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -133,7 +147,9 @@ class SessionActivity : ComponentActivity() {
         rampStart = t
         lastHudShow = t
         state = VlpCore.sessionState(t)
+        remainingMs = plannedMs
         current = this
+        Choreographer.getInstance().postFrameCallback(frameCallback)
 
         (getSystemService(POWER_SERVICE) as PowerManager).addThermalStatusListener(mainExecutor, thermalListener)
         onThermal(DeviceInfo.thermalStatus(this), DeviceInfo.thermalHeadroom(this))
@@ -144,12 +160,6 @@ class SessionActivity : ComponentActivity() {
 
         setContent {
             VlpTheme(dark = true) {
-                LaunchedEffect(Unit) {
-                    while (!ended) {
-                        withFrameNanos { }
-                        frame()
-                    }
-                }
                 LaunchedEffect(Unit) {
                     // Thermal headroom forecast, where the device has one.
                     while (!ended) {
@@ -264,6 +274,7 @@ class SessionActivity : ComponentActivity() {
         val elapsed = VlpCore.sessionElapsed(t)
         color = 0
         state = VlpCore.sessionState(t)
+        Choreographer.getInstance().removeFrameCallback(frameCallback)
         display.restore()
         light.stop()
         runCatching { (getSystemService(POWER_SERVICE) as PowerManager).removeThermalStatusListener(thermalListener) }
@@ -335,12 +346,14 @@ class SessionActivity : ComponentActivity() {
 
     // ---------- UI ----------
 
+    @OptIn(ExperimentalComposeUiApi::class)
     @Composable
     private fun LightSurface() {
         Box(
             Modifier
                 .fillMaxSize()
                 .background(Color(0xFF000000.toInt() or color))
+                .semantics { testTagsAsResourceId = true }
                 .testTag("light")
                 .pointerInput(Unit) {
                     detectTapGestures(onTap = { showHud() }, onDoubleTap = { end("stopped (double tap)") })
@@ -371,7 +384,7 @@ class SessionActivity : ComponentActivity() {
             Text(title, color = Color(0xFFB8BCC6), style = MaterialTheme.typography.labelLarge)
             Text(
                 (if (paused) "Paused · " else "") + fmtTime(remainingMs) + " left",
-                color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace,
+                color = Color.White, style = TextStyle(fontSize = 34.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
                 modifier = Modifier.testTag("hud-time"),
             )
             val parts = mutableListOf<String>()
@@ -381,17 +394,10 @@ class SessionActivity : ComponentActivity() {
             Text(parts.joinToString("  ·  "), color = Color(0xFFD9DCE3), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("hud-status"))
             thermalWarning?.let { Text(it, color = Color(0xFFFFB74D), style = MaterialTheme.typography.bodyMedium) }
             if (!request.isMeasurement) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (request.mode != 3) {
-                        Text("Light", color = Color(0xFFB8BCC6), modifier = Modifier.widthIn(min = 52.dp))
-                        SmallButton("−", "hud-dim") { nudgeIntensity(-0.05) }
-                        SmallButton("+", "hud-bright") { nudgeIntensity(0.05) }
-                        Spacer(Modifier.size(8.dp))
-                    }
-                    Text("Screen", color = Color(0xFFB8BCC6), modifier = Modifier.widthIn(min = 52.dp))
-                    SmallButton("−", "hud-hw-down") { nudgeBrightness(-0.1) }
-                    SmallButton("+", "hud-hw-up") { nudgeBrightness(0.1) }
+                if (request.mode != 3) {
+                    AdjustRow("Light", "${(rampTarget * 100).roundToInt()} %", "hud-dim", "hud-bright", { nudgeIntensity(-0.05) }, { nudgeIntensity(0.05) })
                 }
+                AdjustRow("Screen", if (hwBrightness < 0) "system" else "${(hwBrightness * 100).roundToInt()} %", "hud-hw-down", "hud-hw-up", { nudgeBrightness(-0.1) }, { nudgeBrightness(0.1) })
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(onClick = { togglePause() }, modifier = Modifier.weight(1f).height(52.dp).testTag("hud-pause")) {
@@ -404,6 +410,16 @@ class SessionActivity : ComponentActivity() {
                 ) { Text("STOP", fontSize = 18.sp, fontWeight = FontWeight.Bold) }
             }
             Text("Double tap or Back stops at once.", color = Color(0xFF8A8F9A), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+
+    @Composable
+    private fun AdjustRow(label: String, value: String, downTag: String, upTag: String, down: () -> Unit, up: () -> Unit) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+            Text(label, color = Color(0xFFB8BCC6), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+            SmallButton("−", downTag, down)
+            Text(value, color = Color.White, style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = "tnum"), modifier = Modifier.widthIn(min = 64.dp))
+            SmallButton("+", upTag, up)
         }
     }
 

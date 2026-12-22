@@ -48,6 +48,9 @@ jobs:
           cp android/app/build/outputs/apk/release/app-release*.apk apks/app-release.apk
           ls -la apks
           unzip -l apks/app-release.apk | grep -E "lib/|assets/" | tee apk-contents.txt
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          "$BT/apksigner" verify --verbose --print-certs apks/app-release.apk | tee apk-signature.txt
+          "$BT/aapt2" dump badging apks/app-release.apk | head -5 | tee -a apk-contents.txt
           sha256sum apks/* | tee apks/SHA256SUMS.txt
           mkdir -p unit && cp -r android/app/build/test-results/testDebugUnitTest/*.xml unit/ || true
       - uses: actions/upload-artifact@v4
@@ -107,7 +110,7 @@ jobs:
           set -e
           mkdir -p evidence
           cp -r unit evidence/unit-tests 2>/dev/null || true
-          cp gradle-build.log core-jni-tests.log apk-contents.txt evidence/ 2>/dev/null || true
+          cp gradle-build.log core-jni-tests.log apk-contents.txt apk-signature.txt evidence/ 2>/dev/null || true
           cp apks/SHA256SUMS.txt evidence/ 2>/dev/null || true
           echo "${GITHUB_SHA}" > evidence/commit.txt
           cd evidence

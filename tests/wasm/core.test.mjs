@@ -10,7 +10,7 @@ const { instance } = await WebAssembly.instantiate(bytes, {});
 const core = wrap(instance.exports);
 const app = JSON.parse(readFileSync(new URL('../../web/version.json', import.meta.url)));
 
-test('versions agree: core, version.json, sw.js, app.js, Cargo.toml', () => {
+test('versions agree: core, version.json, sw.js, app.js, Cargo.toml, Android', () => {
   const sw = readFileSync(new URL('../../web/sw.js', import.meta.url), 'utf8');
   const js = readFileSync(new URL('../../web/js/app.js', import.meta.url), 'utf8');
   const cargo = readFileSync(new URL('../../core/Cargo.toml', import.meta.url), 'utf8');
@@ -18,6 +18,8 @@ test('versions agree: core, version.json, sw.js, app.js, Cargo.toml', () => {
   assert.match(sw, new RegExp(`VERSION = '${app.version}'`));
   assert.match(js, new RegExp(`APP_VERSION = '${app.version}'`));
   assert.match(cargo, new RegExp(`version = "${app.version}"`));
+  const gradle = readFileSync(new URL('../../android/app/build.gradle.kts', import.meta.url), 'utf8');
+  assert.match(gradle, new RegExp(`vlpVersion = "${app.version}"`));
 });
 
 test('six modes, all produce light with defaults', () => {

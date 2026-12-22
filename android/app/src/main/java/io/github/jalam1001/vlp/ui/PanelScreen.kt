@@ -81,10 +81,11 @@ fun Columns(left: @Composable ColumnScope.() -> Unit, right: @Composable ColumnS
 @Composable
 fun PanelScreen(act: MainActivity, st: MainState) {
     val c = st.panel
+    val perRow = if (LocalConfiguration.current.screenWidthDp >= 600) 3 else 2
     Columns(
         left = {
             VCard("Mode") {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp), maxItemsInEachRow = 3) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp), maxItemsInEachRow = perRow) {
                     Modes.ALL.forEach { m -> ModeTile(m.id, m.code, m.name, st.swatch(m.id), m.id == c.mode, Modifier.weight(1f)) { st.updatePanel { it.copy(mode = m.id) } } }
                 }
                 val mode = Modes.byId(c.mode)

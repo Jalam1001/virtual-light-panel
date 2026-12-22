@@ -27,7 +27,12 @@ jobs:
           ref: ${{ env.TAG }}
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: wasm32-unknown-unknown
+          targets: wasm32-unknown-unknown,aarch64-linux-android,x86_64-linux-android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -36,10 +41,20 @@ jobs:
           cargo test --manifest-path core/Cargo.toml
           bash scripts/build-web.sh
           node --test tests/wasm/core.test.mjs tests/wasm/data.test.mjs tests/wasm/golden.test.mjs
+      - name: Build the Android APK
+        run: |
+          cargo install cargo-ndk --locked
+          export ANDROID_NDK_HOME="${ANDROID_NDK_LATEST_HOME:-$ANDROID_HOME/ndk-bundle}"
+          cd android && ./gradlew --no-daemon testDebugUnitTest assembleRelease
       - name: Package
         run: |
           V="${TAG#v}"
           mkdir -p dist
+          # The APK: a versioned name, and a fixed name for the website's
+          # releases/latest/download link.
+          cp android/app/build/outputs/apk/release/app-release.apk "dist/virtual-light-panel-${V}.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk dist/virtual-light-panel.apk
+          "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)/apksigner verify --print-certs "dist/virtual-light-panel-${V}.apk" | tee dist/APK-SIGNATURE.txt
           (cd web && zip -qr "../dist/virtual-light-panel-web-${V}.zip" .)
           cp web/core/vlp_core.wasm "dist/vlp_core-${V}.wasm"
           cp "docs/VERIFICATION-${V}.md" "dist/" 2>/dev/null || true
