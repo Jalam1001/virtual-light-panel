@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jalam1001.github.io/virtual-light-panel/data/schemas/common.schema.json",
+  "title": "VLP shared definitions",
+  "$defs": {
+    "evidence": {
+      "enum": [
+        "established_clinical",
+        "controlled_human",
+        "preliminary_human",
+        "animal_or_cellular",
+        "hypothesis"
+      ]
+    },
+    "band": {
+      "enum": [
+        "UVC",
+        "UVB",
+        "UVA",
+        "violet_blue",
+        "green",
+        "yellow_amber",
+        "red",
+        "NIR_IRA",
+        "longwave_IR",
+        "broadband",
+        "natural_daylight"
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "citation"
+      ],
+      "properties": {
+        "citation": {
+          "type": "string"
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verified_on": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "known": {
+      "description": "A quantity that may be unknown. Unknown parameters stay explicitly unknown: value null and status unknown.",
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "derived",
+            "unknown"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "array",
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

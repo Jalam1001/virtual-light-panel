@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Virtual Light Panel: a software-defined optical instrument that turns a phone, tablet or monitor into a programmable light panel for research.">
+  <title>Virtual Light Panel</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>Virtual Light Panel</h1>
+        <p class="sub">Software-defined optical instrument · <span id="version">v0.1.0</span> · <span id="net-state">online</span></p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="knowledge">Knowledge Base</button>
+      <button role="tab" data-tab="protocols">Protocols</button>
+      <button role="tab" data-tab="panel" aria-selected="true">Light Panel</button>
+      <button role="tab" data-tab="calibration">Calibration</button>
+      <button role="tab" data-tab="experiments">Experiments</button>
+      <button role="tab" data-tab="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PANEL -->
+    <section id="tab-panel" class="tab" data-section="panel">
+      <div id="loading" class="note">Loading the light engine…</div>
+      <div id="core-error" class="warn" hidden></div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Mode</h2>
+          <div id="modes" class="modes" role="radiogroup" aria-label="Lighting mode"></div>
+          <p id="mode-desc" class="desc"></p>
+          <div id="experimental" class="experimental" hidden>
+            <strong>Experimental mode.</strong> <span id="experimental-text"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Light</h2>
+          <div id="controls"></div>
+          <div id="common-controls">
+            <label class="row" for="intensity">
+              <span class="lbl">Software intensity</span>
+              <output id="intensity-out" class="val"></output>
+            </label>
+            <input id="intensity" type="range" min="0" max="100" step="1">
+            <p class="hint" id="limit-hint"></p>
+          </div>
+          <label class="row" for="duration">
+            <span class="lbl" id="duration-label">Duration</span>
+            <span class="val"><input id="duration" type="number" min="1" max="180" step="1" inputmode="numeric"> min</span>
+          </label>
+          <div class="chips" id="duration-chips">
+            <button data-min="5">5</button><button data-min="10">10</button><button data-min="15">15</button><button data-min="20">20</button><button data-min="30">30</button>
+          </div>
+        </div>
+
+        <div class="card preview-card">
+          <h2>Preview</h2>
+          <div id="swatch" class="swatch" aria-label="Colour preview"></div>
+          <dl class="readout">
+            <div><dt>Pixel value</dt><dd id="ro-hex">—</dd></div>
+            <div><dt>RGB</dt><dd id="ro-rgb">—</dd></div>
+            <div><dt>Nominal relative luminance</dt><dd id="ro-lum">—</dd></div>
+          </dl>
+          <p class="hint">Nominal values assume an sRGB display. They are not measurements of your screen's light output. Your device's own brightness setting also changes the output; this web app can't read or set it, so set it yourself before a session.</p>
+          <button id="start" class="primary big" disabled>Start session</button>
+          <p class="hint">During a session: tap the light for controls. Double-tap, Esc or the Stop button ends it at once.</p>
+        </div>
+
+        <div class="card">
+          <h2>Presets</h2>
+          <form id="preset-form" class="inline">
+            <input id="preset-name" type="text" maxlength="40" placeholder="Preset name" aria-label="Preset name" required>
+            <button type="submit">Save</button>
+          </form>
+          <ul id="presets" class="list"></ul>
+          <p id="presets-empty" class="hint">No presets yet. Set up a light and save it here; presets stay on this device.</p>
+        </div>
+
+        <div class="card">
+          <h2>Session history</h2>
+          <ul id="history" class="list small"></ul>
+          <p id="history-empty" class="hint">No sessions yet.</p>
+          <button id="clear-history" class="quiet" hidden>Clear history</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALIBRATION (placeholder) -->
+    <section id="tab-calibration" class="tab" data-section="calibration" hidden>
+      <div class="placeholder">In development: the calibration database and measurement profiles arrive in v0.3.0.</div>
+      <div class="card">
+        <h2>What this browser reports</h2>
+        <p class="hint">Read from the browser now. These are not optical measurements.</p>
+        <dl id="device-info" class="readout"></dl>
+      </div>
+      <div class="card">
+        <h2>Test devices</h2>
+        <p class="hint">Every optical value is recorded as Unavailable until it is measured or taken from a named manufacturer source. No value here is estimated or invented.</p>
+        <ul class="list" id="test-devices"></ul>
+      </div>
+    </section>
+
+    <!-- EXPERIMENTS (placeholder) -->
+    <section id="tab-experiments" class="tab" data-section="experiments" hidden>
+      <div class="placeholder">In development: measurement recording, exposure calculations and device comparison arrive in v0.3.0.</div>
+      <div class="card">
+        <h2>Planned exposure arithmetic</h2>
+        <p>Energy density D (J/cm²) = irradiance I (mW/cm²) × time t (s) ÷ 1000. The core already implements and tests this formula, but the app will only use it with irradiance that was actually measured. It never derives irradiance from pixel values or lux alone, and equal energy delivered at different irradiances need not have equal biological effects.</p>
+      </div>
+    </section>
+
+    <!-- KNOWLEDGE (placeholder + verified references) -->
+    <section id="tab-knowledge" class="tab" data-section="knowledge" hidden>
+      <div class="placeholder">In development: the Light Biology Knowledge Base with evidence classification arrives in v0.4.0. Its entries will come from a separate, verified literature review. <span id="kb-count"></span></div>
+      <div class="card">
+        <h2>What a display can and cannot do</h2>
+        <p>A display emits visible light only, from three narrow-band primaries. It is mainly suited to retinal stimulation and circadian research. Whether it can deliver a meaningful dose to superficial tissue is an open experimental question. Ordinary displays cannot produce meaningful therapeutic ultraviolet (UVB), near-infrared or far-infrared output; those need dedicated hardware.</p>
+        <p>A colour that looks right is not the same as the spectrum a study used, and neither is the same as a biologically effective dose.</p>
+      </div>
+      <div class="card">
+        <h2>Starting references (checked 2026-12-22)</h2>
+        <ol class="refs">
+          <li>Wood B, Rea MS, Plitnick B, Figueiro MG. Light level and duration of exposure determine the impact of self-luminous tablets on melatonin suppression. <i>Applied Ergonomics</i>. 2013;44(2):237–240. <a href="https://doi.org/10.1016/j.apergo.2012.07.008" rel="noopener" target="_blank">doi:10.1016/j.apergo.2012.07.008</a><br><span class="hint">Tablets alone for 2 h suppressed evening melatonin by about 23 %; 1 h did not significantly.</span></li>
+          <li>Oh JH, Yoo H, Park HK, Do YR. Analysis of circadian properties and healthy levels of blue light from smartphones at night. <i>Scientific Reports</i>. 2015;5:11325. <a href="https://doi.org/10.1038/srep11325" rel="noopener" target="_blank">doi:10.1038/srep11325</a><br><span class="hint">Measured spectra of three phone displays (two LCD, one AMOLED); all showed a narrow blue peak.</span></li>
+          <li>Schöllhorn I, Stefani O, Lucas RJ, Spitschan M, Slawik HC, Cajochen C. Melanopic irradiance defines the impact of evening display light on sleep latency, melatonin and alertness. <i>Communications Biology</i>. 2023;6:228. <a href="https://doi.org/10.1038/s42003-023-04598-4" rel="noopener" target="_blank">doi:10.1038/s42003-023-04598-4</a><br><span class="hint">72 young men; a custom five-primary display. Lower melanopic light shortened sleep latency and suppressed melatonin less, at equal apparent colour and brightness.</span></li>
+          <li>Brown TM, Brainard GC, Cajochen C, et al. Recommendations for daytime, evening, and nighttime indoor light exposure to best support physiology, sleep, and wakefulness in healthy adults. <i>PLoS Biology</i>. 2022;20(3):e3001571. <a href="https://doi.org/10.1371/journal.pbio.3001571" rel="noopener" target="_blank">doi:10.1371/journal.pbio.3001571</a><br><span class="hint">Melanopic EDI at the eye: at least 250 lux in the day, at most 10 lux in the 3 h before bed, at most 1 lux for sleep.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROTOCOLS (placeholder) -->
+    <section id="tab-protocols" class="tab" data-section="protocols" hidden>
+      <div class="placeholder">In development: the Light Exposure Protocol Database arrives in v0.4.0. Records will come from a separate, verified literature review. <span id="proto-count"></span></div>
+      <div class="card">
+        <h2>How protocol records will work</h2>
+        <p>Each record will describe a published protocol as reported: objective, target, wavelength and bandwidth, irradiance, duration, energy density, distance, timing, population, outcomes, evidence class, safety restrictions, source and whether a consumer display could deliver it. Any parameter a paper does not report stays marked as unknown.</p>
+        <p>A published protocol is not a recommendation. Experimental protocols will not become recommended treatments, and eye-targeted photobiomodulation will never be offered as a self-treatment mode.</p>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="tab" data-section="settings" hidden>
+      <div class="card">
+        <h2>Safety</h2>
+        <label class="row" for="limit">
+          <span class="lbl">Intensity limit</span>
+          <output id="limit-out" class="val"></output>
+        </label>
+        <input id="limit" type="range" min="10" max="100" step="5">
+        <p class="hint">No slider, preset or sunrise can go above this. Sessions always start with a 3 second fade-in, and there are no flashing modes.</p>
+        <label class="row check"><input id="wakelock" type="checkbox"> <span>Keep the screen awake during a session (where the browser supports it)</span></label>
+      </div>
+      <div class="card">
+        <h2>Stored data</h2>
+        <p class="hint">Presets, history and settings are kept only in this browser on this device.</p>
+        <button id="reset-all" class="danger">Erase all stored data</button>
+      </div>
+      <div class="card">
+        <h2>About</h2>
+        <p>Virtual Light Panel <span id="about-version">v0.1.0</span>. Core <span id="core-version">—</span> (Rust, WebAssembly). MIT License.</p>
+        <p>This is a research instrument, not a medical device. It makes no therapeutic claim and does not replace prescribed treatment.</p>
+        <p><a href="https://github.com/Jalam1001/virtual-light-panel" rel="noopener" target="_blank">Source code</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Research instrument, not a medical device. No therapeutic claims. Stop at once if you feel discomfort.</footer>
+
+  <!-- Full-screen illumination surface -->
+  <div id="light" class="light" hidden tabindex="-1" aria-label="Illumination. Tap for controls, double-tap to stop.">
+    <div id="hud" class="hud" hidden>
+      <div class="hud-top">
+        <span id="hud-mode"></span>
+        <span id="hud-time" class="hud-time"></span>
+      </div>
+      <div class="hud-buttons">
+        <button id="hud-dim" aria-label="Dimmer">−</button>
+        <span id="hud-int" class="hud-int"></span>
+        <button id="hud-bright" aria-label="Brighter">+</button>
+        <button id="hud-pause">Pause</button>
+        <button id="hud-stop" class="stop">STOP</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

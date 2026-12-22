@@ -1,0 +1,8 @@
+core/target/
+node_modules/
+test-results/
+playwright-report/
+web/core/vlp_core.wasm
+web/data/devices.json
+package-lock.json
+web/data/sci/

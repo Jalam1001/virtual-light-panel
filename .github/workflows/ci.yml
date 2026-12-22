@@ -1,0 +1,76 @@
+name: CI and Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Core unit tests (Rust)
+        run: cargo test --manifest-path core/Cargo.toml 2>&1 | tee core-tests.log
+      - name: Build WASM core and web app
+        run: bash scripts/build-web.sh
+      - name: WASM interface tests (Node)
+        run: node --test tests/wasm/core.test.mjs tests/wasm/data.test.mjs 2>&1 | tee wasm-tests.log
+      - name: Install Playwright
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Browser tests (headless Chromium)
+        run: npx playwright test 2>&1 | tee e2e-tests.log
+      - name: Publish test evidence to the ci-evidence branch
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          set -e
+          mkdir -p /tmp/evidence
+          cp -r test-results/screens /tmp/evidence/ 2>/dev/null || true
+          cp test-results/e2e.json /tmp/evidence/ 2>/dev/null || true
+          cp core-tests.log wasm-tests.log e2e-tests.log /tmp/evidence/ 2>/dev/null || true
+          sha256sum web/core/vlp_core.wasm > /tmp/evidence/wasm.sha256
+          echo "${GITHUB_SHA}" > /tmp/evidence/commit.txt
+          cd /tmp/evidence
+          git init -q -b ci-evidence
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Test evidence for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-evidence
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: web
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

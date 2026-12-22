@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Virtual Light Panel device calibration profile",
+  "type": "object",
+  "required": ["manufacturer", "model", "role", "display", "optical", "measurements"],
+  "$defs": {
+    "value": {
+      "type": "object",
+      "required": ["value", "unit", "provenance"],
+      "properties": {
+        "value": { "type": ["number", "array", "null"] },
+        "unit": { "type": "string" },
+        "provenance": { "enum": ["measured", "manufacturer", "estimated", "unavailable"] },
+        "uncertainty": { "type": ["number", "null"] },
+        "source": { "type": ["string", "null"] },
+        "date": { "type": ["string", "null"] },
+        "conditions": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        { "if": { "properties": { "provenance": { "const": "unavailable" } } }, "then": { "properties": { "value": { "const": null } } } },
+        { "if": { "properties": { "provenance": { "enum": ["measured", "manufacturer", "estimated"] } } }, "then": { "required": ["source"], "properties": { "source": { "type": "string" } } } }
+      ]
+    }
+  },
+  "properties": {
+    "manufacturer": { "type": "string" },
+    "model": { "type": "string" },
+    "model_number": { "type": ["string", "null"] },
+    "role": { "type": "string" },
+    "display": {
+      "type": "object",
+      "properties": {
+        "technology": { "$ref": "#/$defs/value" },
+        "diagonal": { "$ref": "#/$defs/value" },
+        "resolution": { "$ref": "#/$defs/value" },
+        "refresh_rate": { "$ref": "#/$defs/value" }
+      }
+    },
+    "optical": {
+      "type": "object",
+      "properties": {
+        "max_luminance": { "$ref": "#/$defs/value" },
+        "peak_wavelengths": { "$ref": "#/$defs/value" },
+        "spectral_power_distribution": { "$ref": "#/$defs/value" },
+        "illuminance_vs_distance": { "$ref": "#/$defs/value" },
+        "irradiance": { "$ref": "#/$defs/value" },
+        "melanopic_edi": { "$ref": "#/$defs/value" }
+      }
+    },
+    "measurements": { "type": "array" }
+  }
+}

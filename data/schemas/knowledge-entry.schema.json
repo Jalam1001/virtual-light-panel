@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jalam1001.github.io/virtual-light-panel/data/schemas/knowledge-entry.schema.json",
+  "title": "VLP knowledge entry (Component A)",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "bands",
+    "biological_target",
+    "beneficial_effects",
+    "harmful_effects",
+    "mechanisms",
+    "established_clinical_evidence",
+    "emerging_evidence",
+    "open_questions",
+    "references",
+    "schema_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^K-[A-Z0-9-]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "bands": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/band"
+      },
+      "minItems": 1
+    },
+    "wavelength_nm": {
+      "$ref": "common.schema.json#/$defs/known"
+    },
+    "biological_target": {
+      "type": "string"
+    },
+    "physiological_response": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "health_objective": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "beneficial_effects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "harmful_effects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "mechanisms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "established_clinical_evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "emerging_evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_optical_characteristics": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "consumer_display_capability": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "physical_feasibility": {
+      "enum": [
+        "feasible",
+        "uncertain",
+        "not_feasible",
+        "unknown"
+      ]
+    },
+    "related_modes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "L.01",
+          "L.02",
+          "L.03",
+          "L.04",
+          "L.05",
+          "L.06"
+        ]
+      }
+    },
+    "related_protocols": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^P-[A-Z0-9-]+$"
+      }
+    },
+    "researchers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/reference"
+      }
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": [
+        "statement",
+        "evidence",
+        "references"
+      ],
+      "properties": {
+        "statement": {
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "common.schema.json#/$defs/evidence"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Indexes into the entry's references array."
+        }
+      }
+    }
+  }
+}

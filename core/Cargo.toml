@@ -1,0 +1,22 @@
+[package]
+name = "vlp-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Shared computational core for Virtual Light Panel: color, sequences, exposure timing and optical dose math."
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Intentionally none. The WASM build uses a plain C ABI so it needs no
+# wasm-bindgen toolchain, and the same functions can be called from
+# Android through JNI in v0.2.0.
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

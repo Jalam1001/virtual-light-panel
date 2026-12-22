@@ -1,0 +1,17 @@
+{
+  "name": "virtual-light-panel",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build-web.sh",
+    "test:core": "cargo test --manifest-path core/Cargo.toml",
+    "test:wasm": "node --test tests/wasm/core.test.mjs",
+    "test:e2e": "playwright test",
+    "serve": "python3 -m http.server 8080 --directory web"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0"
+  }
+}
