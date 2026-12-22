@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.jalam1001.vlp.device.Availability
 import io.github.jalam1001.vlp.ui.theme.Accent
@@ -63,13 +64,15 @@ fun Note(text: String, color: Color = Accent, modifier: Modifier = Modifier) {
 
 @Composable
 fun ValueRow(label: String, value: String, modifier: Modifier = Modifier, valueTag: String? = null) {
-    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+    // The label keeps its own width; a long value wraps under itself, right-aligned.
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(end = 16.dp))
         Text(
             value,
             style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = "tnum"),
             color = Accent,
-            modifier = if (valueTag != null) Modifier.testTag(valueTag) else Modifier,
+            textAlign = TextAlign.End,
+            modifier = Modifier.weight(1f).let { if (valueTag != null) it.testTag(valueTag) else it },
         )
     }
 }

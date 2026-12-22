@@ -52,7 +52,7 @@ fun ExperimentsScreen(act: MainActivity, st: MainState) {
             VCard("Records") {
                 val n = st.records.size
                 val nm = st.records.count { it.type == "measurement" }
-                Text("$n records on this device · $nm measurements · ${n - nm} sessions", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("records-count"))
+                Text("${plural(n, "record")} on this device · ${plural(nm, "measurement")} · ${plural(n - nm, "session")}", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("records-count"))
                 Hint("Every session and measurement is recorded automatically. Open a record to add external instrument readings, the measurement distance and notes.")
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Button(onClick = { act.shareExport("json") }, enabled = n > 0, modifier = Modifier.weight(1f).testTag("export-json")) { Text("Share JSON") }
@@ -163,3 +163,5 @@ fun RecordEditor(r: LightRecord, onDismiss: () -> Unit, onSave: (LightRecord) ->
         }
     }
 }
+
+fun plural(n: Int, word: String): String = "$n $word" + if (n == 1) "" else "s"
