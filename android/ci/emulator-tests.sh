@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Runs on a booted emulator (GitHub Actions, reactivecircus/android-emulator-runner).
+# Installs the prebuilt APKs, runs the instrumented tests, launches the release
+# APK, and collects evidence into $EVIDENCE. Fails if any check fails.
+set -u
+EVIDENCE="${EVIDENCE:-$PWD/evidence}"
+APKS="${APKS:-$PWD/apks}"
+mkdir -p "$EVIDENCE"
+fail=0
+
+adb wait-for-device
+adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 1; done'
+{
+  echo "release=$(adb shell getprop ro.build.version.release | tr -d '\r')"
+  echo "sdk=$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
+  echo "model=$(adb shell getprop ro.product.model | tr -d '\r')"
+  echo "abi=$(adb shell getprop ro.product.cpu.abi | tr -d '\r')"
+  echo "size=$(adb shell wm size | tr -d '\r' | tail -1)"
+  echo "density=$(adb shell wm density | tr -d '\r' | tail -1)"
+  echo "emulator=yes"
+} | tee "$EVIDENCE/device.txt"
+
+adb logcat -c || true
+adb install -r -g "$APKS/app-debug.apk" | tee "$EVIDENCE/install-debug.txt"
+adb install -r -g "$APKS/app-debug-androidTest.apk" | tee -a "$EVIDENCE/install-debug.txt"
+
+adb shell am instrument -w -r io.github.jalam1001.vlp.debug.test/androidx.test.runner.AndroidJUnitRunner > "$EVIDENCE/instrumented-raw.txt" 2>&1
+grep -E "INSTRUMENTATION_STATUS: (class|test)=|INSTRUMENTATION_STATUS_CODE|INSTRUMENTATION_CODE|OK \(|FAILURES|Tests run" "$EVIDENCE/instrumented-raw.txt" > "$EVIDENCE/instrumented-summary.txt" || true
+tail -5 "$EVIDENCE/instrumented-raw.txt"
+if ! grep -q "^OK (" "$EVIDENCE/instrumented-raw.txt"; then
+  echo "Instrumented tests FAILED"
+  fail=1
+fi
+
+# Screenshots the tests saved in the debug app's private files.
+adb exec-out run-as io.github.jalam1001.vlp.debug tar cf - files/screens > "$EVIDENCE/screens.tar" 2>/dev/null || true
+(cd "$EVIDENCE" && tar xf screens.tar 2>/dev/null && mv files/screens screens && rm -rf files screens.tar) || true
+adb logcat -d > "$EVIDENCE/logcat-instrumented.txt" || true
+
+# Release APK: install, launch, and confirm it keeps running.
+adb logcat -c || true
+if adb install -r "$APKS/app-release.apk" | tee "$EVIDENCE/install-release.txt" | grep -q Success; then
+  adb shell am start -W -n io.github.jalam1001.vlp/.ui.MainActivity | tee "$EVIDENCE/release-launch.txt"
+  sleep 6
+  pid=$(adb shell pidof io.github.jalam1001.vlp | tr -d '\r')
+  adb exec-out screencap -p > "$EVIDENCE/release-launch.png"
+  adb logcat -d > "$EVIDENCE/logcat-release.txt"
+  if [ -z "$pid" ] || grep -q "FATAL EXCEPTION" "$EVIDENCE/logcat-release.txt"; then
+    echo "Release APK did not stay running"; fail=1
+  else
+    echo "release app running, pid $pid" | tee -a "$EVIDENCE/release-launch.txt"
+  fi
+  adb shell dumpsys package io.github.jalam1001.vlp | grep -E "versionName|versionCode|minSdk|targetSdk" | head -4 | tee -a "$EVIDENCE/release-launch.txt"
+else
+  echo "Release APK did not install"; fail=1
+fi
+echo "result=$([ $fail = 0 ] && echo PASS || echo FAIL)" | tee "$EVIDENCE/result.txt"
+exit $fail

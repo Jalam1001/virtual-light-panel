@@ -31,11 +31,11 @@ jobs:
         with:
           node-version: 22
       - name: Core unit tests (Rust)
-        run: cargo test --manifest-path core/Cargo.toml 2>&1 | tee core-tests.log
+        run: cargo test --manifest-path core/Cargo.toml --features jni-host 2>&1 | tee core-tests.log
       - name: Build WASM core and web app
         run: bash scripts/build-web.sh
       - name: WASM interface tests (Node)
-        run: node --test tests/wasm/core.test.mjs tests/wasm/data.test.mjs 2>&1 | tee wasm-tests.log
+        run: node --test tests/wasm/core.test.mjs tests/wasm/data.test.mjs tests/wasm/golden.test.mjs 2>&1 | tee wasm-tests.log
       - name: Install Playwright
         run: |
           npm install --no-audit --no-fund

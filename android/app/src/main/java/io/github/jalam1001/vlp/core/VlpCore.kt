@@ -1,0 +1,61 @@
+package io.github.jalam1001.vlp.core
+
+/**
+ * The shared Rust core (core/ in the repository), loaded as libvlp_core.so.
+ * Every function maps one to one onto the C ABI the web app calls through
+ * WebAssembly, so both apps compute the same colours, limits and timings.
+ * Colours are packed 0xRRGGBB.
+ */
+object VlpCore {
+    init {
+        System.loadLibrary("vlp_core")
+    }
+
+    @JvmStatic external fun version(): Int
+    @JvmStatic external fun cctToRgb(kelvin: Double, intensity: Double): Int
+    @JvmStatic external fun rgb(r: Double, g: Double, b: Double, intensity: Double): Int
+    @JvmStatic external fun modeColor(mode: Int, p0: Double, p1: Double, p2: Double, intensity: Double): Int
+    @JvmStatic external fun modeDefault(mode: Int, idx: Int): Double
+    @JvmStatic external fun modeMin(mode: Int, idx: Int): Double
+    @JvmStatic external fun modeMax(mode: Int, idx: Int): Double
+    @JvmStatic external fun modeClamp(mode: Int, idx: Int, v: Double): Double
+    @JvmStatic external fun modeExperimental(mode: Int): Int
+    @JvmStatic external fun defaultIntensity(): Double
+    @JvmStatic external fun sunriseColor(progress: Double, startI: Double, endI: Double, endCct: Double, profile: Int): Int
+    @JvmStatic external fun sunriseIntensity(progress: Double, startI: Double, endI: Double, profile: Int): Double
+    @JvmStatic external fun sunriseCct(progress: Double, endCct: Double): Double
+    @JvmStatic external fun mix(a: Int, b: Int, t: Double): Int
+    @JvmStatic external fun scale(c: Int, k: Double): Int
+    @JvmStatic external fun relativeLuminance(c: Int): Double
+    @JvmStatic external fun energyDensity(irradianceMwCm2: Double, seconds: Double): Double
+    @JvmStatic external fun sessionStart(durationMs: Double, now: Double): Double
+    @JvmStatic external fun sessionPause(now: Double): Int
+    @JvmStatic external fun sessionResume(now: Double): Int
+    @JvmStatic external fun sessionStop(now: Double): Int
+    @JvmStatic external fun sessionState(now: Double): Int
+    @JvmStatic external fun sessionElapsed(now: Double): Double
+    @JvmStatic external fun sessionRemaining(now: Double): Double
+    @JvmStatic external fun sessionProgress(now: Double): Double
+    @JvmStatic external fun sessionEnvelope(now: Double): Double
+    @JvmStatic external fun durationMinMs(): Double
+    @JvmStatic external fun durationMaxMs(): Double
+    @JvmStatic external fun measureColor(target: Int, r: Double, g: Double, b: Double, intensity: Double): Int
+    @JvmStatic external fun thermalAction(status: Int, headroom: Double): Int
+    @JvmStatic external fun clampHwBrightness(v: Double): Double
+
+    val versionName: String
+        get() {
+            val v = version()
+            return "${(v shr 16) and 255}.${(v shr 8) and 255}.${v and 255}"
+        }
+
+    const val STATE_IDLE = 0
+    const val STATE_RUNNING = 1
+    const val STATE_PAUSED = 2
+    const val STATE_COMPLETED = 3
+    const val STATE_STOPPED = 4
+
+    const val THERMAL_CONTINUE = 0
+    const val THERMAL_WARN = 1
+    const val THERMAL_STOP = 2
+}

@@ -1,0 +1,362 @@
+package io.github.jalam1001.vlp
+
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.SystemClock
+import android.view.WindowManager
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.doubleClick
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.test.core.app.ActivityScenario
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.uiautomator.UiDevice
+import io.github.jalam1001.vlp.TestUtil.app
+import io.github.jalam1001.vlp.TestUtil.inst
+import io.github.jalam1001.vlp.TestUtil.onMain
+import io.github.jalam1001.vlp.TestUtil.shot
+import io.github.jalam1001.vlp.TestUtil.waitFor
+import io.github.jalam1001.vlp.core.Modes
+import io.github.jalam1001.vlp.core.VlpCore
+import io.github.jalam1001.vlp.core.hex
+import io.github.jalam1001.vlp.session.DisplayController
+import io.github.jalam1001.vlp.session.SessionActivity
+import io.github.jalam1001.vlp.ui.MainActivity
+import io.github.jalam1001.vlp.ui.Section
+import org.json.JSONObject
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.FixMethodOrder
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.junit.runners.MethodSorters
+import kotlin.math.abs
+
+@RunWith(AndroidJUnit4::class)
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+class AppFlowTest {
+    @get:Rule val compose = createEmptyComposeRule()
+
+    private lateinit var scenario: ActivityScenario<MainActivity>
+    private val device: UiDevice get() = UiDevice.getInstance(inst)
+
+    @Before fun setUp() {
+        device.wakeUp()
+        device.executeShellCommand("wm dismiss-keyguard")
+        onMain { app.store.clearAll() }
+        DisplayController.lastReport = null
+        scenario = ActivityScenario.launch(MainActivity::class.java)
+        compose.waitForIdle()
+    }
+
+    @After fun tearDown() {
+        onMain { SessionActivity.current?.end("test teardown") }
+        scenario.close()
+    }
+
+    private fun main(): MainActivity = onMain { var a: MainActivity? = null; scenario.onActivity { a = it }; a!! }
+
+    private fun session(): SessionActivity {
+        waitFor(10_000, "session to start") { SessionActivity.current?.let { !it.ended && it.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) } == true }
+        return SessionActivity.current!!
+    }
+
+    private fun waitEnded(sa: SessionActivity, ms: Long = 8_000) = waitFor(ms, "session to end") { sa.ended && sa.isFinishing || sa.isDestroyed }
+
+    private fun lastRecord() = app.store.records().first()
+
+    private fun startPanel() {
+        compose.onNodeWithTag("start").performScrollTo().performClick()
+    }
+
+    @Test fun t01_launchSixModesOffline() {
+        val pm = inst.targetContext.packageManager
+        val info = pm.getPackageInfo(inst.targetContext.packageName, PackageManager.GET_PERMISSIONS)
+        assertFalse("app must not request internet", info.requestedPermissions.orEmpty().contains(Manifest.permission.INTERNET))
+        shot("01-panel-default")
+        compose.onNodeWithTag("tab-panel").assertIsDisplayed()
+        for (m in Modes.ALL) {
+            compose.onNodeWithTag("mode-${m.id}").performScrollTo().performClick()
+            compose.waitForIdle()
+            val st = main().state
+            assertEquals(m.id, st.panel.mode)
+            if (m.id != 3) {
+                val p = st.params()
+                val expect = hex(VlpCore.modeColor(m.id, p[0], p[1], p[2], st.panel.intensity))
+                assertEquals(expect, onMain { hex(st.previewColor()) })
+            }
+            if (m.experimental) compose.onNodeWithTag("experimental").assertExists() else compose.onNodeWithTag("experimental").assertDoesNotExist()
+            if (m.id == 3 || m.id == 6) shot("02-panel-mode-${m.id}")
+        }
+    }
+
+    @Test fun t02_sessionAppliesAndRestoresDisplaySettings() {
+        val ma = main()
+        val mainBrightness = onMain { ma.window.attributes.screenBrightness }
+        onMain { ma.state.updatePanel { it.copy(mode = 1, setHwBrightness = true, hwBrightness = 0.4, durationMin = 1, intensity = 0.3) } }
+        compose.waitForIdle()
+        startPanel()
+        val sa = session()
+        assertEquals(0.4f, onMain { sa.window.attributes.screenBrightness }, 1e-6f)
+        assertTrue(onMain { (sa.window.attributes.flags and WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) != 0 })
+        waitFor(3_000, "system bars hidden") { ViewCompat.getRootWindowInsets(sa.window.decorView)?.isVisible(WindowInsetsCompat.Type.systemBars()) == false }
+        shot("03-session-hud")
+        Thread.sleep(3_800)
+        onMain { sa.frame() }
+        val p = onMain { ma.state.params(1) }
+        assertEquals(hex(VlpCore.modeColor(1, p[0], p[1], p[2], 0.3)), hex(onMain { sa.color }))
+        onMain { sa.hudVisible = false }
+        shot("04-session-light")
+        // Hardware brightness and software intensity move independently.
+        onMain { sa.nudgeBrightness(0.1) }
+        assertEquals(0.5f, onMain { sa.window.attributes.screenBrightness }, 1e-6f)
+        assertEquals(0.3, onMain { sa.rampTarget }, 1e-9)
+        onMain { sa.nudgeIntensity(0.05) }
+        assertEquals(0.35, onMain { sa.rampTarget }, 1e-9)
+        assertEquals(0.5f, onMain { sa.window.attributes.screenBrightness }, 1e-6f)
+        compose.onNodeWithTag("hud-stop").performClick()
+        waitEnded(sa)
+        val r = DisplayController.lastReport
+        assertNotNull(r)
+        assertEquals(0.5f, r!!.appliedBrightness, 1e-6f)
+        assertEquals(r.originalBrightness, r.restoredBrightness, 0f)
+        assertEquals(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE, r.restoredBrightness, 0f)
+        assertTrue(r.keepScreenOnApplied)
+        assertFalse(r.keepScreenOnAfter)
+        assertEquals(mainBrightness, onMain { ma.window.attributes.screenBrightness }, 0f)
+        val rec = lastRecord()
+        assertEquals("stopped", rec.endReason)
+        assertEquals("session", rec.type)
+        assertEquals(0.5, rec.hardwareBrightness!!, 1e-9)
+        assertEquals(0.35, rec.softwareIntensity, 1e-9)
+        assertTrue("exposure ${rec.exposureS}", rec.exposureS in 3.0..15.0)
+        assertEquals(60.0, rec.plannedS, 0.01)
+        waitFor(5_000, "main screen back") { ma.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) }
+        shot("05-panel-after-session")
+    }
+
+    @Test fun t03_pauseResumeAndBack() {
+        onMain { main().state.updatePanel { it.copy(mode = 4, durationMin = 1) } }
+        startPanel()
+        val sa = session()
+        Thread.sleep(1_500)
+        compose.onNodeWithTag("hud-pause").performClick()
+        assertEquals(VlpCore.STATE_PAUSED, onMain { sa.state })
+        onMain { sa.frame() }
+        val frozen = onMain { sa.remainingMs }
+        Thread.sleep(2_000)
+        onMain { sa.frame() }
+        assertEquals(frozen, onMain { sa.remainingMs }, 1.0)
+        assertEquals(0, onMain { sa.color })
+        shot("06-session-paused")
+        compose.onNodeWithTag("hud-pause").performClick()
+        assertEquals(VlpCore.STATE_RUNNING, onMain { sa.state })
+        Thread.sleep(1_000)
+        onMain { sa.frame() }
+        assertTrue(onMain { sa.remainingMs } < frozen - 500)
+        device.pressBack()
+        waitEnded(sa)
+        assertEquals("stopped (Back)", lastRecord().endReason)
+        assertEquals(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE, DisplayController.lastReport!!.restoredBrightness, 0f)
+    }
+
+    @Test fun t04_doubleTapStops() {
+        onMain { main().state.updatePanel { it.copy(mode = 2, durationMin = 1) } }
+        startPanel()
+        val sa = session()
+        onMain { sa.hudVisible = false }
+        compose.onNodeWithTag("light").performTouchInput { doubleClick() }
+        waitEnded(sa)
+        assertEquals("stopped (double tap)", lastRecord().endReason)
+    }
+
+    @Test fun t05_homeEndsSessionAndRestores() {
+        onMain { main().state.updatePanel { it.copy(mode = 5, durationMin = 1, setHwBrightness = true, hwBrightness = 0.8) } }
+        startPanel()
+        val sa = session()
+        Thread.sleep(1_500)
+        device.pressHome()
+        waitEnded(sa)
+        val r = lastRecord()
+        assertTrue(r.endReason, r.endReason.startsWith("interrupted"))
+        val rep = DisplayController.lastReport!!
+        assertEquals(0.8f, rep.appliedBrightness, 1e-6f)
+        assertEquals(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE, rep.restoredBrightness, 0f)
+        assertFalse(rep.keepScreenOnAfter)
+    }
+
+    @Test fun t06_screenLockEndsSession() {
+        onMain { main().state.updatePanel { it.copy(mode = 6, durationMin = 1) } }
+        startPanel()
+        val sa = session()
+        Thread.sleep(1_000)
+        device.sleep()
+        waitEnded(sa, 10_000)
+        device.wakeUp()
+        device.executeShellCommand("wm dismiss-keyguard")
+        assertTrue(lastRecord().endReason.startsWith("interrupted"))
+    }
+
+    @Test fun t07_thermalWarningThenStop() {
+        onMain { main().state.updatePanel { it.copy(mode = 1, durationMin = 1) } }
+        startPanel()
+        val sa = session()
+        onMain { sa.onThermal(2, Float.NaN) }
+        assertNotNull(onMain { sa.thermalWarning })
+        assertFalse(onMain { sa.ended })
+        shot("07-session-thermal-warning")
+        onMain { sa.onThermal(3, Float.NaN) }
+        waitEnded(sa)
+        assertTrue(lastRecord().endReason.contains("too warm"))
+        assertEquals(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE, DisplayController.lastReport!!.restoredBrightness, 0f)
+    }
+
+    @Test fun t08_measurementTimingRecordAndExport() {
+        val ma = main()
+        onMain { ma.section = Section.CALIBRATION; ma.state.updateMeasure { it.copy(target = 1, durationSec = 10, setHwBrightness = true, hwBrightness = 0.6, intensity = 0.5) } }
+        compose.waitForIdle()
+        compose.onNodeWithTag("target-cyan").performScrollTo().performClick()
+        compose.onNodeWithTag("target-red").performScrollTo().performClick()
+        shot("08-calibration-measure")
+        compose.onNodeWithTag("measure-review").performScrollTo().performClick()
+        compose.onNodeWithTag("measure-start").assertIsDisplayed()
+        shot("09-measure-confirm")
+        val t0 = SystemClock.elapsedRealtime()
+        compose.onNodeWithTag("measure-start").performClick()
+        val sa = session()
+        assertEquals(0.6f, onMain { sa.window.attributes.screenBrightness }, 1e-6f)
+        Thread.sleep(4_000)
+        onMain { sa.frame() }
+        assertEquals(hex(VlpCore.measureColor(1, 0.0, 0.0, 0.0, 0.5)), hex(onMain { sa.color }))
+        onMain { sa.hudVisible = false }
+        shot("10-measure-red")
+        waitEnded(sa, 15_000)
+        val wall = (SystemClock.elapsedRealtime() - t0) / 1000.0
+        assertTrue("wall time $wall", wall in 9.5..13.0)
+        val rec = lastRecord()
+        assertEquals("completed", rec.endReason)
+        assertEquals("measurement", rec.type)
+        assertEquals(10.0, rec.exposureS, 0.05)
+        assertEquals(listOf(255, 0, 0), rec.rgb)
+        assertEquals(0.6, rec.hardwareBrightness!!, 1e-9)
+        assertEquals(0.5, rec.softwareIntensity, 1e-9)
+        assertTrue(rec.device["model"]!!.isNotBlank())
+
+        // The record editor opens for the instrument readings.
+        compose.waitUntil(5_000) { runCatching { compose.onNodeWithTag("record-editor").assertExists(); true }.getOrDefault(false) }
+        compose.onNodeWithTag("ed-instrument").performTextReplacement("Lux meter (test entry)")
+        compose.onNodeWithTag("ed-q0").performTextReplacement("Illuminance")
+        compose.onNodeWithTag("ed-v0").performTextReplacement("123.4")
+        compose.onNodeWithTag("ed-u0").performTextReplacement("lux")
+        compose.onNodeWithTag("ed-distance").performScrollTo().performTextReplacement("30")
+        compose.onNodeWithTag("ed-notes").performScrollTo().performTextReplacement("Automated test record; the reading is typed by the test, not measured.")
+        shot("11-record-editor")
+        compose.onNodeWithTag("ed-save").performScrollTo().performClick()
+        compose.waitForIdle()
+        val saved = lastRecord()
+        assertEquals("123.4", saved.readings[0].value)
+        assertEquals("30", saved.distanceCm)
+        shot("12-experiments")
+
+        // JSON and CSV export, and the share sheet.
+        val json = JSONObject(onMain { ma.writeExport("json") }.readText())
+        assertEquals("vlp-records/1", json.getString("schema"))
+        val r0 = json.getJSONArray("records").getJSONObject(0)
+        assertEquals("123.4", r0.getJSONArray("instrument_readings").getJSONObject(0).getString("value"))
+        assertEquals(255, r0.getJSONObject("rgb").getInt("r"))
+        val csvFile = onMain { ma.writeExport("csv") }
+        val csv = csvFile.readText().trim().split("\r\n")
+        assertEquals(2, csv.size)
+        assertTrue(csv[1].contains("123.4"))
+        val chooser = onMain { ma.shareIntent(csvFile) }
+        assertEquals(Intent.ACTION_CHOOSER, chooser.action)
+        @Suppress("DEPRECATION") val send = chooser.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)!!
+        assertEquals(Intent.ACTION_SEND, send.action)
+        assertEquals("text/csv", send.type)
+        @Suppress("DEPRECATION") val uri = send.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)!!
+        assertEquals("content", uri.scheme)
+        val viaProvider = inst.targetContext.contentResolver.openInputStream(uri)!!.bufferedReader().readText()
+        assertEquals(csvFile.readText(), viaProvider)
+        compose.onNodeWithTag("export-json").performScrollTo().performClick()
+        val pkg = inst.targetContext.packageName
+        val end = System.currentTimeMillis() + 8_000
+        while (System.currentTimeMillis() < end && device.currentPackageName == pkg) Thread.sleep(200)
+        assertTrue("share sheet opened (now ${device.currentPackageName})", device.currentPackageName != pkg)
+        shot("13-share-sheet")
+        device.pressBack()
+    }
+
+    @Test fun t09_intensityLimitCapsEverything() {
+        val ma = main()
+        onMain { ma.state.updateSettings { it.copy(intensityLimit = 0.5) } }
+        onMain { ma.state.updatePanel { it.copy(mode = 1, intensity = 0.9, durationMin = 1) } }
+        assertEquals(0.5, onMain { ma.state.panel.intensity }, 1e-9)
+        onMain { ma.state.updateMeasure { it.copy(intensity = 1.0) } }
+        assertEquals(0.5, onMain { ma.state.measure.intensity }, 1e-9)
+        startPanel()
+        val sa = session()
+        onMain { sa.nudgeIntensity(0.05); sa.nudgeIntensity(0.05) }
+        assertEquals(0.5, onMain { sa.rampTarget }, 1e-9)
+        onMain { sa.end("stopped") }
+        waitEnded(sa)
+    }
+
+    @Test fun t10_everyModeLightsTheScreen() {
+        for (m in Modes.ALL) {
+            val ma = main()
+            onMain { ma.state.updatePanel { it.copy(mode = m.id, durationMin = 1, intensity = 0.3, sunrise = it.sunrise.copy(riseMin = 1, startI = 0.2, endI = 0.5)) } }
+            compose.waitForIdle()
+            startPanel()
+            val sa = session()
+            Thread.sleep(3_500)
+            onMain { sa.frame() }
+            val c = onMain { sa.color }
+            assertTrue("mode ${m.code} is lit", c != 0)
+            if (m.id != 3) {
+                val p = onMain { ma.state.params(m.id) }
+                assertEquals(m.code, hex(VlpCore.modeColor(m.id, p[0], p[1], p[2], 0.3)), hex(c))
+            } else {
+                val s = onMain { ma.state.panel.sunrise }
+                val pr = onMain { VlpCore.sessionElapsed(sa.now()) } / 60_000.0
+                val want = VlpCore.sunriseColor(pr, s.startI, s.endI, s.endCct, s.profile)
+                val d = io.github.jalam1001.vlp.core.unpack(want).zip(io.github.jalam1001.vlp.core.unpack(c).toList()).maxOf { abs(it.first - it.second) }
+                assertTrue("sunrise colour close to core value", d <= 3)
+            }
+            onMain { sa.end("stopped") }
+            waitEnded(sa)
+            waitFor(5_000, "main resumed") { ma.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) }
+        }
+        assertEquals(6, app.store.records().size)
+    }
+
+    @Test fun t11_otherSectionsAndDeviceInfo() {
+        val ma = main()
+        for (s in Section.entries) {
+            onMain { ma.section = s }
+            compose.waitForIdle()
+            compose.onNodeWithTag("tab-${s.key}").assertExists()
+            shot("20-section-${s.key}")
+        }
+        onMain { ma.section = Section.CALIBRATION }
+        compose.waitForIdle()
+        compose.onNodeWithTag("live-lux").performScrollTo().assertExists()
+        compose.onNodeWithTag("live-battery").performScrollTo().assertExists()
+        compose.onNodeWithTag("live-thermal").performScrollTo()
+        shot("21-calibration-device")
+        onMain { ma.section = Section.KNOWLEDGE }
+        compose.onNodeWithTag("kb-count").assertExists()
+    }
+}

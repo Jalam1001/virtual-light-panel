@@ -6,3 +6,9 @@ web/core/vlp_core.wasm
 web/data/devices.json
 package-lock.json
 web/data/sci/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/jniLibs/
+android/.kotlin/

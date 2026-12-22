@@ -213,6 +213,24 @@ pub extern "C" fn vlp_duration_max_ms() -> f64 {
     session::MAX_DURATION_MS
 }
 
+#[no_mangle]
+pub extern "C" fn vlp_measure_color(target: u32, r: f64, g: f64, b: f64, intensity: f64) -> u32 {
+    match crate::measure::Target::from_u32(target) {
+        Some(t) => crate::measure::color(t, [r, g, b], intensity).pack(),
+        None => 0,
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_thermal_action(status: i32, headroom: f64) -> u32 {
+    crate::safety::thermal_action(status, headroom) as u32
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_clamp_hw_brightness(v: f64) -> f64 {
+    crate::safety::clamp_hw_brightness(v)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -226,7 +244,7 @@ mod tests {
 
     #[test]
     fn version_packs() {
-        assert_eq!(vlp_version(), 0x000100);
+        assert_eq!(vlp_version(), 0x000200);
     }
 
     #[test]

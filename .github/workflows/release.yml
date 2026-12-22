@@ -35,7 +35,7 @@ jobs:
         run: |
           cargo test --manifest-path core/Cargo.toml
           bash scripts/build-web.sh
-          node --test tests/wasm/core.test.mjs tests/wasm/data.test.mjs
+          node --test tests/wasm/core.test.mjs tests/wasm/data.test.mjs tests/wasm/golden.test.mjs
       - name: Package
         run: |
           V="${TAG#v}"

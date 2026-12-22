@@ -1,6 +1,6 @@
 [package]
 name = "vlp-core"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "MIT"
 description = "Shared computational core for Virtual Light Panel: color, sequences, exposure timing and optical dose math."
@@ -12,7 +12,11 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 # Intentionally none. The WASM build uses a plain C ABI so it needs no
 # wasm-bindgen toolchain, and the same functions can be called from
-# Android through JNI in v0.2.0.
+# Android through JNI (src/jni.rs) without the jni crate.
+
+[features]
+# Compiles the JNI entry points on a desktop host so their tests run there.
+jni-host = []
 
 [profile.release]
 opt-level = "s"

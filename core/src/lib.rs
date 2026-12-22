@@ -1,7 +1,7 @@
 //! Virtual Light Panel shared core.
 //!
 //! Everything that is a calculation lives here so that the web app (via
-//! WebAssembly) and the future Android app (via JNI, v0.2.0) produce the same
+//! WebAssembly) and the Android app (via JNI) produce the same
 //! numbers. The modules are:
 //!
 //! - [`color`]: sRGB transfer functions, Planckian-locus colour temperature,
@@ -15,19 +15,26 @@
 //!   holds structure only; v0.1.0 ships no measurements.
 //! - [`evidence`]: shared codes for evidence classes and spectral bands used
 //!   by the knowledge and protocol data in `data/` (no scientific content).
+//! - [`measure`]: measurement targets for optical characterisation.
+//! - [`safety`]: thermal and brightness rules shared by every platform.
 //! - [`ffi`]: the C ABI exported to WebAssembly.
+//! - [`jni`]: the same functions for Android through JNI (Android builds only).
 
 pub mod calibration;
 pub mod color;
 pub mod dose;
 pub mod evidence;
 pub mod ffi;
+#[cfg(any(target_os = "android", feature = "jni-host"))]
+pub mod jni;
+pub mod measure;
 pub mod modes;
+pub mod safety;
 pub mod session;
 pub mod sunrise;
 
 /// Semantic version of the core, kept in step with the app release.
-pub const VERSION: (u32, u32, u32) = (0, 1, 0);
+pub const VERSION: (u32, u32, u32) = (0, 2, 0);
 
 /// Packs a version triple into one integer: major << 16 | minor << 8 | patch.
 pub const fn packed_version() -> u32 {

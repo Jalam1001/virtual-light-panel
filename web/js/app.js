@@ -1,7 +1,7 @@
 import { loadCore, MODES, PROFILES, hex, unpack } from './core.js';
 import { store } from './store.js';
 
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '0.2.0';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => {
