@@ -2,7 +2,18 @@
 
 Commit tested: `f904cc9` (branch `android`, merged to `main` for the release). Date: 2026-12-22.
 
-**Emulator results only.** No test in this report ran on physical hardware. The Samsung Galaxy Tab A9+ (SM-X210, Android 16), Samsung Galaxy S26 (Android 16) and OnePlus 8 Pro (Android 13) are NOT TESTED; the steps for them are in [TABLET-TESTING.md](TABLET-TESTING.md#android-app-v020).
+**Emulator results, plus one hardware check.** Apart from installing the released APK on the Samsung Galaxy Tab A9+ (below), every result here comes from emulators. The Samsung Galaxy S26 and OnePlus 8 Pro are NOT TESTED; the steps are in [TABLET-TESTING.md](TABLET-TESTING.md#android-app-v020).
+
+## Physical device
+
+| Device | Step | Expected | Actual | Result |
+|---|---|---|---|---|
+| Samsung Galaxy Tab A9+ (SM-X210), Android 16 | 1. Download the released APK from the website link in Chrome and install it | installs | owner reported 2026-12-22 21:11 UTC: "it worked" | PASS (hardware) |
+| Samsung Galaxy Tab A9+ | 2 to 13 (launch, device information, sessions, brightness, interruption, measurement, records, export, offline) | see TABLET-TESTING.md | not run yet | NOT TESTED |
+| Samsung Galaxy S26, Android 16 | all | | | NOT TESTED |
+| OnePlus 8 Pro, Android 13 | all | | | NOT TESTED |
+
+The released files were also checked after publishing (2026-12-22 21:03 UTC): 7 assets, every SHA-256 in SHA256SUMS.txt matches, the APK is 19,066,968 bytes and signed with certificate SHA-256 `497ce280…8a3e`, the website's `releases/latest/download/virtual-light-panel.apk` link returns that APK, and the release WASM core is byte-identical to the live site's.
 
 ## Environment
 
@@ -60,7 +71,7 @@ All 12 instrumented test classes and methods (11 app flows plus the golden test)
 
 ## Known limitations
 
-- Not tested on any physical device. Emulator results do not show real brightness levels, real sensor readings, real thermal behaviour or real display timing.
+- Physical-device testing so far covers only installing the APK on the Tab A9+. Emulator results do not show real brightness levels, real sensor readings, real thermal behaviour or real display timing.
 - Hardware brightness is the window brightness setting (0 to 1). How it maps to light output is device-specific and unmeasured; adaptive brightness is overridden only for the session window.
 - The ambient light sensor is uncalibrated and sits next to the screen, so it reads the screen's own light too. The emulator sensor reads 0 lux.
 - Thermal headroom is a device forecast that many devices do not provide; then it is reported as Not supported and only the thermal status is used.
@@ -69,7 +80,6 @@ All 12 instrumented test classes and methods (11 app flows plus the golden test)
 - Measurement records are preliminary infrastructure, not optical calibration (v0.3.0). RGB values are not wavelengths; brightness settings are not irradiance.
 - The signing key is public (owner's choice, as in his earlier projects): anyone could sign an APK with it. Install only from this repository's releases or website.
 - The web app gained version 0.2.0 and the APK link; the measurement mode and record export are Android-only in this release.
-- The website's APK link (`releases/latest/download/virtual-light-panel.apk`) works once the v0.2.0 release is published and its assets are attached.
 
 ## Recommendations for v0.3.0
 

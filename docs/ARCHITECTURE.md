@@ -2,19 +2,19 @@
 
 ## Platform components (Supplemental PRD No. 1)
 
-| Component | What it is | Where it lives | v0.1.0 status |
+| Component | What it is | Where it lives | Status in v0.2.0 |
 |---|---|---|---|
 | A. Light Biology Knowledge Base | Entries by wavelength, target, response, objective; beneficial and harmful effects, mechanisms, clinical and emerging evidence, open questions | `data/knowledge/` against `data/schemas/knowledge-entry.schema.json` | Schema and empty index |
 | B. Light Exposure Protocol Database | Published protocols as reported, every unknown parameter marked unknown, never auto-recommended | `data/protocols/` against `data/schemas/protocol.schema.json` | Schema and empty index |
-| C. Optical Characterization and Calibration | Per-device measurements with provenance and uncertainty | `calibration/` and `core/src/calibration.rs` | Schema, data model, four device files with every value Unavailable |
+| C. Optical Characterization and Calibration | Per-device measurements with provenance and uncertainty | `calibration/`, `core/src/calibration.rs`, `core/src/measure.rs`, Android Calibration and Experiments sections | Schema, data model, four device files with every value Unavailable; Android measurement mode, device information and measurement records (no calibration values yet) |
 | D. Virtual Light Panel | The six modes and sessions | `core/`, `web/`, `android/` | Implemented (web v0.1.0, Android v0.2.0) |
 | E. External Light Hardware Integration | Red and NIR panels, circadian fixtures, instruments, BLE/USB controllers | Planned `core` device-driver interface | Not started; needs separate approval. UV and high-power equipment are out of scope. |
 
-Navigation has six sections: Knowledge Base, Protocols, Light Panel, Calibration, Experiments, Settings. Light Panel is complete; the rest are labelled placeholders that already read the shared data files (Knowledge Base and Protocols show "Loaded 0 ...").
+Navigation has six sections in both apps: Knowledge Base, Protocols, Light Panel, Calibration, Experiments, Settings. Light Panel is complete in both. In the Android app, Calibration holds the measurement mode, native capabilities and device characteristics, and Experiments holds the records with JSON and CSV export; in the web app these two are still placeholders. Knowledge Base and Protocols are labelled placeholders in both that already read the shared data files (they show "Loaded 0 ...").
 
 ### Shared scientific data
 
-Knowledge and protocol records are JSON files outside the application code (`data/`). `scripts/build-web.sh` copies them into the web app; the Android build will package the same directory as assets. The core holds only the shared vocabulary (`core/src/evidence.rs`: the five evidence classes and the nine organisational spectral bands), and a test checks that the schema codes and the core agree. Adding datasets later is a data change, not a code rewrite: drop files in `data/knowledge/` or `data/protocols/`, list them in the index, and both apps load them.
+Knowledge and protocol records are JSON files outside the application code (`data/`). `scripts/build-web.sh` copies them into the web app, and the Android build packages the same files as assets. `data/schemas/record.schema.json` describes the Android records export. The core holds only the shared vocabulary (`core/src/evidence.rs`: the five evidence classes and the nine organisational spectral bands), and a test checks that the schema codes and the core agree. Adding datasets later is a data change, not a code rewrite: drop files in `data/knowledge/` or `data/protocols/`, list them in the index, and both apps load them.
 
 Rules carried by the schemas: unknown stays `{"status": "unknown", "value": null}`; `recommended` defaults to false; `ocular: true` protocols are never offered as self-treatment; an RGB selection is never recorded as a verified wavelength.
 

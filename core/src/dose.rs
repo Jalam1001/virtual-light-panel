@@ -3,7 +3,7 @@
 //! Only irradiance that was actually measured (or specified, with its source
 //! recorded) may be fed in here. This module never derives irradiance from
 //! RGB pixel values or from lux: that needs a spectral model and calibration,
-//! which v0.1.0 does not have.
+//! which the project does not have yet (v0.3.0).
 //!
 //! Equal energy density delivered at different irradiances does not
 //! necessarily produce equal biological effects (reciprocity can fail), so a

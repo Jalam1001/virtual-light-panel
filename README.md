@@ -44,7 +44,8 @@ Build instructions and details: [android/README.md](android/README.md).
 
 - The web app cannot read or set the device's hardware brightness. Set brightness yourself, or use the Android app.
 - No calibration data. All optical values for the test devices are recorded as *Unavailable* (see `calibration/`). Pixel values and "nominal relative luminance" assume an sRGB display and are not measurements.
-- Knowledge Base, Protocols, Calibration and Experiments are labelled placeholders (planned for v0.3.0 and v0.4.0). The knowledge and protocol datasets will be supplied after a separate literature review; v0.1.0 ships only their schemas.
+- Knowledge Base and Protocols are labelled placeholders (planned for v0.4.0); the knowledge and protocol datasets will be supplied after a separate literature review, and v0.2.0 ships only their schemas. Calibration and Experiments hold device information, the measurement mode and records in the Android app; optical calibration and exposure calculations come in v0.3.0.
+- Not yet tested on physical hardware beyond installing the APK on the Galaxy Tab A9+. See the [verification report](docs/VERIFICATION-0.2.0.md).
 
 ## Repository layout
 
@@ -63,7 +64,7 @@ scripts/      Build helpers
 
 ## Build and test
 
-Requirements: Rust with the `wasm32-unknown-unknown` target, Node 22, Python 3 (for a static server).
+Web requirements: Rust with the `wasm32-unknown-unknown` target, Node 22, Python 3 (for a static server). Android build: see [android/README.md](android/README.md).
 
 ```sh
 cargo test --manifest-path core/Cargo.toml --features jni-host   # core unit tests, golden file, JNI wrappers
@@ -74,19 +75,20 @@ npx playwright test                          # browser tests at tablet, phone an
 python3 -m http.server 8080 --directory web  # serve locally
 ```
 
-GitHub Actions runs all of this on every push to `main` and deploys `web/` to GitHub Pages. Test evidence (logs, screenshots, results) is pushed to the `ci-evidence` branch. Publishing a release attaches the packaged web app, the WASM core, the verification report and checksums.
+GitHub Actions runs all of this on every push to `main` and deploys `web/` to GitHub Pages; web test evidence goes to the `ci-evidence` branch. The Android workflow builds the core and the APKs, runs the unit tests and every instrumented test on three emulators (Android 13 phone, Android 16 phone and tablet), and pushes evidence to `evidence/android-*` branches. Publishing a release attaches the signed APK (versioned and as `virtual-light-panel.apk`), its signature report, the packaged web app, the WASM core, the verification report and checksums.
 
 ## Documents
 
+- [Changelog](CHANGELOG.md)
 - [Architecture and roadmap](docs/ARCHITECTURE.md)
-- [Testing on the Samsung Galaxy Tab A9+](docs/TABLET-TESTING.md)
+- [Testing on the Samsung Galaxy Tab A9+ (web and Android)](docs/TABLET-TESTING.md)
 - [Verification report for v0.2.0](docs/VERIFICATION-0.2.0.md) and [v0.1.0](docs/VERIFICATION-0.1.0.md)
 - [Android app](android/README.md)
 - [References](research/REFERENCES.md)
 
 ## Platform scope
 
-Supplemental PRD No. 1 widens the long-term goal to a Light and Human Biology Platform with five components: (A) Light Biology Knowledge Base, (B) Light Exposure Protocol Database, (C) Optical Characterization and Calibration, (D) Virtual Light Panel, (E) External Light Hardware Integration. v0.1.0 implements D for the web and lays out the structure for the rest. See [Architecture](docs/ARCHITECTURE.md).
+Supplemental PRD No. 1 widens the long-term goal to a Light and Human Biology Platform with five components: (A) Light Biology Knowledge Base, (B) Light Exposure Protocol Database, (C) Optical Characterization and Calibration, (D) Virtual Light Panel, (E) External Light Hardware Integration. v0.1.0 implemented D for the web; v0.2.0 adds D as a native Android app plus the first pieces of C (device information, a measurement mode and measurement records). The rest is laid out structurally. See [Architecture](docs/ARCHITECTURE.md).
 
 ## Roadmap
 

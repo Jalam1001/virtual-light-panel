@@ -7,8 +7,8 @@ data/
   schemas/common.schema.json           shared definitions: evidence classes, spectral bands, known/unknown quantity, reference
   schemas/knowledge-entry.schema.json  one knowledge entry (Component A)
   schemas/protocol.schema.json         one published exposure protocol (Component B)
-  knowledge/index.json                 list of knowledge entry files (empty in v0.1.0)
-  protocols/index.json                 list of protocol files (empty in v0.1.0)
+  knowledge/index.json                 list of knowledge entry files (empty so far)
+  protocols/index.json                 list of protocol files (empty so far)
 ```
 
 Rules the schemas enforce or record:
@@ -19,4 +19,4 @@ Rules the schemas enforce or record:
 - Ocular protocols are flagged `ocular: true` and are never offered as a self-treatment mode.
 - Spectral bands are organizational categories (Supplemental PRD No. 1, section 3), not biological boundaries.
 
-The datasets themselves will be supplied after literature extraction and evidence verification. v0.1.0 ships the schemas and empty indexes only. The build copies `data/` into the web app so both targets load identical files.
+The datasets themselves will be supplied after literature extraction and evidence verification. v0.2.0 still ships the schemas and empty indexes only. The web build copies `data/` into the web app and the Android build packages it as assets, so both apps load identical files. `schemas/record.schema.json` describes the session and measurement records the Android app exports.

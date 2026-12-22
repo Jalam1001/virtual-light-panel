@@ -12,7 +12,7 @@
 //! - [`session`]: the exposure timer state machine.
 //! - [`dose`]: optical exposure arithmetic (energy density).
 //! - [`calibration`]: the calibration data model with value provenance. It
-//!   holds structure only; v0.1.0 ships no measurements.
+//!   holds structure only; no measurements ship yet (v0.3.0).
 //! - [`evidence`]: shared codes for evidence classes and spectral bands used
 //!   by the knowledge and protocol data in `data/` (no scientific content).
 //! - [`measure`]: measurement targets for optical characterisation.

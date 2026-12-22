@@ -1,4 +1,4 @@
-//! Calibration data model (PRD section 7). Structure only in v0.1.0.
+//! Calibration data model (PRD section 7). Structure only until v0.3.0.
 //!
 //! Every value carries its provenance so that a measured number can never be
 //! confused with an estimate, and an absent number is recorded as absent

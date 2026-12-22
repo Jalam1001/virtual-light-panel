@@ -1,5 +1,5 @@
 // Checks the shared data layout: schemas parse, indexes are valid and empty
-// in v0.1.0, and the vocabularies match the core's.
+// until datasets are supplied, and the vocabularies match the core's.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -29,7 +29,7 @@ test('protocols are not recommendations by default', () => {
   assert.equal(j('data/schemas/protocol.schema.json').properties.recommended.default, false);
 });
 
-test('no scientific records ship in v0.1.0', () => {
+test('no scientific records ship yet', () => {
   assert.deepEqual(j('data/knowledge/index.json').entries, []);
   assert.deepEqual(j('data/protocols/index.json').entries, []);
 });
