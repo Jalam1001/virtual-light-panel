@@ -3,13 +3,14 @@
 A software-defined optical instrument: it turns an ordinary phone, tablet, laptop or monitor into a programmable visible-light panel for health-related lighting research, wellness and scientific experiments.
 
 **Live app:** https://jalam1001.github.io/virtual-light-panel/
-**Status:** v0.1.0, web light generator. Works offline once loaded. Installable as a Progressive Web App.
+**Android app:** [Download the APK](https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk) (Android 13 and later)
+**Status:** v0.2.0: web light generator (works offline once loaded, installable as a Progressive Web App) and a native Android app on the same core.
 
 > Research instrument, not a medical device. It makes no therapeutic claim and does not replace prescribed treatment. Ordinary displays cannot produce meaningful therapeutic ultraviolet (UVB), near-infrared or far-infrared output.
 
 The research question: *how much of the functionality of commercial health-related lighting equipment can ordinary consumer displays reproduce?* The project keeps three things apart: a perceived colour, a required optical spectrum, and a biologically effective dose.
 
-## What v0.1.0 does
+## What the six modes are
 
 | Mode | What it is |
 |---|---|
@@ -26,9 +27,22 @@ During a session the screen shows only light. Tap for controls; **double-tap, Es
 
 Safety defaults: sessions start at 30 % software intensity, a user-set intensity limit (default 70 %) caps every control, there are no flashing or strobing modes, and no exposure is recommended, because no calibration data exists yet.
 
+## Android app (v0.2.0)
+
+The native app runs the same Rust core through JNI and adds what a browser cannot do:
+
+- Hardware screen brightness for the session window, separate from software intensity, restored automatically when the session ends (the system setting is never changed)
+- Immersive full screen and screen-awake control
+- Device, display, battery, thermal and ambient light sensor readings, with anything the device lacks labelled Unavailable or Not supported
+- Safe interruption: leaving the app, screen off or lock ends a session at once; a severe thermal status ends it too
+- Measurement mode (red, green, blue, white, cyan, amber, custom RGB at a set hardware brightness, software intensity and duration) for future optical characterisation
+- Local records of every session and measurement, with external instrument readings, distance and notes, exported as JSON or CSV through Android's share sheet
+
+Build instructions and details: [android/README.md](android/README.md).
+
 ## What it does not do yet
 
-- It cannot read or set the device's hardware brightness from a browser. Set brightness yourself; the Android app (v0.2.0) will manage it.
+- The web app cannot read or set the device's hardware brightness. Set brightness yourself, or use the Android app.
 - No calibration data. All optical values for the test devices are recorded as *Unavailable* (see `calibration/`). Pixel values and "nominal relative luminance" assume an sRGB display and are not measurements.
 - Knowledge Base, Protocols, Calibration and Experiments are labelled placeholders (planned for v0.3.0 and v0.4.0). The knowledge and protocol datasets will be supplied after a separate literature review; v0.1.0 ships only their schemas.
 
@@ -37,13 +51,13 @@ Safety defaults: sessions start at 30 % software intensity, a user-set intensity
 ```
 core/         Shared Rust core: colour, modes, sunrise, timer, dose, calibration model, C ABI
 web/          Web app (HTML, CSS, JS), service worker, manifest; core compiled to web/core/
-android/      Native Android app (v0.2.0, not started)
+android/      Native Android app (Kotlin, Compose, JNI to the core)
 calibration/  Device calibration database: schema and one file per device
 data/         Shared scientific data: knowledge and protocol JSON schemas, empty indexes
 experiments/  Measurement protocols and data (v0.3.0)
 research/     Verified references and evidence notes
 docs/         Architecture, testing and verification reports
-tests/        WASM interface tests and browser (Playwright) tests
+tests/        Golden core values, WASM interface tests and browser (Playwright) tests
 scripts/      Build helpers
 ```
 
@@ -52,9 +66,9 @@ scripts/      Build helpers
 Requirements: Rust with the `wasm32-unknown-unknown` target, Node 22, Python 3 (for a static server).
 
 ```sh
-cargo test --manifest-path core/Cargo.toml   # 36 core unit tests
+cargo test --manifest-path core/Cargo.toml --features jni-host   # core unit tests, golden file, JNI wrappers
 bash scripts/build-web.sh                    # builds core to WASM, assembles web/
-node --test tests/wasm/core.test.mjs         # WASM interface tests
+node --test tests/wasm/*.test.mjs            # WASM interface, golden values, shared data
 npm install && npx playwright install chromium
 npx playwright test                          # browser tests at tablet, phone and desktop sizes
 python3 -m http.server 8080 --directory web  # serve locally
@@ -66,7 +80,8 @@ GitHub Actions runs all of this on every push to `main` and deploys `web/` to Gi
 
 - [Architecture and roadmap](docs/ARCHITECTURE.md)
 - [Testing on the Samsung Galaxy Tab A9+](docs/TABLET-TESTING.md)
-- [Verification report for v0.1.0](docs/VERIFICATION-0.1.0.md)
+- [Verification report for v0.2.0](docs/VERIFICATION-0.2.0.md) and [v0.1.0](docs/VERIFICATION-0.1.0.md)
+- [Android app](android/README.md)
 - [References](research/REFERENCES.md)
 
 ## Platform scope
@@ -75,7 +90,7 @@ Supplemental PRD No. 1 widens the long-term goal to a Light and Human Biology Pl
 
 ## Roadmap
 
-v0.2.0 native Android instrument (Kotlin, JNI to the same core, hardware brightness, immersive mode, device, battery and thermal monitoring). v0.3.0 experimental calibration (database, measurement recording, distance characterisation, exposure calculations, export, optional ESP32 sensor). v0.4.0 scientific knowledge and protocol database. v1.0.0 integrated Light and Human Biology Platform. External hardware integration is a later phase with separate approval. Each phase starts only after approval.
+v0.2.0 native Android instrument (released). v0.3.0 experimental calibration (database, measurement recording, distance characterisation, exposure calculations, export, optional ESP32 sensor). v0.4.0 scientific knowledge and protocol database. v1.0.0 integrated Light and Human Biology Platform. External hardware integration is a later phase with separate approval. Each phase starts only after approval.
 
 ## License
 

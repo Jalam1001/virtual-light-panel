@@ -156,7 +156,10 @@ class SessionActivity : ComponentActivity() {
         onThermal(DeviceInfo.thermalStatus(this), DeviceInfo.thermalHeadroom(this))
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() = end("stopped (Back)")
+            override fun handleOnBackPressed() {
+                android.util.Log.i("VLP", "session: Back callback")
+                end("stopped (Back)")
+            }
         })
 
         setContent {
@@ -322,6 +325,16 @@ class SessionActivity : ComponentActivity() {
         lastRecordId = rec.id
         setResult(RESULT_OK, Intent().putExtra(RESULT_RECORD, rec.id).putExtra(RESULT_KIND, request.kind).putExtra(RESULT_REASON, how))
         finish()
+    }
+
+    /** Catches Back before any view can consume it (for example to clear focus). */
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode == KeyEvent.KEYCODE_BACK && event.action == KeyEvent.ACTION_DOWN) {
+            android.util.Log.i("VLP", "session: Back key")
+            end("stopped (Back)")
+            return true
+        }
+        return super.dispatchKeyEvent(event)
     }
 
     /** Back, Escape and the S key end the session at once, on key down. */
