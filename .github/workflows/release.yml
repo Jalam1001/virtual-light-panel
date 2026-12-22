@@ -64,5 +64,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if ! gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "No release named $TAG: dry run, nothing attached."; exit 0
+          fi
           gh release upload "$TAG" dist/* --clobber --repo "${{ github.repository }}"
           if [ -f "docs/releases/${TAG}.md" ]; then gh release edit "$TAG" --notes-file "docs/releases/${TAG}.md" --repo "${{ github.repository }}"; fi
