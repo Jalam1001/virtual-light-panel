@@ -430,7 +430,10 @@ function wireTabs() {
     document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
     document.querySelectorAll('.tab').forEach((t) => { t.hidden = t.dataset.section !== b.dataset.tab; });
     if (b.dataset.tab === 'calibration') renderDeviceInfo();
+    b.scrollIntoView({ block: 'nearest', inline: 'center' });
   }));
+  const sel = document.querySelector('.tabs button[aria-selected="true"]');
+  if (sel) sel.parentElement.scrollLeft = sel.offsetLeft - (sel.parentElement.clientWidth - sel.offsetWidth) / 2;
 }
 
 function renderDeviceInfo() {

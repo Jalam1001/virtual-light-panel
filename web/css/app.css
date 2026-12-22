@@ -105,3 +105,6 @@ button.danger { background: #3a1d14; border-color: var(--warn); color: #ffd7c9; 
 .hud-buttons button { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.25); color: #fff; min-width: 52px; font-size: 1.05rem; }
 .hud-int { font-family: var(--mono); min-width: 3.4em; text-align: center; }
 .hud-buttons .stop { margin-left: auto; background: #d93a2b; border-color: #ff6a5a; font-weight: 800; letter-spacing: 0.06em; padding: 10px 22px; }
+#common-controls { margin-top: 14px; }
+#controls:empty + #common-controls { margin-top: 0; }
+@media (max-width: 860px) { .tabs button { padding: 10px 11px; font-size: 0.9rem; } }
