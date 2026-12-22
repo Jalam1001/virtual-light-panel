@@ -45,7 +45,7 @@ Build instructions and details: [android/README.md](android/README.md).
 - The web app cannot read or set the device's hardware brightness. Set brightness yourself, or use the Android app.
 - No calibration data. All optical values for the test devices are recorded as *Unavailable* (see `calibration/`). Pixel values and "nominal relative luminance" assume an sRGB display and are not measurements.
 - Knowledge Base and Protocols are labelled placeholders (planned for v0.4.0); the knowledge and protocol datasets will be supplied after a separate literature review, and v0.2.0 ships only their schemas. Calibration and Experiments hold device information, the measurement mode and records in the Android app; optical calibration and exposure calculations come in v0.3.0.
-- Not yet tested on physical hardware beyond installing the APK on the Galaxy Tab A9+. See the [verification report](docs/VERIFICATION-0.2.0.md).
+- Hardware testing so far: install and first launch on the Galaxy Tab A9+, plus the owner's own spot checks on the Tab A9+ and OnePlus 8 Pro; the Galaxy S26 is untested. See the [verification report](docs/VERIFICATION-0.2.0.md).
 
 ## Repository layout
 

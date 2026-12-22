@@ -2,16 +2,17 @@
 
 Commit tested: `f904cc9` (branch `android`, merged to `main` for the release). Date: 2026-12-22.
 
-**Emulator results, plus one hardware check.** Apart from installing the released APK on the Samsung Galaxy Tab A9+ (below), every result here comes from emulators. The Samsung Galaxy S26 and OnePlus 8 Pro are NOT TESTED; the steps are in [TABLET-TESTING.md](TABLET-TESTING.md#android-app-v020).
+**Emulator results, plus the owner's hardware checks.** The automated results here come from emulators. On hardware, the owner installed the released APK on the Samsung Galaxy Tab A9+, confirmed the first launch, and then ran his own spot checks on the Tab A9+ and the OnePlus 8 Pro. The individual steps of the written tablet procedure ([TABLET-TESTING.md](TABLET-TESTING.md#android-app-v020)) beyond step 2 were not run one by one. The Samsung Galaxy S26 is NOT TESTED.
 
 ## Physical device
 
 | Device | Step | Expected | Actual | Result |
 |---|---|---|---|---|
 | Samsung Galaxy Tab A9+ (SM-X210), Android 16 | 1. Download the released APK from the website link in Chrome and install it | installs | owner reported 2026-12-22 21:11 UTC: "it worked" | PASS (hardware) |
-| Samsung Galaxy Tab A9+ | 2 to 13 (launch, device information, sessions, brightness, interruption, measurement, records, export, offline) | see TABLET-TESTING.md | not run yet | NOT TESTED |
+| Samsung Galaxy Tab A9+ | 2. First launch in landscape | opens on Light Panel, six sections in a rail on the left, header "v0.2.0 · works offline" | as expected; his screenshot of Calibration also showed live ambient light 10.0 lux (uncalibrated) and battery 88 % | PASS (hardware) |
+| Samsung Galaxy Tab A9+ and OnePlus 8 Pro (Android 13) | Owner's own spot checks | app works | owner reported 2026-12-22 23:44 UTC: "I did few check-in, they all worked" | PASS (hardware, owner's checks; which features he checked was not itemised) |
+| Samsung Galaxy Tab A9+ | 3 to 13 of the written procedure, one by one | see TABLET-TESTING.md | not run as individual steps | NOT TESTED individually |
 | Samsung Galaxy S26, Android 16 | all | | | NOT TESTED |
-| OnePlus 8 Pro, Android 13 | all | | | NOT TESTED |
 
 The released files were also checked after publishing (2026-12-22 21:03 UTC): 7 assets, every SHA-256 in SHA256SUMS.txt matches, the APK is 19,066,968 bytes and signed with certificate SHA-256 `497ce280…8a3e`, the website's `releases/latest/download/virtual-light-panel.apk` link returns that APK, and the release WASM core is byte-identical to the live site's.
 
@@ -71,7 +72,7 @@ All 12 instrumented test classes and methods (11 app flows plus the golden test)
 
 ## Known limitations
 
-- Physical-device testing so far covers only installing the APK on the Tab A9+. Emulator results do not show real brightness levels, real sensor readings, real thermal behaviour or real display timing.
+- Physical-device testing so far is the Tab A9+ install and first launch plus the owner's own spot checks on the Tab A9+ and OnePlus 8 Pro; the written procedure's steps 3 to 13 were not run one by one, and the Galaxy S26 is untested. Emulator results do not show real brightness levels, real sensor readings, real thermal behaviour or real display timing.
 - Hardware brightness is the window brightness setting (0 to 1). How it maps to light output is device-specific and unmeasured; adaptive brightness is overridden only for the session window.
 - The ambient light sensor is uncalibrated and sits next to the screen, so it reads the screen's own light too. The emulator sensor reads 0 lux.
 - Thermal headroom is a device forecast that many devices do not provide; then it is reported as Not supported and only the thermal status is used.
@@ -83,7 +84,7 @@ All 12 instrumented test classes and methods (11 app flows plus the golden test)
 
 ## Recommendations for v0.3.0
 
-- Run the Tab A9+ steps in TABLET-TESTING.md first and record the real results here; then the Galaxy S26 and OnePlus 8 Pro.
+- Record itemised hardware results where it matters for v0.3.0 (brightness restoration, thermal stop, measurement timing on the Tab A9+), and test the Galaxy S26.
 - Optical characterisation: measure each test device with a reference instrument (luminance meter or spectroradiometer) across the measurement targets and hardware brightness steps, and store the values with provenance in `calibration/devices/` against `calibration/schema.json`.
 - Use those calibration values in the core's planned `spectral` module (blue fraction, melanopic EDI, irradiance) and only then enable exposure calculations in the app.
 - Bring the measurement mode and JSON/CSV record export to the web app, sharing the record schema.
