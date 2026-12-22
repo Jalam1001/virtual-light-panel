@@ -20,8 +20,8 @@ const rgbStr = (packed) => `rgb(${(packed >> 16) & 255}, ${(packed >> 8) & 255},
 test('loads the WASM core and shows six modes', async ({ page }) => {
   await open(page, { clock: false });
   await expect(page.locator('#modes .mode')).toHaveCount(6);
-  await expect(page.locator('#core-version')).toHaveText('v0.1.0');
-  await expect(page.locator('#version')).toHaveText('v0.1.0');
+  await expect(page.locator('#core-version')).toHaveText('v0.2.0');
+  await expect(page.locator('#version')).toHaveText('v0.2.0');
   await expect(page.locator('#intensity-out')).toHaveText('30 %');
   await shot(page, 'panel');
 });
@@ -222,4 +222,13 @@ test('placeholder sections are labelled and references are listed', async ({ pag
   await expect(page.locator('#test-devices li')).toHaveCount(4);
   await page.locator('[data-tab="calibration"]').click();
   await expect(page.locator('#test-devices li').first()).toContainText('SM-X210');
+});
+
+test('settings links the Android APK from the latest release', async ({ page }) => {
+  await open(page, { clock: false });
+  await page.locator('.tabs button[data-tab="settings"]').click();
+  const link = page.locator('#apk-link');
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', 'https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk');
+  await shot(page, 'settings-android');
 });

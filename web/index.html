@@ -18,7 +18,7 @@
       <span class="logo" aria-hidden="true"></span>
       <div>
         <h1>Virtual Light Panel</h1>
-        <p class="sub">Software-defined optical instrument · <span id="version">v0.1.0</span> · <span id="net-state">online</span></p>
+        <p class="sub">Software-defined optical instrument · <span id="version">v0.2.0</span> · <span id="net-state">online</span></p>
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Sections">
@@ -75,7 +75,7 @@
             <div><dt>RGB</dt><dd id="ro-rgb">—</dd></div>
             <div><dt>Nominal relative luminance</dt><dd id="ro-lum">—</dd></div>
           </dl>
-          <p class="hint">Nominal values assume an sRGB display. They are not measurements of your screen's light output. Your device's own brightness setting also changes the output; this web app can't read or set it, so set it yourself before a session.</p>
+          <p class="hint">Nominal values assume an sRGB display. They are not measurements of your screen's light output. Your device's own brightness setting also changes the output; this web app can't read or set it, so set it yourself before a session. The <a href="https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk" class="apk-link">Android app</a> sets it for you.</p>
           <button id="start" class="primary big" disabled>Start session</button>
           <p class="hint">During a session: tap the light for controls. Double-tap, Esc or the Stop button ends it at once.</p>
         </div>
@@ -169,9 +169,15 @@
         <p class="hint">Presets, history and settings are kept only in this browser on this device.</p>
         <button id="reset-all" class="danger">Erase all stored data</button>
       </div>
+      <div class="card" id="android-card">
+        <h2>Android app</h2>
+        <p>The native Android app (v0.2.0, Android 13 and later) runs the same light engine and adds what a browser can't: hardware screen brightness, immersive full screen, screen-awake control, device, battery, thermal and ambient light sensor readings, a measurement mode, and session and measurement records you can export as JSON or CSV. It works offline and needs no account.</p>
+        <p><a id="apk-link" class="primary-link" href="https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk">Download the APK</a> · <a href="https://github.com/Jalam1001/virtual-light-panel/releases/latest" rel="noopener" target="_blank">Release notes and checksums</a></p>
+        <p class="hint">Android asks you to allow installs from your browser the first time. Later versions install over this one.</p>
+      </div>
       <div class="card">
         <h2>About</h2>
-        <p>Virtual Light Panel <span id="about-version">v0.1.0</span>. Core <span id="core-version">—</span> (Rust, WebAssembly). MIT License.</p>
+        <p>Virtual Light Panel <span id="about-version">v0.2.0</span>. Core <span id="core-version">—</span> (Rust, WebAssembly). MIT License.</p>
         <p>This is a research instrument, not a medical device. It makes no therapeutic claim and does not replace prescribed treatment.</p>
         <p><a href="https://github.com/Jalam1001/virtual-light-panel" rel="noopener" target="_blank">Source code</a></p>
       </div>
