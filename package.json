@@ -12,6 +12,6 @@
     "serve": "python3 -m http.server 8080 --directory web"
   },
   "devDependencies": {
-    "@playwright/test": "1.57.0"
+    "@playwright/test": "1.66.1"
   }
 }
