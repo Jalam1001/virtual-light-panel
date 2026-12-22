@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -17,7 +19,7 @@ val sharedAssets = layout.buildDirectory.dir("generated/sharedAssets")
 // every later version so updates install over earlier ones). Environment
 // variables VLP_KEYSTORE, VLP_STORE_PASSWORD, VLP_KEY_ALIAS, VLP_KEY_PASSWORD
 // override it.
-val signingProps = java.util.Properties().apply {
+val signingProps = Properties().apply {
     val f = rootProject.file("signing/signing.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
