@@ -273,14 +273,16 @@ async function startSession() {
   $('#hud-dim').hidden = $('#hud-bright').hidden = $('#hud-int').hidden = live.mode === 3;
   updateHud(now);
   showHud();
+  live.raf = requestAnimationFrame(frame);
+  requestWakeLock();
+  const session = live;
   try {
     if (light.requestFullscreen) {
       await light.requestFullscreen({ navigationUI: 'hide' });
-      live && (live.wasFullscreen = !!document.fullscreenElement);
+      if (live === session) live.wasFullscreen = !!document.fullscreenElement;
+      else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     }
   } catch { /* full screen refused: the overlay still covers the page */ }
-  requestWakeLock();
-  live && (live.raf = requestAnimationFrame(frame));
 }
 
 async function requestWakeLock() {
