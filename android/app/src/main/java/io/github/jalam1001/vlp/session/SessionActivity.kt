@@ -347,6 +347,11 @@ class SessionActivity : ComponentActivity() {
         return super.onKeyDown(keyCode, event)
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        android.util.Log.i("VLP", "session: window focus $hasFocus")
+    }
+
     override fun onResume() {
         super.onResume()
         // First ambient reading once the light has settled for a moment is

@@ -191,7 +191,9 @@ class AppFlowTest {
         waitFor(3_000, "running") { sa.state == VlpCore.STATE_RUNNING }
         Thread.sleep(1_000)
         assertTrue(onMain { sa.remainingMs } < frozen - 500)
-        device.pressBack()
+        waitFor(3_000, "session window focused") { sa.hasWindowFocus() }
+        // The system Back key, as the navigation button or gesture sends it.
+        device.executeShellCommand("input keyevent KEYCODE_BACK")
         waitEnded(sa)
         assertEquals("stopped (Back)", lastRecord().endReason)
         assertEquals(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE, DisplayController.lastReport!!.restoredBrightness, 0f)
