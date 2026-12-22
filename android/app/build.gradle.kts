@@ -1,5 +1,3 @@
-import java.util.Properties
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -14,18 +12,6 @@ val vlpVersionCode = 200
 val repoRoot: File = rootDir.parentFile
 val jniLibsDir = file("src/main/jniLibs")
 val sharedAssets = layout.buildDirectory.dir("generated/sharedAssets")
-
-// Release signing: the project's release key in android/signing/ (kept for
-// every later version so updates install over earlier ones). Environment
-// variables VLP_KEYSTORE, VLP_STORE_PASSWORD, VLP_KEY_ALIAS, VLP_KEY_PASSWORD
-// override it.
-val signingProps = Properties().apply {
-    val f = rootProject.file("signing/signing.properties")
-    if (f.exists()) f.inputStream().use { load(it) }
-}
-val releaseKeystore: String? = (System.getenv("VLP_KEYSTORE")
-    ?: signingProps.getProperty("storeFile")?.let { rootProject.file("signing/$it").path })
-    ?.takeIf { File(it).exists() }
 
 android {
     namespace = "io.github.jalam1001.vlp"
@@ -42,26 +28,24 @@ android {
     }
 
     signingConfigs {
-        if (releaseKeystore != null) {
-            create("release") {
-                storeFile = File(releaseKeystore)
-                storePassword = System.getenv("VLP_STORE_PASSWORD") ?: signingProps.getProperty("storePassword")
-                keyAlias = System.getenv("VLP_KEY_ALIAS") ?: signingProps.getProperty("keyAlias", "vlp")
-                keyPassword = System.getenv("VLP_KEY_PASSWORD") ?: signingProps.getProperty("keyPassword")
-            }
+        // A fixed test key kept in the repository (same approach as the
+        // project's LaTeX calculator), so each new APK installs over the
+        // previous one instead of needing an uninstall. It is a public key
+        // pair: it shows the APK was built from this project's build files,
+        // not who built it. Never replace it, or updates stop installing.
+        getByName("debug") {
+            storeFile = rootProject.file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
         }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = when {
-                releaseKeystore != null -> signingConfigs.getByName("release")
-                // CI test builds only, when the release key is absent: lets
-                // the emulator install a release build. Never published.
-                project.hasProperty("ciDebugSign") -> signingConfigs.getByName("debug")
-                else -> null
-            }
+            // Signed with the repository's test key so the APK can be sideloaded as is.
+            signingConfig = signingConfigs.getByName("debug")
         }
         debug {
             applicationIdSuffix = ".debug"

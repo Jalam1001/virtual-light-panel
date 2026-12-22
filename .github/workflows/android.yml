@@ -39,7 +39,7 @@ jobs:
         run: |
           export ANDROID_NDK_HOME="${ANDROID_NDK_LATEST_HOME:-$ANDROID_HOME/ndk-bundle}"
           echo "NDK: $ANDROID_NDK_HOME"
-          ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleDebugAndroidTest assembleRelease -PciDebugSign 2>&1 | tee ../gradle-build.log
+          ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleDebugAndroidTest assembleRelease 2>&1 | tee ../gradle-build.log
       - name: Collect APKs
         run: |
           mkdir -p apks

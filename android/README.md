@@ -64,9 +64,9 @@ Gradle runs `cargo ndk` itself (task `buildRustCore`) and copies the shared data
 
 Instrumented tests on a connected device or emulator: `./gradlew connectedDebugAndroidTest`.
 
-### Release signing
+### Signing
 
-Release APKs are signed with the project's release key so every update installs over earlier versions. Gradle reads it from `android/signing/signing.properties` (keystore in the same folder), or from the environment variables `VLP_KEYSTORE`, `VLP_STORE_PASSWORD`, `VLP_KEY_ALIAS` and `VLP_KEY_PASSWORD`. Without a key the release APK is built unsigned (CI test builds use the debug key and are never published).
+Every APK, debug and release, is signed with the fixed test key in `android/debug.keystore` (alias `androiddebugkey`, password `android`), the same approach as the project's LaTeX calculator. Because the key never changes, each new version installs over the previous one without an uninstall. It is a public key pair: it shows the APK was built from this project's build files, not who built it, so install VLP only from this repository's releases or its website. Never replace the key, or updates stop installing. Certificate SHA-256: `49:7C:E2:80:A7:4C:A5:F4:DF:2E:23:F0:1D:81:05:9B:52:F5:AF:CB:3B:B3:EC:11:4E:D0:F7:68:A6:8A:8A:3E`.
 
 ## Continuous integration
 
