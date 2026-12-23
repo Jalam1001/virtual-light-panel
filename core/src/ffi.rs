@@ -468,7 +468,7 @@ mod tests {
 
     #[test]
     fn version_packs() {
-        assert_eq!(vlp_version(), 0x000400);
+        assert_eq!(vlp_version(), 0x000500);
     }
 
     #[test]

@@ -149,6 +149,12 @@ function setFilters(f) {
   renderBrowse();
 }
 
+const NOT_REVIEWED = 'Records are checked against their sources but have not had a scientific review yet, so no recommendation is shown as guidance.';
+/** Genuine records that a scientist has reviewed (verification scientifically_reviewed or approved_for_guidance). */
+function reviewedCount() {
+  return index.order.filter((id) => { const r = index.records.get(id); return !r.synthetic && r.dataset !== K.BUILTIN_DATASET && ['scientifically_reviewed', 'approved_for_guidance'].includes(r.rec.verification && r.rec.verification.status); }).length;
+}
+
 function renderAllKb() {
   const n = index.order.length - spec.builtin.objectives.length;
   const real = index.order.filter((id) => !index.records.get(id).synthetic && index.records.get(id).dataset !== K.BUILTIN_DATASET).length;
@@ -156,7 +162,7 @@ function renderAllKb() {
   const none = 'No scientific datasets are installed yet. The reviewed datasets will be supplied separately; until then the browser holds only the three principal health objectives. You can import a dataset, or load SYNTHETIC test data to try the tools (Data).';
   $('#kb-banner').textContent = genuineSets === 0
     ? (n === 0 ? none : `No scientific datasets are installed yet. ${n} SYNTHETIC test records are loaded for trying the tools.`)
-    : `${real} scientific record${real === 1 ? '' : 's'} from ${genuineSets} dataset${genuineSets === 1 ? '' : 's'}${syntheticLoaded() ? `, plus ${n - real} SYNTHETIC test records` : ''}. Search, filters and links work offline.`;
+    : `${real} scientific record${real === 1 ? '' : 's'} from ${genuineSets} dataset${genuineSets === 1 ? '' : 's'}${syntheticLoaded() ? `, plus ${n - real} SYNTHETIC test records` : ''}. Search, filters and links work offline.${reviewedCount() ? '' : ' ' + NOT_REVIEWED}`;
   $('#kb-synthetic').hidden = !syntheticLoaded();
   const objs = K.search(index, '', { types: ['objectives'] }).map((id) => [id, label(id)]);
   for (const id of ['#kb-objective', '#p-objective']) {

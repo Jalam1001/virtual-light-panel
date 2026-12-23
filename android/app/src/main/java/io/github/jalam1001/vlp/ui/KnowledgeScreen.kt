@@ -149,7 +149,14 @@ private fun banner(kb: KbState): String {
     return if (sets == 0) {
         if (n == 0) "No scientific datasets are installed yet. The reviewed datasets will be supplied separately; until then the browser holds only the three principal health objectives. You can import a dataset, or load SYNTHETIC test data to try the tools (Data)."
         else "No scientific datasets are installed yet. $n SYNTHETIC test records are loaded for trying the tools."
-    } else "$real scientific record${if (real == 1) "" else "s"} from $sets dataset${if (sets == 1) "" else "s"}${if (kb.syntheticLoaded) ", plus ${n - real} SYNTHETIC test records" else ""}. Search, filters and links work offline."
+    } else {
+        val reviewed = kb.index.order.count {
+            val r = kb.index.records.getValue(it)
+            !r.synthetic && r.dataset != Kb.BUILTIN_DATASET && r.rec.optJSONObject("verification")?.optString("status") in listOf("scientifically_reviewed", "approved_for_guidance")
+        }
+        "$real scientific record${if (real == 1) "" else "s"} from $sets dataset${if (sets == 1) "" else "s"}${if (kb.syntheticLoaded) ", plus ${n - real} SYNTHETIC test records" else ""}. Search, filters and links work offline." +
+            if (reviewed == 0) " Records are checked against their sources but have not had a scientific review yet, so no recommendation is shown as guidance." else ""
+    }
 }
 
 // ======================= Knowledge =======================

@@ -2,7 +2,10 @@
 // empty state, SYNTHETIC test data, search and filters, record links, the
 // spectrum navigator, the graph, the protocol explorer and comparison, device
 // feasibility, import validation, updates, backup and restore, offline use,
-// deep links and the Light Panel's links. Everything uses SYNTHETIC data.
+// deep links and the Light Panel's links. These tests use SYNTHETIC data with
+// the bundled library switched off (the library file is answered empty), so
+// that they test the tools, not the records. v0.5.0: the tests named
+// "bundled" run on the real bundled dataset (data/knowledge/datasets/).
 import { test, expect } from '@playwright/test';
 import { mkdirSync, readFileSync } from 'node:fs';
 
@@ -10,6 +13,15 @@ const SHOTS = 'test-results/screens';
 mkdirSync(SHOTS, { recursive: true });
 const shot = (page, name) => page.screenshot({ path: `${SHOTS}/${test.info().project.name}-${name}.png`, fullPage: false });
 const FX = 'tests/fixtures/knowledge/';
+
+const LIB = JSON.parse(readFileSync('data/knowledge/library.json', 'utf8'));
+const BIO = JSON.parse(readFileSync('data/knowledge/datasets/light-biology.json', 'utf8'));
+const ORDER = ['publications', 'researchers', 'targets', 'mechanisms', 'objectives', 'conditions', 'effects', 'protocols', 'recommendations', 'contraindications', 'hardware'];
+const BIO_COUNT = ORDER.reduce((n, t) => n + (BIO[t] || []).length, 0);
+
+test.beforeEach(async ({ context }, info) => {
+  if (!info.title.startsWith('bundled')) await context.route('**/data/sci/knowledge/library.json', (r) => r.fulfill({ json: { ...LIB, datasets: [] } }));
+});
 
 async function open(page, url = './') {
   await page.goto(url);
@@ -196,4 +208,81 @@ test('deep link opens a record; the Light Panel links to the knowledge for its m
   await open(page, './?embed=knowledge');
   await expect(page.locator('header.top')).toBeHidden();
   await expect(page.locator('#tab-knowledge')).toBeVisible();
+});
+
+// ---------- v0.5.0: the bundled scientific dataset ----------
+
+test('bundled dataset: banner, search, a publication with its source link, nothing synthetic', async ({ page, context }) => {
+  await open(page);
+  await tab(page, 'knowledge', 'browse');
+  await expect(page.locator('#kb-banner')).toContainText(`${BIO_COUNT} scientific records from 1 dataset`);
+  await expect(page.locator('#kb-banner')).toContainText('have not had a scientific review yet');
+  await expect(page.locator('#kb-synthetic')).toBeHidden();
+  await expect(page.locator('#kb-count')).toHaveText(`${BIO_COUNT + 3} records (first 200 shown; narrow the search).`);
+  await expect(page.locator('#kb-items li')).toHaveCount(Math.min(200, BIO_COUNT + 3));
+  await expect(page.locator('#kb-items li .badge.synthetic')).toHaveCount(0);
+  await context.setOffline(true);
+  await page.locator('#kb-q').fill('migraine green');
+  await expect(page.locator('#kb-items li[data-record="PUB-MARTIN2021CEPH"]')).toHaveCount(1);
+  await page.locator('#kb-q').fill('');
+  await page.goto('./#kb/PUB-BROWN2022');
+  await expect(page.locator('html[data-kb-ready="1"]')).toHaveCount(1, { timeout: 30_000 });
+  await expect(page.locator('#kb-detail h2')).toContainText('Recommendations for daytime, evening, and nighttime indoor light exposure');
+  await expect(page.locator('#kb-detail a[href="https://doi.org/10.1371/journal.pbio.3001571"]')).toHaveCount(1);
+  await shot(page, 'bundled-publication');
+});
+
+test('bundled dataset: spectrum navigator and graph show real records', async ({ page }) => {
+  await open(page);
+  await tab(page, 'knowledge', 'spectrum');
+  await page.locator('#kb-spectrum .region[data-region="green"]').click();
+  await expect(page.locator('#kb-region-detail li[data-record="EFF-MARTIN2021CEPH-1"]')).toHaveCount(1);
+  await page.locator('#kb-spectrum .region[data-region="UVB"]').click();
+  await expect(page.locator('#kb-region-detail')).toContainText('Consumer displays emit nothing in this region');
+  await expect(page.locator('#kb-region-detail li[data-record="PUB-MACLAUGHLIN1982"]')).toHaveCount(1);
+  await shot(page, 'bundled-spectrum');
+  await tab(page, 'knowledge', 'graph');
+  await page.locator('#g-center').selectOption('RES-JEFFERY');
+  await expect(page.locator('#g-view g.g-node[data-node="PUB-SHINHMAR2021"]')).toHaveCount(1);
+  await expect(page.locator('#g-view g.g-node.center')).toHaveCount(1);
+  await shot(page, 'bundled-graph');
+});
+
+test('bundled dataset: protocols are published conditions, recommendations are not guidance, high-risk records flagged', async ({ page }) => {
+  await open(page);
+  await tab(page, 'protocols', 'protocols');
+  await expect(page.locator('#p-count')).toHaveText(`${BIO.protocols.length} protocol records.`);
+  await expect(page.locator('#p-items li[data-record="PRO-ZADIK2019-1"] .badge.cat-experimental')).toHaveText('Published experimental conditions');
+  await expect(page.locator('#p-items li[data-record="PRO-SHINHMAR2021-1"]')).toContainText('High risk: never run from the app');
+  await expect(page.locator('#p-items li[data-record="PRO-LIU2014-1"]')).toContainText('High risk: never run from the app');
+  await shot(page, 'bundled-protocols');
+  await tab(page, 'protocols', 'recommendations');
+  await expect(page.locator('#r-count')).toHaveText(`${BIO.recommendations.length} recommendation records; 0 reviewed as guidance.`);
+  await expect(page.locator('#r-items li[data-record="REC-MEL-EVENING"] .badge.cat-not_approved')).toHaveCount(1);
+  await expect(page.locator('#tab-protocols button', { hasText: /start|run session/i })).toHaveCount(0);
+});
+
+test('bundled dataset: feasibility on uncalibrated devices is never a conclusion; UV is not achievable on a display', async ({ page }) => {
+  await open(page);
+  await tab(page, 'protocols', 'feasibility');
+  await page.locator('#f-device').selectOption('samsung-galaxy-tab-a9-plus');
+  await page.locator('#f-protocol').selectOption('PRO-POWNER2024-1');
+  await expect(page.locator('#f-result')).toHaveAttribute('data-overall', 'insufficient');
+  await page.locator('#f-protocol').selectOption('REC-MEL-EVENING');
+  await expect(page.locator('#f-result')).not.toHaveAttribute('data-overall', 'achievable');
+  await page.locator('#f-protocol').selectOption('PRO-LIU2014-1');
+  await expect(page.locator('#f-result')).toHaveAttribute('data-overall', 'not_achievable');
+  await shot(page, 'bundled-feasibility');
+});
+
+test('bundled dataset: the green mode links to its records and starts nothing', async ({ page }) => {
+  await open(page);
+  await page.locator('.tabs button[data-tab="panel"]').click();
+  await page.locator('#modes .mode[data-mode="5"]').click();
+  await expect(page.locator('#mode-kb')).toContainText('linked knowledge records');
+  await expect(page.locator('#light')).toBeHidden();
+  await page.locator('#mode-kb a').click();
+  await expect(page.locator('#tab-knowledge')).toBeVisible();
+  await expect(page.locator('#kb-items li[data-record="EFF-MARTIN2021CEPH-1"]')).toHaveCount(1);
+  await expect(page.locator('#light')).toBeHidden();
 });

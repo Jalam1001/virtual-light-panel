@@ -42,10 +42,100 @@ test('spec vocabularies match the Rust core: 7 evidence classes, 5 verification 
   for (const code of Object.keys(j('data/schemas/knowledge/messages.json')).filter((k) => k !== 'about')) assert.match(read('web/js/knowledge.js'), new RegExp(`'${code}'`), code);
 });
 
-test('no scientific records are bundled: the library is empty', () => {
-  const l = j('data/knowledge/library.json');
-  assert.equal(l.schema, K.LIBRARY_SCHEMA);
-  assert.deepEqual(l.datasets, []);
+// v0.5.0: the bundled scientific library. These rules come from the PRDs
+// (never fabricate, unknown stays unknown, protocols apart from guidance), not
+// from the dataset builder.
+const bundledLib = j('data/knowledge/library.json');
+const devIds = ['generic-monitor', 'oneplus-8-pro', 'samsung-galaxy-s26', 'samsung-galaxy-tab-a9-plus'];
+let bundled = [];
+for (const f of bundledLib.datasets) {
+  const v = K.validateText(spec, read(`data/knowledge/datasets/${f}`), bundled, devIds);
+  assert.equal(v.ok, true, `${f}: ${JSON.stringify(v.errors.slice(0, 5))}`);
+  bundled = K.storeResult(bundled, v.result);
+}
+const bIndex = K.buildIndex(spec, bundled);
+const bRecords = () => bundled.flatMap((d) => spec.order.flatMap((t) => (d[t] || []).map((r) => ({ t, r }))));
+
+test('the bundled library lists the light and biology dataset, which validates with no errors or warnings', () => {
+  assert.equal(bundledLib.schema, K.LIBRARY_SCHEMA);
+  assert.deepEqual(bundledLib.datasets, ['light-biology.json']);
+  const v = K.validateText(spec, read('data/knowledge/datasets/light-biology.json'), [], devIds);
+  assert.deepEqual([v.ok, v.errors, v.warnings], [true, [], []]);
+  assert.equal(v.result.dataset.synthetic, false);
+  const n = Object.fromEntries(spec.order.map((t) => [t, (v.result[t] || []).length]));
+  for (const t of ['publications', 'researchers', 'effects', 'protocols', 'recommendations', 'targets', 'mechanisms', 'hardware']) assert.ok(n[t] > 0, t);
+});
+
+test('bundled records are genuine: no synthetic labels, and every publication can be traced to its source', () => {
+  for (const { t, r } of bRecords()) {
+    assert.notEqual(r.synthetic, true, r.id);
+    assert.doesNotMatch(r.id, /-SYN-/);
+    assert.ok(['source_verified', 'unreviewed'].includes(r.verification.status), `${r.id}: no record claims a scientific review that has not happened`);
+    if (t === 'publications') {
+      assert.ok(r.doi || r.url, `${r.id} has a DOI or a URL`);
+      assert.match(r.verification.note, /Checked by fetching/, r.id);
+    }
+  }
+});
+
+test('bundled quantities: every value has a unit and provenance in a cited publication; unknown is null, never zero', () => {
+  const pubIds = new Set(bundled.flatMap((d) => d.publications.map((p) => p.id)));
+  let checked = 0;
+  for (const { r } of bRecords()) {
+    for (const [k, q] of Object.entries(r)) {
+      if (!q || typeof q !== 'object' || Array.isArray(q) || !('status' in q) || k === 'verification') continue;
+      if (q.status === 'unavailable') { assert.equal(q.value, null, `${r.id}.${k}`); continue; }
+      checked++;
+      assert.ok(q.provenance && pubIds.has(q.provenance.publication), `${r.id}.${k} provenance names a bundled publication`);
+      if (q.status === 'derived') assert.ok(q.provenance.note, `${r.id}.${k} says how it was derived`);
+      if (typeof q.value === 'number') assert.notEqual(q.value, 0, `${r.id}.${k}`);
+    }
+  }
+  assert.ok(checked > 100, `${checked} quantities checked`);
+});
+
+test('bundled protocols are never guidance; no recommendation is shown as reviewed before a scientist approves it', () => {
+  for (const id of K.search(bIndex, '', { types: ['protocols'] })) {
+    const r = bIndex.records.get(id).rec;
+    assert.equal('recommended' in r, false);
+    assert.ok(['experimental', 'unverified'].includes(K.protocolCategory(r)), `${id}: not shown as an established clinical protocol before review`);
+  }
+  for (const id of K.search(bIndex, '', { types: ['recommendations'] })) {
+    const r = bIndex.records.get(id).rec;
+    assert.equal(K.recommendationCategory(r), 'not_approved', id);
+    assert.notEqual(r.status, 'approved', id);
+    assert.ok(r.precautions.length > 0, id);
+  }
+  assert.deepEqual(K.modeLinks(bIndex, 'L.04').reviewedRecommendations, []);
+});
+
+test('bundled eye-targeted and ultraviolet records are high risk and never runnable', () => {
+  const ids = K.search(bIndex, '', { types: ['protocols', 'recommendations'] });
+  for (const id of ids) {
+    const r = bIndex.records.get(id).rec;
+    const uv = r.regions.some((x) => ['UVC', 'UVB', 'UVA'].includes(x));
+    if (uv || r.ocular) assert.equal(K.highRisk(r), true, id);
+  }
+  for (const id of ['PRO-SHINHMAR2021-1', 'PRO-JIANG2022-1', 'PRO-LIU2014-1', 'REC-ICNIRP-UV', 'REC-RLRL-CAUTION']) assert.equal(K.highRisk(bIndex.records.get(id).rec), true, id);
+});
+
+test('bundled feasibility: uncalibrated devices never give a conclusion; UV and infrared are not achievable on any display', () => {
+  for (const d of devIds) {
+    const cap = K.deviceCapabilities(M.normalizeProfile(j(`calibration/devices/${d}.json`)), []);
+    for (const id of K.search(bIndex, '', { types: ['protocols', 'recommendations'] })) {
+      const r = bIndex.records.get(id).rec;
+      const f = K.feasibility(core.feas, spec, r, cap, bIndex);
+      assert.notEqual(f.overall, 'achievable', `${d} ${id}`);
+      if (r.regions.every((x) => !['violet_blue', 'green', 'yellow_amber', 'red'].includes(x))) assert.equal(f.overall, 'not_achievable', `${d} ${id}`);
+    }
+  }
+});
+
+test('the dataset file is what the builder makes from the extraction files', () => {
+  const before = read('data/knowledge/datasets/light-biology.json');
+  try { execFileSync('python3', ['-I', new URL('scripts/build-light-biology.py', root).pathname], { stdio: 'pipe' }); }
+  catch (e) { if (e.code === 'ENOENT') return; throw e; }
+  assert.equal(read('data/knowledge/datasets/light-biology.json'), before, 'light-biology.json changed: commit the rebuilt file');
 });
 
 test('the synthetic dataset imports, and every record is labelled synthetic', () => {
@@ -212,6 +302,8 @@ test('references keep their provenance; exports name synthetic records as such',
 
 test('the model gives exactly expected.json (the file the Android app is checked against)', () => {
   const before = read(`${FX}expected.json`);
+  const beforeBundled = read(`${FX}bundled-expected.json`);
   execFileSync(process.execPath, [new URL('scripts/knowledge-expectations.mjs', root).pathname]);
   assert.equal(read(`${FX}expected.json`), before, 'expected.json changed: commit the regenerated file');
+  assert.equal(read(`${FX}bundled-expected.json`), beforeBundled, 'bundled-expected.json changed: commit the regenerated file');
 });

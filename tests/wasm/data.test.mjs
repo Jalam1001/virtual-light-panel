@@ -24,8 +24,10 @@ test('protocols cannot be recommendations; approved recommendations need review'
   assert.equal(r.allOf[0].then.properties.verification.properties.status.const, 'approved_for_guidance');
 });
 
-test('no scientific records ship yet', () => {
-  assert.deepEqual(j('data/knowledge/library.json').datasets, []);
+test('the bundled library lists only files that exist in data/knowledge/datasets', () => {
+  const l = j('data/knowledge/library.json');
+  assert.ok(l.datasets.length >= 1);
+  for (const f of l.datasets) assert.equal(j(`data/knowledge/datasets/${f}`).schema, 'vlp-knowledge/1', f);
 });
 
 test('record schema matches the fields the Android app writes', () => {

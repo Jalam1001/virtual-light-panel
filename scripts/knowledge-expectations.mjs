@@ -77,3 +77,50 @@ out.summaries = Object.fromEntries(['EFF-SYN-RED', 'PUB-SYN-A', 'PRO-SYN-RED'].m
 out.links = { deep: K.deepLink('PUB-SYN-A') };
 writeFileSync(new URL(`${FX}expected.json`, root), `${JSON.stringify(out, null, 1)}\n`);
 console.log(`wrote ${FX}expected.json`);
+
+// v0.5.0: the bundled scientific library (data/knowledge/library.json), so that
+// the Android model is checked against the web model on the real records too.
+{
+  const libFile = JSON.parse(read('data/knowledge/library.json'));
+  const devIds = ['generic-monitor', 'oneplus-8-pro', 'samsung-galaxy-s26', 'samsung-galaxy-tab-a9-plus'];
+  let bl = [];
+  const b = { about: 'Written by scripts/knowledge-expectations.mjs from web/js/knowledge.js and the WASM core on the bundled library. Do not edit.', datasets: [] };
+  for (const f of libFile.datasets) {
+    const v = K.validateText(spec, read(`data/knowledge/datasets/${f}`), bl, devIds);
+    b.datasets.push({ file: f, ...brief(v) });
+    if (v.ok) bl = K.storeResult(bl, v.result);
+  }
+  const bi = K.buildIndex(spec, bl);
+  b.index = { order: bi.order, edges: bi.edges.length };
+  const bq = [['', {}], ['melatonin', {}], ['670 nm', {}], ['migraine green', {}], ['ultraviolet', {}], ['', { types: ['protocols'] }], ['', { types: ['recommendations'] }],
+    ['', { region: 'red' }], ['', { region: 'UVB' }], ['', { evidence: 'established_clinical_or_guideline' }], ['', { verification: 'source_verified' }], ['', { objective: 'OBJ-THERAPEUTIC' }],
+    ['', { mode: 'L.05' }], ['', { system: 'skin' }], ['jeffery', { types: ['researchers'] }]];
+  b.search = bq.map(([q, f]) => ({ q, f, ids: K.search(bi, q, f) }));
+  const brel = ['PUB-BROWN2022', 'PUB-SHINHMAR2021', 'EFF-MARTIN2021CEPH-1', 'REG-green', 'RES-JEFFERY', 'HW-DISPLAY-TAB-A9-PLUS', 'DEV-oneplus-8-pro', 'REC-MEL-EVENING', 'MEC-CCO-PHOTOACCEPTOR'];
+  b.related = Object.fromEntries(brel.map((id) => [id, K.related(bi, id)]));
+  b.nodes = Object.fromEntries(brel.map((id) => [id, K.nodeInfo(bi, id)]));
+  const bg = [['PUB-BROWN2022', 1, null], ['REG-red', 2, null], ['RES-JEFFERY', 2, ['publications', 'researchers']], ['MEC-CCO-PHOTOACCEPTOR', 2, null], ['REG-UVC', 1, null]];
+  b.graph = bg.map(([c, d, g]) => { const r = K.graph(bi, c, d, g); return { center: c, depth: d, groups: g, nodes: r.nodes.map((n) => [n.id, n.distance]), edges: r.edges.map((e) => [e.from, e.rel, e.to]), truncated: r.truncated }; });
+  b.regions = Object.fromEntries(spec.regions.map((r) => [r.code, K.regionSummary(bi, r.code)]));
+  b.modes = Object.fromEntries(spec.enums.mode.map((m) => [m, K.modeLinks(bi, m)]));
+  b.categories = Object.fromEntries(bi.order.filter((id) => ['protocols', 'recommendations'].includes(bi.records.get(id).type)).map((id) => {
+    const r = bi.records.get(id);
+    return [id, { category: r.type === 'protocols' ? K.protocolCategory(r.rec) : K.recommendationCategory(r.rec), high_risk: K.highRisk(r.rec) }];
+  }));
+  b.feasibility = {};
+  for (const d of devIds) {
+    const p = M.normalizeProfile(JSON.parse(read(`calibration/devices/${d}.json`)));
+    const cap = K.deviceCapabilities(p, []);
+    const res = {};
+    for (const id of K.search(bi, '', { types: ['protocols', 'recommendations'] })) {
+      const f = K.feasibility(core.feas, spec, bi.records.get(id).rec, cap, bi);
+      res[id] = { overall: f.overall, rows: f.rows.map((x) => ({ kind: x.kind, outcome: x.outcome, lo: x.lo, hi: x.hi })), missing: f.missing, hardware: f.hardware.length, synthetic: f.synthetic };
+    }
+    b.feasibility[p.id] = { results: res };
+  }
+  const bp = K.search(bi, '', { types: ['publications'] });
+  b.exports = { bibtex: K.exportReferences(bi, bp, 'bibtex'), ris: K.exportReferences(bi, bp, 'ris'), text: K.exportReferences(bi, bp, 'text'), csl: JSON.parse(K.exportReferences(bi, bp, 'csl')) };
+  b.summaries = Object.fromEntries(['PUB-BROWN2022', 'EFF-POWNER2024-1', 'PRO-ZADIK2019-1', 'REC-MEL-EVENING', 'RES-HAMBLIN'].map((id) => [id, K.summaryMarkdown(bi, id)]));
+  writeFileSync(new URL(`${FX}bundled-expected.json`, root), `${JSON.stringify(b, null, 1)}\n`);
+  console.log(`wrote ${FX}bundled-expected.json`);
+}

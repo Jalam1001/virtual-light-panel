@@ -494,16 +494,31 @@ class AppFlowTest {
 
     private fun kbAsset(name: String) = inst.context.assets.open("kb/$name").bufferedReader().readText()
 
-    /** v0.4.0: Knowledge Base and protocol explorer with the SYNTHETIC fixtures. */
+    private fun countText(n: Int) = "$n record${if (n == 1) "" else "s"}${if (n > 200) " (first 200 shown; narrow the search)" else ""}."
+
+    /** v0.4.0: Knowledge Base and protocol explorer with the SYNTHETIC fixtures; v0.5.0: with the bundled scientific dataset. */
     @Test fun t13_knowledgeBaseAndProtocols() {
         val ma = main()
-        // Empty state: no datasets, the references and the display card stay.
+        // v0.5.0: the bundled scientific dataset is loaded from the APK's assets; nothing in it is synthetic.
         onMain { ma.section = Section.KNOWLEDGE; ma.kbSub = "browse" }
         compose.waitForIdle()
-        compose.onNodeWithTag("kb-banner").assertTextContains("No scientific datasets are installed yet", substring = true)
-        compose.onNodeWithTag("kb-count").assertTextEquals("3 records.")
+        assertEquals(1, onMain { ma.kb.bundledDatasets.size })
+        val bundledN = onMain { ma.kb.index.order.size }
+        assertTrue(bundledN > 300)
+        assertFalse(onMain { ma.kb.index.order.any { ma.kb.index.records.getValue(it).synthetic } })
+        compose.onNodeWithTag("kb-banner").assertTextContains("scientific records from 1 dataset", substring = true)
+        compose.onNodeWithTag("kb-banner").assertTextContains("have not had a scientific review yet", substring = true)
+        compose.onNodeWithTag("kb-count").assertTextEquals(countText(bundledN))
         compose.onNodeWithTag("kb-refs").performScrollTo().assertExists()
-        shot("40-kb-empty")
+        shot("40-kb-bundled")
+        onMain { ma.kb.selected = "PUB-BROWN2022" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("kb-detail-title").performScrollTo().assertTextContains("Recommendations for daytime", substring = true)
+        shot("40b-kb-bundled-publication")
+        onMain { ma.kb.selected = null }
+        val bundledProtocols = onMain { io.github.jalam1001.vlp.data.Kb.search(ma.kb.index, "", io.github.jalam1001.vlp.data.Kb.Filters(types = listOf("protocols"))).size }
+        val bundledRecs = onMain { io.github.jalam1001.vlp.data.Kb.search(ma.kb.index, "", io.github.jalam1001.vlp.data.Kb.Filters(types = listOf("recommendations"))).size }
+        assertTrue(onMain { io.github.jalam1001.vlp.data.Kb.highRisk(ma.kb.index.records.getValue("PRO-SHINHMAR2021-1").rec) })
 
         // Load the SYNTHETIC test data from the Data screen.
         onMain { ma.kbSub = "data" }
@@ -519,7 +534,7 @@ class AppFlowTest {
         onMain { ma.kbSub = "browse" }
         compose.waitForIdle()
         compose.onNodeWithTag("kb-synthetic").assertExists()
-        compose.onNodeWithTag("kb-q").performScrollTo().performTextReplacement("red")
+        compose.onNodeWithTag("kb-q").performScrollTo().performTextReplacement("synthetic protocol red")
         compose.waitForIdle()
         compose.onNodeWithTag("kb-item-PRO-SYN-RED").performScrollTo().performClick()
         compose.waitForIdle()
@@ -546,12 +561,12 @@ class AppFlowTest {
         // Protocol explorer: 9 protocols; the categories stay apart.
         onMain { ma.section = Section.PROTOCOLS; ma.protSub = "protocols" }
         compose.waitForIdle()
-        compose.onNodeWithTag("p-count").performScrollTo().assertTextEquals("9 protocol records.")
+        compose.onNodeWithTag("p-count").performScrollTo().assertTextEquals("${9 + bundledProtocols} protocol records.")
         assertEquals("clinical", onMain { io.github.jalam1001.vlp.data.Kb.protocolCategory(ma.kb.index.records.getValue("PRO-SYN-HIGH").rec) })
         shot("45-protocols")
         onMain { ma.protSub = "recommendations" }
         compose.waitForIdle()
-        compose.onNodeWithTag("r-count").performScrollTo().assertTextEquals("2 recommendation records; 1 reviewed as guidance.")
+        compose.onNodeWithTag("r-count").performScrollTo().assertTextEquals("${2 + bundledRecs} recommendation records; 1 reviewed as guidance.")
 
         // Comparison sorted by irradiance; the unreported one sorts last.
         onMain { ma.kb.compare = listOf("PRO-SYN-HIGH", "PRO-SYN-RED", "PRO-SYN-DERIVED"); ma.protSub = "compare" }
@@ -582,11 +597,13 @@ class AppFlowTest {
         // Mode L.06 links to its records; opening them starts nothing.
         onMain { ma.section = Section.PANEL; ma.state.updatePanel { it.copy(mode = 6) } }
         compose.waitForIdle()
-        compose.onNodeWithTag("mode-kb-open").performScrollTo().assertTextEquals("3 linked knowledge records")
+        val linked6 = onMain { io.github.jalam1001.vlp.data.Kb.modeLinks(ma.kb.index, "L.06").all.size }
+        assertTrue(linked6 > 3)
+        compose.onNodeWithTag("mode-kb-open").performScrollTo().assertTextEquals("$linked6 linked knowledge records")
         compose.onNodeWithTag("mode-kb-open").performClick()
         compose.waitForIdle()
         assertEquals(Section.KNOWLEDGE, onMain { ma.section })
-        compose.onNodeWithTag("kb-count").assertTextEquals("3 records.")
+        compose.onNodeWithTag("kb-count").assertTextEquals(countText(linked6))
         assertTrue(onMain { SessionActivity.current == null })
 
         // Patch update, backup, persistence and restore.

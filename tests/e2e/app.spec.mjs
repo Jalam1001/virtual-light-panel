@@ -20,8 +20,8 @@ const rgbStr = (packed) => `rgb(${(packed >> 16) & 255}, ${(packed >> 8) & 255},
 test('loads the WASM core and shows six modes', async ({ page }) => {
   await open(page, { clock: false });
   await expect(page.locator('#modes .mode')).toHaveCount(6);
-  await expect(page.locator('#core-version')).toHaveText('v0.4.0');
-  await expect(page.locator('#version')).toHaveText('v0.4.0');
+  await expect(page.locator('#core-version')).toHaveText('v0.5.0');
+  await expect(page.locator('#version')).toHaveText('v0.5.0');
   await expect(page.locator('#intensity-out')).toHaveText('30 %');
   await shot(page, 'panel');
 });
@@ -208,7 +208,7 @@ test('full screen is requested when a session starts', async ({ page }) => {
   await expect(page.locator('html.lit')).toHaveCount(0);
 });
 
-test('every section is live; the knowledge base says no datasets are installed; references are listed', async ({ page }) => {
+test('every section is live; the knowledge base reports the bundled scientific dataset; references are listed', async ({ page }) => {
   await open(page, { clock: false });
   await expect(page.locator('html[data-kb-ready="1"]')).toHaveCount(1, { timeout: 20_000 });
   await expect(page.locator('.tabs button')).toHaveText(['Knowledge Base', 'Protocols', 'Light Panel', 'Calibration', 'Experiments', 'Settings']);
@@ -218,7 +218,8 @@ test('every section is live; the knowledge base says no datasets are installed; 
     await shot(page, `tab-${tab}`);
   }
   await page.locator('[data-tab="knowledge"]').click();
-  await expect(page.locator('#kb-banner')).toContainText('No scientific datasets are installed yet');
+  await expect(page.locator('#kb-banner')).toContainText('scientific records from 1 dataset');
+  await expect(page.locator('#kb-banner')).toContainText('have not had a scientific review yet');
   await expect(page.locator('#tab-knowledge .refs li')).toHaveCount(4);
   await page.locator('.tabs button[data-tab="settings"]').click();
   await expect(page.locator('#cie-credit')).toContainText('CC BY-SA 4.0');

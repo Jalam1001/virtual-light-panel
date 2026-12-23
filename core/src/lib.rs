@@ -51,7 +51,7 @@ pub mod stats;
 pub mod sunrise;
 
 /// Semantic version of the core, kept in step with the app release.
-pub const VERSION: (u32, u32, u32) = (0, 4, 0);
+pub const VERSION: (u32, u32, u32) = (0, 5, 0);
 
 /// Packs a version triple into one integer: major << 16 | minor << 8 | patch.
 pub const fn packed_version() -> u32 {

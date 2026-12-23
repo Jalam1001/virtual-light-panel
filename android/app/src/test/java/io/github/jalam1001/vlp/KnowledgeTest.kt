@@ -195,10 +195,10 @@ class KnowledgeTest {
     }
 
     @Test
-    fun noScientificRecordsAreBundledAndSyntheticRecordsAreLabelled() {
+    fun bundledLibraryIsListedAndSyntheticRecordsAreLabelled() {
         val l = JSONObject(File(root, "data/knowledge/library.json").readText())
         assertEquals(Kb.LIBRARY_SCHEMA, l.getString("schema"))
-        assertEquals(0, l.getJSONArray("datasets").length())
+        assertEquals(listOf("light-biology.json"), strs(l.getJSONArray("datasets")))
         for (id in index.order) {
             val r = index.records.getValue(id)
             if (r.dataset == Kb.BUILTIN_DATASET) { assertFalse(r.synthetic); continue }

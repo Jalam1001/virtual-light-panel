@@ -1,7 +1,7 @@
 // Offline support. Every file the app needs is stored on install; the page
 // and version.json are fetched from the network first when online so an
 // update is seen, and everything falls back to the stored copy offline.
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
 const CACHE = `vlp-${VERSION}`;
 const FILES = [
   './',
@@ -18,6 +18,7 @@ const FILES = [
   'data/sci/schemas/knowledge/spec.json',
   'data/sci/schemas/knowledge/messages.json',
   'data/sci/knowledge/library.json',
+  'data/sci/knowledge/datasets/light-biology.json',
   'data/sci/templates/dataset.template.json',
   'data/sci/templates/patch.template.json',
   'data/sci/templates/publications.template.json',
