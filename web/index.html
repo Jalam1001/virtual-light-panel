@@ -42,6 +42,7 @@
           <h2>Mode</h2>
           <div id="modes" class="modes" role="radiogroup" aria-label="Lighting mode"></div>
           <p id="mode-desc" class="desc"></p>
+          <p id="mode-kb" class="hint"></p>
           <div id="experimental" class="experimental" hidden>
             <strong>Experimental mode.</strong> <span id="experimental-text"></span>
           </div>
@@ -380,11 +381,35 @@
       </div>
     </section>
 
-    <!-- KNOWLEDGE (placeholder + verified references) -->
+    <!-- KNOWLEDGE BASE (v0.4.0) -->
     <section id="tab-knowledge" class="tab" data-section="knowledge" hidden>
-      <div class="placeholder">In development: the Light Biology Knowledge Base with evidence classification arrives in v0.4.0. Its entries will come from a separate, verified literature review. <span id="kb-count"></span></div>
-      <div class="card">
-        <h2>What a display can and cannot do</h2>
+      <nav class="subtabs" role="tablist" aria-label="Knowledge Base">
+        <button role="tab" data-sub="browse" aria-selected="true">Browse</button>
+        <button role="tab" data-sub="spectrum">Spectrum</button>
+        <button role="tab" data-sub="graph">Graph</button>
+        <button role="tab" data-sub="data">Data</button>
+      </nav>
+      <div id="kb-banner" class="note" data-testid="kb-banner"></div>
+      <div id="kb-synthetic" class="warn" hidden><strong>SYNTHETIC test data loaded.</strong> Records marked SYNTHETIC are invented for software testing. They are not publications, measurements, results or recommendations. Remove them in Data.</div>
+
+      <div class="subsec" data-subsection="browse">
+        <div class="card">
+          <div class="kb-search"><input id="kb-q" type="search" placeholder="Search titles, findings, authors, targets…" aria-label="Search the knowledge base"></div>
+          <div class="chips" id="kb-by" role="group" aria-label="Browse by"></div>
+          <div class="kb-filters">
+            <select id="kb-region" aria-label="Spectral region"></select>
+            <select id="kb-system" aria-label="Biological system"></select>
+            <select id="kb-objective" aria-label="Health objective"></select>
+            <select id="kb-evidence" aria-label="Evidence classification"></select>
+            <select id="kb-verification" aria-label="Verification status"></select>
+            <select id="kb-mode" aria-label="Lighting mode"></select>
+          </div>
+          <p id="kb-count" class="hint"></p>
+          <ul id="kb-items" class="list"></ul>
+        </div>
+        <div class="card" id="kb-detail" hidden></div>
+        <div class="card">
+                <h2>What a display can and cannot do</h2>
         <p>A display emits visible light only, from three narrow-band primaries. It is mainly suited to retinal stimulation and circadian research. Whether it can deliver a meaningful dose to superficial tissue is an open experimental question. Ordinary displays cannot produce meaningful therapeutic ultraviolet (UVB), near-infrared or far-infrared output; those need dedicated hardware.</p>
         <p>A colour that looks right is not the same as the spectrum a study used, and neither is the same as a biologically effective dose.</p>
       </div>
@@ -396,16 +421,105 @@
           <li>Schöllhorn I, Stefani O, Lucas RJ, Spitschan M, Slawik HC, Cajochen C. Melanopic irradiance defines the impact of evening display light on sleep latency, melatonin and alertness. <i>Communications Biology</i>. 2023;6:228. <a href="https://doi.org/10.1038/s42003-023-04598-4" rel="noopener" target="_blank">doi:10.1038/s42003-023-04598-4</a><br><span class="hint">72 young men; a custom five-primary display. Lower melanopic light shortened sleep latency and suppressed melatonin less, at equal apparent colour and brightness.</span></li>
           <li>Brown TM, Brainard GC, Cajochen C, et al. Recommendations for daytime, evening, and nighttime indoor light exposure to best support physiology, sleep, and wakefulness in healthy adults. <i>PLoS Biology</i>. 2022;20(3):e3001571. <a href="https://doi.org/10.1371/journal.pbio.3001571" rel="noopener" target="_blank">doi:10.1371/journal.pbio.3001571</a><br><span class="hint">Melanopic EDI at the eye: at least 250 lux in the day, at most 10 lux in the 3 h before bed, at most 1 lux for sleep.</span></li>
         </ol>
+        </div>
+      </div>
+
+      <div class="subsec" data-subsection="spectrum" hidden>
+        <div class="card">
+          <h2>Optical spectrum</h2>
+          <p class="hint">Organisational regions, not biological boundaries, and not drawn to scale. Tap a region to see its documented effects, research and protocols.</p>
+          <div id="kb-spectrum" class="spectrum" role="group" aria-label="Spectral regions"></div>
+          <div id="kb-region-detail"></div>
+        </div>
+      </div>
+
+      <div class="subsec" data-subsection="graph" hidden>
+        <div class="card">
+          <h2>Knowledge graph</h2>
+          <p class="hint">Connections around one record. Tap a node to move there; use Open to see its record.</p>
+          <div class="kb-filters"><select id="g-center" aria-label="Centre"></select><select id="g-depth" aria-label="Depth"><option value="1">1 step</option><option value="2" selected>2 steps</option></select></div>
+          <div class="chips" id="g-groups" role="group" aria-label="Show"></div>
+          <div id="g-view" class="graph-view"></div>
+          <p id="g-info" class="hint"></p>
+          <ul id="g-list" class="list small"></ul>
+        </div>
+      </div>
+
+      <div class="subsec" data-subsection="data" hidden>
+        <div class="grid">
+          <div class="card">
+            <h2>Datasets</h2>
+            <ul id="kb-datasets" class="list"></ul>
+            <p class="hint">Scientific datasets are imported here and kept on this device. They can be updated without a new app version. Bundled datasets come with the app.</p>
+          </div>
+          <div class="card">
+            <h2>Import and validate</h2>
+            <p>Choose a <code>vlp-knowledge/1</code> dataset or update file. It is checked against the schemas, for duplicates and for references to other records before anything is stored.</p>
+            <div class="actions"><label class="file-btn"><input id="kb-file" type="file" accept=".json,application/json"><span>Choose a dataset file</span></label><button id="kb-restore-btn">Restore a backup</button><input id="kb-restore" type="file" accept=".json,application/json" hidden></div>
+            <div id="kb-report"></div>
+          </div>
+          <div class="card">
+            <h2>Export, backup and templates</h2>
+            <div class="actions"><button id="kb-backup">Back up all imported datasets</button></div>
+            <p>Templates (empty, with every field): <span id="kb-templates"></span></p>
+            <p>Field reference and authoring guide: <a href="https://github.com/Jalam1001/virtual-light-panel/blob/main/docs/KNOWLEDGE-DATA.md" rel="noopener" target="_blank">KNOWLEDGE-DATA.md</a></p>
+          </div>
+          <div class="card">
+            <h2>SYNTHETIC test data</h2>
+            <p>Load an invented dataset that exercises every record type, relationship and feasibility outcome, to try the browser and the protocol tools. Every record is labelled SYNTHETIC.</p>
+            <div class="actions"><button id="kb-load-demo">Load SYNTHETIC test data</button><button id="kb-remove-demo" class="danger">Remove SYNTHETIC test data</button></div>
+            <p id="kb-demo-msg" class="hint"></p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- PROTOCOLS (placeholder) -->
+    <!-- PROTOCOLS (v0.4.0) -->
     <section id="tab-protocols" class="tab" data-section="protocols" hidden>
-      <div class="placeholder">In development: the Light Exposure Protocol Database arrives in v0.4.0. Records will come from a separate, verified literature review. <span id="proto-count"></span></div>
-      <div class="card">
-        <h2>How protocol records will work</h2>
-        <p>Each record will describe a published protocol as reported: objective, target, wavelength and bandwidth, irradiance, duration, energy density, distance, timing, population, outcomes, evidence class, safety restrictions, source and whether a consumer display could deliver it. Any parameter a paper does not report stays marked as unknown.</p>
-        <p>A published protocol is not a recommendation. Experimental protocols will not become recommended treatments, and eye-targeted photobiomodulation will never be offered as a self-treatment mode.</p>
+      <nav class="subtabs" role="tablist" aria-label="Protocols">
+        <button role="tab" data-sub="protocols" aria-selected="true">Published protocols</button>
+        <button role="tab" data-sub="recommendations">Practical recommendations</button>
+        <button role="tab" data-sub="compare">Compare</button>
+        <button role="tab" data-sub="feasibility">Device feasibility</button>
+      </nav>
+      <div class="note">A published protocol is a record of what a study did, not a recommendation. Protocols are never started automatically, and eye-targeted, ultraviolet or other high-risk exposures cannot be run from this app.</div>
+
+      <div class="subsec" data-subsection="protocols">
+        <div class="card">
+          <div class="kb-filters">
+            <select id="p-category" aria-label="Kind"><option value="">All kinds</option><option value="clinical">Established clinical protocols</option><option value="experimental">Published experimental conditions</option><option value="unverified">Unverified or incomplete</option></select>
+            <select id="p-region" aria-label="Spectral region"></select>
+            <select id="p-objective" aria-label="Health objective"></select>
+            <select id="p-evidence" aria-label="Evidence classification"></select>
+          </div>
+          <p id="p-count" class="hint"></p>
+          <ul id="p-items" class="list"></ul>
+        </div>
+      </div>
+
+      <div class="subsec" data-subsection="recommendations" hidden>
+        <div class="card">
+          <p>Practical recommendations are kept apart from published protocols. One is shown as reviewed guidance only when it is approved and its scientific review status is approved for practical guidance.</p>
+          <p id="r-count" class="hint"></p>
+          <ul id="r-items" class="list"></ul>
+        </div>
+      </div>
+
+      <div class="subsec" data-subsection="compare" hidden>
+        <div class="card">
+          <p class="hint">Tick protocols in the list (Published protocols) to compare them here. Tap a column heading to sort.</p>
+          <div id="c-table" class="table-wrap"></div>
+        </div>
+      </div>
+
+      <div class="subsec" data-subsection="feasibility" hidden>
+        <div class="card">
+          <h2>Can this device reproduce the protocol?</h2>
+          <div class="kb-filters"><select id="f-device" aria-label="Device"></select><select id="f-protocol" aria-label="Protocol or recommendation"></select></div>
+          <div class="actions"><button id="f-load-devices">Add SYNTHETIC test devices</button></div>
+          <div id="f-result"></div>
+          <p class="hint">Physical feasibility does not establish biological efficacy. A longer exposure never makes up for too little irradiance or the wrong wavelength. Only validated measurements can show a parameter is met; missing or unvalidated measurements give "insufficient measurement data", never a conclusion.</p>
+        </div>
       </div>
     </section>
 
@@ -436,6 +550,7 @@
         <h2>About</h2>
         <p>Virtual Light Panel <span id="about-version">v0.4.0</span>. Core <span id="core-version">—</span> (Rust, WebAssembly). MIT License.</p>
         <p>This is a research instrument, not a medical device. It makes no therapeutic claim and does not replace prescribed treatment.</p>
+        <p id="cie-credit">Melanopic and photometric calculations use the CIE S 026 α-opic action spectra and the CIE photopic luminous efficiency function V(λ), © International Commission on Illumination (CIE), licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a> (<a href="https://doi.org/10.25039/CIE.DS.vqqhzp5a" rel="noopener" target="_blank">doi:10.25039/CIE.DS.vqqhzp5a</a>, <a href="https://doi.org/10.25039/CIE.DS.dktna2s3" rel="noopener" target="_blank">doi:10.25039/CIE.DS.dktna2s3</a>). The tables in the app are an unchanged subset (380 to 780 nm).</p>
         <p><a href="https://github.com/Jalam1001/virtual-light-panel" rel="noopener" target="_blank">Source code</a></p>
       </div>
     </section>

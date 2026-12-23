@@ -168,3 +168,37 @@ ul.missing { margin: 4px 0 0; padding-left: 1.2em; font-size: 0.88rem; columns: 
 .chart-table table { border-collapse: collapse; margin-top: 6px; }
 .chart-table th, .chart-table td { padding: 3px 8px; border-bottom: 1px solid var(--line); text-align: left; }
 #mhud.faded { opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+
+/* ---------- v0.4.0 knowledge base and protocols ---------- */
+.kb-search input { width: 100%; font: inherit; font-size: 1rem; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); }
+.kb-filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-top: 12px; }
+.kb-filters select { min-width: 0; }
+#kb-by button { font-family: var(--font); }
+.list li .m .badge { margin-top: 3px; }
+.badge.ver-unreviewed, .badge.cat-unverified { color: #ffd08a; border-color: #a8741f; background: #2e220e; }
+.badge.ver-scientifically_reviewed, .badge.ver-approved_for_guidance, .badge.cat-reviewed, .badge.cat-clinical { color: #bdf0c5; border-color: #3e8a4a; background: #142a18; }
+.badge.ver-source_verified, .badge.cat-experimental { color: #b9d7ff; border-color: #3d6aa8; background: #14243a; }
+.badge.ver-superseded_or_withdrawn, .badge.cat-not_approved { color: var(--muted); }
+table.kv { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin-top: 10px; }
+table.kv th { text-align: left; color: var(--muted); font-weight: 600; padding: 6px 10px 6px 0; vertical-align: top; width: 30%; white-space: nowrap; }
+table.kv td { padding: 6px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.table-wrap { overflow-x: auto; }
+.spectrum { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; margin-top: 12px; }
+.spectrum .region { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; justify-content: flex-end; min-height: 120px; padding: 8px; border-radius: 10px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); text-align: left; border: 2px solid transparent; }
+.spectrum .region[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.spectrum .rn { font-weight: 700; font-size: 0.82rem; line-height: 1.15; }
+.spectrum .rr, .spectrum .rc { font-size: 0.7rem; opacity: 0.9; }
+@media (max-width: 760px) { .spectrum { grid-template-columns: repeat(3, minmax(0, 1fr)); } .spectrum .region { min-height: 84px; } }
+.graph-view { margin-top: 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); }
+.graph-view svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
+.graph-view .g-edge { stroke: #4a5563; stroke-width: 1.4; }
+.graph-view .g-node { cursor: pointer; }
+.graph-view .g-node circle { stroke: #0d0f12; stroke-width: 2; }
+.graph-view .g-node.center circle { stroke: var(--accent); stroke-width: 3; }
+.graph-view .g-node text { fill: var(--text); font-size: 13px; paint-order: stroke; stroke: #0d0f12; stroke-width: 3px; }
+.graph-view .g-node:focus circle { stroke: var(--accent); stroke-width: 3; }
+.issues { margin: 8px 0; padding-left: 1.2em; font-size: 0.85rem; max-height: 340px; overflow-y: auto; }
+button.linklike { background: none; border: 0; padding: 0; min-height: 0; color: var(--muted); font-weight: 600; font-size: inherit; }
+table.data tr.ok td { color: var(--ok); }
+#mode-kb a { color: var(--accent); }
+body.embed .top, body.embed .foot { display: none; }

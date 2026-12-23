@@ -5,6 +5,8 @@ const KEYS = {
   presets: 'vlp.presets.v1', history: 'vlp.history.v1', settings: 'vlp.settings.v1', last: 'vlp.last.v1',
   // v0.3.0 calibration data
   profiles: 'vlp.profiles.v1', measurements: 'vlp.measurements.v1', plan: 'vlp.plan.v1', measure: 'vlp.measure.v1',
+  // v0.4.0 imported knowledge datasets
+  knowledge: 'vlp.knowledge.v1',
 };
 const HISTORY_LIMIT = 50;
 
@@ -92,6 +94,13 @@ export const store = {
   },
   saveMeasureConfig(c) {
     return write(KEYS.measure, c);
+  },
+  knowledge() {
+    const k = read(KEYS.knowledge, []);
+    return Array.isArray(k) ? k : [];
+  },
+  saveKnowledge(list) {
+    return write(KEYS.knowledge, list);
   },
   clearAll() {
     Object.values(KEYS).forEach((k) => localStorage.removeItem(k));

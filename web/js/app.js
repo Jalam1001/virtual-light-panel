@@ -1,6 +1,7 @@
 import { loadCore, MODES, PROFILES, hex, unpack } from './core.js';
 import { store } from './store.js';
 import { initCalibration, __test as calTest } from './calibration.js';
+import { initKnowledge, modeKnowledge, __test as kbTest } from './kbui.js';
 
 export const APP_VERSION = '0.4.0';
 
@@ -100,6 +101,7 @@ function renderModes() {
     box.append(b);
   }
   $('#mode-desc').textContent = DESCRIPTIONS[cfg.mode];
+  renderModeKnowledge();
   const exp = core.isExperimental(cfg.mode);
   $('#experimental').hidden = !exp;
   $('#experimental-text').textContent = EXPERIMENTAL_TEXT[cfg.mode] || '';
@@ -428,6 +430,19 @@ function wireLight() {
 
 // ---------- other sections ----------
 
+/** v0.4.0: what the knowledge base holds for the selected mode. Nothing is started from it. */
+function renderModeKnowledge() {
+  const n = $('#mode-kb');
+  if (!n) return;
+  const k = modeKnowledge(`L.0${cfg.mode}`);
+  n.replaceChildren();
+  if (!k) return;
+  if (!k.all.length) { n.textContent = 'No knowledge records are linked to this mode yet.'; return; }
+  const a = el('a', { href: '#', textContent: `${k.all.length} linked knowledge record${k.all.length === 1 ? '' : 's'}` });
+  a.addEventListener('click', (e) => { e.preventDefault(); k.open(); });
+  n.append(a, ` · ${k.reviewed} reviewed recommendation${k.reviewed === 1 ? '' : 's'}${k.synthetic ? ' · includes SYNTHETIC test records' : ''}. Records are for reading; no protocol is started from them.`);
+}
+
 function wireTabs() {
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
@@ -436,17 +451,6 @@ function wireTabs() {
   }));
   const sel = document.querySelector('.tabs button[aria-selected="true"]');
   if (sel) sel.parentElement.scrollLeft = sel.offsetLeft - (sel.parentElement.clientWidth - sel.offsetWidth) / 2;
-}
-
-async function renderDataCounts() {
-  for (const [file, id, what] of [['data/sci/knowledge/index.json', '#kb-count', 'knowledge entries'], ['data/sci/protocols/index.json', '#proto-count', 'protocol records']]) {
-    try {
-      const idx = await (await fetch(file)).json();
-      $(id).textContent = `Loaded ${idx.entries.length} ${what} from the shared data files.`;
-    } catch {
-      $(id).textContent = '';
-    }
-  }
 }
 
 function wireSettings() {
@@ -556,7 +560,18 @@ async function boot() {
   wireLight();
   renderAll();
   initCalibration({ core, store, appVersion: APP_VERSION, limit }).catch((e) => { console.error(e); const n = $('#cal-loading'); if (n) n.textContent = `Calibration could not start: ${e.message}`; });
-  renderDataCounts();
+  initKnowledge({ core, store, appVersion: APP_VERSION, onChange: () => renderModeKnowledge() })
+    .then(() => {
+      renderModeKnowledge();
+      // Embedding (for example in the Human Vitality monograph): ?embed=knowledge or ?embed=protocols shows that section without the app's header.
+      const embed = new URLSearchParams(location.search).get('embed');
+      if (embed && ['knowledge', 'protocols', 'panel', 'calibration', 'experiments'].includes(embed)) {
+        document.body.classList.add('embed');
+        document.querySelector(`.tabs button[data-tab="${embed}"]`)?.click();
+      }
+      document.documentElement.dataset.kbReady = '1';
+    })
+    .catch((e) => { console.error(e); const n = $('#kb-banner'); if (n) n.textContent = `The knowledge base could not start: ${e.message}`; });
   $('#loading').hidden = true;
   $('#start').disabled = false;
   document.documentElement.dataset.ready = '1';
@@ -564,6 +579,6 @@ async function boot() {
 }
 
 // Exposed for automated tests only.
-window.__vlp = { cfg, get core() { return core; }, get live() { return live; }, endSession, togglePause, nudge, cal: calTest };
+window.__vlp = { cfg, get core() { return core; }, get live() { return live; }, endSession, togglePause, nudge, cal: calTest, kb: kbTest };
 
 boot();
