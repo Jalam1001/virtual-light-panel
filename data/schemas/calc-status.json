@@ -1,0 +1,30 @@
+{
+  "about": "Calculations and the reasons one may be unavailable. Codes match core/src/calc.rs; both apps show these texts.",
+  "calculations": {
+    "1": { "key": "energy_density", "name": "Optical energy density", "unit": "J/cm²", "needs": "A measured irradiance from a calibrated radiometer (or an absolute, calibrated spectrum) and an exposure duration." },
+    "2": { "key": "band_irradiance", "name": "Band irradiance", "unit": "mW/cm²", "needs": "An absolute spectrum from a calibrated spectroradiometer covering the band." },
+    "3": { "key": "spectral_fraction", "name": "Spectral power fraction", "unit": "%", "needs": "A spectrum (relative is enough) from a spectrometer with a valid spectral calibration, covering the band." },
+    "4": { "key": "blue_irradiance", "name": "Integrated 440 to 495 nm blue irradiance", "unit": "mW/cm²", "needs": "An absolute spectrum from a calibrated spectroradiometer covering 440 to 495 nm." },
+    "5": { "key": "melanopic_edi", "name": "Melanopic EDI (CIE S 026)", "unit": "lx", "needs": "A calibrated spectrum covering 380 to 780 nm at 5 nm or finer, the CIE tables, and either an absolute spectrum or a calibrated illuminance reading at the same position." },
+    "6": { "key": "melanopic_der", "name": "Melanopic DER (CIE S 026)", "unit": "", "needs": "A calibrated spectrum covering 380 to 780 nm at 5 nm or finer and the CIE tables." },
+    "7": { "key": "repeatability", "name": "Repeatability statistics", "unit": "", "needs": "At least two repeated readings of the same quantity." },
+    "8": { "key": "comparison", "name": "Device comparison", "unit": "", "needs": "Measured values for both devices under equivalent conditions." }
+  },
+  "status": {
+    "0": "Available",
+    "1": "Needs a measured irradiance (mW/cm²). Pixel values, brightness settings and lux readings cannot be converted to irradiance.",
+    "2": "The irradiance instrument has no calibration on record.",
+    "3": "Needs an exposure duration greater than zero.",
+    "4": "Needs a measured spectrum. A spectrum is never derived from RGB values or lux.",
+    "5": "The spectrometer has no spectral calibration on record.",
+    "6": "The spectrum is relative; this needs an absolute, calibrated spectrum.",
+    "7": "The band lies outside the measured wavelength range; nothing is extrapolated.",
+    "8": "The spectrum must cover 380 to 780 nm at 5 nm or finer (CIE S 026).",
+    "9": "The official CIE weighting tables are not built into this version yet.",
+    "10": "A relative spectrum also needs an illuminance reading from a calibrated lux meter at the same position.",
+    "11": "Needs at least two repeated readings.",
+    "12": "The measurements were not taken under equivalent conditions.",
+    "13": "Both values must be measured.",
+    "14": "Unknown calculation."
+  }
+}

@@ -39,6 +39,11 @@ export async function loadCore(url) {
 
 export function wrap(x) {
   const v = x.vlp_version();
+  const nan = (r) => (Number.isNaN(r) ? null : r);
+  const fill = (id, values) => {
+    x.vlp_buf_clear(id);
+    for (const val of values) if (!x.vlp_buf_push(id, Number(val))) throw new Error('core buffer full');
+  };
   return {
     raw: x,
     version: `${(v >> 16) & 255}.${(v >> 8) & 255}.${v & 255}`,
@@ -59,7 +64,50 @@ export function wrap(x) {
     mix: (a, b, t) => x.vlp_mix(a, b, t) >>> 0,
     scale: (c, k) => x.vlp_scale(c, k) >>> 0,
     luminance: (c) => x.vlp_relative_luminance(c),
-    energyDensity: (irr, s) => x.vlp_energy_density(irr, s),
+    energyDensity: (irr, s) => nan(x.vlp_energy_density(irr, s)),
+    secondsForEnergyDensity: (irr, d) => nan(x.vlp_seconds_for_energy_density(irr, d)),
+    // v0.3.0: arrays go through the core's numbered buffers (see core/src/ffi.rs).
+    buf: { fill, clear: (id) => x.vlp_buf_clear(id), len: (id) => x.vlp_buf_len(id) },
+    cieTables: () => x.vlp_cie_tables() === 1,
+    calcStatus: (calc, flags) => x.vlp_calc_status(calc, flags >>> 0),
+    spd: {
+      validate: () => x.vlp_spd_validate(),
+      maxStep: () => nan(x.vlp_spd_max_step()),
+      coversCie: () => x.vlp_spd_covers_cie() === 1,
+      interp: (nm) => nan(x.vlp_spd_interp(nm)),
+      band: (lo, hi) => nan(x.vlp_spd_band(lo, hi)),
+      fraction: (lo, hi, tlo, thi) => nan(x.vlp_spd_fraction(lo, hi, tlo, thi)),
+      blue: () => nan(x.vlp_spd_blue()),
+      melanopicIrradiance: () => nan(x.vlp_spd_melanopic_irradiance()),
+      illuminance: () => nan(x.vlp_spd_illuminance()),
+      melDer: () => nan(x.vlp_spd_mel_der()),
+      melEdi: () => nan(x.vlp_spd_mel_edi()),
+    },
+    melEdiFromDer: (der, lux) => nan(x.vlp_mel_edi_from_der(der, lux)),
+    wM2ToMwCm2: (w) => nan(x.vlp_w_m2_to_mw_cm2(w)),
+    stats: (values) => {
+      fill(2, values);
+      const g = (i) => nan(x.vlp_stats(i));
+      return { n: x.vlp_stats(0), mean: g(1), sd: g(2), cv: g(3), sem: g(4), min: g(5), max: g(6), ci95: g(7) };
+    },
+    tQuantile: (p, nu) => nan(x.vlp_t_quantile(p, nu)),
+    logLogFit: (xs, ys) => {
+      fill(2, xs);
+      fill(3, ys);
+      return { slope: nan(x.vlp_loglog_fit(0)), r2: nan(x.vlp_loglog_fit(1)), n: x.vlp_loglog_fit(2) };
+    },
+    compare: (a, ua, b, ub) => ({
+      difference: nan(x.vlp_compare(0, a, ua, b, ub)), uDifference: nan(x.vlp_compare(1, a, ua, b, ub)),
+      ratio: nan(x.vlp_compare(2, a, ua, b, ub)), uRatio: nan(x.vlp_compare(3, a, ua, b, ub)), percent: nan(x.vlp_compare(4, a, ua, b, ub)),
+    }),
+    as: {
+      gain: (g) => nan(x.vlp_as_gain(g)),
+      integrationMs: (at, st) => nan(x.vlp_as_integration_ms(at, st)),
+      fullScale: (at, st) => nan(x.vlp_as_full_scale(at, st)),
+      saturated: (raw, at, st) => x.vlp_as_saturated(raw, at, st) === 1,
+      darkCorrected: (raw, dark) => nan(x.vlp_as_dark_corrected(raw, dark)),
+      basicCounts: (c, g, at, st) => nan(x.vlp_as_basic_counts(c, g, at, st)),
+    },
     session: {
       start: (ms, now) => x.vlp_session_start(ms, now),
       pause: (now) => x.vlp_session_pause(now) === 1,

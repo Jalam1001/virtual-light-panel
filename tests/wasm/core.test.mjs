@@ -86,5 +86,5 @@ test('timer start, pause, resume, stop', () => {
 
 test('energy density follows D = I x t / 1000', () => {
   assert.ok(Math.abs(core.energyDensity(10, 60) - 0.6) < 1e-12);
-  assert.ok(Number.isNaN(core.energyDensity(-1, 60)));
+  assert.equal(core.energyDensity(-1, 60), null, "invalid input is unavailable (NaN in the core)");
 });

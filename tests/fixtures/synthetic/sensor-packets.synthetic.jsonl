@@ -1,0 +1,6 @@
+VLP AS7341 sensor firmware 0.3.0 (SYNTHETIC fixture log)
+{"schema":"vlp-sensor/1","device":"esp32-as7341","fw":"0.3.0","sensor":"AS7341","seq":1,"t_ms":1000,"again":4,"atime":29,"astep":599,"dark":true,"counts":{"F1":12,"F2":13,"F3":11,"F4":12,"F5":10,"F6":11,"F7":12,"F8":10,"Clear":40,"NIR":8},"saturated":false}
+{"schema":"vlp-sensor/1","device":"esp32-as7341","fw":"0.3.0","sensor":"AS7341","seq":2,"t_ms":2000,"again":4,"atime":29,"astep":599,"dark":false,"counts":{"F1":210,"F2":1830,"F3":2410,"F4":1320,"F5":1760,"F6":1650,"F7":1420,"F8":560,"Clear":9120,"NIR":140},"saturated":false}
+{"schema":"vlp-sensor/1","device":"esp32-as7341","fw":"0.3.0","sensor":"AS7341","seq":3,"t_ms":3000,"again":4,"atime":29,"astep":599,"dark":false,"counts":{"F1":222,"F2":1842,"F3":2422,"F4":1332,"F5":1772,"F6":1662,"F7":1432,"F8":572,"Clear":9132,"NIR":152},"saturated":false}
+{"schema":"vlp-sensor/1","device":"esp32-as7341","fw":"0.3.0","sensor":"AS7341","seq":4,"t_ms":4000,"again":4,"atime":29,"astep":599,"dark":false,"counts":{"F1":201,"F2":1821,"F3":2401,"F4":1311,"F5":1751,"F6":1641,"F7":1411,"F8":551,"Clear":9111,"NIR":131},"saturated":false}
+{"schema":"vlp-sensor/1","sensor":"AS7341","seq":9,"again":4,"atime":29,"astep":599,"dark":false,"counts":{"F1":-5}}

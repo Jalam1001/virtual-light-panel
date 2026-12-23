@@ -1,52 +1,243 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Virtual Light Panel device calibration profile",
+  "title": "Virtual Light Panel device optical profile (vlp-device-profile/2)",
   "type": "object",
-  "required": ["manufacturer", "model", "role", "display", "optical", "measurements"],
+  "required": [
+    "manufacturer",
+    "model",
+    "role",
+    "display",
+    "optical",
+    "measurements"
+  ],
   "$defs": {
     "value": {
       "type": "object",
-      "required": ["value", "unit", "provenance"],
+      "required": [
+        "value",
+        "unit",
+        "provenance"
+      ],
       "properties": {
-        "value": { "type": ["number", "array", "null"] },
-        "unit": { "type": "string" },
-        "provenance": { "enum": ["measured", "manufacturer", "estimated", "unavailable"] },
-        "uncertainty": { "type": ["number", "null"] },
-        "source": { "type": ["string", "null"] },
-        "date": { "type": ["string", "null"] },
-        "conditions": { "type": ["string", "null"] }
+        "value": {
+          "type": [
+            "number",
+            "array",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "provenance": {
+          "enum": [
+            "measured",
+            "manufacturer",
+            "estimated",
+            "unavailable"
+          ]
+        },
+        "uncertainty": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       },
       "allOf": [
-        { "if": { "properties": { "provenance": { "const": "unavailable" } } }, "then": { "properties": { "value": { "const": null } } } },
-        { "if": { "properties": { "provenance": { "enum": ["measured", "manufacturer", "estimated"] } } }, "then": { "required": ["source"], "properties": { "source": { "type": "string" } } } }
+        {
+          "if": {
+            "properties": {
+              "provenance": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "provenance": {
+                "enum": [
+                  "measured",
+                  "manufacturer",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "source"
+            ],
+            "properties": {
+              "source": {
+                "type": "string"
+              }
+            }
+          }
+        }
       ]
     }
   },
   "properties": {
-    "manufacturer": { "type": "string" },
-    "model": { "type": "string" },
-    "model_number": { "type": ["string", "null"] },
-    "role": { "type": "string" },
+    "manufacturer": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "model_number": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "role": {
+      "type": "string"
+    },
     "display": {
       "type": "object",
       "properties": {
-        "technology": { "$ref": "#/$defs/value" },
-        "diagonal": { "$ref": "#/$defs/value" },
-        "resolution": { "$ref": "#/$defs/value" },
-        "refresh_rate": { "$ref": "#/$defs/value" }
+        "technology": {
+          "$ref": "#/$defs/value"
+        },
+        "diagonal": {
+          "$ref": "#/$defs/value"
+        },
+        "resolution": {
+          "$ref": "#/$defs/value"
+        },
+        "refresh_rate": {
+          "$ref": "#/$defs/value"
+        },
+        "active_area_width": {
+          "$ref": "#/$defs/value"
+        },
+        "active_area_height": {
+          "$ref": "#/$defs/value"
+        }
       }
     },
     "optical": {
       "type": "object",
       "properties": {
-        "max_luminance": { "$ref": "#/$defs/value" },
-        "peak_wavelengths": { "$ref": "#/$defs/value" },
-        "spectral_power_distribution": { "$ref": "#/$defs/value" },
-        "illuminance_vs_distance": { "$ref": "#/$defs/value" },
-        "irradiance": { "$ref": "#/$defs/value" },
-        "melanopic_edi": { "$ref": "#/$defs/value" }
+        "max_luminance": {
+          "$ref": "#/$defs/value"
+        },
+        "peak_wavelengths": {
+          "$ref": "#/$defs/value"
+        },
+        "spectral_power_distribution": {
+          "$ref": "#/$defs/value"
+        },
+        "illuminance_vs_distance": {
+          "$ref": "#/$defs/value"
+        },
+        "irradiance": {
+          "$ref": "#/$defs/value"
+        },
+        "melanopic_edi": {
+          "$ref": "#/$defs/value"
+        },
+        "max_illuminance": {
+          "$ref": "#/$defs/value"
+        }
       }
     },
-    "measurements": { "type": "array" }
-  }
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "../data/schemas/measurement.schema.json"
+      }
+    },
+    "schema": {
+      "enum": [
+        "vlp-device-profile/2"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "kind": {
+      "enum": [
+        "phone",
+        "tablet",
+        "monitor",
+        "lighting",
+        "other"
+      ]
+    },
+    "brightness_control": {
+      "$ref": "#/$defs/value",
+      "description": "How hardware brightness is set and its range (for example 'Android window brightness 0 to 1')."
+    },
+    "calibration": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "collected",
+            "validated"
+          ],
+          "description": "pending: no genuine measurements. collected: measured but not validated. validated: measurements checked against a reference, recorded by the person who did it."
+        },
+        "validated_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "validated_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "description": "One file per device. Every value carries provenance (measured, manufacturer, estimated, unavailable). Measurements follow data/schemas/measurement.schema.json. Version 2 (v0.3.0) adds id, kind, active area, brightness control and calibration status; version 1 files remain readable."
 }

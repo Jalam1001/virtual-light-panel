@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Virtual Light Panel sensor packet (vlp-sensor/1)",
+  "description": "One reading from the optional ESP32 + AS7341 sensor, one JSON object per line over USB serial, one per BLE notification, or one per line in a .jsonl file. Counts are raw ADC counts: relative units, not spectral irradiance.",
+  "type": "object",
+  "required": ["schema", "sensor", "seq", "again", "atime", "astep", "dark", "counts"],
+  "properties": {
+    "schema": { "const": "vlp-sensor/1" },
+    "device": { "type": "string", "examples": ["esp32-as7341"] },
+    "fw": { "type": "string", "description": "Firmware version." },
+    "sensor": { "const": "AS7341" },
+    "seq": { "type": "integer", "minimum": 0, "description": "Increments per packet; a gap means a packet was lost." },
+    "t_ms": { "type": "integer", "description": "Milliseconds since the ESP32 started." },
+    "again": { "type": "integer", "minimum": 0, "maximum": 10, "description": "Gain register: 0 = 0.5x, 1 = 1x ... 10 = 512x." },
+    "atime": { "type": "integer", "minimum": 0, "maximum": 255 },
+    "astep": { "type": "integer", "minimum": 0, "maximum": 65534 },
+    "dark": { "type": "boolean", "description": "true when the reading was taken with the sensor covered (dark reference)." },
+    "counts": {
+      "type": "object",
+      "required": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "Clear", "NIR"],
+      "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 65535 }
+    },
+    "saturated": { "type": "boolean", "description": "Any channel at full scale for these settings." }
+  }
+}

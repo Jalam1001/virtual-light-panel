@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Jalam1001/virtual-light-panel/data/schemas/measurement.schema.json",
+  "title": "Virtual Light Panel optical measurement (v0.3.0)",
+  "description": "One measurement: one light stimulus on one device, read by one instrument at one position, with repeated readings. Exported as {schema: 'vlp-measurements/1', measurements: [...]} by both apps. Every reading carries its provenance and data level so raw readings, processed values, calibrated quantities, derived calculations and synthetic test fixtures are never confused.",
+  "type": "object",
+  "required": ["id", "profile_id", "created_at", "synthetic", "stimulus", "geometry", "instrument", "environment", "readings"],
+  "$defs": {
+    "provenance": { "enum": ["measured", "manufacturer", "estimated", "unavailable"] },
+    "data_level": {
+      "description": "raw: as read from the instrument. processed: raw with a stated correction (for example dark subtraction). calibrated: an optical quantity in SI units from a calibrated instrument. derived: computed by the core from other values. synthetic: a software test fixture, never a device measurement.",
+      "enum": ["raw", "processed", "calibrated", "derived", "synthetic"]
+    },
+    "reading": {
+      "type": "object",
+      "required": ["quantity", "unit", "values", "provenance", "data_level"],
+      "properties": {
+        "quantity": { "enum": ["illuminance", "irradiance", "luminance", "radiant_power", "other"] },
+        "label": { "type": "string", "description": "Free name for 'other' quantities." },
+        "unit": { "type": "string", "examples": ["lx", "mW/cm2", "W/m2", "cd/m2"] },
+        "values": { "type": "array", "items": { "type": "number" }, "minItems": 1, "description": "Repeated readings in entry order." },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "data_level": { "$ref": "#/$defs/data_level" },
+        "uncertainty": { "type": ["number", "null"], "description": "Standard uncertainty of one reading, same unit, if known (for example from the instrument specification)." },
+        "uncertainty_basis": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "properties": {
+    "id": { "type": "string" },
+    "profile_id": { "type": "string", "description": "The device profile this light came from." },
+    "created_at": { "type": "string", "format": "date-time" },
+    "synthetic": { "type": "boolean", "description": "true only for software test fixtures. Synthetic measurements never count towards a device's calibration and are labelled wherever they appear." },
+    "app": {
+      "type": "object",
+      "properties": { "platform": { "enum": ["web", "android", "import"] }, "version": { "type": "string" } }
+    },
+    "stimulus": {
+      "type": "object",
+      "required": ["target", "rgb", "software_intensity"],
+      "properties": {
+        "target": { "enum": ["red", "green", "blue", "white", "cyan", "amber", "custom"] },
+        "rgb": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 255 }, "minItems": 3, "maxItems": 3, "description": "Requested 8-bit pixel values at full software intensity. Not a wavelength." },
+        "software_intensity": { "type": "number", "minimum": 0, "maximum": 1, "description": "Linear-light multiplier applied by the core." },
+        "hardware_brightness": { "type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "Device brightness setting 0..1, null if unknown." },
+        "hardware_brightness_source": { "enum": ["android-window", "user-entered", "unknown"], "description": "android-window: set by the APK. user-entered: typed by the user (a browser cannot read or set it)." },
+        "duration_s": { "type": ["number", "null"], "minimum": 0 },
+        "full_screen": { "type": "boolean" }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "required": ["distance_cm"],
+      "properties": {
+        "distance_cm": { "type": ["number", "null"], "minimum": 0, "description": "Instrument measurement distance from the screen surface. Not an exposure recommendation." },
+        "orientation": { "type": ["string", "null"], "description": "For example 'detector facing screen centre, normal incidence'." },
+        "angle_deg": { "type": ["number", "null"] },
+        "position": { "type": ["string", "null"], "description": "Where on the screen the detector points." }
+      }
+    },
+    "instrument": {
+      "type": "object",
+      "required": ["type", "calibration_status"],
+      "properties": {
+        "type": { "enum": ["lux-meter", "radiometer", "luminance-meter", "spectroradiometer", "as7341", "android-light-sensor", "other"] },
+        "make": { "type": ["string", "null"] },
+        "model": { "type": ["string", "null"] },
+        "serial": { "type": ["string", "null"] },
+        "calibration_status": { "enum": ["traceable", "factory", "uncalibrated", "unknown"], "description": "traceable: a calibration certificate traceable to a national standard. factory: the maker's calibration with a stated accuracy. AS7341 and phone light sensors are uncalibrated." },
+        "calibration_date": { "type": ["string", "null"] },
+        "calibration_reference": { "type": ["string", "null"], "description": "Certificate number or the specification document used." }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "measured_at": { "type": "string", "format": "date-time" },
+        "room": { "type": ["string", "null"], "description": "For example 'dark room, door closed'." },
+        "ambient_lux": { "type": ["number", "null"], "description": "Background reading with the display off, same instrument and position." },
+        "temperature_c": { "type": ["number", "null"] },
+        "humidity_pct": { "type": ["number", "null"] }
+      }
+    },
+    "readings": { "type": "array", "items": { "$ref": "#/$defs/reading" } },
+    "spectrum": {
+      "type": ["object", "null"],
+      "required": ["kind", "wavelength_nm", "values", "provenance", "data_level"],
+      "properties": {
+        "kind": { "enum": ["absolute", "relative"] },
+        "unit": { "type": "string", "examples": ["W/(m2 nm)", "relative"] },
+        "wavelength_nm": { "type": "array", "items": { "type": "number" } },
+        "values": { "type": "array", "items": { "type": "number" } },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "data_level": { "$ref": "#/$defs/data_level" },
+        "spectrometer_calibrated": { "type": "boolean" }
+      }
+    },
+    "as7341": {
+      "type": ["object", "null"],
+      "description": "Raw AS7341 channel counts (relative units only, never spectral irradiance).",
+      "properties": {
+        "again": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "atime": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "astep": { "type": "integer", "minimum": 0, "maximum": 65534 },
+        "counts": { "type": "object", "description": "Channel name (F1..F8, Clear, NIR) to an array of raw counts, one per repeat." },
+        "dark": { "type": ["object", "null"], "description": "Channel name to the dark reading at the same settings." }
+      }
+    },
+    "notes": { "type": "string" },
+    "entry": { "enum": ["manual", "file-import", "sensor-usb", "sensor-ble", "fixture"] },
+    "source_file": { "type": ["string", "null"] }
+  }
+}

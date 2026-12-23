@@ -1,7 +1,10 @@
 {
+  "schema": "vlp-device-profile/2",
+  "id": "oneplus-8-pro",
   "manufacturer": "OnePlus",
   "model": "8 Pro",
   "model_number": null,
+  "kind": "phone",
   "role": "Test device",
   "display": {
     "technology": {
@@ -14,6 +17,16 @@
       "unit": "in",
       "provenance": "unavailable"
     },
+    "active_area_width": {
+      "value": null,
+      "unit": "mm",
+      "provenance": "unavailable"
+    },
+    "active_area_height": {
+      "value": null,
+      "unit": "mm",
+      "provenance": "unavailable"
+    },
     "resolution": {
       "value": null,
       "unit": "px",
@@ -24,6 +37,11 @@
       "unit": "Hz",
       "provenance": "unavailable"
     }
+  },
+  "brightness_control": {
+    "value": null,
+    "unit": "text",
+    "provenance": "unavailable"
   },
   "optical": {
     "max_luminance": {
@@ -55,7 +73,16 @@
       "value": null,
       "unit": "lux",
       "provenance": "unavailable"
+    },
+    "max_illuminance": {
+      "value": null,
+      "unit": "lx",
+      "provenance": "unavailable"
     }
+  },
+  "calibration": {
+    "status": "pending",
+    "note": "No physical measurements collected yet. Stays pending until real measurements are collected and validated."
   },
   "measurements": [],
   "notes": "No values recorded yet. Fill only with measured or sourced values (see ../README.md)."
