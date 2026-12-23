@@ -4,7 +4,7 @@ A software-defined optical instrument: it turns an ordinary phone, tablet, lapto
 
 **Live app:** https://jalam1001.github.io/virtual-light-panel/
 **Android app:** [Download the APK](https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk) (Android 13 and later)
-**Status:** v0.3.0: web light generator and native Android app on the same core, now with optical measurement and calibration infrastructure (device profiles, measurement mode, distance and brightness runs, a calibration dashboard and a scientific calculation engine). No device has been calibrated yet.
+**Status:** v0.4.0: web light generator and native Android app on the same core, with optical measurement and calibration (v0.3.0) and now a scientific knowledge and exposure-protocol database: schemas, validated import, a knowledge browser, spectrum navigator, knowledge graph, protocol explorer and a device feasibility check. No scientific dataset is installed yet (they are prepared separately), and no device has been calibrated yet.
 
 > Research instrument, not a medical device. It makes no therapeutic claim and does not replace prescribed treatment. Ordinary displays cannot produce meaningful therapeutic ultraviolet (UVB), near-infrared or far-infrared output.
 
@@ -48,18 +48,34 @@ Both apps can now record what an external instrument measures:
 - Measurement mode: red, green, blue, white, cyan, amber or custom RGB, full screen and uniform, at a set hardware brightness (Android), software intensity and duration, then a form for the readings (any number of repeats), instrument and its calibration, distance and orientation, environment, a spectrum file and notes.
 - Distance and brightness runs (default 5, 10, 20, 30 and 50 cm). These are measurement distances, not exposure advice. No inverse-square law is assumed.
 - A calibration dashboard: curves against brightness and distance, spectral channels, repeatability statistics, the parameters still missing, provenance, and like-for-like comparison of two devices.
-- Calculations in the shared Rust core (energy density, band irradiance, spectral fractions, 440 to 495 nm blue irradiance, melanopic EDI per CIE S 026, repeatability, comparison) that run only from measured, calibrated inputs and otherwise say why they are unavailable. Melanopic EDI stays unavailable in v0.3.0 because the CIE tables are not bundled.
+- Calculations in the shared Rust core (energy density, band irradiance, spectral fractions, 440 to 495 nm blue irradiance, melanopic EDI per CIE S 026, repeatability, comparison) that run only from measured, calibrated inputs and otherwise say why they are unavailable. Melanopic EDI uses the bundled CIE tables since v0.4.0.
 - JSON and CSV export and import, the same in both apps, and labelled SYNTHETIC test fixtures for trying the workflow.
 - Optional ESP32 + AS7341 sensor firmware ([firmware/](firmware/README.md)), over USB serial (web), Bluetooth (web and Android) or a log file. Its counts are relative, not calibrated.
 
 How to measure: [docs/MEASUREMENT-PROCEDURE.md](docs/MEASUREMENT-PROCEDURE.md). File formats: [docs/DATA-SCHEMAS.md](docs/DATA-SCHEMAS.md).
 
+## Knowledge Base and protocols (v0.4.0)
+
+Both apps now hold a local, offline knowledge database for light biology and exposure protocols:
+
+- Eleven linked record types: researchers, publications, biological targets, mechanisms, effects, health objectives (prevention, optimization and therapeutic are built in), conditions, published protocols, practical recommendations, contraindications and lighting hardware.
+- Every physical parameter has its unit and source; a parameter the source does not report is stored as unavailable, never as zero. Evidence class (seven classes), study design, certainty and verification status (five statuses) are separate fields, and no classification means that something works.
+- Knowledge Base: search and filters (spectral region, biological system, objective, evidence, verification, mode), record details with related records, links to publications, BibTeX, RIS and CSL-JSON export, Markdown summaries, deep links (`#kb/ID`), a spectrum navigator across the nine regions (UVC to longwave IR) and an interactive knowledge graph that works on phones and tablets.
+- Protocols: published protocols, established clinical protocols, reviewed practical recommendations and unverified or incomplete records are kept apart; protocols can be compared side by side; a protocol never becomes a recommendation by itself.
+- Device feasibility: a protocol's parameters against what a device profile has been measured to do (v0.3.0 calibration data): achievable based on validated measurements, partial, not achievable, or insufficient data. Feasibility is not efficacy, and a longer session never makes up for too little light.
+- The six modes link to their knowledge records. Nothing starts a protocol automatically, and eye-targeted or ultraviolet protocols are never run from the app.
+- Datasets are JSON files (`vlp-knowledge/1`), validated on import (schema, units, duplicates, references across datasets, versions and updates), with backup and restore; the same files work on web and Android. Templates and clearly labelled SYNTHETIC test data are included.
+- Melanopic EDI and DER now run from calibrated absolute spectra, using the CIE S 026 tables (CIE, CC BY-SA 4.0).
+
+How to prepare and import a dataset: [docs/KNOWLEDGE-DATA.md](docs/KNOWLEDGE-DATA.md). Field reference: [docs/KNOWLEDGE-FIELDS.md](docs/KNOWLEDGE-FIELDS.md).
+
 ## What it does not do yet
 
 - No device has been measured or calibrated: there is no instrument yet. Every optical value for the test devices is *Unavailable* and calibration is pending. Pixel values and "nominal relative luminance" assume an sRGB display and are not measurements.
 - The web app cannot read or set the device's hardware brightness. Set brightness yourself and enter it, or use the Android app.
-- Knowledge Base and Protocols are labelled placeholders (planned for v0.4.0); the datasets will be supplied after a separate literature review.
-- Hardware testing so far: the owner's install check of v0.3.0 on the OnePlus 8 Pro. The Galaxy Tab A9+ and Galaxy S26 are untested with v0.3.0, and the AS7341 firmware compiles but has not run on hardware. See the [verification report](docs/VERIFICATION-0.3.0.md).
+- No scientific dataset is installed: the Knowledge Base holds only the three built-in health objectives until the reviewed datasets are imported. The SYNTHETIC test data is invented and says nothing about any study or device.
+- Feasibility results stay "insufficient measurement data" for every real device until it is measured with calibrated instruments. Display bandwidth is not in the device profile yet, and spectra are flagged for expert comparison rather than matched automatically.
+- Hardware testing: see the [verification report](docs/VERIFICATION-0.4.0.md). The AS7341 firmware compiles but has not run on hardware.
 
 ## Repository layout
 
@@ -68,7 +84,7 @@ core/         Shared Rust core: colour, modes, sunrise, timer, dose, calibration
 web/          Web app (HTML, CSS, JS), service worker, manifest; core compiled to web/core/
 android/      Native Android app (Kotlin, Compose, JNI to the core)
 calibration/  Device calibration database: schema and one file per device
-data/         Shared scientific data: knowledge and protocol JSON schemas, empty indexes
+data/         Shared scientific data: knowledge specification and schemas, templates, datasets, CIE reference tables
 experiments/  Measurement protocols and data
 firmware/     Optional ESP32 + AS7341 sensor firmware
 research/     Verified references and evidence notes
@@ -84,7 +100,7 @@ Web requirements: Rust with the `wasm32-unknown-unknown` target, Node 22, Python
 ```sh
 cargo test --manifest-path core/Cargo.toml --features jni-host   # core unit tests, golden file, JNI wrappers
 bash scripts/build-web.sh                    # builds core to WASM, assembles web/
-node --test tests/wasm/*.test.mjs            # WASM interface, golden values, shared data
+node --test tests/wasm/*.test.mjs            # WASM interface, golden values, shared data, knowledge model
 npm install && npx playwright install chromium
 npx playwright test                          # browser tests at tablet, phone and desktop sizes
 python3 -m http.server 8080 --directory web  # serve locally
@@ -98,19 +114,22 @@ GitHub Actions runs all of this on every push to `main` (and compiles the sensor
 - [Architecture and roadmap](docs/ARCHITECTURE.md)
 - [Testing on the Samsung Galaxy Tab A9+ (web and Android)](docs/TABLET-TESTING.md)
 - [Measurement procedure](docs/MEASUREMENT-PROCEDURE.md) and [data schemas](docs/DATA-SCHEMAS.md)
+- [Preparing and importing knowledge datasets](docs/KNOWLEDGE-DATA.md) and the [field reference](docs/KNOWLEDGE-FIELDS.md)
 - [Optional sensor firmware and wiring](firmware/README.md)
-- [Verification report for v0.3.0](docs/VERIFICATION-0.3.0.md), [v0.2.0](docs/VERIFICATION-0.2.0.md) and [v0.1.0](docs/VERIFICATION-0.1.0.md)
+- [Verification report for v0.4.0](docs/VERIFICATION-0.4.0.md), [v0.3.0](docs/VERIFICATION-0.3.0.md), [v0.2.0](docs/VERIFICATION-0.2.0.md) and [v0.1.0](docs/VERIFICATION-0.1.0.md)
 - [Android app](android/README.md)
 - [References](research/REFERENCES.md)
 
 ## Platform scope
 
-Supplemental PRD No. 1 widens the long-term goal to a Light and Human Biology Platform with five components: (A) Light Biology Knowledge Base, (B) Light Exposure Protocol Database, (C) Optical Characterization and Calibration, (D) Virtual Light Panel, (E) External Light Hardware Integration. v0.1.0 implemented D for the web; v0.2.0 added D as a native Android app; v0.3.0 implements C (optical characterisation and calibration infrastructure) in both apps. The rest is laid out structurally. See [Architecture](docs/ARCHITECTURE.md).
+Supplemental PRD No. 1 widens the long-term goal to a Light and Human Biology Platform with five components: (A) Light Biology Knowledge Base, (B) Light Exposure Protocol Database, (C) Optical Characterization and Calibration, (D) Virtual Light Panel, (E) External Light Hardware Integration. v0.1.0 implemented D for the web; v0.2.0 added D as a native Android app; v0.3.0 implemented C (optical characterisation and calibration infrastructure); v0.4.0 implements A and B (the knowledge and protocol database) in both apps, without datasets. E is laid out structurally. See [Architecture](docs/ARCHITECTURE.md).
 
 ## Roadmap
 
-v0.2.0 native Android instrument (released). v0.3.0 optical calibration and measurement infrastructure (released; device calibration itself waits for instruments). v0.4.0 scientific knowledge and protocol database. v1.0.0 integrated Light and Human Biology Platform. External hardware integration is a later phase with separate approval. Each phase starts only after approval.
+v0.2.0 native Android instrument (released). v0.3.0 optical calibration and measurement infrastructure (released; device calibration itself waits for instruments). v0.4.0 scientific knowledge and protocol database (this release; datasets to follow). v1.0.0 integrated Light and Human Biology Platform. External hardware integration is a later phase with separate approval. Each phase starts only after approval.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+The CIE S 026 and V(λ) tables in `data/reference/cie/` and `core/src/cie_tables.rs` are © International Commission on Illumination (CIE), licensed CC BY-SA 4.0 (doi:10.25039/CIE.DS.vqqhzp5a, doi:10.25039/CIE.DS.dktna2s3); see [data/reference/cie/README.md](data/reference/cie/README.md).

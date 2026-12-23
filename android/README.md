@@ -1,6 +1,6 @@
-# Virtual Light Panel for Android (v0.3.0)
+# Virtual Light Panel for Android (v0.4.0)
 
-A native Kotlin app on the same Rust core as the web app. It adds what a browser cannot do: hardware (window) brightness, immersive full screen, screen-awake control, device, display, battery, thermal and ambient light sensor readings, and, since v0.3.0, the optical measurement and calibration workflow (device profiles, measurement mode with a reading form, distance and brightness runs, the calibration dashboard, measurement import and export, and the optional AS7341 sensor over Bluetooth), plus local session records with JSON and CSV export. It works offline, has no internet permission and needs no account.
+A native Kotlin app on the same Rust core as the web app. It adds what a browser cannot do: hardware (window) brightness, immersive full screen, screen-awake control, device, display, battery, thermal and ambient light sensor readings, and, since v0.3.0, the optical measurement and calibration workflow (device profiles, measurement mode with a reading form, distance and brightness runs, the calibration dashboard, measurement import and export, and the optional AS7341 sensor over Bluetooth), plus local session records with JSON and CSV export, and, since v0.4.0, the Knowledge Base and Protocols sections (browser, spectrum navigator, knowledge graph, dataset import, backup and restore, protocol explorer, comparison and device feasibility; see [docs/KNOWLEDGE-DATA.md](../docs/KNOWLEDGE-DATA.md)). It works offline, has no internet permission and needs no account.
 
 - Package: `io.github.jalam1001.vlp` (debug builds: `io.github.jalam1001.vlp.debug`)
 - Android 13 (API 33) and later, targets API 35

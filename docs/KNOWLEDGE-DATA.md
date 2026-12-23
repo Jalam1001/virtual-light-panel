@@ -1,0 +1,220 @@
+# Preparing and importing knowledge datasets (v0.4.0)
+
+The Knowledge Base and the protocol explorer read **datasets**: JSON files in
+the `vlp-knowledge/1` format. The app ships with no scientific dataset. The
+reviewed datasets are prepared outside this repository (for example with
+ChatGPT doing the literature extraction) and imported into the app, or added
+to `data/knowledge/datasets/` for a release. This guide is for whoever
+prepares those files.
+
+The software does not create scientific content. Every publication,
+researcher, measurement, result and recommendation in a dataset must come from
+the cited sources. The only records shipped with the code are the SYNTHETIC
+test fixtures in `tests/fixtures/knowledge/`, which are labelled as invented
+everywhere.
+
+Field reference (generated from the specification): [KNOWLEDGE-FIELDS.md](KNOWLEDGE-FIELDS.md).
+Specification (source of truth): [data/schemas/knowledge/spec.json](../data/schemas/knowledge/spec.json).
+JSON Schemas (for editors and external tools): `data/schemas/knowledge/*.schema.json`.
+Templates: `data/templates/*.template.json` (also under Knowledge Base > Data in both apps).
+
+## 1. The file
+
+```json
+{
+  "schema": "vlp-knowledge/1",
+  "dataset": {
+    "id": "light-circadian-review",
+    "title": "Circadian light: reviewed records",
+    "version": "1.0.0",
+    "kind": "full",
+    "synthetic": false,
+    "created_at": "2027-01-15",
+    "license": "CC BY 4.0",
+    "provenance": { "prepared_by": "...", "source": "...", "method": "...", "note": null }
+  },
+  "publications": [], "researchers": [], "targets": [], "mechanisms": [],
+  "objectives": [], "conditions": [], "effects": [], "protocols": [],
+  "recommendations": [], "contraindications": [], "hardware": []
+}
+```
+
+- `dataset.id`: lower case letters, digits and hyphens. It names the dataset
+  for ever; a later version keeps the same id.
+- `dataset.version`: MAJOR.MINOR.PATCH. A file with the same id is accepted
+  only with a higher version, or the same version and identical content.
+- Record lists can be left out when empty.
+
+## 2. Records and identifiers
+
+Eleven record types, each with an id prefix:
+
+| Type | Prefix | Holds |
+|---|---|---|
+| publications | `PUB-` | A paper, review, guideline or standard |
+| researchers | `RES-` | A researcher and their publications |
+| targets | `TGT-` | A photoreceptor, cell type, tissue or organ, by biological system |
+| mechanisms | `MEC-` | A biological mechanism |
+| objectives | `OBJ-` | A health objective (prevention, optimization and therapeutic are built in) |
+| conditions | `CON-` | A condition or health state |
+| effects | `EFF-` | A biological effect: light, target, mechanism, direction, evidence |
+| protocols | `PRO-` | Published exposure conditions, exactly as reported |
+| recommendations | `REC-` | Practical guidance, kept apart from protocols |
+| contraindications | `CI-` | A contraindication or precaution |
+| hardware | `HW-` | Lighting hardware; a display can point to its calibration profile |
+
+Ids are `PREFIX-` followed by capitals, digits and hyphens, for example
+`PUB-BROWN2022` or `PRO-0042`. Ids must be unique across every installed
+dataset, so a prefix per dataset (`PRO-CIRC-0001`) avoids clashes. Keep ids
+stable: deep links (`#kb/PUB-BROWN2022`) and monograph cross references use
+them.
+
+Records refer to each other by id (`"publications": ["PUB-..."]`). A
+reference may point into another installed dataset or to a built-in objective
+(`OBJ-PREVENTION`, `OBJ-OPTIMIZATION`, `OBJ-THERAPEUTIC`). Every reference must
+resolve, and must point to the right type.
+
+## 3. Quantities: unknown is never zero
+
+Every physical parameter is a quantity object:
+
+```json
+"irradiance": { "status": "reported", "value": 0.04, "unit": "mW/cm2",
+                "provenance": { "publication": "PUB-0001", "location": "Table 2" } }
+"irradiance": { "status": "reported", "value": [10, 20], "unit": "mW/cm2", "provenance": { ... } }
+"irradiance": { "status": "derived", "value": 0.03, "unit": "mW/cm2",
+                "provenance": { "publication": "PUB-0001", "note": "energy density / duration" } }
+"irradiance": { "status": "unavailable", "value": null }
+```
+
+- `reported`: as the source states it, a single value or a `[low, high]` range.
+  Provenance needs the publication, or a location or note.
+- `derived`: worked out from reported values; the provenance note says how.
+- `unavailable`: the source does not report it. `value` must be null. A zero
+  for an unknown value is rejected.
+- Units are fixed per quantity (see KNOWLEDGE-FIELDS.md). Values are compared
+  after conversion, but stored as written.
+- Text quantities (time of day, frequency, period, population) take a string
+  value with the same status rules.
+- A spectral power distribution (`spd`) is `reported` with `value` as
+  `[[nm, value], ...]` pairs and a unit, or with a `description` only.
+
+## 4. Classification
+
+- `evidence` (seven classes) says what kind of study the claim rests on:
+  established clinical application or authoritative guideline; systematic
+  review or meta-analysis of human studies; controlled human study;
+  preliminary or observational human study; animal; cellular or laboratory;
+  hypothesis or theoretical. It is not a claim that anything works.
+- `study_design` and `certainty` (GRADE-style: high, moderate, low, very low,
+  not assessed) are separate fields.
+- `verification.status`: `unreviewed`, `source_verified` (checked against the
+  source), `scientifically_reviewed`, `approved_for_guidance`,
+  `superseded_or_withdrawn`, with `reviewed_by`, `reviewed_at` and `note`.
+
+How the apps show them:
+
+| Shown as | Rule |
+|---|---|
+| Unverified or incomplete | protocol that is `unreviewed` or `superseded_or_withdrawn`, or that lacks a reported wavelength (or region), an amount (irradiance, illuminance or energy density) or a duration |
+| Established clinical protocol | otherwise, `protocol_type: clinical`, evidence `established_clinical_or_guideline` and verification `scientifically_reviewed` or `approved_for_guidance` |
+| Published experimental conditions | every other protocol |
+| Reviewed practical recommendation | recommendation with `status: approved` and verification `approved_for_guidance` (both required; an approved status without that review is rejected) |
+| Not approved as guidance | every other recommendation |
+
+Protocols never become recommendations: a protocol with a `recommended`
+field is rejected, and a recommendation is a separate record that cites the
+protocols and effects it rests on. Eye-targeted protocols (`ocular: true`) and
+ultraviolet protocols are marked high risk and are never run from the app.
+
+## 5. SYNTHETIC test data
+
+A dataset with `"synthetic": true` is test data. Every record in it must have
+`"synthetic": true`, an id with `-SYN-` after the prefix (`PRO-SYN-RED`), a
+title starting `SYNTHETIC`, no DOI or PubMed id, and addresses only under
+`https://example.org/synthetic/`. Genuine records cannot carry these labels
+and cannot refer to synthetic records. Synthetic data counts as no evidence
+anywhere in the apps.
+
+## 6. Updates
+
+To change an installed dataset, either import a complete new version (same
+id, higher version), or an update file:
+
+```json
+{ "schema": "vlp-knowledge/1",
+  "dataset": { "id": "light-circadian-review", "version": "1.1.0", "kind": "patch",
+               "base_version": "1.0.0", "created_at": "...", "synthetic": false, "provenance": { ... } },
+  "delete": ["PRO-0007"],
+  "protocols": [ { "id": "PRO-0042", ... } ] }
+```
+
+Records in an update replace records with the same id or are added; ids in
+`delete` are removed. The installed version must equal `base_version`. The
+result is validated as a whole (references included) before it replaces the
+installed dataset, and the version history is kept in `dataset.history`.
+
+## 7. Checking and importing
+
+In either app: Knowledge Base > Data > Import a dataset. The file is checked
+and a report lists errors (nothing imported) and warnings (imported):
+
+- schema and field types, required fields, allowed values, units and ranges
+- unknown values written as zero, missing provenance
+- duplicate ids (in the file and across installed datasets), duplicate DOIs
+  and PubMed ids (errors), same title and year (warning)
+- references to missing records or the wrong type, and genuine records
+  referring to synthetic ones
+- version order, update base and deletions
+
+Nothing is stored until you confirm the import. Removing a dataset is
+refused while another dataset refers to its records.
+
+Datasets are stored on the device (browser storage on the web, app storage on
+Android). Export backup writes every imported dataset to one
+`vlp-knowledge-backup/1` file; Restore validates each dataset in it before
+replacing the current ones. The same files work in both apps.
+
+To bundle a dataset with a release, put it in `data/knowledge/datasets/` and
+add its file name to `data/knowledge/library.json`. The tests then validate
+it on every build.
+
+### Checking a file on a computer
+
+```sh
+node -e "import('./web/js/knowledge.js').then(async K=>{const fs=await import('node:fs');const spec=K.prepareSpec(JSON.parse(fs.readFileSync('data/schemas/knowledge/spec.json','utf8')));const r=K.validateText(spec,fs.readFileSync(process.argv[1],'utf8'),[]);console.log(r.ok?'valid':'not valid',r.errors,r.warnings)})" my-dataset.json
+```
+
+This uses the same validation code as the web app; the Android app's
+Kotlin port is checked against it by the tests.
+
+## 8. Feasibility on a display
+
+For a protocol or recommendation, Protocols > Device feasibility compares each
+reported parameter with what the selected device profile has been measured to
+do (v0.3.0 calibration data):
+
+- Achievable based on validated measurements: every reported core parameter
+  (wavelength, irradiance or illuminance or energy density, duration) is met
+  by validated measurements.
+- Partially achievable, Not achievable with the selected device, or
+  Insufficient measurement data otherwise. Regions outside about 400 to 750 nm
+  are not achievable on any display.
+- Unmeasured or unvalidated devices never give a conclusive result. A longer
+  duration never makes up for too little irradiance. A single reported
+  wavelength without a bandwidth is compared at ±10 nm (a comparison setting).
+- Feasibility is not efficacy.
+
+Fill in `consumer_display_feasibility` in a protocol only with what the
+source or a reviewer states; the app's own comparison is computed, not stored.
+
+## 9. Human Vitality monograph
+
+- Stable ids give deep links: `https://jalam1001.github.io/virtual-light-panel/#kb/PUB-...`.
+- `monograph` on any record: `[{ "module": "...", "section": "...", "anchor": "...", "url": "https://..." }]`
+  for cross references to the monograph. The app shows them; it does not
+  change the monograph.
+- Record > Export summary gives Markdown; References gives BibTeX, RIS or
+  CSL-JSON for citation managers.
+- Embedding: `?embed=knowledge` or `?embed=protocols` shows that section
+  without the app header, for an iframe; `#kb/ID` opens a record.

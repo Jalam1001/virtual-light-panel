@@ -4,19 +4,25 @@ Knowledge and protocol data live here, apart from application code, so the web a
 
 ```
 data/
-  schemas/common.schema.json           shared definitions: evidence classes, spectral bands, known/unknown quantity, reference
-  schemas/knowledge-entry.schema.json  one knowledge entry (Component A)
-  schemas/protocol.schema.json         one published exposure protocol (Component B)
-  knowledge/index.json                 list of knowledge entry files (empty so far)
-  protocols/index.json                 list of protocol files (empty so far)
+  schemas/knowledge/spec.json            source of truth: record types, fields, units, enums, regions, synthetic rules
+  schemas/knowledge/messages.json        texts for validation codes (both apps)
+  schemas/knowledge/*.schema.json        JSON Schemas generated from spec.json (dataset, backup, common, one per type)
+  templates/*.template.json              blank templates: full dataset, update (patch), one per record type
+  knowledge/library.json                 bundled datasets (none yet)
+  knowledge/datasets/                    bundled dataset files
+  reference/cie/                         CIE S 026 and V(λ) tables (CC BY-SA 4.0) with checksums
+  schemas/measurement.schema.json        measurement export (v0.3.0); calc-status.json, sensor-packet, record: see docs/DATA-SCHEMAS.md
 ```
 
-Rules the schemas enforce or record:
+Generated files (`schemas/knowledge/*.schema.json`, `templates/`, `docs/KNOWLEDGE-FIELDS.md`) come from `scripts/make-kb-schemas.mjs`; run it after changing `spec.json`. A test fails if they are out of date.
 
-- Unknown parameters stay explicitly unknown: `{"status": "unknown", "value": null}`.
-- Evidence uses five classes: `established_clinical`, `controlled_human`, `preliminary_human`, `animal_or_cellular`, `hypothesis`.
-- A protocol record is not a recommendation. `recommended` is false unless a separate, approved review sets it.
-- Ocular protocols are flagged `ocular: true` and are never offered as a self-treatment mode.
-- Spectral bands are organizational categories (Supplemental PRD No. 1, section 3), not biological boundaries.
+Rules the format enforces:
 
-The datasets themselves will be supplied after literature extraction and evidence verification. v0.2.0 still ships the schemas and empty indexes only. The web build copies `data/` into the web app and the Android build packages it as assets, so both apps load identical files. `schemas/record.schema.json` describes the session and measurement records the Android app exports.
+- An unknown parameter is `{"status": "unavailable", "value": null}`, never zero; a reported value carries its unit and provenance.
+- Evidence uses seven classes, separate from study design, certainty and verification status.
+- A protocol record is not a recommendation; recommendations are separate records, and only those approved for guidance after scientific review show as reviewed.
+- Eye-targeted and ultraviolet protocols are marked high risk and are never run from the app.
+- SYNTHETIC test data is labelled in every record and cannot be referred to by genuine records.
+- Spectral regions are organisational categories, not biological boundaries.
+
+How to prepare and import a dataset: [docs/KNOWLEDGE-DATA.md](../docs/KNOWLEDGE-DATA.md). The datasets themselves are prepared outside this repository after literature extraction and review; the repository ships none.

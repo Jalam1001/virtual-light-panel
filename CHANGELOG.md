@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.4.0 (2026-12-23): scientific knowledge and exposure-protocol database
+
+Release: https://github.com/Jalam1001/virtual-light-panel/releases/tag/v0.4.0 · APK: https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk
+
+- Dataset format `vlp-knowledge/1` with eleven linked record types (researchers, publications, targets, mechanisms, effects, objectives, conditions, protocols, recommendations, contraindications, hardware), one specification (`data/schemas/knowledge/spec.json`) generating the JSON Schemas, 13 templates and the field reference. Unknown values are explicitly unavailable, never zero; every reported value has a unit and provenance.
+- Evidence: seven classes, separate from study design, certainty (GRADE-style) and five verification statuses. Protocols and practical recommendations are separate records; only recommendations approved for guidance after review show as reviewed.
+- Validation on import in both apps: schema, units, duplicates (ids, DOIs, PubMed ids, titles), references across datasets, SYNTHETIC labelling, versions and updates (patches), with a report; nothing is stored until confirmed. Backup and restore; removal is refused while other datasets depend on a dataset. The same files work on web and Android.
+- Knowledge Base in both apps: search and filters, record details, related records, publication links, BibTeX/RIS/CSL-JSON export, Markdown summaries, deep links, a spectrum navigator (nine regions) and an interactive knowledge graph.
+- Protocols in both apps: published protocols, established clinical protocols, reviewed recommendations and unverified records kept apart; side-by-side comparison with sorting; device feasibility against v0.3.0 calibration data (achievable based on validated measurements, partial, not achievable, insufficient data), computed in the Rust core (`feasibility.rs`). Feasibility is not efficacy.
+- The six modes link to their knowledge records; nothing starts a protocol, and eye-targeted or ultraviolet protocols are never run.
+- Melanopic EDI and DER switched on with the CIE S 026 tables (CIE, CC BY-SA 4.0), checksums verified at build time.
+- Embedding and monograph support: stable ids, `#kb/ID` deep links, `?embed=knowledge|protocols`, optional `monograph` cross-reference metadata.
+- No scientific dataset is included; SYNTHETIC test fixtures only.
+- Verification: [docs/VERIFICATION-0.4.0.md](docs/VERIFICATION-0.4.0.md).
+
 ## v0.3.0 (2026-12-23): optical calibration and measurement infrastructure
 
 Release: https://github.com/Jalam1001/virtual-light-panel/releases/tag/v0.3.0 · APK: https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk

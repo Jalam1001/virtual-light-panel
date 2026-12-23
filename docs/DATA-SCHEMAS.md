@@ -1,4 +1,4 @@
-# Data schemas (v0.3.0)
+# Data schemas (v0.4.0)
 
 All files are JSON (or CSV for flat exports). The web app and the Android app
 read and write the same formats; the tests check that both give the same
@@ -10,6 +10,8 @@ results for the same file.
 | `vlp-device-profile/2` | [calibration/schema.json](../calibration/schema.json) | One device's optical profile |
 | `vlp-sensor/1` | [data/schemas/sensor-packet.schema.json](../data/schemas/sensor-packet.schema.json) | One AS7341 reading from the optional sensor |
 | calculation status | [data/schemas/calc-status.json](../data/schemas/calc-status.json) | Names of the derived calculations and the reasons one may be unavailable |
+| `vlp-knowledge/1` | [data/schemas/knowledge/dataset.schema.json](../data/schemas/knowledge/dataset.schema.json) | A knowledge and protocol dataset (v0.4.0): see [KNOWLEDGE-DATA.md](KNOWLEDGE-DATA.md) and [KNOWLEDGE-FIELDS.md](KNOWLEDGE-FIELDS.md) |
+| `vlp-knowledge-backup/1` | [data/schemas/knowledge/backup.schema.json](../data/schemas/knowledge/backup.schema.json) | A backup of every imported knowledge dataset |
 | `vlp-records/1` | [data/schemas/record.schema.json](../data/schemas/record.schema.json) | v0.2.0 session records (kept unchanged) |
 
 ## Measurement
