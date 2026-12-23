@@ -95,4 +95,7 @@ All inputs are SYNTHETIC fixtures or hand-made test data. Expected values were w
 
 ## Final run
 
-To be completed after the merge to `main` and the release.
+- Commit `1125a05` on `main` (tag `v0.4.0`; code identical to the tested `70b0c0a` plus this report). CI and Pages: core, WASM and 104 browser tests passed, deployed, and the live-site check passed 104 of 104 against https://jalam1001.github.io/virtual-light-panel/.
+- Release published by the owner 2026-12-23 14:58 UTC; the release workflow attached the assets at 15:01 UTC. Checked 15:04 UTC: 7 assets (both APK names, APK-SIGNATURE.txt, SHA256SUMS.txt, VERIFICATION-0.4.0.md, the web zip with version 0.4.0, the WASM core); every SHA-256 matches SHA256SUMS.txt; the APK is 20,055,925 bytes and its v2 signing certificate, read from the APK itself, has SHA-256 `497ce280…8a3e` (same key as v0.2.0 and v0.3.0); the website's `releases/latest/download/virtual-light-panel.apk` link returns the same file (SHA-256 `411943cf…425d`); the release WASM core is byte-identical to the one deployed to the live site (`9cf4d3d2…1e72`).
+- The released APK was built by the release workflow from the same commit; it is not byte-identical to the emulator-tested CI build.
+- This section was added after publishing, so the copy of this report attached to the release ends before it.
