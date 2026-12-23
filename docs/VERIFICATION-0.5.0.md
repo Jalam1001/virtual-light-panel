@@ -1,6 +1,6 @@
 # Verification report: Virtual Light Panel v0.5.0
 
-Commit tested: `a79157f` on branch `v0.5.0` (merged to `main` for the release; see "Final run"). Date: 2026-12-23.
+Commit tested: `9aeb998` on branch `v0.5.0`, fast-forwarded to `main` for the release (see "Final run"). The first build of this release was tested at `a79157f`; `9aeb998` adds a second research round and the real applications section, and every test below was rerun on it. Date: 2026-12-23.
 
 This release adds the first scientific dataset (`light-biology` 1.0.0). The report covers two things:
 
@@ -29,16 +29,17 @@ Evidence: branch `ci-evidence` (core, WASM and browser logs, Playwright JSON, sc
 | Area | Test | Expected | Actual | Result |
 |---|---|---|---|---|
 | Core | Rust unit tests, golden file current (version entry 0x000500) | all pass | 84 + 1 passed | PASS |
-| Data | Bundled dataset validates in the web model: no errors, no warnings; not synthetic; every record type present | as stated | 0 errors, 0 warnings, 329 records | PASS |
+| Data | Bundled dataset validates in the web model: no errors, no warnings; not synthetic; every record type present | as stated | 0 errors, 0 warnings, 429 records | PASS |
 | Data | Every reported or derived value names a bundled publication; derived values say how; unknown values are null, never zero | as stated | as stated | PASS |
-| Data | No protocol shown as an established clinical protocol and no recommendation as reviewed guidance before scientific review | as stated | 26 published conditions, 22 incomplete, 8 recommendations not approved | PASS |
-| Data | Eye-targeted and ultraviolet records are high risk | all such records | 15 records, all high risk | PASS |
+| Data | No protocol shown as an established clinical protocol and no recommendation as reviewed guidance before scientific review | as stated | 36 published conditions, 46 incomplete, 20 recommendations not approved | PASS |
+| Data | Eye-targeted and ultraviolet records are high risk | all such records | 26 records, all high risk | PASS |
 | Data | Feasibility on the four uncalibrated device profiles is never "achievable"; records wholly outside 400 to 750 nm are "not achievable" | as stated | as stated | PASS |
 | Data | The committed dataset equals the builder's output from the extraction files | equal | equal | PASS |
-| Web model | WASM, data, model and knowledge tests | all pass | 60 passed, 0 failed | PASS |
-| Android model | JVM tests: `BundledKnowledgeTest` (new: validation, search, relations, graph, regions, modes, categories, feasibility on 4 device profiles and reference export identical to the web model through `bundled-expected.json`), `KnowledgeTest`, `MeasurementsTest`, `RecordExportTest` | all pass | 4, 5, 11 and 5 passed on each emulator job | PASS |
-| Web | Browser tests, 31 per size × 4 sizes (5 new tests on the bundled dataset; the 7 SYNTHETIC tests run with the bundled library switched off so they still test the tools) | all pass | 124 passed | PASS |
-| Android | Instrumented tests: `AppFlowTest` t01 to t13 (t13 now opens the bundled dataset first, then the SYNTHETIC tools) and `CoreGoldenTest` | all pass | 15 of 15 on each emulator | PASS (emulator) |
+| Data | Real applications: 12 records tagged `application`; each copies its parameters unchanged from the published protocol it names (or leaves them all unavailable), is not eye-targeted, lists hardware and at least two limits; every number in its evidence summary appears in the records it cites | as stated | as stated | PASS |
+| Web model | WASM, data, model and knowledge tests | all pass | 61 passed, 0 failed | PASS |
+| Android model | JVM tests: `BundledKnowledgeTest` (new: validation, search, relations, graph, regions, modes, categories, feasibility on 4 device profiles and reference export identical to the web model through `bundled-expected.json`), `KnowledgeTest`, `MeasurementsTest`, `RecordExportTest` | all pass | passed in the Android build job (testDebugUnitTest) | PASS |
+| Web | Browser tests, 32 per size × 4 sizes (6 new tests on the bundled dataset, one of them for the real applications list, a record's detail and feasibility; the 7 SYNTHETIC tests run with the bundled library switched off so they still test the tools) | all pass | 128 passed | PASS |
+| Android | Instrumented tests: `AppFlowTest` t01 to t13 (t13 now opens the bundled dataset first, checks the Real applications list, then the SYNTHETIC tools) and `CoreGoldenTest` | all pass | 15 of 15 on each emulator | PASS (emulator) |
 | Android | Release APK installs over the published v0.4.0 APK without uninstalling, launches and keeps running | versionName 0.5.0, data kept, no crash | as expected on all 3 (certificate SHA-256 `497ce280…8a3e`, unchanged) | PASS (emulator) |
 | Hardware | Any physical phone or tablet | | | NOT TESTED |
 
@@ -46,11 +47,11 @@ Evidence: branch `ci-evidence` (core, WASM and browser logs, Playwright JSON, sc
 
 | Check | How | Result |
 |---|---|---|
-| Each publication exists with the stated title, authors, journal, year and DOI | Fetched by the research pass from PubMed, PMC, the publisher, a guideline body or a repository; URLs listed in each record's verification note | 73 of 73 fetched (Oh 2015 from the project's 2026-12-22 reference check; the 2026-12-23 fetch failed) |
-| PMIDs | Copied only when shown on a fetched page | 44 of 73 have a PMID; PubMed often showed a bot check, so the rest are left empty rather than guessed |
-| Every protocol value is in its source | The builder marks a value `reported` only when the number appears in the quoted text; otherwise `derived` with the quote kept | 34 wavelengths, 15 irradiances, 34 durations, 15 energy densities reported; 12 values derived in protocols (each with its source text) |
+| Each publication exists with the stated title, authors, journal, year and DOI | Fetched by the research pass from PubMed, PMC, the publisher, a guideline body or a repository; URLs listed in each record's verification note | 92 of 92 fetched (Oh 2015 from the project's 2026-12-22 reference check; the 2026-12-23 fetch failed) |
+| PMIDs | Copied only when shown on a fetched page | 82 of 92 have a PMID; PubMed often showed a bot check, so the second round checked them on Europe PMC; the rest are left empty rather than guessed. The same check corrected the citation details of three records (Burkhart 2009, MacLean 2010, MacLean 2014) |
+| Every protocol value is in its source | The builder marks a value `reported` only when the number appears in the quoted text; otherwise `derived` with the quote kept | 46 wavelengths, 20 irradiances, 55 durations, 19 energy densities reported; 17 values derived in protocols (each with its source text) |
 | Independent spot checks (re-fetched by the integrator, not the research pass) | Powner 2024 (670 nm, 10 nm half-power band, 40 mW/cm², 15 min, 800 cm², 400 mm, 15 + 15 people, 27.7 %); Schöllhorn 2023 (72 men, 60 cm, 3.5 h from 4 h before bed, about 5 to 150 lx mEDI); Eells 2003 (670 nm, 25 to 30 nm band, 28 mW/cm², 4 J/cm², 2 min 24 s, 1 inch, 5/25/50 h); Martin 2021 (525 ± 10 nm, 4 to 100 lx at 1 to 2 m, 1 to 2 h a day, 29 patients) | all match the dataset |
-| Researchers and roles | Institution pages fetched; roles stated with the basis | 24 records; Seheult communicator; Hamblin, Holick and Moore-Ede researcher and communicator; Zimmerman hypothesis author |
+| Researchers and roles | Institution pages fetched; roles stated with the basis | 27 records; Seheult communicator; Hamblin, Holick and Moore-Ede researcher and communicator; Zimmerman hypothesis author |
 | Secondary sources | The Light Doctor and a Harvard news page listed as secondary; no numbers taken from them | as stated |
 | Unverifiable items | Listed, not filled in | docs/science/MISSING-DATA.md part 2 |
 
@@ -62,13 +63,13 @@ Evidence: branch `ci-evidence` (core, WASM and browser logs, Playwright JSON, sc
 | Updated and deployed web application | Done after merge (Final run) |
 | Updated installable Android APK | Built and emulator-tested; published with the release |
 | Knowledge graph populated with scientific records | Done (web and Android; tested centres RES-JEFFERY, PUB-BROWN2022, REG-red, MEC-CCO-PHOTOACCEPTOR) |
-| Quantitative exposure protocol database | 48 protocols; parameter completeness in docs/science/MISSING-DATA.md |
+| Quantitative exposure protocol database | 82 protocols; parameter completeness in docs/science/MISSING-DATA.md |
 | Complete references with direct source URLs | Every publication has a DOI or URL; BibTeX, RIS and CSL-JSON export |
 | Scientific coverage report | docs/science/COVERAGE.md |
 | Evidence classification and validation report | docs/science/EVIDENCE.md and this report |
 | Missing measurements and unresolved questions | docs/science/MISSING-DATA.md |
 | Downloadable scientific dataset | Release assets `light-biology-dataset-0.5.0.json` and `light-biology-science-0.5.0.zip` |
-| Practical implementation by hardware class | docs/science/PRACTICAL.md |
+| Practical implementation by hardware class | docs/science/PRACTICAL.md and docs/science/APPLICATIONS.md; in both apps under Protocols > Recommendations > Real applications (12 applications, not approved as guidance) |
 | Monograph compatibility | Stable ids, `#kb/ID` deep links, `?embed=knowledge`; monograph not changed |
 | No fabricated measurements, no unvalidated therapeutic recommendations, no ocular PBM or UV self-treatment functionality | As stated: recommendations are proposed only, eye-targeted and UV records are never run, no new light functions |
 
@@ -77,19 +78,27 @@ Evidence: branch `ci-evidence` (core, WASM and browser logs, Playwright JSON, sc
 - Browser test: the UVA study (320 to 410 nm) reaches into violet, so feasibility is "insufficient" rather than "not achievable"; the test now uses the 222 nm far-UVC protocol for the "not achievable" case. The app was right.
 - Emulator golden test still expected core version 0.4.0; updated.
 - Builder: a spectral irradiance with an unconfirmed unit (AAP 2022 phototherapy, "30 mW/cm2 per nm" in a text extraction, likely µW/cm²/nm in print) was first stored as an irradiance; it is now kept as text only.
+- Application summaries: the integrator's first drafts had five figures that did not match the cited records (an odds ratio for Golden 2005 that is an effect size, dawn light levels, a 20 to 25 cm distance that is 25 cm, rounded fibromyalgia scores, and two wording points). All were corrected, and a test now checks every number in every summary against the cited records.
 - Builder: ambient light at the eye (rooms, light boxes, screens) was first marked eye-targeted, which flagged circadian records as high risk; only devices aimed at or worn over the eyes are eye-targeted now, and the route is noted on the others.
 
 ## Open defects and limits
 
 - Not scientifically reviewed; certainty not assessed. A reviewer's decisions go into the builder's input and a new dataset version.
-- Coverage is thin for longer-wave infrared (heat studies only), UV dosing (no verified NB-UVB dosing, no verified sunlight dose for vitamin D) and 222 nm eye safety.
-- 29 of 73 publications have no PMID because PubMed showed a bot check; DOIs or source URLs are present for all.
+- Coverage is still thin for longer-wave infrared (heat and far-infrared emitter studies), UV dosing (NB-UVB is dosed individually from a test, and sunlight doses for vitamin D are in standard erythema doses, kept as text) and 222 nm eye safety (4 to 37 people per study).
+- 10 of 92 publications have no PMID (guidelines, a report, or not indexed); DOIs or source URLs are present for all. Minh 2024 has neither DOI nor PMID; its PubMed Central page is the source.
+- Some second-round values came through a summarising page fetch rather than the article table (Wunsch 2014 device values, Gabel 2013 details); each record says so in its limitations.
 - The format has no "broadband daylight" region: daylight records use the visible regions plus the tag `broadband`.
-- Melanopic EDI is stored (new optional field) but not compared by feasibility yet, because no device profile has a measured melanopic EDI.
+- Melanopic EDI is stored (new optional field) but not compared by feasibility yet. No device profile has a measured spectrum, and limits such as "at most 10 lux" need an upper-or-lower direction that the format does not carry; both belong with device calibration.
 - Bundled datasets cannot be corrected by import in the app (an import with the same id is refused); corrections come with a release.
 - Author lists over 15 names end with "et al." (for example Brown 2022 has 18 authors).
 - No physical device test of v0.5.0.
 
 ## Final run
 
-To be completed after the merge to `main` and after the release is published.
+| Step | Result |
+|---|---|
+| `9aeb998` on `v0.5.0`: CI (core, WASM, browser 128) | PASS |
+| `9aeb998` on `v0.5.0`: Android build, unit tests, 3 emulators (15 of 15 each), upgrade over v0.4.0 on all 3, certificate `497ce280…8a3e` | PASS (emulator) |
+| Earlier Android run on `e9310f8`: the tablet job's tests passed, but its "Publish evidence" step failed (pushing the evidence branch); the rerun on `9aeb998` published all three | Not a test failure |
+| `main` at `9aeb998`: deploy to GitHub Pages; live-site check (browser tests against https://jalam1001.github.io/virtual-light-panel/, version.json 0.5.0) | PASS, 128 of 128 |
+| Release v0.5.0 published, assets and checksums checked | waits on Javed publishing |
