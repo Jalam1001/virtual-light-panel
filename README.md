@@ -4,7 +4,7 @@ A software-defined optical instrument: it turns an ordinary phone, tablet, lapto
 
 **Live app:** https://jalam1001.github.io/virtual-light-panel/
 **Android app:** [Download the APK](https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk) (Android 13 and later)
-**Status:** v0.2.0: web light generator (works offline once loaded, installable as a Progressive Web App) and a native Android app on the same core.
+**Status:** v0.3.0: web light generator and native Android app on the same core, now with optical measurement and calibration infrastructure (device profiles, measurement mode, distance and brightness runs, a calibration dashboard and a scientific calculation engine). No device has been calibrated yet.
 
 > Research instrument, not a medical device. It makes no therapeutic claim and does not replace prescribed treatment. Ordinary displays cannot produce meaningful therapeutic ultraviolet (UVB), near-infrared or far-infrared output.
 
@@ -27,7 +27,7 @@ During a session the screen shows only light. Tap for controls; **double-tap, Es
 
 Safety defaults: sessions start at 30 % software intensity, a user-set intensity limit (default 70 %) caps every control, there are no flashing or strobing modes, and no exposure is recommended, because no calibration data exists yet.
 
-## Android app (v0.2.0)
+## Android app
 
 The native app runs the same Rust core through JNI and adds what a browser cannot do:
 
@@ -35,17 +35,31 @@ The native app runs the same Rust core through JNI and adds what a browser canno
 - Immersive full screen and screen-awake control
 - Device, display, battery, thermal and ambient light sensor readings, with anything the device lacks labelled Unavailable or Not supported
 - Safe interruption: leaving the app, screen off or lock ends a session at once; a severe thermal status ends it too
-- Measurement mode (red, green, blue, white, cyan, amber, custom RGB at a set hardware brightness, software intensity and duration) for future optical characterisation
-- Local records of every session and measurement, with external instrument readings, distance and notes, exported as JSON or CSV through Android's share sheet
+- The v0.3.0 measurement and calibration features above, with native hardware brightness control and the optional sensor over Bluetooth
+- Local records of every session, exported as JSON or CSV through Android's share sheet
 
 Build instructions and details: [android/README.md](android/README.md).
 
+## Optical measurement and calibration (v0.3.0)
+
+Both apps can now record what an external instrument measures:
+
+- Device profiles for the Galaxy Tab A9+ (SM-X210), Galaxy S26, OnePlus 8 Pro and any device you add. Every value is Measured, Manufacturer-specified, Estimated or Unavailable, with its source. All bundled values are still Unavailable and calibration is pending.
+- Measurement mode: red, green, blue, white, cyan, amber or custom RGB, full screen and uniform, at a set hardware brightness (Android), software intensity and duration, then a form for the readings (any number of repeats), instrument and its calibration, distance and orientation, environment, a spectrum file and notes.
+- Distance and brightness runs (default 5, 10, 20, 30 and 50 cm). These are measurement distances, not exposure advice. No inverse-square law is assumed.
+- A calibration dashboard: curves against brightness and distance, spectral channels, repeatability statistics, the parameters still missing, provenance, and like-for-like comparison of two devices.
+- Calculations in the shared Rust core (energy density, band irradiance, spectral fractions, 440 to 495 nm blue irradiance, melanopic EDI per CIE S 026, repeatability, comparison) that run only from measured, calibrated inputs and otherwise say why they are unavailable. Melanopic EDI stays unavailable in v0.3.0 because the CIE tables are not bundled.
+- JSON and CSV export and import, the same in both apps, and labelled SYNTHETIC test fixtures for trying the workflow.
+- Optional ESP32 + AS7341 sensor firmware ([firmware/](firmware/README.md)), over USB serial (web), Bluetooth (web and Android) or a log file. Its counts are relative, not calibrated.
+
+How to measure: [docs/MEASUREMENT-PROCEDURE.md](docs/MEASUREMENT-PROCEDURE.md). File formats: [docs/DATA-SCHEMAS.md](docs/DATA-SCHEMAS.md).
+
 ## What it does not do yet
 
-- The web app cannot read or set the device's hardware brightness. Set brightness yourself, or use the Android app.
-- No calibration data. All optical values for the test devices are recorded as *Unavailable* (see `calibration/`). Pixel values and "nominal relative luminance" assume an sRGB display and are not measurements.
-- Knowledge Base and Protocols are labelled placeholders (planned for v0.4.0); the knowledge and protocol datasets will be supplied after a separate literature review, and v0.2.0 ships only their schemas. Calibration and Experiments hold device information, the measurement mode and records in the Android app; optical calibration and exposure calculations come in v0.3.0.
-- Hardware testing so far: install and first launch on the Galaxy Tab A9+, plus the owner's own spot checks on the Tab A9+ and OnePlus 8 Pro; the Galaxy S26 is untested. See the [verification report](docs/VERIFICATION-0.2.0.md).
+- No device has been measured or calibrated: there is no instrument yet. Every optical value for the test devices is *Unavailable* and calibration is pending. Pixel values and "nominal relative luminance" assume an sRGB display and are not measurements.
+- The web app cannot read or set the device's hardware brightness. Set brightness yourself and enter it, or use the Android app.
+- Knowledge Base and Protocols are labelled placeholders (planned for v0.4.0); the datasets will be supplied after a separate literature review.
+- The AS7341 firmware compiles but has not been tested on hardware. See the [verification report](docs/VERIFICATION-0.3.0.md).
 
 ## Repository layout
 
@@ -55,7 +69,8 @@ web/          Web app (HTML, CSS, JS), service worker, manifest; core compiled t
 android/      Native Android app (Kotlin, Compose, JNI to the core)
 calibration/  Device calibration database: schema and one file per device
 data/         Shared scientific data: knowledge and protocol JSON schemas, empty indexes
-experiments/  Measurement protocols and data (v0.3.0)
+experiments/  Measurement protocols and data
+firmware/     Optional ESP32 + AS7341 sensor firmware
 research/     Verified references and evidence notes
 docs/         Architecture, testing and verification reports
 tests/        Golden core values, WASM interface tests and browser (Playwright) tests
@@ -75,24 +90,26 @@ npx playwright test                          # browser tests at tablet, phone an
 python3 -m http.server 8080 --directory web  # serve locally
 ```
 
-GitHub Actions runs all of this on every push to `main` and deploys `web/` to GitHub Pages; web test evidence goes to the `ci-evidence` branch. The Android workflow builds the core and the APKs, runs the unit tests and every instrumented test on three emulators (Android 13 phone, Android 16 phone and tablet), and pushes evidence to `evidence/android-*` branches. Publishing a release attaches the signed APK (versioned and as `virtual-light-panel.apk`), its signature report, the packaged web app, the WASM core, the verification report and checksums.
+GitHub Actions runs all of this on every push to `main` (and compiles the sensor firmware) and deploys `web/` to GitHub Pages; web test evidence goes to the `ci-evidence` branch. The Android workflow builds the core and the APKs, runs the unit tests and every instrumented test on three emulators (Android 13 phone, Android 16 phone and tablet), and pushes evidence to `evidence/android-*` branches. Publishing a release attaches the signed APK (versioned and as `virtual-light-panel.apk`), its signature report, the packaged web app, the WASM core, the verification report and checksums.
 
 ## Documents
 
 - [Changelog](CHANGELOG.md)
 - [Architecture and roadmap](docs/ARCHITECTURE.md)
 - [Testing on the Samsung Galaxy Tab A9+ (web and Android)](docs/TABLET-TESTING.md)
-- [Verification report for v0.2.0](docs/VERIFICATION-0.2.0.md) and [v0.1.0](docs/VERIFICATION-0.1.0.md)
+- [Measurement procedure](docs/MEASUREMENT-PROCEDURE.md) and [data schemas](docs/DATA-SCHEMAS.md)
+- [Optional sensor firmware and wiring](firmware/README.md)
+- [Verification report for v0.3.0](docs/VERIFICATION-0.3.0.md), [v0.2.0](docs/VERIFICATION-0.2.0.md) and [v0.1.0](docs/VERIFICATION-0.1.0.md)
 - [Android app](android/README.md)
 - [References](research/REFERENCES.md)
 
 ## Platform scope
 
-Supplemental PRD No. 1 widens the long-term goal to a Light and Human Biology Platform with five components: (A) Light Biology Knowledge Base, (B) Light Exposure Protocol Database, (C) Optical Characterization and Calibration, (D) Virtual Light Panel, (E) External Light Hardware Integration. v0.1.0 implemented D for the web; v0.2.0 adds D as a native Android app plus the first pieces of C (device information, a measurement mode and measurement records). The rest is laid out structurally. See [Architecture](docs/ARCHITECTURE.md).
+Supplemental PRD No. 1 widens the long-term goal to a Light and Human Biology Platform with five components: (A) Light Biology Knowledge Base, (B) Light Exposure Protocol Database, (C) Optical Characterization and Calibration, (D) Virtual Light Panel, (E) External Light Hardware Integration. v0.1.0 implemented D for the web; v0.2.0 added D as a native Android app; v0.3.0 implements C (optical characterisation and calibration infrastructure) in both apps. The rest is laid out structurally. See [Architecture](docs/ARCHITECTURE.md).
 
 ## Roadmap
 
-v0.2.0 native Android instrument (released). v0.3.0 experimental calibration (database, measurement recording, distance characterisation, exposure calculations, export, optional ESP32 sensor). v0.4.0 scientific knowledge and protocol database. v1.0.0 integrated Light and Human Biology Platform. External hardware integration is a later phase with separate approval. Each phase starts only after approval.
+v0.2.0 native Android instrument (released). v0.3.0 optical calibration and measurement infrastructure (this release; device calibration itself waits for instruments). v0.4.0 scientific knowledge and protocol database. v1.0.0 integrated Light and Human Biology Platform. External hardware integration is a later phase with separate approval. Each phase starts only after approval.
 
 ## License
 

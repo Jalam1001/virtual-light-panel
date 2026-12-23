@@ -180,7 +180,7 @@ fun BarChart(bars: List<Bar>, yLabel: String, empty: String, note: String = "", 
 }
 
 private data class Frame(val l: Float, val r: Float, val t: Float, val b: Float)
-private fun frame(w: Float, h: Float) = Frame(w * 0.12f, w - 8f, 10f, h - 40f)
+private fun frame(w: Float, h: Float) = Frame(w * 0.12f, w - 36f, 10f, h - 40f)
 
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.label(tm: TextMeasurer, s: String, at: Offset) {
     drawText(tm, s, at, style = TextStyle(color = Muted, fontSize = 11.sp))

@@ -695,13 +695,22 @@ function renderDashboard() {
   const distances = [...new Set(mine.map((m) => m.geometry.distance_cm).filter((d) => d !== null))].sort((a, b) => a - b);
   fillKeep('#d-bright-distance', distances.map((d) => [String(d), `at ${d} cm`]));
   const levels = [...new Set(mine.map((m) => m.stimulus.hardware_brightness).filter((v) => v !== null))].sort((a, b) => a - b);
-  fillKeep('#d-dist-level', [['any', 'any brightness setting'], ...levels.map((v) => [String(v), `brightness ${Math.round(v * 100)} %`])]);
-  const color = (s, i) => ({ ...s, color: TARGET_COLORS[s.target] || SLOTS[i % SLOTS.length], dash: s.name.includes('·') && i > 6 ? '6 4' : '' });
+  fillKeep('#d-dist-level', [['any', 'each brightness setting separately'], ...levels.map((v) => [String(v), `brightness ${Math.round(v * 100)} %`])]);
+  // A light's own colour when it is the only series of that light; otherwise the categorical slots in order.
+  const colorAll = (list) => list.map((s, i) => ({ ...s, color: (list.filter((x) => x.target === s.target).length === 1 && TARGET_COLORS[s.target]) || SLOTS[i % SLOTS.length] }));
   const bd = Number($('#d-bright-distance').value);
-  const bSeries = distances.length ? M.responseSeries(core, mine, { quantity, x: 'brightness', fixed: { distance_cm: bd } }).map(color) : [];
+  const bSeries = distances.length ? colorAll(M.responseSeries(core, mine, { quantity, x: 'brightness', fixed: { distance_cm: bd } })) : [];
   lineChart($('#d-bright'), { series: bSeries, xLabel: 'Hardware brightness setting', xUnit: '%', yLabel: M.QUANTITIES[quantity].name, yUnit: unit, empty: 'No measurements with a recorded brightness setting yet.', note: 'Points are means of the repeated readings; bars are ±1 SD. Lines join measured points only.' });
   const lv = $('#d-dist-level').value;
-  const dSeries = M.responseSeries(core, mine, { quantity, x: 'distance', fixed: lv && lv !== 'any' ? { hardware_brightness: Number(lv) } : {} }).map(color);
+  let dSeries;
+  if (lv && lv !== 'any') dSeries = M.responseSeries(core, mine, { quantity, x: 'distance', fixed: { hardware_brightness: Number(lv) } });
+  else {
+    // One series per light, instrument and brightness setting, so points at one distance but different brightness are not joined.
+    const groups = [...new Set(mine.map((m) => m.stimulus.hardware_brightness))].sort((a, b) => (a ?? -1) - (b ?? -1));
+    dSeries = groups.flatMap((g) => M.responseSeries(core, mine.filter((m) => m.stimulus.hardware_brightness === g), { quantity, x: 'distance' })
+      .map((x) => (groups.length > 1 ? { ...x, name: `${x.name} · ${g === null ? 'brightness not recorded' : `brightness ${Math.round(g * 100)} %`}` } : x)));
+  }
+  dSeries = colorAll(dSeries);
   lineChart($('#d-dist'), { series: dSeries, xLabel: 'Measurement distance', xUnit: 'cm', yLabel: M.QUANTITIES[quantity].name, yUnit: unit, empty: 'No measurements at recorded distances yet.', note: 'No inverse-square law is assumed: a display is an extended source. Lines join measured points only.' });
   const fits = dSeries.map((s) => [s, M.distanceExponent(core, s.points)]).filter(([, f]) => f);
   $('#d-fit').textContent = fits.length ? `Fitted from the measured points only (descriptive, not a model): ${fits.map(([s, f]) => `${s.name}: falls as distance^${fmt(f.slope, 3)} (R² ${fmt(f.r2, 3)}, ${f.n} points)`).join('; ')}. Inverse square would be distance^-2.` : 'A falloff exponent is shown once a series has three or more distances.';

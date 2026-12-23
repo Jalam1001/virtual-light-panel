@@ -325,8 +325,8 @@ fun ReadingForm(act: MainActivity, f: PendingForm) {
             }
             TextButton(onClick = { rows += RowState(defaultQ, MeasureModel.QUANTITIES[defaultQ]!!.second) }, modifier = Modifier.testTag("mf-add")) { Text("Add another quantity") }
             TextIn("Room and lighting", room, "mf-room") { room = it }
+            DecimalField("Background light, display off (lx)", ambient, "mf-ambient") { ambient = it }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DecimalField("Background, display off (lx)", ambient, "mf-ambient", Modifier.weight(1f)) { ambient = it }
                 DecimalField("Temperature (°C)", temp, "mf-temp", Modifier.weight(1f)) { temp = it }
                 DecimalField("Humidity (%)", hum, "mf-hum", Modifier.weight(1f)) { hum = it }
             }
@@ -615,7 +615,7 @@ fun SensorTab(act: MainActivity) {
                 val b = block ?: return@Button
                 val req = act.state.measurementRequest()
                 act.openMeasurementForm(req, null, null, "measured with the sensor", null, null)
-                act.mstate.form = act.mstate.form?.copy(as7341 = b.block, instrument = Instrument("as7341", "ams OSRAM", "AS7341", null, "uncalibrated", null, null), entry = "sensor")
+                act.mstate.form = act.mstate.form?.copy(as7341 = b.block, instrument = Instrument("as7341", "ams OSRAM", "AS7341", null, "uncalibrated", null, null), entry = if (act.ble?.connected == true) "sensor-ble" else "file-import")
             }, enabled = block != null, modifier = Modifier.testTag("s-use")) { Text("Use these readings") }
         }
     }

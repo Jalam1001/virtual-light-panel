@@ -131,8 +131,16 @@ fun DashboardTab(act: MainActivity) {
             LineChart(chartSeries(s), "Hardware brightness setting (%)", "${qName(quantity)} (${qUnit(quantity)})", "No measurements with a recorded brightness setting yet.", "Points are means of the repeated readings; bars are ±1 SD. Lines join measured points only.", "d-bright")
         }
         VCard("Response against distance") {
-            Choice("Brightness", listOf("any" to "any brightness setting") + levels.map { jsNum(it) to "brightness ${pct(it)}" }, distLevel?.let { jsNum(it) } ?: "any", "d-dist-level") { v -> distLevel = v.toDoubleOrNull() }
-            val s = Calc.responseSeries(mine, quantity, "distance", fixedBrightness = distLevel)
+            Choice("Brightness", listOf("any" to "each brightness setting separately") + levels.map { jsNum(it) to "brightness ${pct(it)}" }, distLevel?.let { jsNum(it) } ?: "any", "d-dist-level") { v -> distLevel = v.toDoubleOrNull() }
+            val s = if (distLevel != null) Calc.responseSeries(mine, quantity, "distance", fixedBrightness = distLevel) else {
+                // One series per light, instrument and brightness setting, so points at one distance but different brightness are not joined.
+                val groups = mine.map { it.stimulus.hardwareBrightness }.distinct().sortedBy { it ?: -1.0 }
+                groups.flatMap { g ->
+                    Calc.responseSeries(mine.filter { it.stimulus.hardwareBrightness == g }, quantity, "distance").map { x ->
+                        if (groups.size > 1) x.copy(name = "${x.name} · ${g?.let { "brightness ${pct(it)}" } ?: "brightness not recorded"}") else x
+                    }
+                }
+            }
             LineChart(chartSeries(s), "Measurement distance (cm)", "${qName(quantity)} (${qUnit(quantity)})", "No measurements at recorded distances yet.", "No inverse-square law is assumed: a display is an extended source. Lines join measured points only.", "d-dist")
             val fits = s.mapNotNull { x -> Calc.distanceExponent(x.points)?.let { x to it } }
             Hint(if (fits.isEmpty()) "A falloff exponent is shown once a series has three or more distances."

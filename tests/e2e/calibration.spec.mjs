@@ -181,6 +181,10 @@ test('synthetic fixtures: labelled everywhere, plots and reference calculations'
   await page.locator('#d-profile').selectOption('synthetic-test-device');
   await expect(page.locator('#d-status')).toContainText('SYNTHETIC test fixtures');
   await expect(page.locator('#d-status .badge')).toHaveText('Calibration pending');
+  // "Each brightness setting separately" gives one series per brightness, so 20 cm points at other settings are not joined.
+  await page.locator('#d-dist-level').selectOption('any');
+  await expect(page.locator('#d-dist .legend')).toContainText('brightness 100 %');
+  await expect(page.locator('#d-dist .legend')).toContainText('brightness 25 %');
   await page.locator('#d-dist-level').selectOption('1');
   await expect(page.locator('#d-dist svg circle:not(.hit)')).toHaveCount(11);
   await expect(page.locator('#d-dist .legend')).toContainText('SYNTHETIC');

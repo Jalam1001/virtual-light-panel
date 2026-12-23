@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.3.0 (2026-12-23): optical calibration and measurement infrastructure
+
+Release: https://github.com/Jalam1001/virtual-light-panel/releases/tag/v0.3.0 · APK: https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk
+
+- Device profiles (schema `vlp-device-profile/2`) for the Galaxy Tab A9+ SM-X210, Galaxy S26, OnePlus 8 Pro, a generic monitor and user-added devices; every value classed as measured, manufacturer-specified, estimated or unavailable, with its source. All bundled values are unavailable and calibration is pending.
+- Measurement mode in both apps, the same workflow on web and Android: seven lights, hardware brightness (Android), software intensity, duration, full-screen uniform output, then a reading form with repeats, instrument and calibration status, distance, orientation, environment, spectrum file and notes. The browser's limits (no hardware brightness) are stated.
+- Distance and brightness runs (5, 10, 20, 30, 50 cm or your own); response curves with no inverse-square assumption.
+- Calibration dashboard: brightness and distance curves, spectral channels, repeatability, missing parameters, provenance and instruments; device comparison under matching conditions only.
+- Rust core: band integration, spectral fractions, 440 to 495 nm blue irradiance, melanopic irradiance, DER and EDI (CIE S 026), repeatability statistics, comparison with uncertainty, AS7341 processing and a calculation gate with shared reasons. Calculations run only from measured, calibrated inputs; melanopic EDI and DER stay unavailable because the CIE tables are not bundled. Golden file: 473 cases and 8 sequences.
+- Measurement export and import (`vlp-measurements/1` JSON and CSV), identical in both apps; labelled SYNTHETIC test fixtures.
+- Optional ESP32 + AS7341 firmware with wiring docs (USB serial and BLE, `vlp-sensor/1` packets), compiled in CI; not tested on hardware. Web Serial and Web Bluetooth on the web, BLE on Android, log-file import everywhere.
+- Docs: measurement procedure, data schemas, firmware README; v0.2.0 features kept, session records still in Experiments.
+- Verification: [docs/VERIFICATION-0.3.0.md](docs/VERIFICATION-0.3.0.md).
+
 ## v0.2.0 (2026-12-22): native Android app
 
 Release: https://github.com/Jalam1001/virtual-light-panel/releases/tag/v0.2.0 · APK: https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk
