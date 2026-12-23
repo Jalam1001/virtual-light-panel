@@ -1,0 +1,53 @@
+name: Fetch CIE reference data
+
+# Downloads the official CIE open-access data sets needed for melanopic EDI
+# (CIE S 026) into data/reference/cie/ on this branch, with checksums, so they
+# can be reviewed before any app code uses them. Runs only on this branch.
+on:
+  push:
+    branches: ["reference-data/cie"]
+    paths: [".github/workflows/fetch-cie.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          set -euo pipefail
+          mkdir -p data/reference/cie
+          cd data/reference/cie
+          base=https://files.cie.co.at/Publications-datasets
+          for f in CIE_a-opic_action_spectra.csv CIE_a-opic_action_spectra.csv_metadata.json \
+                   CIE_sle_photopic.csv CIE_sle_photopic.csv_metadata.json \
+                   CIE_std_illum_D65.csv CIE_std_illum_D65.csv_metadata_v2.json; do
+            curl -fsSL --retry 3 -o "$f" "$base/$f"
+          done
+          ls -l
+          sha256sum * | grep -v SHA256SUMS > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          {
+            echo "# CIE reference data"
+            echo
+            echo "Downloaded by the workflow fetch-cie.yml on $(date -u +%Y-%m-%dT%H:%M:%SZ), run ${GITHUB_RUN_ID}, from $base/."
+            echo
+            echo "| File | Data set | DOI |"
+            echo "|---|---|---|"
+            echo "| CIE_a-opic_action_spectra.csv | CIE 2018, CIE alpha-opic action spectra (CIE S 026) | 10.25039/CIE.DS.vqqhzp5a |"
+            echo "| CIE_sle_photopic.csv | CIE spectral luminous efficiency for photopic vision, V(λ) | 10.25039/CIE.DS.dktna2s3 |"
+            echo "| CIE_std_illum_D65.csv | CIE standard illuminant D65 | 10.25039/CIE.DS.hjfjmt59 |"
+            echo
+            echo "Licence and citation: see each file's metadata JSON. Checksums: SHA256SUMS.txt."
+            echo "These files are not yet used by the apps; they wait for review."
+          } > README.md
+      - name: Commit to this branch
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/reference/cie
+          git commit -m "CIE reference data (fetched by workflow run ${GITHUB_RUN_ID})"
+          git push origin HEAD:reference-data/cie
