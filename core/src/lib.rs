@@ -23,6 +23,8 @@
 //! - [`compare`]: device comparison with uncertainty propagation.
 //! - [`as7341`]: AS7341 raw-count handling (relative units only).
 //! - [`calc`]: which calculations the available inputs allow.
+//! - [`feasibility`]: whether a device can reproduce a protocol's optical
+//!   parameters (v0.4.0).
 //! - [`ffi`]: the C ABI exported to WebAssembly.
 //! - [`jni`]: the same functions for Android through JNI (Android builds only).
 
@@ -34,6 +36,7 @@ pub mod color;
 pub mod compare;
 pub mod dose;
 pub mod evidence;
+pub mod feasibility;
 pub mod ffi;
 #[cfg(any(target_os = "android", feature = "jni-host"))]
 pub mod jni;
@@ -46,7 +49,7 @@ pub mod stats;
 pub mod sunrise;
 
 /// Semantic version of the core, kept in step with the app release.
-pub const VERSION: (u32, u32, u32) = (0, 3, 0);
+pub const VERSION: (u32, u32, u32) = (0, 4, 0);
 
 /// Packs a version triple into one integer: major << 16 | minor << 8 | patch.
 pub const fn packed_version() -> u32 {

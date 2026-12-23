@@ -2,7 +2,7 @@ import { loadCore, MODES, PROFILES, hex, unpack } from './core.js';
 import { store } from './store.js';
 import { initCalibration, __test as calTest } from './calibration.js';
 
-export const APP_VERSION = '0.3.0';
+export const APP_VERSION = '0.4.0';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => {

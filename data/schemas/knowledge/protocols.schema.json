@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jalam1001.github.io/virtual-light-panel/data/schemas/knowledge/protocols.schema.json",
+  "title": "VLP knowledge: Exposure protocol",
+  "description": "A published experimental or clinical exposure protocol, as reported (PRD 4.4). It is never a recommendation. Every quantitative parameter is present, with its unit and provenance, or explicitly unavailable. Generated from spec.json by scripts/make-kb-schemas.mjs.",
+  "type": "object",
+  "required": [
+    "id",
+    "verification",
+    "title",
+    "protocol_type",
+    "objective",
+    "target",
+    "publications",
+    "regions",
+    "wavelength",
+    "bandwidth",
+    "spd",
+    "irradiance",
+    "illuminance",
+    "luminance",
+    "duration",
+    "energy_density",
+    "area",
+    "distance",
+    "orientation",
+    "anatomical_location",
+    "time_of_day",
+    "frequency",
+    "period",
+    "population",
+    "ocular",
+    "evidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^PRO-[A-Z0-9]+(-[A-Z0-9]+)*$"
+    },
+    "synthetic": {
+      "type": "boolean",
+      "default": false
+    },
+    "verification": {
+      "$ref": "common.schema.json#/$defs/verification"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "monograph": {
+      "$ref": "common.schema.json#/$defs/monograph"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "protocol_type": {
+      "$ref": "common.schema.json#/$defs/enum_protocol_type"
+    },
+    "objective": {
+      "type": "string",
+      "pattern": "^OBJ-",
+      "description": "Id of a health objective record"
+    },
+    "conditions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^CON-"
+      },
+      "description": "Ids of health condition records"
+    },
+    "target": {
+      "type": "string",
+      "pattern": "^TGT-",
+      "description": "Id of a biological target record"
+    },
+    "publications": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^PUB-"
+      },
+      "description": "Ids of publication records",
+      "minItems": 1
+    },
+    "regions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/enum_region"
+      },
+      "minItems": 1
+    },
+    "wavelength": {
+      "$ref": "common.schema.json#/$defs/q_wavelength"
+    },
+    "bandwidth": {
+      "$ref": "common.schema.json#/$defs/q_bandwidth"
+    },
+    "spd": {
+      "$ref": "common.schema.json#/$defs/spd"
+    },
+    "irradiance": {
+      "$ref": "common.schema.json#/$defs/q_irradiance"
+    },
+    "illuminance": {
+      "$ref": "common.schema.json#/$defs/q_illuminance"
+    },
+    "luminance": {
+      "$ref": "common.schema.json#/$defs/q_luminance"
+    },
+    "duration": {
+      "$ref": "common.schema.json#/$defs/q_duration"
+    },
+    "energy_density": {
+      "$ref": "common.schema.json#/$defs/q_energy_density"
+    },
+    "area": {
+      "$ref": "common.schema.json#/$defs/q_area"
+    },
+    "distance": {
+      "$ref": "common.schema.json#/$defs/q_distance"
+    },
+    "orientation": {
+      "$ref": "common.schema.json#/$defs/tquantity"
+    },
+    "anatomical_location": {
+      "$ref": "common.schema.json#/$defs/tquantity"
+    },
+    "time_of_day": {
+      "$ref": "common.schema.json#/$defs/tquantity"
+    },
+    "frequency": {
+      "$ref": "common.schema.json#/$defs/tquantity"
+    },
+    "period": {
+      "$ref": "common.schema.json#/$defs/tquantity"
+    },
+    "population": {
+      "$ref": "common.schema.json#/$defs/tquantity"
+    },
+    "ocular": {
+      "type": "boolean"
+    },
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "adverse_effects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "contraindications": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^CI-"
+      },
+      "description": "Ids of contraindication records"
+    },
+    "equipment": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^HW-"
+      },
+      "description": "Ids of lighting hardware records"
+    },
+    "equipment_note": {
+      "type": "string"
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/enum_evidence"
+    },
+    "certainty": {
+      "$ref": "common.schema.json#/$defs/enum_certainty",
+      "default": "not_assessed"
+    },
+    "consumer_display_feasibility": {
+      "$ref": "common.schema.json#/$defs/enum_feasibility_claim",
+      "default": "unknown"
+    },
+    "related_modes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/enum_mode"
+      }
+    }
+  },
+  "not": {
+    "required": [
+      "recommended"
+    ]
+  }
+}

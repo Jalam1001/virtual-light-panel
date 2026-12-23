@@ -1,0 +1,595 @@
+{
+  "schema": "vlp-knowledge/1",
+  "dataset": {
+    "id": "replace-with-dataset-id",
+    "title": "Template: one record of every kind",
+    "version": "1.0.0",
+    "kind": "full",
+    "synthetic": false,
+    "created_at": "YYYY-MM-DD",
+    "license": null,
+    "provenance": {
+      "prepared_by": "name of the person or tool that prepared the data",
+      "source": null,
+      "method": null,
+      "note": null
+    }
+  },
+  "publications": [
+    {
+      "id": "PUB-0001",
+      "synthetic": false,
+      "verification": {
+        "status": "unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "note": null
+      },
+      "provenance": {
+        "source": null,
+        "prepared_by": null,
+        "prepared_at": null,
+        "note": null
+      },
+      "monograph": [],
+      "notes": null,
+      "tags": [],
+      "title": "",
+      "authors": [],
+      "year": null,
+      "journal": null,
+      "doi": null,
+      "pmid": null,
+      "url": null,
+      "study_design": "clinical_guideline",
+      "population": null,
+      "sample_size": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "count",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "findings": [],
+      "limitations": [],
+      "evidence": "established_clinical_or_guideline",
+      "certainty": "not_assessed",
+      "researchers": [],
+      "regions": []
+    }
+  ],
+  "researchers": [
+    {
+      "id": "RES-0001",
+      "synthetic": false,
+      "verification": {
+        "status": "unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "note": null
+      },
+      "provenance": {
+        "source": null,
+        "prepared_by": null,
+        "prepared_at": null,
+        "note": null
+      },
+      "monograph": [],
+      "notes": null,
+      "tags": [],
+      "name": "",
+      "affiliation": null,
+      "specialization": [],
+      "profile_url": null,
+      "publications": [],
+      "mechanisms": [],
+      "regions": []
+    }
+  ],
+  "targets": [
+    {
+      "id": "TGT-0001",
+      "synthetic": false,
+      "verification": {
+        "status": "unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "note": null
+      },
+      "provenance": {
+        "source": null,
+        "prepared_by": null,
+        "prepared_at": null,
+        "note": null
+      },
+      "monograph": [],
+      "notes": null,
+      "tags": [],
+      "name": "",
+      "system": "visual",
+      "description": null,
+      "regions": []
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "MEC-0001",
+      "synthetic": false,
+      "verification": {
+        "status": "unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "note": null
+      },
+      "provenance": {
+        "source": null,
+        "prepared_by": null,
+        "prepared_at": null,
+        "note": null
+      },
+      "monograph": [],
+      "notes": null,
+      "tags": [],
+      "name": "",
+      "description": null,
+      "targets": [],
+      "publications": []
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ-0001",
+      "synthetic": false,
+      "verification": {
+        "status": "unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "note": null
+      },
+      "provenance": {
+        "source": null,
+        "prepared_by": null,
+        "prepared_at": null,
+        "note": null
+      },
+      "monograph": [],
+      "notes": null,
+      "tags": [],
+      "name": "",
+      "kind": "prevention",
+      "parent": null,
+      "description": null
+    }
+  ],
+  "conditions": [
+    {
+      "id": "CON-0001",
+      "synthetic": false,
+      "verification": {
+        "status": "unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "note": null
+      },
+      "provenance": {
+        "source": null,
+        "prepared_by": null,
+        "prepared_at": null,
+        "note": null
+      },
+      "monograph": [],
+      "notes": null,
+      "tags": [],
+      "name": "",
+      "description": null,
+      "objectives": []
+    }
+  ],
+  "effects": [
+    {
+      "id": "EFF-0001",
+      "synthetic": false,
+      "verification": {
+        "status": "unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "note": null
+      },
+      "provenance": {
+        "source": null,
+        "prepared_by": null,
+        "prepared_at": null,
+        "note": null
+      },
+      "monograph": [],
+      "notes": null,
+      "tags": [],
+      "title": "",
+      "regions": [],
+      "wavelength": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "target": "",
+      "mechanism": null,
+      "response": "",
+      "direction": "beneficial",
+      "objectives": [],
+      "conditions": [],
+      "publications": [],
+      "evidence": "established_clinical_or_guideline",
+      "certainty": "not_assessed",
+      "uncertainties": [],
+      "related_modes": []
+    }
+  ],
+  "protocols": [
+    {
+      "id": "PRO-0001",
+      "synthetic": false,
+      "verification": {
+        "status": "unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "note": null
+      },
+      "provenance": {
+        "source": null,
+        "prepared_by": null,
+        "prepared_at": null,
+        "note": null
+      },
+      "monograph": [],
+      "notes": null,
+      "tags": [],
+      "title": "",
+      "protocol_type": "experimental",
+      "objective": "",
+      "conditions": [],
+      "target": "",
+      "publications": [],
+      "regions": [],
+      "wavelength": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "bandwidth": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "spd": {
+        "status": "unavailable",
+        "value": null,
+        "unit": null,
+        "description": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "irradiance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "mW/cm2",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "illuminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "lx",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "luminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cd/m2",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "duration": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "s",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "energy_density": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "J/cm2",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "area": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm2",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "distance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "orientation": {
+        "status": "unavailable",
+        "value": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "anatomical_location": {
+        "status": "unavailable",
+        "value": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "time_of_day": {
+        "status": "unavailable",
+        "value": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "frequency": {
+        "status": "unavailable",
+        "value": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "period": {
+        "status": "unavailable",
+        "value": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "population": {
+        "status": "unavailable",
+        "value": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "ocular": false,
+      "outcomes": [],
+      "adverse_effects": [],
+      "contraindications": [],
+      "equipment": [],
+      "equipment_note": null,
+      "evidence": "established_clinical_or_guideline",
+      "certainty": "not_assessed",
+      "consumer_display_feasibility": "unknown",
+      "related_modes": []
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "REC-0001",
+      "synthetic": false,
+      "verification": {
+        "status": "unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "note": null
+      },
+      "provenance": {
+        "source": null,
+        "prepared_by": null,
+        "prepared_at": null,
+        "note": null
+      },
+      "monograph": [],
+      "notes": null,
+      "tags": [],
+      "title": "",
+      "objective": "",
+      "conditions": [],
+      "population": "",
+      "supporting_publications": [],
+      "supporting_protocols": [],
+      "supporting_effects": [],
+      "evidence_summary": "",
+      "regions": [],
+      "wavelength": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "irradiance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "mW/cm2",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "illuminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "lx",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "duration": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "s",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "energy_density": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "J/cm2",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "distance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "time_of_day": {
+        "status": "unavailable",
+        "value": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "frequency": {
+        "status": "unavailable",
+        "value": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "hardware": [],
+      "precautions": [],
+      "contraindications": [],
+      "ocular": false,
+      "status": "draft",
+      "related_modes": []
+    }
+  ],
+  "contraindications": [
+    {
+      "id": "CI-0001",
+      "synthetic": false,
+      "verification": {
+        "status": "unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "note": null
+      },
+      "provenance": {
+        "source": null,
+        "prepared_by": null,
+        "prepared_at": null,
+        "note": null
+      },
+      "monograph": [],
+      "notes": null,
+      "tags": [],
+      "title": "",
+      "description": "",
+      "conditions": [],
+      "regions": [],
+      "publications": []
+    }
+  ],
+  "hardware": [
+    {
+      "id": "HW-0001",
+      "synthetic": false,
+      "verification": {
+        "status": "unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "note": null
+      },
+      "provenance": {
+        "source": null,
+        "prepared_by": null,
+        "prepared_at": null,
+        "note": null
+      },
+      "monograph": [],
+      "notes": null,
+      "tags": [],
+      "name": "",
+      "kind": "consumer_display",
+      "regions": [],
+      "description": null,
+      "device_profile": null,
+      "publications": []
+    }
+  ]
+}

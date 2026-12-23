@@ -1,0 +1,118 @@
+{
+  "schema": "vlp-knowledge/1",
+  "dataset": {
+    "id": "synthetic-demo",
+    "title": "SYNTHETIC demonstration dataset update",
+    "version": "1.1.0",
+    "kind": "patch",
+    "synthetic": true,
+    "created_at": "2026-12-23",
+    "license": "MIT (test fixture)",
+    "provenance": {
+      "prepared_by": "SYNTHETIC fixture generator",
+      "source": "scripts/make-kb-fixtures.mjs",
+      "note": "Software test fixture. Not scientific data."
+    },
+    "base_version": "1.0.0"
+  },
+  "delete": [
+    "PRO-SYN-NOAMOUNT"
+  ],
+  "publications": [
+    {
+      "id": "PUB-SYN-E",
+      "synthetic": true,
+      "verification": {
+        "status": "unreviewed",
+        "note": "SYNTHETIC test record"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "title": "SYNTHETIC publication E (software test record, not a real study)",
+      "authors": [
+        "Synthetic Author E1",
+        "Synthetic Author E2"
+      ],
+      "year": 2003,
+      "journal": "SYNTHETIC Journal of Test Fixtures",
+      "doi": null,
+      "pmid": null,
+      "url": "https://example.org/synthetic/publication-e",
+      "study_design": "cohort",
+      "population": "SYNTHETIC population",
+      "sample_size": {
+        "status": "reported",
+        "value": 20,
+        "unit": "count",
+        "provenance": {
+          "publication": "PUB-SYN-E",
+          "location": "SYNTHETIC abstract"
+        }
+      },
+      "findings": [
+        "SYNTHETIC finding E"
+      ],
+      "limitations": [
+        "SYNTHETIC: not a real study"
+      ],
+      "evidence": "preliminary_or_observational_human",
+      "certainty": "not_assessed"
+    }
+  ],
+  "effects": [
+    {
+      "id": "EFF-SYN-BLUE",
+      "synthetic": true,
+      "verification": {
+        "status": "unreviewed",
+        "note": "SYNTHETIC test record"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "title": "SYNTHETIC blue-light effect",
+      "regions": [
+        "violet_blue"
+      ],
+      "wavelength": {
+        "status": "reported",
+        "value": [
+          460,
+          490
+        ],
+        "unit": "nm",
+        "provenance": {
+          "publication": "PUB-SYN-B",
+          "location": "SYNTHETIC table 1"
+        }
+      },
+      "target": "TGT-SYN-RETINA",
+      "mechanism": null,
+      "response": "SYNTHETIC response",
+      "direction": "context_dependent",
+      "objectives": [
+        "OBJ-OPTIMIZATION",
+        "OBJ-SYN-SLEEP"
+      ],
+      "conditions": [],
+      "publications": [
+        "PUB-SYN-B",
+        "PUB-SYN-E"
+      ],
+      "evidence": "animal",
+      "certainty": "not_assessed",
+      "uncertainties": [
+        "SYNTHETIC uncertainty added by the update"
+      ],
+      "related_modes": [
+        "L.02",
+        "L.04"
+      ]
+    }
+  ]
+}

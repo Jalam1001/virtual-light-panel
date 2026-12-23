@@ -1,0 +1,65 @@
+{
+  "schema": "vlp-knowledge/1",
+  "dataset": {
+    "id": "synthetic-second",
+    "title": "SYNTHETIC second dataset (cross-dataset references)",
+    "version": "1.0.0",
+    "kind": "full",
+    "synthetic": true,
+    "created_at": "2026-12-23",
+    "license": "MIT (test fixture)",
+    "provenance": {
+      "prepared_by": "SYNTHETIC fixture generator",
+      "source": "scripts/make-kb-fixtures.mjs",
+      "note": "Software test fixture. Not scientific data."
+    }
+  },
+  "effects": [
+    {
+      "id": "EFF-SYN-SECOND",
+      "synthetic": true,
+      "verification": {
+        "status": "unreviewed",
+        "note": "SYNTHETIC test record"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "title": "SYNTHETIC effect in a second dataset",
+      "regions": [
+        "green"
+      ],
+      "wavelength": {
+        "status": "reported",
+        "value": [
+          520,
+          540
+        ],
+        "unit": "nm",
+        "provenance": {
+          "publication": "PUB-SYN-C",
+          "location": "SYNTHETIC table 1"
+        }
+      },
+      "target": "TGT-SYN-RETINA",
+      "mechanism": null,
+      "response": "SYNTHETIC response",
+      "direction": "beneficial",
+      "objectives": [
+        "OBJ-OPTIMIZATION"
+      ],
+      "conditions": [],
+      "publications": [
+        "PUB-SYN-C"
+      ],
+      "evidence": "systematic_review_human",
+      "certainty": "not_assessed",
+      "uncertainties": [],
+      "related_modes": [
+        "L.05"
+      ]
+    }
+  ]
+}

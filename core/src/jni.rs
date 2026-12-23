@@ -90,6 +90,15 @@ jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_asSaturated(raw: f64, atime: i
 jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_asDarkCorrected(raw: f64, dark: f64) -> f64 => ffi::vlp_as_dark_corrected(raw, dark));
 jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_asBasicCounts(c: f64, again: i32, atime: i32, astep: i32) -> f64 => ffi::vlp_as_basic_counts(c, again as u32, atime as u32, astep as u32));
 
+
+// v0.4.0: protocol feasibility.
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_feasWavelength(req: i32, lo: f64, hi: f64, dev: i32) -> i32 => ffi::vlp_feas_wavelength(req as u32, lo, hi, dev as u32) as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_feasParam(kind: i32, req: i32, lo: f64, hi: f64, dev: i32, dlo: f64, dhi: f64) -> i32 => ffi::vlp_feas_param(kind as u32, req as u32, lo, hi, dev as u32, dlo, dhi) as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_feasEnergy(req: i32, irr: i32, dur: i32) -> i32 => ffi::vlp_feas_energy(req as u32, irr as u32, dur as u32) as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_feasOverall() -> i32 => ffi::vlp_feas_overall() as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_feasEmitted(lo: f64, hi: f64) -> i32 => ffi::vlp_feas_emitted(lo, hi) as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_feasRole(kind: i32) -> i32 => ffi::vlp_feas_role(kind as u32) as i32);
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -100,7 +109,7 @@ mod tests {
 
     #[test]
     fn wrappers_match_the_c_abi() {
-        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_version(E, C), 0x000300);
+        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_version(E, C), 0x000400);
         assert_eq!(
             Java_io_github_jalam1001_vlp_core_VlpCore_modeColor(E, C, 6, 255.0, 0.0, 0.0, 1.0),
             0xff0000
@@ -119,5 +128,8 @@ mod tests {
         assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_bufPush(E, C, -1, 1.0), 0);
         assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_asGain(E, C, 4), 8.0);
         assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_cieTables(E, C), 0);
+        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_feasParam(E, C, 4, 1, 5.0, 5.0, 1, 0.0, 6.0), 0);
+        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_feasEmitted(E, C, 300.0, 310.0), 0);
+        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_feasRole(E, C, 9), 2);
     }
 }

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jalam1001.github.io/virtual-light-panel/data/schemas/knowledge/objectives.schema.json",
+  "title": "VLP knowledge: Health objective",
+  "description": "A health objective. The three principal objectives are built in; datasets can add narrower ones under them. Generated from spec.json by scripts/make-kb-schemas.mjs.",
+  "type": "object",
+  "required": [
+    "id",
+    "verification",
+    "name",
+    "kind"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^OBJ-[A-Z0-9]+(-[A-Z0-9]+)*$"
+    },
+    "synthetic": {
+      "type": "boolean",
+      "default": false
+    },
+    "verification": {
+      "$ref": "common.schema.json#/$defs/verification"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "monograph": {
+      "$ref": "common.schema.json#/$defs/monograph"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "kind": {
+      "$ref": "common.schema.json#/$defs/enum_objective_kind"
+    },
+    "parent": {
+      "type": "string",
+      "pattern": "^OBJ-",
+      "description": "Id of a health objective record"
+    },
+    "description": {
+      "type": "string"
+    }
+  }
+}

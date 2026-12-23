@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jalam1001.github.io/virtual-light-panel/data/schemas/knowledge/publications.schema.json",
+  "title": "VLP knowledge: Publication",
+  "description": "A scientific publication (PRD 4.2). Study design, evidence classification and certainty are separate fields. Generated from spec.json by scripts/make-kb-schemas.mjs.",
+  "type": "object",
+  "required": [
+    "id",
+    "verification",
+    "title",
+    "authors",
+    "study_design",
+    "evidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^PUB-[A-Z0-9]+(-[A-Z0-9]+)*$"
+    },
+    "synthetic": {
+      "type": "boolean",
+      "default": false
+    },
+    "verification": {
+      "$ref": "common.schema.json#/$defs/verification"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "monograph": {
+      "$ref": "common.schema.json#/$defs/monograph"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 1600,
+      "maximum": 2100
+    },
+    "journal": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "doi": {
+      "type": "string",
+      "pattern": "^10\\.\\d{4,9}/\\S+$"
+    },
+    "pmid": {
+      "type": "string",
+      "pattern": "^[1-9]\\d{0,8}$"
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://"
+    },
+    "study_design": {
+      "$ref": "common.schema.json#/$defs/enum_study_design"
+    },
+    "population": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "sample_size": {
+      "$ref": "common.schema.json#/$defs/q_count"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/enum_evidence"
+    },
+    "certainty": {
+      "$ref": "common.schema.json#/$defs/enum_certainty",
+      "default": "not_assessed"
+    },
+    "researchers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^RES-"
+      },
+      "description": "Ids of researcher records"
+    },
+    "regions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/enum_region"
+      }
+    }
+  }
+}

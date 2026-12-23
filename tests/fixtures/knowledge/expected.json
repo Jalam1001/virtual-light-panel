@@ -1,0 +1,5570 @@
+{
+ "about": "Written by scripts/knowledge-expectations.mjs from web/js/knowledge.js and the WASM core. Do not edit.",
+ "validation": {
+  "demo": {
+   "ok": true,
+   "action": "added",
+   "errors": [],
+   "warnings": []
+  },
+  "patch": {
+   "ok": true,
+   "action": "patched",
+   "errors": [],
+   "warnings": []
+  },
+  "second": {
+   "ok": true,
+   "action": "added",
+   "errors": [],
+   "warnings": []
+  },
+  "reimport": {
+   "ok": true,
+   "action": "unchanged",
+   "errors": [],
+   "warnings": []
+  },
+  "patch_twice": {
+   "ok": false,
+   "action": "rejected",
+   "errors": [
+    {
+     "code": "E_PATCH_BASE",
+     "path": "dataset.base_version",
+     "id": null,
+     "detail": "1.1.0"
+    }
+   ],
+   "warnings": []
+  },
+  "patched_counts": {
+   "publications": 5,
+   "researchers": 2,
+   "targets": 2,
+   "mechanisms": 1,
+   "objectives": 1,
+   "conditions": 1,
+   "effects": 3,
+   "protocols": 8,
+   "recommendations": 2,
+   "contraindications": 1,
+   "hardware": 2
+  },
+  "patched_version": "1.1.0",
+  "templates": {
+   "dataset": [
+    "E_EMPTY",
+    "E_REF_MISSING"
+   ],
+   "patch": [
+    "E_PATCH_BASE"
+   ],
+   "publications": [
+    "E_EMPTY"
+   ],
+   "researchers": [
+    "E_EMPTY"
+   ],
+   "targets": [
+    "E_EMPTY"
+   ],
+   "mechanisms": [
+    "E_EMPTY"
+   ],
+   "objectives": [
+    "E_EMPTY"
+   ],
+   "conditions": [
+    "E_EMPTY"
+   ],
+   "effects": [
+    "E_EMPTY",
+    "E_REF_MISSING"
+   ],
+   "protocols": [
+    "E_EMPTY",
+    "E_REF_MISSING"
+   ],
+   "recommendations": [
+    "E_EMPTY",
+    "E_REF_MISSING"
+   ],
+   "contraindications": [
+    "E_EMPTY"
+   ],
+   "hardware": [
+    "E_EMPTY"
+   ]
+  },
+  "invalid": [
+   {
+    "name": "zero stored for an unknown value",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_Q_UNKNOWN_VALUE",
+      "path": "protocols[0].irradiance.value",
+      "id": "PRO-SYN-BAD",
+      "detail": "zero"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "reported value without a unit",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_Q_UNIT",
+      "path": "protocols[0].irradiance.unit",
+      "id": "PRO-SYN-BAD",
+      "detail": "missing"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "reported value without provenance",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_Q_PROVENANCE",
+      "path": "protocols[0].duration.provenance",
+      "id": "PRO-SYN-BAD"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "unsupported unit",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_Q_UNIT",
+      "path": "protocols[0].irradiance.unit",
+      "id": "PRO-SYN-BAD",
+      "detail": "lumens"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "range low above high",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_Q_RANGE",
+      "path": "protocols[0].wavelength.value",
+      "id": "PRO-SYN-BAD"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "missing required fields",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_REQUIRED",
+      "path": "publications[0].title",
+      "id": "PUB-SYN-BAD"
+     },
+     {
+      "code": "E_REQUIRED",
+      "path": "publications[0].authors",
+      "id": "PUB-SYN-BAD"
+     },
+     {
+      "code": "E_REQUIRED",
+      "path": "publications[0].study_design",
+      "id": "PUB-SYN-BAD"
+     },
+     {
+      "code": "E_REQUIRED",
+      "path": "publications[0].evidence",
+      "id": "PUB-SYN-BAD"
+     },
+     {
+      "code": "E_SYN_MARK",
+      "path": "publications[0].title",
+      "id": "PUB-SYN-BAD"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "bad identifier",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_ID_PATTERN",
+      "path": "publications[0].id",
+      "id": "pub-syn-a",
+      "detail": "PUB"
+     },
+     {
+      "code": "E_SYN_MARK",
+      "path": "publications[0].id",
+      "id": "pub-syn-a"
+     }
+    ],
+    "warnings": [
+     {
+      "code": "W_DUP_TITLE",
+      "path": "publications",
+      "id": "pub-syn-a",
+      "detail": "PUB-SYN-A"
+     }
+    ]
+   },
+   {
+    "name": "identifier used twice",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_DUP_ID",
+      "path": "publications[1].id",
+      "id": "PUB-SYN-BAD",
+      "detail": "publications[0]"
+     }
+    ],
+    "warnings": [
+     {
+      "code": "W_DUP_TITLE",
+      "path": "publications",
+      "id": "PUB-SYN-BAD",
+      "detail": "PUB-SYN-A"
+     },
+     {
+      "code": "W_DUP_TITLE",
+      "path": "publications",
+      "id": "PUB-SYN-BAD",
+      "detail": "PUB-SYN-A"
+     }
+    ]
+   },
+   {
+    "name": "identifier already used by another dataset",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_DUP_ID_LIBRARY",
+      "path": "id",
+      "id": "PUB-SYN-B",
+      "detail": "synthetic-demo"
+     }
+    ],
+    "warnings": [
+     {
+      "code": "W_DUP_TITLE",
+      "path": "publications",
+      "id": "PUB-SYN-B",
+      "detail": "PUB-SYN-B"
+     }
+    ]
+   },
+   {
+    "name": "reference to a missing record",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_REF_MISSING",
+      "path": "effects[0].target",
+      "id": null,
+      "detail": "TGT-SYN-NOPE"
+     },
+     {
+      "code": "E_REF_MISSING",
+      "path": "effects[0].publications[0]",
+      "id": null,
+      "detail": "PUB-SYN-NOPE"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "reference to a record of the wrong kind",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_REF_TYPE",
+      "path": "mechanisms[0].targets[0]",
+      "id": null,
+      "detail": "OBJ-PREVENTION"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "value not in the allowed list",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_ENUM",
+      "path": "targets[0].system",
+      "id": "TGT-SYN-BAD",
+      "detail": "astral"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "synthetic record without labels",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_SYN_MARK",
+      "path": "targets[0].id",
+      "id": "TGT-RETINA"
+     },
+     {
+      "code": "E_SYN_MARK",
+      "path": "targets[0].name",
+      "id": "TGT-RETINA"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "synthetic record with a real identifier",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_SYN_IDENT",
+      "path": "publications[0].doi",
+      "id": "PUB-SYN-BAD"
+     },
+     {
+      "code": "E_SYN_IDENT",
+      "path": "publications[0].url",
+      "id": "PUB-SYN-BAD"
+     }
+    ],
+    "warnings": [
+     {
+      "code": "W_DUP_TITLE",
+      "path": "publications",
+      "id": "PUB-SYN-BAD",
+      "detail": "PUB-SYN-A"
+     }
+    ]
+   },
+   {
+    "name": "duplicate publication by DOI",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_SYN_IDENT",
+      "path": "publications[0].doi",
+      "id": "PUB-SYN-BAD"
+     },
+     {
+      "code": "E_SYN_IDENT",
+      "path": "publications[1].doi",
+      "id": "PUB-SYN-BAD2"
+     },
+     {
+      "code": "E_DUP_DOI",
+      "path": "publications",
+      "id": "PUB-SYN-BAD2",
+      "detail": "PUB-SYN-BAD"
+     }
+    ],
+    "warnings": [
+     {
+      "code": "W_DUP_TITLE",
+      "path": "publications",
+      "id": "PUB-SYN-BAD",
+      "detail": "PUB-SYN-A"
+     },
+     {
+      "code": "W_DUP_TITLE",
+      "path": "publications",
+      "id": "PUB-SYN-BAD2",
+      "detail": "PUB-SYN-A"
+     }
+    ]
+   },
+   {
+    "name": "genuine dataset holding a synthetic record",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_SYN_DATASET",
+      "path": "targets[0].synthetic",
+      "id": "TGT-SYN-BAD"
+     },
+     {
+      "code": "E_GENUINE_MARK",
+      "path": "targets[0].id",
+      "id": "TGT-SYN-BAD"
+     },
+     {
+      "code": "E_GENUINE_MARK",
+      "path": "targets[0].name",
+      "id": "TGT-SYN-BAD"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "protocol marked as a recommendation",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_PROTOCOL_RECOMMENDED",
+      "path": "protocols[0].recommended",
+      "id": "PRO-SYN-BAD"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "approved recommendation without review",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_REC_APPROVAL",
+      "path": "recommendations[0].status",
+      "id": "REC-SYN-BAD"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "not a dataset",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_SCHEMA",
+      "path": "schema",
+      "id": null,
+      "detail": "vlp-measurements/1"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "bad dataset header",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_DATASET",
+      "path": "dataset.id",
+      "id": null
+     },
+     {
+      "code": "E_DATASET",
+      "path": "dataset.title",
+      "id": null
+     },
+     {
+      "code": "E_VERSION",
+      "path": "dataset.version",
+      "id": null
+     },
+     {
+      "code": "E_DATASET",
+      "path": "dataset.synthetic",
+      "id": null
+     },
+     {
+      "code": "E_DATASET",
+      "path": "dataset.created_at",
+      "id": null
+     },
+     {
+      "code": "E_DATASET",
+      "path": "dataset.provenance.prepared_by",
+      "id": null
+     }
+    ],
+    "warnings": []
+   }
+  ],
+  "not_json": {
+   "ok": false,
+   "action": "rejected",
+   "errors": [
+    {
+     "code": "E_JSON",
+     "path": "",
+     "id": null
+    }
+   ],
+   "warnings": []
+  },
+  "remove_refused": [
+   {
+    "code": "E_REF_MISSING",
+    "path": "synthetic-second:EFF-SYN-SECOND",
+    "id": null,
+    "detail": "PUB-SYN-C"
+   },
+   {
+    "code": "E_REF_MISSING",
+    "path": "synthetic-second:EFF-SYN-SECOND",
+    "id": null,
+    "detail": "TGT-SYN-RETINA"
+   },
+   {
+    "code": "E_REF_MISSING",
+    "path": "synthetic-second:EFF-SYN-SECOND",
+    "id": null,
+    "detail": "PUB-SYN-C"
+   }
+  ],
+  "remove_ok": true,
+  "restore": {
+   "ok": true,
+   "datasets": [
+    "synthetic-demo@1.0.0",
+    "synthetic-second@1.0.0"
+   ],
+   "same": true
+  }
+ },
+ "index": {
+  "order": [
+   "OBJ-PREVENTION",
+   "OBJ-OPTIMIZATION",
+   "OBJ-THERAPEUTIC",
+   "PUB-SYN-A",
+   "PUB-SYN-B",
+   "PUB-SYN-C",
+   "PUB-SYN-D",
+   "RES-SYN-ONE",
+   "RES-SYN-TWO",
+   "TGT-SYN-RETINA",
+   "TGT-SYN-SKIN",
+   "MEC-SYN-ABSORB",
+   "OBJ-SYN-SLEEP",
+   "CON-SYN-X",
+   "EFF-SYN-RED",
+   "EFF-SYN-BLUE",
+   "EFF-SYN-UVB",
+   "PRO-SYN-RED",
+   "PRO-SYN-AREA",
+   "PRO-SYN-HIGH",
+   "PRO-SYN-UVB",
+   "PRO-SYN-NIR",
+   "PRO-SYN-NOAMOUNT",
+   "PRO-SYN-DERIVED",
+   "PRO-SYN-AMBER",
+   "PRO-SYN-OCULAR",
+   "REC-SYN-DRAFT",
+   "REC-SYN-APPROVED",
+   "CI-SYN-UV",
+   "HW-SYN-DISPLAY",
+   "HW-SYN-UV",
+   "EFF-SYN-SECOND"
+  ],
+  "edges": 122
+ },
+ "search": [
+  {
+   "q": "",
+   "f": {},
+   "ids": [
+    "PUB-SYN-A",
+    "PUB-SYN-B",
+    "PUB-SYN-C",
+    "PUB-SYN-D",
+    "RES-SYN-ONE",
+    "RES-SYN-TWO",
+    "TGT-SYN-RETINA",
+    "TGT-SYN-SKIN",
+    "MEC-SYN-ABSORB",
+    "OBJ-PREVENTION",
+    "OBJ-THERAPEUTIC",
+    "OBJ-OPTIMIZATION",
+    "OBJ-SYN-SLEEP",
+    "CON-SYN-X",
+    "EFF-SYN-BLUE",
+    "EFF-SYN-SECOND",
+    "EFF-SYN-RED",
+    "EFF-SYN-UVB",
+    "PRO-SYN-AMBER",
+    "PRO-SYN-NOAMOUNT",
+    "PRO-SYN-NIR",
+    "PRO-SYN-OCULAR",
+    "PRO-SYN-AREA",
+    "PRO-SYN-DERIVED",
+    "PRO-SYN-HIGH",
+    "PRO-SYN-RED",
+    "PRO-SYN-UVB",
+    "REC-SYN-APPROVED",
+    "REC-SYN-DRAFT",
+    "CI-SYN-UV",
+    "HW-SYN-DISPLAY",
+    "HW-SYN-UV"
+   ]
+  },
+  {
+   "q": "red",
+   "f": {},
+   "ids": [
+    "EFF-SYN-RED",
+    "PRO-SYN-AREA",
+    "PRO-SYN-DERIVED",
+    "PRO-SYN-HIGH",
+    "PRO-SYN-RED"
+   ]
+  },
+  {
+   "q": "synthetic res",
+   "f": {},
+   "ids": [
+    "RES-SYN-ONE",
+    "RES-SYN-TWO",
+    "EFF-SYN-BLUE",
+    "EFF-SYN-SECOND",
+    "EFF-SYN-RED",
+    "EFF-SYN-UVB"
+   ]
+  },
+  {
+   "q": "SYNTHÉTIC   protocol amber",
+   "f": {},
+   "ids": [
+    "PRO-SYN-AMBER"
+   ]
+  },
+  {
+   "q": "nothing-matches-this",
+   "f": {},
+   "ids": []
+  },
+  {
+   "q": "",
+   "f": {
+    "types": [
+     "protocols"
+    ]
+   },
+   "ids": [
+    "PRO-SYN-AMBER",
+    "PRO-SYN-NOAMOUNT",
+    "PRO-SYN-NIR",
+    "PRO-SYN-OCULAR",
+    "PRO-SYN-AREA",
+    "PRO-SYN-DERIVED",
+    "PRO-SYN-HIGH",
+    "PRO-SYN-RED",
+    "PRO-SYN-UVB"
+   ]
+  },
+  {
+   "q": "",
+   "f": {
+    "region": "red"
+   },
+   "ids": [
+    "PUB-SYN-A",
+    "PUB-SYN-C",
+    "RES-SYN-ONE",
+    "TGT-SYN-SKIN",
+    "EFF-SYN-RED",
+    "PRO-SYN-OCULAR",
+    "PRO-SYN-AREA",
+    "PRO-SYN-DERIVED",
+    "PRO-SYN-HIGH",
+    "PRO-SYN-RED",
+    "REC-SYN-APPROVED",
+    "HW-SYN-DISPLAY"
+   ]
+  },
+  {
+   "q": "",
+   "f": {
+    "evidence": "animal"
+   },
+   "ids": [
+    "PUB-SYN-B",
+    "EFF-SYN-BLUE"
+   ]
+  },
+  {
+   "q": "",
+   "f": {
+    "verification": "source_verified"
+   },
+   "ids": [
+    "OBJ-PREVENTION",
+    "OBJ-THERAPEUTIC",
+    "OBJ-OPTIMIZATION",
+    "PRO-SYN-RED"
+   ]
+  },
+  {
+   "q": "",
+   "f": {
+    "objective": "OBJ-OPTIMIZATION"
+   },
+   "ids": [
+    "OBJ-OPTIMIZATION",
+    "EFF-SYN-BLUE",
+    "EFF-SYN-SECOND",
+    "PRO-SYN-AMBER",
+    "PRO-SYN-NOAMOUNT",
+    "PRO-SYN-NIR",
+    "PRO-SYN-OCULAR",
+    "PRO-SYN-AREA",
+    "PRO-SYN-DERIVED",
+    "PRO-SYN-HIGH",
+    "PRO-SYN-RED",
+    "REC-SYN-APPROVED",
+    "REC-SYN-DRAFT"
+   ]
+  },
+  {
+   "q": "",
+   "f": {
+    "mode": "L.04"
+   },
+   "ids": [
+    "EFF-SYN-BLUE",
+    "PRO-SYN-AMBER",
+    "REC-SYN-DRAFT"
+   ]
+  },
+  {
+   "q": "",
+   "f": {
+    "system": "skin"
+   },
+   "ids": [
+    "TGT-SYN-SKIN",
+    "EFF-SYN-RED",
+    "EFF-SYN-UVB",
+    "PRO-SYN-NIR",
+    "PRO-SYN-UVB"
+   ]
+  },
+  {
+   "q": "",
+   "f": {
+    "synthetic": false
+   },
+   "ids": [
+    "OBJ-PREVENTION",
+    "OBJ-THERAPEUTIC",
+    "OBJ-OPTIMIZATION"
+   ]
+  },
+  {
+   "q": "2001",
+   "f": {
+    "types": [
+     "publications"
+    ]
+   },
+   "ids": [
+    "PUB-SYN-A",
+    "PUB-SYN-B",
+    "PUB-SYN-C"
+   ]
+  }
+ ],
+ "related": {
+  "PUB-SYN-A": [
+   {
+    "rel": "regions",
+    "dir": "out",
+    "id": "REG-red"
+   },
+   {
+    "rel": "researchers",
+    "dir": "out",
+    "id": "RES-SYN-ONE"
+   },
+   {
+    "rel": "publications",
+    "dir": "in",
+    "id": "EFF-SYN-RED"
+   },
+   {
+    "rel": "publications",
+    "dir": "in",
+    "id": "MEC-SYN-ABSORB"
+   },
+   {
+    "rel": "publications",
+    "dir": "in",
+    "id": "PRO-SYN-AMBER"
+   },
+   {
+    "rel": "publications",
+    "dir": "in",
+    "id": "PRO-SYN-AREA"
+   },
+   {
+    "rel": "publications",
+    "dir": "in",
+    "id": "PRO-SYN-DERIVED"
+   },
+   {
+    "rel": "publications",
+    "dir": "in",
+    "id": "PRO-SYN-NIR"
+   },
+   {
+    "rel": "publications",
+    "dir": "in",
+    "id": "PRO-SYN-NOAMOUNT"
+   },
+   {
+    "rel": "publications",
+    "dir": "in",
+    "id": "PRO-SYN-OCULAR"
+   },
+   {
+    "rel": "publications",
+    "dir": "in",
+    "id": "PRO-SYN-RED"
+   },
+   {
+    "rel": "publications",
+    "dir": "in",
+    "id": "RES-SYN-ONE"
+   }
+  ],
+  "EFF-SYN-RED": [
+   {
+    "rel": "conditions",
+    "dir": "out",
+    "id": "CON-SYN-X"
+   },
+   {
+    "rel": "mechanism",
+    "dir": "out",
+    "id": "MEC-SYN-ABSORB"
+   },
+   {
+    "rel": "objectives",
+    "dir": "out",
+    "id": "OBJ-THERAPEUTIC"
+   },
+   {
+    "rel": "publications",
+    "dir": "out",
+    "id": "PUB-SYN-A"
+   },
+   {
+    "rel": "publications",
+    "dir": "out",
+    "id": "PUB-SYN-C"
+   },
+   {
+    "rel": "regions",
+    "dir": "out",
+    "id": "REG-red"
+   },
+   {
+    "rel": "target",
+    "dir": "out",
+    "id": "TGT-SYN-SKIN"
+   },
+   {
+    "rel": "wavelength",
+    "dir": "out",
+    "id": "WL-630"
+   },
+   {
+    "rel": "supporting_effects",
+    "dir": "in",
+    "id": "REC-SYN-APPROVED"
+   }
+  ],
+  "REG-red": [
+   {
+    "rel": "in_region",
+    "dir": "in",
+    "id": "WL-630"
+   },
+   {
+    "rel": "in_region",
+    "dir": "in",
+    "id": "WL-650"
+   },
+   {
+    "rel": "regions",
+    "dir": "in",
+    "id": "EFF-SYN-RED"
+   },
+   {
+    "rel": "regions",
+    "dir": "in",
+    "id": "HW-SYN-DISPLAY"
+   },
+   {
+    "rel": "regions",
+    "dir": "in",
+    "id": "PRO-SYN-AREA"
+   },
+   {
+    "rel": "regions",
+    "dir": "in",
+    "id": "PRO-SYN-DERIVED"
+   },
+   {
+    "rel": "regions",
+    "dir": "in",
+    "id": "PRO-SYN-HIGH"
+   },
+   {
+    "rel": "regions",
+    "dir": "in",
+    "id": "PRO-SYN-OCULAR"
+   },
+   {
+    "rel": "regions",
+    "dir": "in",
+    "id": "PRO-SYN-RED"
+   },
+   {
+    "rel": "regions",
+    "dir": "in",
+    "id": "PUB-SYN-A"
+   },
+   {
+    "rel": "regions",
+    "dir": "in",
+    "id": "PUB-SYN-C"
+   },
+   {
+    "rel": "regions",
+    "dir": "in",
+    "id": "REC-SYN-APPROVED"
+   },
+   {
+    "rel": "regions",
+    "dir": "in",
+    "id": "RES-SYN-ONE"
+   },
+   {
+    "rel": "regions",
+    "dir": "in",
+    "id": "TGT-SYN-SKIN"
+   }
+  ],
+  "WL-630": [
+   {
+    "rel": "in_region",
+    "dir": "out",
+    "id": "REG-red"
+   },
+   {
+    "rel": "wavelength",
+    "dir": "in",
+    "id": "EFF-SYN-RED"
+   },
+   {
+    "rel": "wavelength",
+    "dir": "in",
+    "id": "PRO-SYN-AREA"
+   },
+   {
+    "rel": "wavelength",
+    "dir": "in",
+    "id": "PRO-SYN-DERIVED"
+   },
+   {
+    "rel": "wavelength",
+    "dir": "in",
+    "id": "PRO-SYN-HIGH"
+   },
+   {
+    "rel": "wavelength",
+    "dir": "in",
+    "id": "PRO-SYN-RED"
+   },
+   {
+    "rel": "wavelength",
+    "dir": "in",
+    "id": "REC-SYN-APPROVED"
+   }
+  ],
+  "OBJ-THERAPEUTIC": [
+   {
+    "rel": "objectives",
+    "dir": "in",
+    "id": "CON-SYN-X"
+   },
+   {
+    "rel": "objectives",
+    "dir": "in",
+    "id": "EFF-SYN-RED"
+   }
+  ],
+  "HW-SYN-DISPLAY": [
+   {
+    "rel": "device_profile",
+    "dir": "out",
+    "id": "DEV-synthetic-validated-panel"
+   },
+   {
+    "rel": "regions",
+    "dir": "out",
+    "id": "REG-green"
+   },
+   {
+    "rel": "regions",
+    "dir": "out",
+    "id": "REG-red"
+   },
+   {
+    "rel": "regions",
+    "dir": "out",
+    "id": "REG-violet_blue"
+   },
+   {
+    "rel": "equipment",
+    "dir": "in",
+    "id": "PRO-SYN-AMBER"
+   },
+   {
+    "rel": "equipment",
+    "dir": "in",
+    "id": "PRO-SYN-AREA"
+   },
+   {
+    "rel": "equipment",
+    "dir": "in",
+    "id": "PRO-SYN-DERIVED"
+   },
+   {
+    "rel": "equipment",
+    "dir": "in",
+    "id": "PRO-SYN-HIGH"
+   },
+   {
+    "rel": "equipment",
+    "dir": "in",
+    "id": "PRO-SYN-NIR"
+   },
+   {
+    "rel": "equipment",
+    "dir": "in",
+    "id": "PRO-SYN-NOAMOUNT"
+   },
+   {
+    "rel": "equipment",
+    "dir": "in",
+    "id": "PRO-SYN-OCULAR"
+   },
+   {
+    "rel": "equipment",
+    "dir": "in",
+    "id": "PRO-SYN-RED"
+   },
+   {
+    "rel": "hardware",
+    "dir": "in",
+    "id": "REC-SYN-APPROVED"
+   },
+   {
+    "rel": "hardware",
+    "dir": "in",
+    "id": "REC-SYN-DRAFT"
+   }
+  ],
+  "DEV-synthetic-validated-panel": [
+   {
+    "rel": "device_profile",
+    "dir": "in",
+    "id": "HW-SYN-DISPLAY"
+   }
+  ],
+  "WL-460-490": [
+   {
+    "rel": "in_region",
+    "dir": "out",
+    "id": "REG-violet_blue"
+   },
+   {
+    "rel": "wavelength",
+    "dir": "in",
+    "id": "EFF-SYN-BLUE"
+   }
+  ]
+ },
+ "nodes": {
+  "PUB-SYN-A": {
+   "id": "PUB-SYN-A",
+   "kind": "publications",
+   "title": "SYNTHETIC publication A (software test record, not a real study)",
+   "synthetic": true
+  },
+  "EFF-SYN-RED": {
+   "id": "EFF-SYN-RED",
+   "kind": "effects",
+   "title": "SYNTHETIC red-light effect",
+   "synthetic": true
+  },
+  "REG-red": {
+   "id": "REG-red",
+   "kind": "region",
+   "title": "Red (620–750 nm)",
+   "synthetic": false
+  },
+  "WL-630": {
+   "id": "WL-630",
+   "kind": "wavelength",
+   "title": "630 nm",
+   "synthetic": false
+  },
+  "OBJ-THERAPEUTIC": {
+   "id": "OBJ-THERAPEUTIC",
+   "kind": "objectives",
+   "title": "Evidence-supported therapeutic interventions",
+   "synthetic": false
+  },
+  "HW-SYN-DISPLAY": {
+   "id": "HW-SYN-DISPLAY",
+   "kind": "hardware",
+   "title": "SYNTHETIC consumer display",
+   "synthetic": true
+  },
+  "DEV-synthetic-validated-panel": {
+   "id": "DEV-synthetic-validated-panel",
+   "kind": "device",
+   "title": "Device profile synthetic-validated-panel",
+   "synthetic": false
+  },
+  "WL-460-490": {
+   "id": "WL-460-490",
+   "kind": "wavelength",
+   "title": "460–490 nm",
+   "synthetic": false
+  }
+ },
+ "graph": [
+  {
+   "center": "EFF-SYN-RED",
+   "depth": 1,
+   "groups": null,
+   "nodes": [
+    [
+     "EFF-SYN-RED",
+     0
+    ],
+    [
+     "REG-red",
+     1
+    ],
+    [
+     "WL-630",
+     1
+    ],
+    [
+     "MEC-SYN-ABSORB",
+     1
+    ],
+    [
+     "CON-SYN-X",
+     1
+    ],
+    [
+     "OBJ-THERAPEUTIC",
+     1
+    ],
+    [
+     "REC-SYN-APPROVED",
+     1
+    ],
+    [
+     "PUB-SYN-A",
+     1
+    ],
+    [
+     "PUB-SYN-C",
+     1
+    ],
+    [
+     "TGT-SYN-SKIN",
+     1
+    ]
+   ],
+   "edges": [
+    [
+     "PUB-SYN-A",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "PUB-SYN-C",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "TGT-SYN-SKIN",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "MEC-SYN-ABSORB",
+     "targets",
+     "TGT-SYN-SKIN"
+    ],
+    [
+     "MEC-SYN-ABSORB",
+     "publications",
+     "PUB-SYN-A"
+    ],
+    [
+     "CON-SYN-X",
+     "objectives",
+     "OBJ-THERAPEUTIC"
+    ],
+    [
+     "EFF-SYN-RED",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "EFF-SYN-RED",
+     "wavelength",
+     "WL-630"
+    ],
+    [
+     "EFF-SYN-RED",
+     "target",
+     "TGT-SYN-SKIN"
+    ],
+    [
+     "EFF-SYN-RED",
+     "mechanism",
+     "MEC-SYN-ABSORB"
+    ],
+    [
+     "EFF-SYN-RED",
+     "objectives",
+     "OBJ-THERAPEUTIC"
+    ],
+    [
+     "EFF-SYN-RED",
+     "conditions",
+     "CON-SYN-X"
+    ],
+    [
+     "EFF-SYN-RED",
+     "publications",
+     "PUB-SYN-A"
+    ],
+    [
+     "EFF-SYN-RED",
+     "publications",
+     "PUB-SYN-C"
+    ],
+    [
+     "REC-SYN-APPROVED",
+     "supporting_publications",
+     "PUB-SYN-C"
+    ],
+    [
+     "REC-SYN-APPROVED",
+     "supporting_effects",
+     "EFF-SYN-RED"
+    ],
+    [
+     "REC-SYN-APPROVED",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "REC-SYN-APPROVED",
+     "wavelength",
+     "WL-630"
+    ],
+    [
+     "WL-630",
+     "in_region",
+     "REG-red"
+    ]
+   ],
+   "truncated": 0
+  },
+  {
+   "center": "EFF-SYN-RED",
+   "depth": 2,
+   "groups": null,
+   "nodes": [
+    [
+     "EFF-SYN-RED",
+     0
+    ],
+    [
+     "REG-red",
+     1
+    ],
+    [
+     "WL-630",
+     1
+    ],
+    [
+     "MEC-SYN-ABSORB",
+     1
+    ],
+    [
+     "CON-SYN-X",
+     1
+    ],
+    [
+     "OBJ-THERAPEUTIC",
+     1
+    ],
+    [
+     "REC-SYN-APPROVED",
+     1
+    ],
+    [
+     "PUB-SYN-A",
+     1
+    ],
+    [
+     "PUB-SYN-C",
+     1
+    ],
+    [
+     "TGT-SYN-SKIN",
+     1
+    ],
+    [
+     "HW-SYN-DISPLAY",
+     2
+    ],
+    [
+     "REG-NIR_IRA",
+     2
+    ],
+    [
+     "REG-green",
+     2
+    ],
+    [
+     "WL-650",
+     2
+    ],
+    [
+     "EFF-SYN-SECOND",
+     2
+    ],
+    [
+     "EFF-SYN-UVB",
+     2
+    ],
+    [
+     "OBJ-OPTIMIZATION",
+     2
+    ],
+    [
+     "CI-SYN-UV",
+     2
+    ],
+    [
+     "PRO-SYN-AMBER",
+     2
+    ],
+    [
+     "PRO-SYN-AREA",
+     2
+    ],
+    [
+     "PRO-SYN-DERIVED",
+     2
+    ],
+    [
+     "PRO-SYN-HIGH",
+     2
+    ],
+    [
+     "PRO-SYN-NIR",
+     2
+    ],
+    [
+     "PRO-SYN-NOAMOUNT",
+     2
+    ],
+    [
+     "PRO-SYN-OCULAR",
+     2
+    ],
+    [
+     "PRO-SYN-RED",
+     2
+    ],
+    [
+     "PRO-SYN-UVB",
+     2
+    ],
+    [
+     "RES-SYN-ONE",
+     2
+    ],
+    [
+     "RES-SYN-TWO",
+     2
+    ]
+   ],
+   "edges": [
+    [
+     "PUB-SYN-A",
+     "researchers",
+     "RES-SYN-ONE"
+    ],
+    [
+     "PUB-SYN-A",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "PUB-SYN-C",
+     "researchers",
+     "RES-SYN-ONE"
+    ],
+    [
+     "PUB-SYN-C",
+     "researchers",
+     "RES-SYN-TWO"
+    ],
+    [
+     "PUB-SYN-C",
+     "regions",
+     "REG-green"
+    ],
+    [
+     "PUB-SYN-C",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "RES-SYN-ONE",
+     "publications",
+     "PUB-SYN-A"
+    ],
+    [
+     "RES-SYN-ONE",
+     "publications",
+     "PUB-SYN-C"
+    ],
+    [
+     "RES-SYN-ONE",
+     "mechanisms",
+     "MEC-SYN-ABSORB"
+    ],
+    [
+     "RES-SYN-ONE",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "TGT-SYN-SKIN",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "TGT-SYN-SKIN",
+     "regions",
+     "REG-NIR_IRA"
+    ],
+    [
+     "MEC-SYN-ABSORB",
+     "targets",
+     "TGT-SYN-SKIN"
+    ],
+    [
+     "MEC-SYN-ABSORB",
+     "publications",
+     "PUB-SYN-A"
+    ],
+    [
+     "CON-SYN-X",
+     "objectives",
+     "OBJ-THERAPEUTIC"
+    ],
+    [
+     "EFF-SYN-RED",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "EFF-SYN-RED",
+     "wavelength",
+     "WL-630"
+    ],
+    [
+     "EFF-SYN-RED",
+     "target",
+     "TGT-SYN-SKIN"
+    ],
+    [
+     "EFF-SYN-RED",
+     "mechanism",
+     "MEC-SYN-ABSORB"
+    ],
+    [
+     "EFF-SYN-RED",
+     "objectives",
+     "OBJ-THERAPEUTIC"
+    ],
+    [
+     "EFF-SYN-RED",
+     "conditions",
+     "CON-SYN-X"
+    ],
+    [
+     "EFF-SYN-RED",
+     "publications",
+     "PUB-SYN-A"
+    ],
+    [
+     "EFF-SYN-RED",
+     "publications",
+     "PUB-SYN-C"
+    ],
+    [
+     "EFF-SYN-UVB",
+     "target",
+     "TGT-SYN-SKIN"
+    ],
+    [
+     "PRO-SYN-RED",
+     "objective",
+     "OBJ-OPTIMIZATION"
+    ],
+    [
+     "PRO-SYN-RED",
+     "publications",
+     "PUB-SYN-A"
+    ],
+    [
+     "PRO-SYN-RED",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "PRO-SYN-RED",
+     "wavelength",
+     "WL-630"
+    ],
+    [
+     "PRO-SYN-RED",
+     "equipment",
+     "HW-SYN-DISPLAY"
+    ],
+    [
+     "PRO-SYN-AREA",
+     "objective",
+     "OBJ-OPTIMIZATION"
+    ],
+    [
+     "PRO-SYN-AREA",
+     "publications",
+     "PUB-SYN-A"
+    ],
+    [
+     "PRO-SYN-AREA",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "PRO-SYN-AREA",
+     "wavelength",
+     "WL-630"
+    ],
+    [
+     "PRO-SYN-AREA",
+     "equipment",
+     "HW-SYN-DISPLAY"
+    ],
+    [
+     "PRO-SYN-HIGH",
+     "objective",
+     "OBJ-OPTIMIZATION"
+    ],
+    [
+     "PRO-SYN-HIGH",
+     "publications",
+     "PUB-SYN-C"
+    ],
+    [
+     "PRO-SYN-HIGH",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "PRO-SYN-HIGH",
+     "wavelength",
+     "WL-630"
+    ],
+    [
+     "PRO-SYN-HIGH",
+     "equipment",
+     "HW-SYN-DISPLAY"
+    ],
+    [
+     "PRO-SYN-UVB",
+     "target",
+     "TGT-SYN-SKIN"
+    ],
+    [
+     "PRO-SYN-UVB",
+     "contraindications",
+     "CI-SYN-UV"
+    ],
+    [
+     "PRO-SYN-NIR",
+     "objective",
+     "OBJ-OPTIMIZATION"
+    ],
+    [
+     "PRO-SYN-NIR",
+     "target",
+     "TGT-SYN-SKIN"
+    ],
+    [
+     "PRO-SYN-NIR",
+     "publications",
+     "PUB-SYN-A"
+    ],
+    [
+     "PRO-SYN-NIR",
+     "regions",
+     "REG-NIR_IRA"
+    ],
+    [
+     "PRO-SYN-NIR",
+     "equipment",
+     "HW-SYN-DISPLAY"
+    ],
+    [
+     "PRO-SYN-NOAMOUNT",
+     "objective",
+     "OBJ-OPTIMIZATION"
+    ],
+    [
+     "PRO-SYN-NOAMOUNT",
+     "publications",
+     "PUB-SYN-A"
+    ],
+    [
+     "PRO-SYN-NOAMOUNT",
+     "regions",
+     "REG-green"
+    ],
+    [
+     "PRO-SYN-NOAMOUNT",
+     "equipment",
+     "HW-SYN-DISPLAY"
+    ],
+    [
+     "PRO-SYN-DERIVED",
+     "objective",
+     "OBJ-OPTIMIZATION"
+    ],
+    [
+     "PRO-SYN-DERIVED",
+     "publications",
+     "PUB-SYN-A"
+    ],
+    [
+     "PRO-SYN-DERIVED",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "PRO-SYN-DERIVED",
+     "wavelength",
+     "WL-630"
+    ],
+    [
+     "PRO-SYN-DERIVED",
+     "equipment",
+     "HW-SYN-DISPLAY"
+    ],
+    [
+     "PRO-SYN-AMBER",
+     "objective",
+     "OBJ-OPTIMIZATION"
+    ],
+    [
+     "PRO-SYN-AMBER",
+     "publications",
+     "PUB-SYN-A"
+    ],
+    [
+     "PRO-SYN-AMBER",
+     "equipment",
+     "HW-SYN-DISPLAY"
+    ],
+    [
+     "PRO-SYN-OCULAR",
+     "objective",
+     "OBJ-OPTIMIZATION"
+    ],
+    [
+     "PRO-SYN-OCULAR",
+     "publications",
+     "PUB-SYN-A"
+    ],
+    [
+     "PRO-SYN-OCULAR",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "PRO-SYN-OCULAR",
+     "wavelength",
+     "WL-650"
+    ],
+    [
+     "PRO-SYN-OCULAR",
+     "equipment",
+     "HW-SYN-DISPLAY"
+    ],
+    [
+     "REC-SYN-APPROVED",
+     "objective",
+     "OBJ-OPTIMIZATION"
+    ],
+    [
+     "REC-SYN-APPROVED",
+     "supporting_publications",
+     "PUB-SYN-C"
+    ],
+    [
+     "REC-SYN-APPROVED",
+     "supporting_protocols",
+     "PRO-SYN-RED"
+    ],
+    [
+     "REC-SYN-APPROVED",
+     "supporting_effects",
+     "EFF-SYN-RED"
+    ],
+    [
+     "REC-SYN-APPROVED",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "REC-SYN-APPROVED",
+     "wavelength",
+     "WL-630"
+    ],
+    [
+     "REC-SYN-APPROVED",
+     "hardware",
+     "HW-SYN-DISPLAY"
+    ],
+    [
+     "CI-SYN-UV",
+     "conditions",
+     "CON-SYN-X"
+    ],
+    [
+     "HW-SYN-DISPLAY",
+     "regions",
+     "REG-green"
+    ],
+    [
+     "HW-SYN-DISPLAY",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "EFF-SYN-SECOND",
+     "regions",
+     "REG-green"
+    ],
+    [
+     "EFF-SYN-SECOND",
+     "objectives",
+     "OBJ-OPTIMIZATION"
+    ],
+    [
+     "EFF-SYN-SECOND",
+     "publications",
+     "PUB-SYN-C"
+    ],
+    [
+     "WL-630",
+     "in_region",
+     "REG-red"
+    ],
+    [
+     "WL-650",
+     "in_region",
+     "REG-red"
+    ]
+   ],
+   "truncated": 0
+  },
+  {
+   "center": "REG-red",
+   "depth": 2,
+   "groups": [
+    "light",
+    "protocols"
+   ],
+   "nodes": [
+    [
+     "REG-red",
+     0
+    ],
+    [
+     "WL-630",
+     1
+    ],
+    [
+     "WL-650",
+     1
+    ],
+    [
+     "PRO-SYN-AREA",
+     1
+    ],
+    [
+     "PRO-SYN-DERIVED",
+     1
+    ],
+    [
+     "PRO-SYN-HIGH",
+     1
+    ],
+    [
+     "PRO-SYN-OCULAR",
+     1
+    ],
+    [
+     "PRO-SYN-RED",
+     1
+    ],
+    [
+     "REC-SYN-APPROVED",
+     1
+    ]
+   ],
+   "edges": [
+    [
+     "PRO-SYN-RED",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "PRO-SYN-RED",
+     "wavelength",
+     "WL-630"
+    ],
+    [
+     "PRO-SYN-AREA",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "PRO-SYN-AREA",
+     "wavelength",
+     "WL-630"
+    ],
+    [
+     "PRO-SYN-HIGH",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "PRO-SYN-HIGH",
+     "wavelength",
+     "WL-630"
+    ],
+    [
+     "PRO-SYN-DERIVED",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "PRO-SYN-DERIVED",
+     "wavelength",
+     "WL-630"
+    ],
+    [
+     "PRO-SYN-OCULAR",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "PRO-SYN-OCULAR",
+     "wavelength",
+     "WL-650"
+    ],
+    [
+     "REC-SYN-APPROVED",
+     "supporting_protocols",
+     "PRO-SYN-RED"
+    ],
+    [
+     "REC-SYN-APPROVED",
+     "regions",
+     "REG-red"
+    ],
+    [
+     "REC-SYN-APPROVED",
+     "wavelength",
+     "WL-630"
+    ],
+    [
+     "WL-630",
+     "in_region",
+     "REG-red"
+    ],
+    [
+     "WL-650",
+     "in_region",
+     "REG-red"
+    ]
+   ],
+   "truncated": 0
+  },
+  {
+   "center": "PUB-SYN-C",
+   "depth": 2,
+   "groups": [
+    "publications",
+    "researchers"
+   ],
+   "nodes": [
+    [
+     "PUB-SYN-C",
+     0
+    ],
+    [
+     "RES-SYN-ONE",
+     1
+    ],
+    [
+     "RES-SYN-TWO",
+     1
+    ],
+    [
+     "PUB-SYN-A",
+     2
+    ],
+    [
+     "PUB-SYN-B",
+     2
+    ]
+   ],
+   "edges": [
+    [
+     "PUB-SYN-A",
+     "researchers",
+     "RES-SYN-ONE"
+    ],
+    [
+     "PUB-SYN-B",
+     "researchers",
+     "RES-SYN-TWO"
+    ],
+    [
+     "PUB-SYN-C",
+     "researchers",
+     "RES-SYN-ONE"
+    ],
+    [
+     "PUB-SYN-C",
+     "researchers",
+     "RES-SYN-TWO"
+    ],
+    [
+     "RES-SYN-ONE",
+     "publications",
+     "PUB-SYN-A"
+    ],
+    [
+     "RES-SYN-ONE",
+     "publications",
+     "PUB-SYN-C"
+    ],
+    [
+     "RES-SYN-TWO",
+     "publications",
+     "PUB-SYN-B"
+    ]
+   ],
+   "truncated": 0
+  },
+  {
+   "center": "REG-UVB",
+   "depth": 1,
+   "groups": null,
+   "nodes": [
+    [
+     "REG-UVB",
+     0
+    ],
+    [
+     "HW-SYN-UV",
+     1
+    ],
+    [
+     "WL-300",
+     1
+    ],
+    [
+     "WL-311",
+     1
+    ],
+    [
+     "EFF-SYN-UVB",
+     1
+    ],
+    [
+     "CI-SYN-UV",
+     1
+    ],
+    [
+     "PRO-SYN-UVB",
+     1
+    ],
+    [
+     "PUB-SYN-D",
+     1
+    ]
+   ],
+   "edges": [
+    [
+     "PUB-SYN-D",
+     "regions",
+     "REG-UVB"
+    ],
+    [
+     "EFF-SYN-UVB",
+     "regions",
+     "REG-UVB"
+    ],
+    [
+     "EFF-SYN-UVB",
+     "wavelength",
+     "WL-300"
+    ],
+    [
+     "EFF-SYN-UVB",
+     "publications",
+     "PUB-SYN-D"
+    ],
+    [
+     "PRO-SYN-UVB",
+     "publications",
+     "PUB-SYN-D"
+    ],
+    [
+     "PRO-SYN-UVB",
+     "regions",
+     "REG-UVB"
+    ],
+    [
+     "PRO-SYN-UVB",
+     "wavelength",
+     "WL-311"
+    ],
+    [
+     "PRO-SYN-UVB",
+     "contraindications",
+     "CI-SYN-UV"
+    ],
+    [
+     "PRO-SYN-UVB",
+     "equipment",
+     "HW-SYN-UV"
+    ],
+    [
+     "CI-SYN-UV",
+     "regions",
+     "REG-UVB"
+    ],
+    [
+     "CI-SYN-UV",
+     "publications",
+     "PUB-SYN-D"
+    ],
+    [
+     "HW-SYN-UV",
+     "regions",
+     "REG-UVB"
+    ],
+    [
+     "HW-SYN-UV",
+     "publications",
+     "PUB-SYN-D"
+    ],
+    [
+     "WL-300",
+     "in_region",
+     "REG-UVB"
+    ],
+    [
+     "WL-311",
+     "in_region",
+     "REG-UVB"
+    ]
+   ],
+   "truncated": 0
+  }
+ ],
+ "regions": {
+  "UVC": {
+   "publications": [],
+   "researchers": [],
+   "targets": [],
+   "mechanisms": [],
+   "objectives": [],
+   "conditions": [],
+   "effects": [],
+   "protocols": [],
+   "recommendations": [],
+   "contraindications": [],
+   "hardware": []
+  },
+  "UVB": {
+   "publications": [
+    "PUB-SYN-D"
+   ],
+   "researchers": [],
+   "targets": [],
+   "mechanisms": [],
+   "objectives": [],
+   "conditions": [],
+   "effects": [
+    "EFF-SYN-UVB"
+   ],
+   "protocols": [
+    "PRO-SYN-UVB"
+   ],
+   "recommendations": [],
+   "contraindications": [
+    "CI-SYN-UV"
+   ],
+   "hardware": [
+    "HW-SYN-UV"
+   ]
+  },
+  "UVA": {
+   "publications": [],
+   "researchers": [],
+   "targets": [],
+   "mechanisms": [],
+   "objectives": [],
+   "conditions": [],
+   "effects": [],
+   "protocols": [],
+   "recommendations": [],
+   "contraindications": [],
+   "hardware": []
+  },
+  "violet_blue": {
+   "publications": [
+    "PUB-SYN-B"
+   ],
+   "researchers": [
+    "RES-SYN-TWO"
+   ],
+   "targets": [
+    "TGT-SYN-RETINA"
+   ],
+   "mechanisms": [],
+   "objectives": [],
+   "conditions": [],
+   "effects": [
+    "EFF-SYN-BLUE"
+   ],
+   "protocols": [],
+   "recommendations": [],
+   "contraindications": [],
+   "hardware": [
+    "HW-SYN-DISPLAY"
+   ]
+  },
+  "green": {
+   "publications": [
+    "PUB-SYN-C"
+   ],
+   "researchers": [],
+   "targets": [],
+   "mechanisms": [],
+   "objectives": [],
+   "conditions": [],
+   "effects": [
+    "EFF-SYN-SECOND"
+   ],
+   "protocols": [
+    "PRO-SYN-NOAMOUNT"
+   ],
+   "recommendations": [],
+   "contraindications": [],
+   "hardware": [
+    "HW-SYN-DISPLAY"
+   ]
+  },
+  "yellow_amber": {
+   "publications": [],
+   "researchers": [],
+   "targets": [],
+   "mechanisms": [],
+   "objectives": [],
+   "conditions": [],
+   "effects": [],
+   "protocols": [
+    "PRO-SYN-AMBER"
+   ],
+   "recommendations": [
+    "REC-SYN-DRAFT"
+   ],
+   "contraindications": [],
+   "hardware": []
+  },
+  "red": {
+   "publications": [
+    "PUB-SYN-A",
+    "PUB-SYN-C"
+   ],
+   "researchers": [
+    "RES-SYN-ONE"
+   ],
+   "targets": [
+    "TGT-SYN-SKIN"
+   ],
+   "mechanisms": [],
+   "objectives": [],
+   "conditions": [],
+   "effects": [
+    "EFF-SYN-RED"
+   ],
+   "protocols": [
+    "PRO-SYN-AREA",
+    "PRO-SYN-DERIVED",
+    "PRO-SYN-HIGH",
+    "PRO-SYN-OCULAR",
+    "PRO-SYN-RED"
+   ],
+   "recommendations": [
+    "REC-SYN-APPROVED"
+   ],
+   "contraindications": [],
+   "hardware": [
+    "HW-SYN-DISPLAY"
+   ]
+  },
+  "NIR_IRA": {
+   "publications": [],
+   "researchers": [],
+   "targets": [
+    "TGT-SYN-SKIN"
+   ],
+   "mechanisms": [],
+   "objectives": [],
+   "conditions": [],
+   "effects": [],
+   "protocols": [
+    "PRO-SYN-NIR"
+   ],
+   "recommendations": [],
+   "contraindications": [],
+   "hardware": []
+  },
+  "longwave_IR": {
+   "publications": [],
+   "researchers": [],
+   "targets": [],
+   "mechanisms": [],
+   "objectives": [],
+   "conditions": [],
+   "effects": [],
+   "protocols": [],
+   "recommendations": [],
+   "contraindications": [],
+   "hardware": []
+  }
+ },
+ "modes": {
+  "L.01": {
+   "all": [],
+   "reviewedRecommendations": []
+  },
+  "L.02": {
+   "all": [
+    "EFF-SYN-BLUE"
+   ],
+   "reviewedRecommendations": []
+  },
+  "L.03": {
+   "all": [],
+   "reviewedRecommendations": []
+  },
+  "L.04": {
+   "all": [
+    "EFF-SYN-BLUE",
+    "PRO-SYN-AMBER",
+    "REC-SYN-DRAFT"
+   ],
+   "reviewedRecommendations": []
+  },
+  "L.05": {
+   "all": [
+    "EFF-SYN-SECOND"
+   ],
+   "reviewedRecommendations": []
+  },
+  "L.06": {
+   "all": [
+    "EFF-SYN-RED",
+    "PRO-SYN-RED",
+    "REC-SYN-APPROVED"
+   ],
+   "reviewedRecommendations": [
+    "REC-SYN-APPROVED"
+   ]
+  }
+ },
+ "categories": {
+  "PRO-SYN-RED": {
+   "category": "experimental",
+   "high_risk": false
+  },
+  "PRO-SYN-AREA": {
+   "category": "unverified",
+   "high_risk": false
+  },
+  "PRO-SYN-HIGH": {
+   "category": "clinical",
+   "high_risk": false
+  },
+  "PRO-SYN-UVB": {
+   "category": "unverified",
+   "high_risk": true
+  },
+  "PRO-SYN-NIR": {
+   "category": "unverified",
+   "high_risk": false
+  },
+  "PRO-SYN-NOAMOUNT": {
+   "category": "unverified",
+   "high_risk": false
+  },
+  "PRO-SYN-DERIVED": {
+   "category": "unverified",
+   "high_risk": false
+  },
+  "PRO-SYN-AMBER": {
+   "category": "unverified",
+   "high_risk": false
+  },
+  "PRO-SYN-OCULAR": {
+   "category": "unverified",
+   "high_risk": true
+  },
+  "REC-SYN-DRAFT": {
+   "category": "not_approved",
+   "high_risk": false
+  },
+  "REC-SYN-APPROVED": {
+   "category": "reviewed",
+   "high_risk": false
+  }
+ },
+ "feasibility": {
+  "synthetic-validated-panel": {
+   "capabilities": {
+    "wavelength": {
+     "status": 1,
+     "peaks": [
+      450,
+      530,
+      630
+     ]
+    },
+    "irradiance": {
+     "status": 1,
+     "max": 0.08000000000000002
+    },
+    "illuminance": {
+     "status": 1,
+     "max": 381
+    },
+    "luminance": {
+     "status": 0,
+     "max": null
+    },
+    "area": {
+     "status": 1,
+     "max": 150
+    },
+    "distance": {
+     "status": 1,
+     "distances": [
+      5,
+      10
+     ]
+    },
+    "spd": {
+     "status": 0
+    },
+    "bandwidth": {
+     "status": 0,
+     "min": null
+    },
+    "synthetic": true,
+    "validated": true
+   },
+   "results": {
+    "PRO-SYN-AMBER": {
+     "overall": "not_achievable",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 1,
+       "lo": 590,
+       "hi": 610
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 0,
+       "lo": 100,
+       "hi": 100
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 1800,
+       "hi": 1800
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-NOAMOUNT": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 0,
+       "lo": 520,
+       "hi": 540
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 1800,
+       "hi": 1800
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-NIR": {
+     "overall": "not_achievable",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 2,
+       "lo": 840,
+       "hi": 860
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 1,
+       "lo": 5,
+       "hi": 5
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 300,
+       "hi": 300
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [],
+     "hardware": 1,
+     "synthetic": true
+    },
+    "PRO-SYN-OCULAR": {
+     "overall": "not_achievable",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 1,
+       "lo": 640,
+       "hi": 660
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 0,
+       "lo": 0.01,
+       "hi": 0.01
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 180,
+       "hi": 180
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-AREA": {
+     "overall": "partial",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 0,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 0,
+       "lo": 0.04,
+       "hi": 0.04
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 600,
+       "hi": 600
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 0,
+       "lo": 0.024,
+       "hi": 0.024
+      },
+      {
+       "kind": "area",
+       "outcome": 1,
+       "lo": 2000,
+       "hi": 2000
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-DERIVED": {
+     "overall": "achievable",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 0,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 0,
+       "lo": 0.03,
+       "hi": 0.03
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 1000,
+       "hi": 1000
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 0,
+       "lo": 0.03,
+       "hi": 0.03
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-HIGH": {
+     "overall": "not_achievable",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 0,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 1,
+       "lo": 50,
+       "hi": 50
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 600,
+       "hi": 600
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 1,
+       "lo": 30,
+       "hi": 30
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-RED": {
+     "overall": "achievable",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 0,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 0,
+       "lo": 0.04,
+       "hi": 0.04
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 600,
+       "hi": 600
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 0,
+       "lo": 0.024,
+       "hi": 0.024
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 0,
+       "lo": 10,
+       "hi": 10
+      }
+     ],
+     "missing": [],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-UVB": {
+     "overall": "not_achievable",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 2,
+       "lo": 301,
+       "hi": 321
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 1,
+       "lo": 1,
+       "hi": 1
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 60,
+       "hi": 60
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [],
+     "hardware": 2,
+     "synthetic": true
+    },
+    "REC-SYN-APPROVED": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 0,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "REC-SYN-DRAFT": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [],
+     "hardware": 0,
+     "synthetic": true
+    }
+   }
+  },
+  "synthetic-unvalidated-panel": {
+   "capabilities": {
+    "wavelength": {
+     "status": 2,
+     "peaks": [
+      450,
+      530,
+      630
+     ]
+    },
+    "irradiance": {
+     "status": 2,
+     "max": 0.08000000000000002
+    },
+    "illuminance": {
+     "status": 2,
+     "max": 381
+    },
+    "luminance": {
+     "status": 0,
+     "max": null
+    },
+    "area": {
+     "status": 2,
+     "max": 150
+    },
+    "distance": {
+     "status": 2,
+     "distances": [
+      5,
+      10
+     ]
+    },
+    "spd": {
+     "status": 0
+    },
+    "bandwidth": {
+     "status": 0,
+     "min": null
+    },
+    "synthetic": true,
+    "validated": false
+   },
+   "results": {
+    "PRO-SYN-AMBER": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 4,
+       "lo": 590,
+       "hi": 610
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 4,
+       "lo": 100,
+       "hi": 100
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 1800,
+       "hi": 1800
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "illuminance"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-NOAMOUNT": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 4,
+       "lo": 520,
+       "hi": 540
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 1800,
+       "hi": 1800
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-NIR": {
+     "overall": "not_achievable",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 2,
+       "lo": 840,
+       "hi": 860
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 4,
+       "lo": 5,
+       "hi": 5
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 300,
+       "hi": 300
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "irradiance"
+     ],
+     "hardware": 1,
+     "synthetic": true
+    },
+    "PRO-SYN-OCULAR": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 4,
+       "lo": 640,
+       "hi": 660
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 4,
+       "lo": 0.01,
+       "hi": 0.01
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 180,
+       "hi": 180
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "irradiance"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-AREA": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 4,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 4,
+       "lo": 0.04,
+       "hi": 0.04
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 600,
+       "hi": 600
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 4,
+       "lo": 0.024,
+       "hi": 0.024
+      },
+      {
+       "kind": "area",
+       "outcome": 4,
+       "lo": 2000,
+       "hi": 2000
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "irradiance",
+      "energy_density",
+      "area"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-DERIVED": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 4,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 4,
+       "lo": 0.03,
+       "hi": 0.03
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 1000,
+       "hi": 1000
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 4,
+       "lo": 0.03,
+       "hi": 0.03
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "irradiance",
+      "energy_density"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-HIGH": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 4,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 4,
+       "lo": 50,
+       "hi": 50
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 600,
+       "hi": 600
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 4,
+       "lo": 30,
+       "hi": 30
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "irradiance",
+      "energy_density"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-RED": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 4,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 4,
+       "lo": 0.04,
+       "hi": 0.04
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 600,
+       "hi": 600
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 4,
+       "lo": 0.024,
+       "hi": 0.024
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 4,
+       "lo": 10,
+       "hi": 10
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "irradiance",
+      "energy_density",
+      "distance"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-UVB": {
+     "overall": "not_achievable",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 2,
+       "lo": 301,
+       "hi": 321
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 4,
+       "lo": 1,
+       "hi": 1
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 60,
+       "hi": 60
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "irradiance"
+     ],
+     "hardware": 2,
+     "synthetic": true
+    },
+    "REC-SYN-APPROVED": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 4,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "REC-SYN-DRAFT": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [],
+     "hardware": 0,
+     "synthetic": true
+    }
+   }
+  },
+  "oneplus-8-pro": {
+   "capabilities": {
+    "wavelength": {
+     "status": 0,
+     "peaks": []
+    },
+    "irradiance": {
+     "status": 0,
+     "max": null
+    },
+    "illuminance": {
+     "status": 0,
+     "max": null
+    },
+    "luminance": {
+     "status": 0,
+     "max": null
+    },
+    "area": {
+     "status": 0,
+     "max": null
+    },
+    "distance": {
+     "status": 0,
+     "distances": []
+    },
+    "spd": {
+     "status": 0
+    },
+    "bandwidth": {
+     "status": 0,
+     "min": null
+    },
+    "synthetic": false,
+    "validated": false
+   },
+   "results": {
+    "PRO-SYN-AMBER": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 590,
+       "hi": 610
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 3,
+       "lo": 100,
+       "hi": 100
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 1800,
+       "hi": 1800
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "illuminance"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-NOAMOUNT": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 520,
+       "hi": 540
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 1800,
+       "hi": 1800
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-NIR": {
+     "overall": "not_achievable",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 2,
+       "lo": 840,
+       "hi": 860
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 3,
+       "lo": 5,
+       "hi": 5
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 300,
+       "hi": 300
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "irradiance"
+     ],
+     "hardware": 1,
+     "synthetic": true
+    },
+    "PRO-SYN-OCULAR": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 640,
+       "hi": 660
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 3,
+       "lo": 0.01,
+       "hi": 0.01
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 180,
+       "hi": 180
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "irradiance"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-AREA": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 3,
+       "lo": 0.04,
+       "hi": 0.04
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 600,
+       "hi": 600
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 3,
+       "lo": 0.024,
+       "hi": 0.024
+      },
+      {
+       "kind": "area",
+       "outcome": 3,
+       "lo": 2000,
+       "hi": 2000
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "irradiance",
+      "energy_density",
+      "area"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-DERIVED": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 3,
+       "lo": 0.03,
+       "hi": 0.03
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 1000,
+       "hi": 1000
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 3,
+       "lo": 0.03,
+       "hi": 0.03
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "irradiance",
+      "energy_density"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-HIGH": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 3,
+       "lo": 50,
+       "hi": 50
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 600,
+       "hi": 600
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 3,
+       "lo": 30,
+       "hi": 30
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "irradiance",
+      "energy_density"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-RED": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 3,
+       "lo": 0.04,
+       "hi": 0.04
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 600,
+       "hi": 600
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 3,
+       "lo": 0.024,
+       "hi": 0.024
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 3,
+       "lo": 10,
+       "hi": 10
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "irradiance",
+      "energy_density",
+      "distance"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-UVB": {
+     "overall": "not_achievable",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 2,
+       "lo": 301,
+       "hi": 321
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 3,
+       "lo": 1,
+       "hi": 1
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 60,
+       "hi": 60
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "irradiance"
+     ],
+     "hardware": 2,
+     "synthetic": true
+    },
+    "REC-SYN-APPROVED": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "REC-SYN-DRAFT": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [],
+     "hardware": 0,
+     "synthetic": true
+    }
+   }
+  },
+  "samsung-galaxy-tab-a9-plus": {
+   "capabilities": {
+    "wavelength": {
+     "status": 0,
+     "peaks": []
+    },
+    "irradiance": {
+     "status": 0,
+     "max": null
+    },
+    "illuminance": {
+     "status": 0,
+     "max": null
+    },
+    "luminance": {
+     "status": 0,
+     "max": null
+    },
+    "area": {
+     "status": 0,
+     "max": null
+    },
+    "distance": {
+     "status": 0,
+     "distances": []
+    },
+    "spd": {
+     "status": 0
+    },
+    "bandwidth": {
+     "status": 0,
+     "min": null
+    },
+    "synthetic": false,
+    "validated": false
+   },
+   "results": {
+    "PRO-SYN-AMBER": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 590,
+       "hi": 610
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 3,
+       "lo": 100,
+       "hi": 100
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 1800,
+       "hi": 1800
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "illuminance"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-NOAMOUNT": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 520,
+       "hi": 540
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 1800,
+       "hi": 1800
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-NIR": {
+     "overall": "not_achievable",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 2,
+       "lo": 840,
+       "hi": 860
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 3,
+       "lo": 5,
+       "hi": 5
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 300,
+       "hi": 300
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "irradiance"
+     ],
+     "hardware": 1,
+     "synthetic": true
+    },
+    "PRO-SYN-OCULAR": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 640,
+       "hi": 660
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 3,
+       "lo": 0.01,
+       "hi": 0.01
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 180,
+       "hi": 180
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "irradiance"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-AREA": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 3,
+       "lo": 0.04,
+       "hi": 0.04
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 600,
+       "hi": 600
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 3,
+       "lo": 0.024,
+       "hi": 0.024
+      },
+      {
+       "kind": "area",
+       "outcome": 3,
+       "lo": 2000,
+       "hi": 2000
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "irradiance",
+      "energy_density",
+      "area"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-DERIVED": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 3,
+       "lo": 0.03,
+       "hi": 0.03
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 1000,
+       "hi": 1000
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 3,
+       "lo": 0.03,
+       "hi": 0.03
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "irradiance",
+      "energy_density"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-HIGH": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 3,
+       "lo": 50,
+       "hi": 50
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 600,
+       "hi": 600
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 3,
+       "lo": 30,
+       "hi": 30
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "irradiance",
+      "energy_density"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-RED": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 3,
+       "lo": 0.04,
+       "hi": 0.04
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 600,
+       "hi": 600
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 3,
+       "lo": 0.024,
+       "hi": 0.024
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 3,
+       "lo": 10,
+       "hi": 10
+      }
+     ],
+     "missing": [
+      "wavelength",
+      "irradiance",
+      "energy_density",
+      "distance"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "PRO-SYN-UVB": {
+     "overall": "not_achievable",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 2,
+       "lo": 301,
+       "hi": 321
+      },
+      {
+       "kind": "bandwidth",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "spd",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 3,
+       "lo": 1,
+       "hi": 1
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "luminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 0,
+       "lo": 60,
+       "hi": 60
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "area",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "irradiance"
+     ],
+     "hardware": 2,
+     "synthetic": true
+    },
+    "REC-SYN-APPROVED": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 3,
+       "lo": 620,
+       "hi": 640
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [
+      "wavelength"
+     ],
+     "hardware": 0,
+     "synthetic": true
+    },
+    "REC-SYN-DRAFT": {
+     "overall": "insufficient",
+     "rows": [
+      {
+       "kind": "wavelength",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "irradiance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "illuminance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "duration",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "energy_density",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      },
+      {
+       "kind": "distance",
+       "outcome": 5,
+       "lo": null,
+       "hi": null
+      }
+     ],
+     "missing": [],
+     "hardware": 0,
+     "synthetic": true
+    }
+   }
+  }
+ },
+ "exports": {
+  "bibtex": "@article{PUB-SYN-A,\n  title = {SYNTHETIC publication A (software test record, not a real study)},\n  author = {Synthetic Author A1 and Synthetic Author A2},\n  journal = {SYNTHETIC Journal of Test Fixtures},\n  year = {2001},\n  url = {https://example.org/synthetic/publication-a},\n  note = {SYNTHETIC test record, not a real publication}\n}\n\n@article{PUB-SYN-B,\n  title = {SYNTHETIC publication B (software test record, not a real study)},\n  author = {Synthetic Author B1 and Synthetic Author B2},\n  journal = {SYNTHETIC Journal of Test Fixtures},\n  year = {2001},\n  url = {https://example.org/synthetic/publication-b},\n  note = {SYNTHETIC test record, not a real publication}\n}\n\n@article{PUB-SYN-C,\n  title = {SYNTHETIC publication C (software test record, not a real study)},\n  author = {Synthetic Author C1 and Synthetic Author C2},\n  journal = {SYNTHETIC Journal of Test Fixtures},\n  year = {2001},\n  url = {https://example.org/synthetic/publication-c},\n  note = {SYNTHETIC test record, not a real publication}\n}\n\n@article{PUB-SYN-D,\n  title = {SYNTHETIC publication D (software test record, not a real study)},\n  author = {Synthetic Author D1 and Synthetic Author D2},\n  journal = {SYNTHETIC Journal of Test Fixtures},\n  year = {2002},\n  url = {https://example.org/synthetic/publication-d},\n  note = {SYNTHETIC test record, not a real publication}\n}",
+  "ris": "TY  - JOUR\nID  - PUB-SYN-A\nTI  - SYNTHETIC publication A (software test record, not a real study)\nAU  - Synthetic Author A1\nAU  - Synthetic Author A2\nJO  - SYNTHETIC Journal of Test Fixtures\nPY  - 2001\nUR  - https://example.org/synthetic/publication-a\nN1  - SYNTHETIC test record, not a real publication\nER  - \nTY  - JOUR\nID  - PUB-SYN-B\nTI  - SYNTHETIC publication B (software test record, not a real study)\nAU  - Synthetic Author B1\nAU  - Synthetic Author B2\nJO  - SYNTHETIC Journal of Test Fixtures\nPY  - 2001\nUR  - https://example.org/synthetic/publication-b\nN1  - SYNTHETIC test record, not a real publication\nER  - \nTY  - JOUR\nID  - PUB-SYN-C\nTI  - SYNTHETIC publication C (software test record, not a real study)\nAU  - Synthetic Author C1\nAU  - Synthetic Author C2\nJO  - SYNTHETIC Journal of Test Fixtures\nPY  - 2001\nUR  - https://example.org/synthetic/publication-c\nN1  - SYNTHETIC test record, not a real publication\nER  - \nTY  - JOUR\nID  - PUB-SYN-D\nTI  - SYNTHETIC publication D (software test record, not a real study)\nAU  - Synthetic Author D1\nAU  - Synthetic Author D2\nJO  - SYNTHETIC Journal of Test Fixtures\nPY  - 2002\nUR  - https://example.org/synthetic/publication-d\nN1  - SYNTHETIC test record, not a real publication\nER  - ",
+  "text": "Synthetic Author A1, Synthetic Author A2. SYNTHETIC publication A (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]\nSynthetic Author B1, Synthetic Author B2. SYNTHETIC publication B (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]\nSynthetic Author C1, Synthetic Author C2. SYNTHETIC publication C (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]\nSynthetic Author D1, Synthetic Author D2. SYNTHETIC publication D (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2002. [SYNTHETIC test record]",
+  "csl": [
+   {
+    "id": "PUB-SYN-A",
+    "type": "article-journal",
+    "title": "SYNTHETIC publication A (software test record, not a real study)",
+    "author": [
+     {
+      "literal": "Synthetic Author A1"
+     },
+     {
+      "literal": "Synthetic Author A2"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2001
+      ]
+     ]
+    },
+    "container-title": "SYNTHETIC Journal of Test Fixtures",
+    "URL": "https://example.org/synthetic/publication-a",
+    "note": "SYNTHETIC test record, not a real publication"
+   },
+   {
+    "id": "PUB-SYN-B",
+    "type": "article-journal",
+    "title": "SYNTHETIC publication B (software test record, not a real study)",
+    "author": [
+     {
+      "literal": "Synthetic Author B1"
+     },
+     {
+      "literal": "Synthetic Author B2"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2001
+      ]
+     ]
+    },
+    "container-title": "SYNTHETIC Journal of Test Fixtures",
+    "URL": "https://example.org/synthetic/publication-b",
+    "note": "SYNTHETIC test record, not a real publication"
+   },
+   {
+    "id": "PUB-SYN-C",
+    "type": "article-journal",
+    "title": "SYNTHETIC publication C (software test record, not a real study)",
+    "author": [
+     {
+      "literal": "Synthetic Author C1"
+     },
+     {
+      "literal": "Synthetic Author C2"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2001
+      ]
+     ]
+    },
+    "container-title": "SYNTHETIC Journal of Test Fixtures",
+    "URL": "https://example.org/synthetic/publication-c",
+    "note": "SYNTHETIC test record, not a real publication"
+   },
+   {
+    "id": "PUB-SYN-D",
+    "type": "article-journal",
+    "title": "SYNTHETIC publication D (software test record, not a real study)",
+    "author": [
+     {
+      "literal": "Synthetic Author D1"
+     },
+     {
+      "literal": "Synthetic Author D2"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2002
+      ]
+     ]
+    },
+    "container-title": "SYNTHETIC Journal of Test Fixtures",
+    "URL": "https://example.org/synthetic/publication-d",
+    "note": "SYNTHETIC test record, not a real publication"
+   }
+  ]
+ },
+ "summaries": {
+  "EFF-SYN-RED": "## SYNTHETIC red-light effect\n\nRecord EFF-SYN-RED (Biological effect) · dataset synthetic-demo · https://jalam1001.github.io/virtual-light-panel/#kb/EFF-SYN-RED\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- regions: red\n- wavelength: 630 nm\n- target: TGT-SYN-SKIN\n- mechanism: MEC-SYN-ABSORB\n- response: SYNTHETIC response for software testing\n- direction: beneficial\n- objectives: OBJ-THERAPEUTIC\n- conditions: CON-SYN-X\n- publications: PUB-SYN-A; PUB-SYN-C\n- evidence: controlled_human\n- certainty: not_assessed\n- uncertainties: SYNTHETIC uncertainty\n- related modes: L.06\n- verification: unreviewed\n\nRelated records:\n- conditions: SYNTHETIC condition X (CON-SYN-X)\n- mechanism: SYNTHETIC absorption mechanism (MEC-SYN-ABSORB)\n- objectives: Evidence-supported therapeutic interventions (OBJ-THERAPEUTIC)\n- publications: SYNTHETIC publication A (software test record, not a real study) (PUB-SYN-A)\n- publications: SYNTHETIC publication C (software test record, not a real study) (PUB-SYN-C)\n- target: SYNTHETIC skin target (TGT-SYN-SKIN)\n- supporting_effects of: SYNTHETIC approved recommendation (test of the display rule) (REC-SYN-APPROVED)\n\nReferences:\n- Synthetic Author A1, Synthetic Author A2. SYNTHETIC publication A (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]\n- Synthetic Author C1, Synthetic Author C2. SYNTHETIC publication C (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]",
+  "PUB-SYN-A": "## SYNTHETIC publication A (software test record, not a real study)\n\nRecord PUB-SYN-A (Publication) · dataset synthetic-demo · https://jalam1001.github.io/virtual-light-panel/#kb/PUB-SYN-A\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- authors: Synthetic Author A1; Synthetic Author A2\n- year: 2001\n- journal: SYNTHETIC Journal of Test Fixtures\n- url: https://example.org/synthetic/publication-a\n- study design: randomized_controlled_trial\n- population: SYNTHETIC population\n- sample size: 20 count\n- findings: SYNTHETIC finding A\n- limitations: SYNTHETIC: not a real study\n- evidence: controlled_human\n- certainty: not_assessed\n- researchers: RES-SYN-ONE\n- regions: red\n- verification: unreviewed\n\nRelated records:\n- researchers: SYNTHETIC Researcher One (RES-SYN-ONE)\n- publications of: SYNTHETIC red-light effect (EFF-SYN-RED)\n- publications of: SYNTHETIC absorption mechanism (MEC-SYN-ABSORB)\n- publications of: SYNTHETIC protocol: amber peak a display lacks (PRO-SYN-AMBER)\n- publications of: SYNTHETIC protocol: red, area larger than the panel (PRO-SYN-AREA)\n- publications of: SYNTHETIC protocol: red, irradiance derived from energy density (PRO-SYN-DERIVED)\n- publications of: SYNTHETIC protocol: near-infrared (PRO-SYN-NIR)\n- publications of: SYNTHETIC protocol: green, no amount of light reported (PRO-SYN-NOAMOUNT)\n- publications of: SYNTHETIC protocol: ocular, never offered for execution (PRO-SYN-OCULAR)\n- publications of: SYNTHETIC protocol: red, met on the validated synthetic panel (PRO-SYN-RED)\n- publications of: SYNTHETIC Researcher One (RES-SYN-ONE)\n\nReferences:\n- Synthetic Author A1, Synthetic Author A2. SYNTHETIC publication A (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]",
+  "PRO-SYN-RED": "## SYNTHETIC protocol: red, met on the validated synthetic panel\n\nRecord PRO-SYN-RED (Exposure protocol) · dataset synthetic-demo · https://jalam1001.github.io/virtual-light-panel/#kb/PRO-SYN-RED\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- protocol type: experimental\n- objective: OBJ-OPTIMIZATION\n- target: TGT-SYN-RETINA\n- publications: PUB-SYN-A\n- regions: red\n- wavelength: 630 nm\n- bandwidth: Unavailable\n- spd: Unavailable\n- irradiance: 0.04 mW/cm2\n- illuminance: Unavailable\n- luminance: Unavailable\n- duration: 10 min\n- energy density: 0.024 J/cm2\n- area: Unavailable\n- distance: 100 mm\n- orientation: Unavailable\n- anatomical location: SYNTHETIC forearm\n- time of day: SYNTHETIC morning\n- frequency: SYNTHETIC daily\n- period: Unavailable\n- population: SYNTHETIC adults\n- ocular: false\n- outcomes: SYNTHETIC outcome\n- equipment: HW-SYN-DISPLAY\n- evidence: controlled_human\n- certainty: not_assessed\n- consumer display feasibility: unknown\n- related modes: L.06\n- verification: source_verified\n\nRelated records:\n- equipment: SYNTHETIC consumer display (HW-SYN-DISPLAY)\n- objective: Health optimization and physiological performance (OBJ-OPTIMIZATION)\n- publications: SYNTHETIC publication A (software test record, not a real study) (PUB-SYN-A)\n- target: SYNTHETIC retinal target (TGT-SYN-RETINA)\n- supporting_protocols of: SYNTHETIC approved recommendation (test of the display rule) (REC-SYN-APPROVED)\n\nReferences:\n- Synthetic Author A1, Synthetic Author A2. SYNTHETIC publication A (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]"
+ },
+ "links": {
+  "deep": "https://jalam1001.github.io/virtual-light-panel/#kb/PUB-SYN-A"
+ }
+}

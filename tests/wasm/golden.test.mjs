@@ -31,6 +31,8 @@ const NAMES = {
   spdCoversCie: 'vlp_spd_covers_cie', spdBand: 'vlp_spd_band', spdFraction: 'vlp_spd_fraction', spdBlue: 'vlp_spd_blue',
   spdInterp: 'vlp_spd_interp', spdMelanopicIrradiance: 'vlp_spd_melanopic_irradiance', spdIlluminance: 'vlp_spd_illuminance',
   spdMelDer: 'vlp_spd_mel_der', spdMelEdi: 'vlp_spd_mel_edi', stats: 'vlp_stats', logLogFit: 'vlp_loglog_fit',
+  feasWavelength: 'vlp_feas_wavelength', feasParam: 'vlp_feas_param', feasEnergy: 'vlp_feas_energy', feasOverall: 'vlp_feas_overall',
+  feasEmitted: 'vlp_feas_emitted', feasRole: 'vlp_feas_role',
 };
 const PACKED = new Set(['modeColor', 'cctToRgb', 'sunriseColor', 'measureColor', 'mix', 'scale', 'version']);
 

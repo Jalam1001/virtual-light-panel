@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jalam1001.github.io/virtual-light-panel/data/schemas/knowledge/targets.schema.json",
+  "title": "VLP knowledge: Biological target",
+  "description": "A biological target, such as a photoreceptor or tissue, grouped by biological system. Generated from spec.json by scripts/make-kb-schemas.mjs.",
+  "type": "object",
+  "required": [
+    "id",
+    "verification",
+    "name",
+    "system"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^TGT-[A-Z0-9]+(-[A-Z0-9]+)*$"
+    },
+    "synthetic": {
+      "type": "boolean",
+      "default": false
+    },
+    "verification": {
+      "$ref": "common.schema.json#/$defs/verification"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "monograph": {
+      "$ref": "common.schema.json#/$defs/monograph"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "system": {
+      "$ref": "common.schema.json#/$defs/enum_system"
+    },
+    "description": {
+      "type": "string"
+    },
+    "regions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/enum_region"
+      }
+    }
+  }
+}

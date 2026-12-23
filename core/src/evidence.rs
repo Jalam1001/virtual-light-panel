@@ -1,42 +1,98 @@
 //! Shared vocabulary for the knowledge and protocol data (Supplemental PRD
-//! No. 1, sections 3 and 7). Vocabulary only: no scientific content lives in
+//! No. 1, sections 3 and 7; v0.4.0 PRD sections 2 and 5). Vocabulary only: no scientific content lives in
 //! the core. The records themselves are JSON files under `data/`, read by the
 //! web and Android apps alike; these enums keep both apps' interpretation of
 //! the codes identical.
 
-/// Evidence classification, strongest first.
+/// Evidence classification (v0.4.0 PRD section 5), strongest first. It
+/// describes the kind of evidence behind a record. It is stored apart from
+/// the study design and from evidence certainty, and it never implies
+/// clinical effectiveness on its own.
 #[repr(u32)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Evidence {
     EstablishedClinical = 1,
-    ControlledHuman = 2,
-    PreliminaryHuman = 3,
-    AnimalOrCellular = 4,
-    Hypothesis = 5,
+    SystematicReview = 2,
+    ControlledHuman = 3,
+    PreliminaryHuman = 4,
+    Animal = 5,
+    Cellular = 6,
+    Hypothesis = 7,
 }
 
 impl Evidence {
-    pub const ALL: [Evidence; 5] = [
+    pub const ALL: [Evidence; 7] = [
         Evidence::EstablishedClinical,
+        Evidence::SystematicReview,
         Evidence::ControlledHuman,
         Evidence::PreliminaryHuman,
-        Evidence::AnimalOrCellular,
+        Evidence::Animal,
+        Evidence::Cellular,
         Evidence::Hypothesis,
     ];
 
-    /// The code used in `data/schemas/common.schema.json`.
+    /// The code used in `data/schemas/knowledge/common.schema.json`.
     pub fn code(self) -> &'static str {
         match self {
-            Evidence::EstablishedClinical => "established_clinical",
+            Evidence::EstablishedClinical => "established_clinical_or_guideline",
+            Evidence::SystematicReview => "systematic_review_human",
             Evidence::ControlledHuman => "controlled_human",
-            Evidence::PreliminaryHuman => "preliminary_human",
-            Evidence::AnimalOrCellular => "animal_or_cellular",
-            Evidence::Hypothesis => "hypothesis",
+            Evidence::PreliminaryHuman => "preliminary_or_observational_human",
+            Evidence::Animal => "animal",
+            Evidence::Cellular => "cellular_or_laboratory",
+            Evidence::Hypothesis => "hypothesis_or_theoretical",
         }
     }
 
     pub fn from_code(s: &str) -> Option<Evidence> {
         Evidence::ALL.iter().copied().find(|e| e.code() == s)
+    }
+
+    /// Whether the evidence comes from studies in people.
+    pub fn is_human(self) -> bool {
+        self <= Evidence::PreliminaryHuman
+    }
+}
+
+/// Verification status of a record (PRD section 5), independent of its
+/// evidence class. Only "approved for practical guidance" lets a practical
+/// recommendation be shown as guidance.
+#[repr(u32)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Verification {
+    Unreviewed = 1,
+    SourceVerified = 2,
+    ScientificallyReviewed = 3,
+    ApprovedForGuidance = 4,
+    Superseded = 5,
+}
+
+impl Verification {
+    pub const ALL: [Verification; 5] = [
+        Verification::Unreviewed,
+        Verification::SourceVerified,
+        Verification::ScientificallyReviewed,
+        Verification::ApprovedForGuidance,
+        Verification::Superseded,
+    ];
+
+    pub fn code(self) -> &'static str {
+        match self {
+            Verification::Unreviewed => "unreviewed",
+            Verification::SourceVerified => "source_verified",
+            Verification::ScientificallyReviewed => "scientifically_reviewed",
+            Verification::ApprovedForGuidance => "approved_for_guidance",
+            Verification::Superseded => "superseded_or_withdrawn",
+        }
+    }
+
+    pub fn from_code(s: &str) -> Option<Verification> {
+        Verification::ALL.iter().copied().find(|v| v.code() == s)
+    }
+
+    /// Reviewed far enough to be shown as a reviewed record.
+    pub fn is_reviewed(self) -> bool {
+        matches!(self, Verification::ScientificallyReviewed | Verification::ApprovedForGuidance)
     }
 }
 
@@ -135,6 +191,18 @@ mod tests {
         }
         assert!(Evidence::EstablishedClinical < Evidence::Hypothesis);
         assert_eq!(Evidence::from_code("proven"), None);
+        assert!(Evidence::PreliminaryHuman.is_human());
+        assert!(!Evidence::Animal.is_human());
+    }
+
+    #[test]
+    fn verification_codes_round_trip() {
+        for v in Verification::ALL {
+            assert_eq!(Verification::from_code(v.code()), Some(v));
+        }
+        assert!(!Verification::SourceVerified.is_reviewed());
+        assert!(Verification::ApprovedForGuidance.is_reviewed());
+        assert!(!Verification::Superseded.is_reviewed());
     }
 
     #[test]

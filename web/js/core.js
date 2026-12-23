@@ -109,6 +109,17 @@ export function wrap(x) {
       darkCorrected: (raw, dark) => nan(x.vlp_as_dark_corrected(raw, dark)),
       basicCounts: (c, g, at, st) => nan(x.vlp_as_basic_counts(c, g, at, st)),
     },
+    // v0.4.0: protocol feasibility (core/src/feasibility.rs). Passed as is to
+    // feasibility() in knowledge.js; the Kotlin side has the same names.
+    feas: {
+      fill,
+      feasWavelength: (req, lo, hi, dev) => x.vlp_feas_wavelength(req, lo, hi, dev),
+      feasParam: (kind, req, lo, hi, dev, dlo, dhi) => x.vlp_feas_param(kind, req, lo, hi, dev, dlo, dhi),
+      feasEnergy: (req, irr, dur) => x.vlp_feas_energy(req, irr, dur),
+      feasOverall: () => x.vlp_feas_overall(),
+      feasEmitted: (lo, hi) => x.vlp_feas_emitted(lo, hi),
+      feasRole: (kind) => x.vlp_feas_role(kind),
+    },
     session: {
       start: (ms, now) => x.vlp_session_start(ms, now),
       pause: (now) => x.vlp_session_pause(now) === 1,

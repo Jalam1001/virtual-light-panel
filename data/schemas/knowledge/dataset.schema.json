@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jalam1001.github.io/virtual-light-panel/data/schemas/knowledge/dataset.schema.json",
+  "title": "VLP knowledge dataset (vlp-knowledge/1)",
+  "description": "One dataset file: a header and lists of records. kind \"full\" replaces a dataset of the same id when its version is newer; kind \"patch\" adds, replaces (by id) and deletes records of the installed base_version. Generated from spec.json.",
+  "type": "object",
+  "required": [
+    "schema",
+    "dataset"
+  ],
+  "properties": {
+    "schema": {
+      "const": "vlp-knowledge/1"
+    },
+    "dataset": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "version",
+        "synthetic",
+        "created_at",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+          "not": {
+            "const": "builtin"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+        },
+        "kind": {
+          "enum": [
+            "full",
+            "patch"
+          ],
+          "default": "full"
+        },
+        "base_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provenance": {
+          "type": "object",
+          "required": [
+            "prepared_by"
+          ],
+          "properties": {
+            "prepared_by": {
+              "type": "string"
+            },
+            "source": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "method": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "history": {
+          "type": "array",
+          "description": "Written by the apps when an update is applied."
+        }
+      }
+    },
+    "delete": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Patch only: ids of records to remove from the base dataset."
+    },
+    "publications": {
+      "type": "array",
+      "items": {
+        "$ref": "publications.schema.json"
+      }
+    },
+    "researchers": {
+      "type": "array",
+      "items": {
+        "$ref": "researchers.schema.json"
+      }
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "$ref": "targets.schema.json"
+      }
+    },
+    "mechanisms": {
+      "type": "array",
+      "items": {
+        "$ref": "mechanisms.schema.json"
+      }
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "$ref": "objectives.schema.json"
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "$ref": "conditions.schema.json"
+      }
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "$ref": "effects.schema.json"
+      }
+    },
+    "protocols": {
+      "type": "array",
+      "items": {
+        "$ref": "protocols.schema.json"
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "$ref": "recommendations.schema.json"
+      }
+    },
+    "contraindications": {
+      "type": "array",
+      "items": {
+        "$ref": "contraindications.schema.json"
+      }
+    },
+    "hardware": {
+      "type": "array",
+      "items": {
+        "$ref": "hardware.schema.json"
+      }
+    }
+  }
+}

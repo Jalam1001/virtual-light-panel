@@ -1,0 +1,468 @@
+{
+  "schema": "vlp-measurements/1",
+  "exported_at": "2026-12-23T12:00:00.000Z",
+  "app": {
+    "platform": "import",
+    "version": "0.4.0"
+  },
+  "note": "SYNTHETIC devices and measurements for the feasibility tests. Not real devices or measurements.",
+  "profiles": [
+    {
+      "schema": "vlp-device-profile/2",
+      "id": "synthetic-validated-panel",
+      "manufacturer": "SYNTHETIC",
+      "model": "Synthetic panel (validated; not a real device)",
+      "model_number": null,
+      "kind": "tablet",
+      "role": "Software test fixture only",
+      "display": {
+        "active_area_width": {
+          "value": 150,
+          "unit": "mm",
+          "provenance": "measured",
+          "source": "SYNTHETIC fixture"
+        },
+        "active_area_height": {
+          "value": 100,
+          "unit": "mm",
+          "provenance": "measured",
+          "source": "SYNTHETIC fixture"
+        }
+      },
+      "optical": {
+        "peak_wavelengths": {
+          "value": [
+            450,
+            530,
+            630
+          ],
+          "unit": "nm",
+          "provenance": "measured",
+          "source": "SYNTHETIC fixture"
+        }
+      },
+      "calibration": {
+        "status": "validated",
+        "validated_by": "SYNTHETIC fixture",
+        "validated_at": "2026-12-23",
+        "method": "SYNTHETIC: no real validation",
+        "note": "Fixture profile. Not a device."
+      },
+      "notes": "SYNTHETIC TEST FIXTURE. Not a measurement of any device."
+    },
+    {
+      "schema": "vlp-device-profile/2",
+      "id": "synthetic-unvalidated-panel",
+      "manufacturer": "SYNTHETIC",
+      "model": "Synthetic panel (not validated; not a real device)",
+      "model_number": null,
+      "kind": "tablet",
+      "role": "Software test fixture only",
+      "display": {
+        "active_area_width": {
+          "value": 150,
+          "unit": "mm",
+          "provenance": "measured",
+          "source": "SYNTHETIC fixture"
+        },
+        "active_area_height": {
+          "value": 100,
+          "unit": "mm",
+          "provenance": "measured",
+          "source": "SYNTHETIC fixture"
+        }
+      },
+      "optical": {
+        "peak_wavelengths": {
+          "value": [
+            450,
+            530,
+            630
+          ],
+          "unit": "nm",
+          "provenance": "measured",
+          "source": "SYNTHETIC fixture"
+        }
+      },
+      "calibration": {
+        "status": "collected",
+        "note": "Fixture profile. Not a device."
+      },
+      "notes": "SYNTHETIC TEST FIXTURE. Not a measurement of any device."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "fxk-synthetic-validated-panel-red-5cm-irradiance",
+      "profile_id": "synthetic-validated-panel",
+      "created_at": "2026-12-23T12:00:00.000Z",
+      "synthetic": true,
+      "entry": "fixture",
+      "app": {
+        "platform": "import",
+        "version": "0.4.0"
+      },
+      "environment": {
+        "measured_at": "2026-12-23T12:00:00.000Z",
+        "room": "synthetic",
+        "ambient_lux": 0.2,
+        "temperature_c": 21,
+        "humidity_pct": 40
+      },
+      "notes": "SYNTHETIC fixture",
+      "stimulus": {
+        "target": "red",
+        "rgb": [
+          255,
+          0,
+          0
+        ],
+        "software_intensity": 1,
+        "hardware_brightness": 1,
+        "hardware_brightness_source": "android-window",
+        "duration_s": 30,
+        "full_screen": true
+      },
+      "geometry": {
+        "distance_cm": 5,
+        "orientation": "detector facing screen centre, normal incidence",
+        "angle_deg": 0,
+        "position": "centre"
+      },
+      "instrument": {
+        "type": "radiometer",
+        "make": "SYNTHETIC",
+        "model": "fixture radiometer",
+        "serial": "FX-R",
+        "calibration_status": "traceable",
+        "calibration_date": "2026-06-01",
+        "calibration_reference": "fixture certificate"
+      },
+      "readings": [
+        {
+          "quantity": "irradiance",
+          "unit": "W/m2",
+          "values": [
+            0.81,
+            0.79,
+            0.8
+          ],
+          "provenance": "measured",
+          "data_level": "synthetic",
+          "uncertainty": null,
+          "uncertainty_basis": "fixture"
+        }
+      ]
+    },
+    {
+      "id": "fxk-synthetic-validated-panel-red-10cm-irradiance",
+      "profile_id": "synthetic-validated-panel",
+      "created_at": "2026-12-23T12:01:00.000Z",
+      "synthetic": true,
+      "entry": "fixture",
+      "app": {
+        "platform": "import",
+        "version": "0.4.0"
+      },
+      "environment": {
+        "measured_at": "2026-12-23T12:01:00.000Z",
+        "room": "synthetic",
+        "ambient_lux": 0.2,
+        "temperature_c": 21,
+        "humidity_pct": 40
+      },
+      "notes": "SYNTHETIC fixture",
+      "stimulus": {
+        "target": "red",
+        "rgb": [
+          255,
+          0,
+          0
+        ],
+        "software_intensity": 1,
+        "hardware_brightness": 1,
+        "hardware_brightness_source": "android-window",
+        "duration_s": 30,
+        "full_screen": true
+      },
+      "geometry": {
+        "distance_cm": 10,
+        "orientation": "detector facing screen centre, normal incidence",
+        "angle_deg": 0,
+        "position": "centre"
+      },
+      "instrument": {
+        "type": "radiometer",
+        "make": "SYNTHETIC",
+        "model": "fixture radiometer",
+        "serial": "FX-R",
+        "calibration_status": "traceable",
+        "calibration_date": "2026-06-01",
+        "calibration_reference": "fixture certificate"
+      },
+      "readings": [
+        {
+          "quantity": "irradiance",
+          "unit": "W/m2",
+          "values": [
+            0.5,
+            0.51,
+            0.49
+          ],
+          "provenance": "measured",
+          "data_level": "synthetic",
+          "uncertainty": null,
+          "uncertainty_basis": "fixture"
+        }
+      ]
+    },
+    {
+      "id": "fxk-synthetic-validated-panel-white-10cm-illuminance",
+      "profile_id": "synthetic-validated-panel",
+      "created_at": "2026-12-23T12:02:00.000Z",
+      "synthetic": true,
+      "entry": "fixture",
+      "app": {
+        "platform": "import",
+        "version": "0.4.0"
+      },
+      "environment": {
+        "measured_at": "2026-12-23T12:02:00.000Z",
+        "room": "synthetic",
+        "ambient_lux": 0.2,
+        "temperature_c": 21,
+        "humidity_pct": 40
+      },
+      "notes": "SYNTHETIC fixture",
+      "stimulus": {
+        "target": "white",
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "software_intensity": 1,
+        "hardware_brightness": 1,
+        "hardware_brightness_source": "android-window",
+        "duration_s": 30,
+        "full_screen": true
+      },
+      "geometry": {
+        "distance_cm": 10,
+        "orientation": "detector facing screen centre, normal incidence",
+        "angle_deg": 0,
+        "position": "centre"
+      },
+      "instrument": {
+        "type": "lux-meter",
+        "make": "SYNTHETIC",
+        "model": "fixture lux meter",
+        "serial": "FX-L",
+        "calibration_status": "factory",
+        "calibration_date": "2026-01-01",
+        "calibration_reference": "fixture"
+      },
+      "readings": [
+        {
+          "quantity": "illuminance",
+          "unit": "lx",
+          "values": [
+            380,
+            382,
+            381
+          ],
+          "provenance": "measured",
+          "data_level": "synthetic",
+          "uncertainty": null,
+          "uncertainty_basis": "fixture"
+        }
+      ]
+    },
+    {
+      "id": "fxk-synthetic-unvalidated-panel-red-5cm-irradiance",
+      "profile_id": "synthetic-unvalidated-panel",
+      "created_at": "2026-12-23T12:03:00.000Z",
+      "synthetic": true,
+      "entry": "fixture",
+      "app": {
+        "platform": "import",
+        "version": "0.4.0"
+      },
+      "environment": {
+        "measured_at": "2026-12-23T12:03:00.000Z",
+        "room": "synthetic",
+        "ambient_lux": 0.2,
+        "temperature_c": 21,
+        "humidity_pct": 40
+      },
+      "notes": "SYNTHETIC fixture",
+      "stimulus": {
+        "target": "red",
+        "rgb": [
+          255,
+          0,
+          0
+        ],
+        "software_intensity": 1,
+        "hardware_brightness": 1,
+        "hardware_brightness_source": "android-window",
+        "duration_s": 30,
+        "full_screen": true
+      },
+      "geometry": {
+        "distance_cm": 5,
+        "orientation": "detector facing screen centre, normal incidence",
+        "angle_deg": 0,
+        "position": "centre"
+      },
+      "instrument": {
+        "type": "radiometer",
+        "make": "SYNTHETIC",
+        "model": "fixture radiometer",
+        "serial": "FX-R",
+        "calibration_status": "traceable",
+        "calibration_date": "2026-06-01",
+        "calibration_reference": "fixture certificate"
+      },
+      "readings": [
+        {
+          "quantity": "irradiance",
+          "unit": "W/m2",
+          "values": [
+            0.81,
+            0.79,
+            0.8
+          ],
+          "provenance": "measured",
+          "data_level": "synthetic",
+          "uncertainty": null,
+          "uncertainty_basis": "fixture"
+        }
+      ]
+    },
+    {
+      "id": "fxk-synthetic-unvalidated-panel-red-10cm-irradiance",
+      "profile_id": "synthetic-unvalidated-panel",
+      "created_at": "2026-12-23T12:04:00.000Z",
+      "synthetic": true,
+      "entry": "fixture",
+      "app": {
+        "platform": "import",
+        "version": "0.4.0"
+      },
+      "environment": {
+        "measured_at": "2026-12-23T12:04:00.000Z",
+        "room": "synthetic",
+        "ambient_lux": 0.2,
+        "temperature_c": 21,
+        "humidity_pct": 40
+      },
+      "notes": "SYNTHETIC fixture",
+      "stimulus": {
+        "target": "red",
+        "rgb": [
+          255,
+          0,
+          0
+        ],
+        "software_intensity": 1,
+        "hardware_brightness": 1,
+        "hardware_brightness_source": "android-window",
+        "duration_s": 30,
+        "full_screen": true
+      },
+      "geometry": {
+        "distance_cm": 10,
+        "orientation": "detector facing screen centre, normal incidence",
+        "angle_deg": 0,
+        "position": "centre"
+      },
+      "instrument": {
+        "type": "radiometer",
+        "make": "SYNTHETIC",
+        "model": "fixture radiometer",
+        "serial": "FX-R",
+        "calibration_status": "traceable",
+        "calibration_date": "2026-06-01",
+        "calibration_reference": "fixture certificate"
+      },
+      "readings": [
+        {
+          "quantity": "irradiance",
+          "unit": "W/m2",
+          "values": [
+            0.5,
+            0.51,
+            0.49
+          ],
+          "provenance": "measured",
+          "data_level": "synthetic",
+          "uncertainty": null,
+          "uncertainty_basis": "fixture"
+        }
+      ]
+    },
+    {
+      "id": "fxk-synthetic-unvalidated-panel-white-10cm-illuminance",
+      "profile_id": "synthetic-unvalidated-panel",
+      "created_at": "2026-12-23T12:05:00.000Z",
+      "synthetic": true,
+      "entry": "fixture",
+      "app": {
+        "platform": "import",
+        "version": "0.4.0"
+      },
+      "environment": {
+        "measured_at": "2026-12-23T12:05:00.000Z",
+        "room": "synthetic",
+        "ambient_lux": 0.2,
+        "temperature_c": 21,
+        "humidity_pct": 40
+      },
+      "notes": "SYNTHETIC fixture",
+      "stimulus": {
+        "target": "white",
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "software_intensity": 1,
+        "hardware_brightness": 1,
+        "hardware_brightness_source": "android-window",
+        "duration_s": 30,
+        "full_screen": true
+      },
+      "geometry": {
+        "distance_cm": 10,
+        "orientation": "detector facing screen centre, normal incidence",
+        "angle_deg": 0,
+        "position": "centre"
+      },
+      "instrument": {
+        "type": "lux-meter",
+        "make": "SYNTHETIC",
+        "model": "fixture lux meter",
+        "serial": "FX-L",
+        "calibration_status": "factory",
+        "calibration_date": "2026-01-01",
+        "calibration_reference": "fixture"
+      },
+      "readings": [
+        {
+          "quantity": "illuminance",
+          "unit": "lx",
+          "values": [
+            380,
+            382,
+            381
+          ],
+          "provenance": "measured",
+          "data_level": "synthetic",
+          "uncertainty": null,
+          "uncertainty_basis": "fixture"
+        }
+      ]
+    }
+  ]
+}

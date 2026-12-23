@@ -1,0 +1,132 @@
+{
+  "schema": "vlp-knowledge/1",
+  "dataset": {
+    "id": "replace-with-dataset-id",
+    "title": "Template: practical recommendation records",
+    "version": "1.0.0",
+    "kind": "full",
+    "synthetic": false,
+    "created_at": "YYYY-MM-DD",
+    "license": null,
+    "provenance": {
+      "prepared_by": "name of the person or tool that prepared the data",
+      "source": null,
+      "method": null,
+      "note": null
+    }
+  },
+  "recommendations": [
+    {
+      "id": "REC-0001",
+      "synthetic": false,
+      "verification": {
+        "status": "unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "note": null
+      },
+      "provenance": {
+        "source": null,
+        "prepared_by": null,
+        "prepared_at": null,
+        "note": null
+      },
+      "monograph": [],
+      "notes": null,
+      "tags": [],
+      "title": "",
+      "objective": "",
+      "conditions": [],
+      "population": "",
+      "supporting_publications": [],
+      "supporting_protocols": [],
+      "supporting_effects": [],
+      "evidence_summary": "",
+      "regions": [],
+      "wavelength": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "irradiance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "mW/cm2",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "illuminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "lx",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "duration": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "s",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "energy_density": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "J/cm2",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "distance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "time_of_day": {
+        "status": "unavailable",
+        "value": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "frequency": {
+        "status": "unavailable",
+        "value": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "hardware": [],
+      "precautions": [],
+      "contraindications": [],
+      "ocular": false,
+      "status": "draft",
+      "related_modes": []
+    }
+  ]
+}

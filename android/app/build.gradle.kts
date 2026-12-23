@@ -6,8 +6,8 @@ plugins {
 
 // One version for the whole project: core/Cargo.toml, web/version.json and
 // this file must agree (checked by tests/wasm/core.test.mjs).
-val vlpVersion = "0.3.0"
-val vlpVersionCode = 300
+val vlpVersion = "0.4.0"
+val vlpVersionCode = 400
 
 val repoRoot: File = rootDir.parentFile
 val jniLibsDir = file("src/main/jniLibs")
@@ -68,6 +68,7 @@ android {
         getByName("main").assets.srcDir(sharedAssets)
         getByName("androidTest").assets.srcDir(File(repoRoot, "tests/golden"))
         getByName("androidTest").assets.srcDir(File(repoRoot, "tests/fixtures/synthetic"))
+        getByName("androidTest").assets.srcDir(File(repoRoot, "tests/fixtures/knowledge"))
     }
 
     testOptions {
@@ -78,12 +79,13 @@ android {
 // Shared scientific data and device files, the same ones the web app ships.
 val copySharedData by tasks.registering(Copy::class) {
     from(File(repoRoot, "data")) {
-        include("schemas/**", "knowledge/**", "protocols/**")
+        include("schemas/**", "knowledge/**", "templates/**")
         into("sci")
     }
     from(File(repoRoot, "calibration/devices")) { into("devices") }
     // Synthetic test fixtures, loaded only when the user asks (labelled SYNTHETIC).
     from(File(repoRoot, "tests/fixtures/synthetic")) { include("measurements.synthetic.json"); into("fixtures") }
+    from(File(repoRoot, "tests/fixtures/knowledge")) { include("knowledge.synthetic.json", "devices.synthetic.json"); into("fixtures") }
     into(sharedAssets)
 }
 
@@ -110,6 +112,8 @@ tasks.withType<Test>().configureEach {
     dependsOn(buildHostCore)
     systemProperty("java.library.path", File(repoRoot, "core/target/release").absolutePath)
     systemProperty("vlp.fixtures", File(repoRoot, "tests/fixtures/synthetic").absolutePath)
+    systemProperty("vlp.kbfixtures", File(repoRoot, "tests/fixtures/knowledge").absolutePath)
+    systemProperty("vlp.spec", File(repoRoot, "data/schemas/knowledge").absolutePath)
 }
 
 tasks.named("preBuild") {

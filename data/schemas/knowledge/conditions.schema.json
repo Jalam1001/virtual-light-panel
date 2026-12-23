@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jalam1001.github.io/virtual-light-panel/data/schemas/knowledge/conditions.schema.json",
+  "title": "VLP knowledge: Health condition",
+  "description": "A health condition that effects, protocols or recommendations refer to. Generated from spec.json by scripts/make-kb-schemas.mjs.",
+  "type": "object",
+  "required": [
+    "id",
+    "verification",
+    "name"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^CON-[A-Z0-9]+(-[A-Z0-9]+)*$"
+    },
+    "synthetic": {
+      "type": "boolean",
+      "default": false
+    },
+    "verification": {
+      "$ref": "common.schema.json#/$defs/verification"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "monograph": {
+      "$ref": "common.schema.json#/$defs/monograph"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string"
+    },
+    "objectives": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^OBJ-"
+      },
+      "description": "Ids of health objective records"
+    }
+  }
+}

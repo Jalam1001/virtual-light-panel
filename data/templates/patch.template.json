@@ -1,0 +1,21 @@
+{
+  "schema": "vlp-knowledge/1",
+  "dataset": {
+    "id": "replace-with-dataset-id",
+    "title": "Template: update to an installed dataset",
+    "version": "1.1.0",
+    "kind": "patch",
+    "synthetic": false,
+    "created_at": "YYYY-MM-DD",
+    "license": null,
+    "provenance": {
+      "prepared_by": "name of the person or tool that prepared the data",
+      "source": null,
+      "method": null,
+      "note": null
+    },
+    "base_version": "1.0.0"
+  },
+  "delete": [],
+  "publications": []
+}

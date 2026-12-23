@@ -7,31 +7,25 @@ import { readFileSync } from 'node:fs';
 const j = (p) => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8'));
 
 test('schemas parse and declare draft 2020-12', () => {
-  for (const s of ['common', 'knowledge-entry', 'protocol', 'record']) {
-    assert.equal(j(`data/schemas/${s}.schema.json`).$schema, 'https://json-schema.org/draft/2020-12/schema');
+  for (const s of ['record', 'measurement', 'sensor-packet']) assert.equal(j(`data/schemas/${s}.schema.json`).$schema, 'https://json-schema.org/draft/2020-12/schema');
+  for (const s of ['common', 'dataset', 'backup', 'researchers', 'publications', 'effects', 'protocols', 'recommendations', 'targets', 'mechanisms', 'objectives', 'conditions', 'contraindications', 'hardware']) {
+    assert.equal(j(`data/schemas/knowledge/${s}.schema.json`).$schema, 'https://json-schema.org/draft/2020-12/schema', s);
   }
 });
 
-test('evidence classes and bands match the Rust core', () => {
-  const c = j('data/schemas/common.schema.json').$defs;
-  assert.deepEqual(c.evidence.enum, ['established_clinical', 'controlled_human', 'preliminary_human', 'animal_or_cellular', 'hypothesis']);
-  const rs = readFileSync(new URL('../../core/src/evidence.rs', import.meta.url), 'utf8');
-  for (const code of c.evidence.enum) assert.match(rs, new RegExp(`"${code}"`));
-  for (const b of c.band.enum.filter((b) => !['broadband', 'natural_daylight'].includes(b))) assert.match(rs, new RegExp(`code: "${b}"`));
+test('unknown quantities must carry null, never zero', () => {
+  const c = j('data/schemas/knowledge/common.schema.json').$defs;
+  for (const [k, d] of Object.entries(c).filter(([k]) => k.startsWith('q_'))) assert.equal(d.allOf[0].then.properties.value.const, null, k);
 });
 
-test('unknown quantities must carry null', () => {
-  const k = j('data/schemas/common.schema.json').$defs.known;
-  assert.equal(k.allOf[0].then.properties.value.const, null);
-});
-
-test('protocols are not recommendations by default', () => {
-  assert.equal(j('data/schemas/protocol.schema.json').properties.recommended.default, false);
+test('protocols cannot be recommendations; approved recommendations need review', () => {
+  assert.deepEqual(j('data/schemas/knowledge/protocols.schema.json').not, { required: ['recommended'] });
+  const r = j('data/schemas/knowledge/recommendations.schema.json');
+  assert.equal(r.allOf[0].then.properties.verification.properties.status.const, 'approved_for_guidance');
 });
 
 test('no scientific records ship yet', () => {
-  assert.deepEqual(j('data/knowledge/index.json').entries, []);
-  assert.deepEqual(j('data/protocols/index.json').entries, []);
+  assert.deepEqual(j('data/knowledge/library.json').datasets, []);
 });
 
 test('record schema matches the fields the Android app writes', () => {

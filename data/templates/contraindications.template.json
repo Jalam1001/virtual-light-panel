@@ -1,0 +1,44 @@
+{
+  "schema": "vlp-knowledge/1",
+  "dataset": {
+    "id": "replace-with-dataset-id",
+    "title": "Template: contraindication records",
+    "version": "1.0.0",
+    "kind": "full",
+    "synthetic": false,
+    "created_at": "YYYY-MM-DD",
+    "license": null,
+    "provenance": {
+      "prepared_by": "name of the person or tool that prepared the data",
+      "source": null,
+      "method": null,
+      "note": null
+    }
+  },
+  "contraindications": [
+    {
+      "id": "CI-0001",
+      "synthetic": false,
+      "verification": {
+        "status": "unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "note": null
+      },
+      "provenance": {
+        "source": null,
+        "prepared_by": null,
+        "prepared_at": null,
+        "note": null
+      },
+      "monograph": [],
+      "notes": null,
+      "tags": [],
+      "title": "",
+      "description": "",
+      "conditions": [],
+      "regions": [],
+      "publications": []
+    }
+  ]
+}

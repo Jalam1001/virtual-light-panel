@@ -102,6 +102,23 @@ pub fn vlp_core_sequences() -> Vec<String> {
         ("logLogFit", vec![1.0], |a| vlp_loglog_fit(a[0] as u32)),
         ("logLogFit", vec![2.0], |a| vlp_loglog_fit(a[0] as u32)),
     ]);
+    let wl: Vec<(&str, Vec<f64>, fn(&[f64]) -> f64)> = vec![
+        ("feasWavelength", vec![1.0, 620.0, 640.0, 1.0], |a| vlp_feas_wavelength(a[0] as u32, a[1], a[2], a[3] as u32) as f64),
+        ("feasWavelength", vec![1.0, 655.0, 665.0, 1.0], |a| vlp_feas_wavelength(a[0] as u32, a[1], a[2], a[3] as u32) as f64),
+        ("feasWavelength", vec![1.0, 620.0, 640.0, 2.0], |a| vlp_feas_wavelength(a[0] as u32, a[1], a[2], a[3] as u32) as f64),
+        ("feasWavelength", vec![1.0, 305.0, 315.0, 1.0], |a| vlp_feas_wavelength(a[0] as u32, a[1], a[2], a[3] as u32) as f64),
+        ("feasWavelength", vec![0.0, 0.0, 0.0, 1.0], |a| vlp_feas_wavelength(a[0] as u32, a[1], a[2], a[3] as u32) as f64),
+    ];
+    sequence(&mut s, "device peaks 450, 530, 630 nm", &[(2, vec![450.0, 530.0, 630.0])], &wl);
+    sequence(&mut s, "no device peaks", &[(2, vec![])], &wl);
+    let ov: Vec<(&str, Vec<f64>, fn(&[f64]) -> f64)> = vec![("feasOverall", vec![], |_| vlp_feas_overall() as f64)];
+    sequence(&mut s, "overall: all core met", &[(2, vec![1.0, 4.0, 7.0, 8.0]), (3, vec![0.0, 0.0, 0.0, 0.0])], &ov);
+    sequence(&mut s, "overall: core met, area not met", &[(2, vec![1.0, 4.0, 7.0, 9.0]), (3, vec![0.0, 0.0, 0.0, 1.0])], &ov);
+    sequence(&mut s, "overall: irradiance not met", &[(2, vec![1.0, 4.0, 7.0, 8.0]), (3, vec![0.0, 1.0, 0.0, 1.0])], &ov);
+    sequence(&mut s, "overall: wavelength not physical", &[(2, vec![1.0, 4.0]), (3, vec![2.0, 3.0])], &ov);
+    sequence(&mut s, "overall: device unavailable", &[(2, vec![1.0, 4.0, 7.0]), (3, vec![3.0, 3.0, 0.0])], &ov);
+    sequence(&mut s, "overall: no amount reported", &[(2, vec![1.0, 7.0]), (3, vec![0.0, 0.0])], &ov);
+    sequence(&mut s, "overall: mismatched lengths", &[(2, vec![1.0, 4.0]), (3, vec![0.0])], &ov);
     s
 }
 
@@ -197,6 +214,28 @@ pub fn vlp_core_golden() -> String {
     case(&mut c, "durationMinMs", &[], vlp_duration_min_ms());
     case(&mut c, "durationMaxMs", &[], vlp_duration_max_ms());
     case(&mut c, "version", &[], vlp_version() as f64);
+    // v0.4.0 feasibility. Requirement and device statuses cover every code.
+    for kind in 0..=11u32 {
+        case(&mut c, "feasRole", &[kind as f64], vlp_feas_role(kind) as f64);
+        for req in 0..=2u32 {
+            for dev in 0..=3u32 {
+                for (lo, hi, dlo, dhi) in [(5.0, 10.0, 0.5, 6.0), (5.0, 10.0, 0.0, 2.0), (10.0, 10.0, 10.4, 10.4), (600.0, 600.0, 0.0, 0.0), (0.0, 20.0, 25.0, 30.0), (12.0, 4.0, 1.0, 1.0)] {
+                    let a = [kind as f64, req as f64, lo, hi, dev as f64, dlo, dhi];
+                    case(&mut c, "feasParam", &a, vlp_feas_param(kind, req, lo, hi, dev, dlo, dhi) as f64);
+                }
+            }
+        }
+    }
+    for req in 0..=2u32 {
+        for irr in 0..=8u32 {
+            for dur in [0u32, 1, 5, 6] {
+                case(&mut c, "feasEnergy", &[req as f64, irr as f64, dur as f64], vlp_feas_energy(req, irr, dur) as f64);
+            }
+        }
+    }
+    for (lo, hi) in [(280.0, 315.0), (380.0, 410.0), (620.0, 640.0), (749.0, 760.0), (750.0, 1400.0), (500.0, 400.0)] {
+        case(&mut c, "feasEmitted", &[lo, hi], vlp_feas_emitted(lo, hi) as f64);
+    }
     let seqs = vlp_core_sequences();
     format!("{{\n  \"about\": \"Golden values from the Rust core. The WASM and Android JNI builds must return exactly these (null means NaN: the calculation is unavailable). Sequences fill the data buffers first. Regenerate with: cargo run --manifest-path core/Cargo.toml --example golden > tests/golden/core-golden.json\",\n  \"cases\": [\n{}\n  ],\n  \"sequences\": [\n{}\n  ]\n}}\n", c.join(",\n"), seqs.join(",\n"))
 }

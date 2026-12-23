@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jalam1001.github.io/virtual-light-panel/data/schemas/knowledge/effects.schema.json",
+  "title": "VLP knowledge: Biological effect",
+  "description": "A documented biological effect of light (PRD 4.3). Generated from spec.json by scripts/make-kb-schemas.mjs.",
+  "type": "object",
+  "required": [
+    "id",
+    "verification",
+    "title",
+    "regions",
+    "target",
+    "response",
+    "direction",
+    "evidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EFF-[A-Z0-9]+(-[A-Z0-9]+)*$"
+    },
+    "synthetic": {
+      "type": "boolean",
+      "default": false
+    },
+    "verification": {
+      "$ref": "common.schema.json#/$defs/verification"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "monograph": {
+      "$ref": "common.schema.json#/$defs/monograph"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "regions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/enum_region"
+      },
+      "minItems": 1
+    },
+    "wavelength": {
+      "$ref": "common.schema.json#/$defs/q_wavelength"
+    },
+    "target": {
+      "type": "string",
+      "pattern": "^TGT-",
+      "description": "Id of a biological target record"
+    },
+    "mechanism": {
+      "type": "string",
+      "pattern": "^MEC-",
+      "description": "Id of a mechanism of interaction record"
+    },
+    "response": {
+      "type": "string"
+    },
+    "direction": {
+      "$ref": "common.schema.json#/$defs/enum_direction"
+    },
+    "objectives": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^OBJ-"
+      },
+      "description": "Ids of health objective records"
+    },
+    "conditions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^CON-"
+      },
+      "description": "Ids of health condition records"
+    },
+    "publications": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^PUB-"
+      },
+      "description": "Ids of publication records"
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/enum_evidence"
+    },
+    "certainty": {
+      "$ref": "common.schema.json#/$defs/enum_certainty",
+      "default": "not_assessed"
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "related_modes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/enum_mode"
+      }
+    }
+  }
+}

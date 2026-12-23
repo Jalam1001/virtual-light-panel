@@ -1,0 +1,62 @@
+{
+  "schema": "vlp-knowledge/1",
+  "dataset": {
+    "id": "replace-with-dataset-id",
+    "title": "Template: biological effect records",
+    "version": "1.0.0",
+    "kind": "full",
+    "synthetic": false,
+    "created_at": "YYYY-MM-DD",
+    "license": null,
+    "provenance": {
+      "prepared_by": "name of the person or tool that prepared the data",
+      "source": null,
+      "method": null,
+      "note": null
+    }
+  },
+  "effects": [
+    {
+      "id": "EFF-0001",
+      "synthetic": false,
+      "verification": {
+        "status": "unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "note": null
+      },
+      "provenance": {
+        "source": null,
+        "prepared_by": null,
+        "prepared_at": null,
+        "note": null
+      },
+      "monograph": [],
+      "notes": null,
+      "tags": [],
+      "title": "",
+      "regions": [],
+      "wavelength": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "target": "",
+      "mechanism": null,
+      "response": "",
+      "direction": "beneficial",
+      "objectives": [],
+      "conditions": [],
+      "publications": [],
+      "evidence": "established_clinical_or_guideline",
+      "certainty": "not_assessed",
+      "uncertainties": [],
+      "related_modes": []
+    }
+  ]
+}

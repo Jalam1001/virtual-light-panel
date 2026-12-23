@@ -1,0 +1,1087 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jalam1001.github.io/virtual-light-panel/data/schemas/knowledge/common.schema.json",
+  "title": "VLP knowledge: shared definitions",
+  "description": "Generated from spec.json by scripts/make-kb-schemas.mjs. Do not edit.",
+  "$defs": {
+    "provenance_of_value": {
+      "type": "object",
+      "description": "Where a value comes from: a publication id and the place in it (table, figure, page), or a note.",
+      "properties": {
+        "publication": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "location": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/enum_verification"
+        },
+        "reviewed_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Who prepared the record, from what.",
+      "properties": {
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prepared_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prepared_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "monograph": {
+      "type": "array",
+      "description": "Optional cross-references to the Human Vitality and Healthspan monograph.",
+      "items": {
+        "type": "object",
+        "required": [
+          "module"
+        ],
+        "properties": {
+          "module": {
+            "type": "string"
+          },
+          "section": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "anchor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "tquantity": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A reported text parameter (for example time of day) or explicitly unavailable.",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "provenance"
+            ]
+          }
+        }
+      ]
+    },
+    "spd": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A spectral power distribution: [wavelength nm, value] pairs, or a description of where it is given, or unavailable.",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          "minItems": 2
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "provenance"
+            ]
+          }
+        }
+      ]
+    },
+    "enum_evidence": {
+      "enum": [
+        "established_clinical_or_guideline",
+        "systematic_review_human",
+        "controlled_human",
+        "preliminary_or_observational_human",
+        "animal",
+        "cellular_or_laboratory",
+        "hypothesis_or_theoretical"
+      ]
+    },
+    "enum_verification": {
+      "enum": [
+        "unreviewed",
+        "source_verified",
+        "scientifically_reviewed",
+        "approved_for_guidance",
+        "superseded_or_withdrawn"
+      ]
+    },
+    "enum_study_design": {
+      "enum": [
+        "clinical_guideline",
+        "systematic_review",
+        "meta_analysis",
+        "randomized_controlled_trial",
+        "non_randomized_controlled_trial",
+        "crossover_trial",
+        "cohort",
+        "case_control",
+        "cross_sectional",
+        "case_series",
+        "case_report",
+        "laboratory_human",
+        "animal_in_vivo",
+        "in_vitro",
+        "computational_or_theoretical",
+        "narrative_review",
+        "standard_or_technical_report",
+        "other"
+      ]
+    },
+    "enum_certainty": {
+      "enum": [
+        "high",
+        "moderate",
+        "low",
+        "very_low",
+        "not_assessed"
+      ]
+    },
+    "enum_region": {
+      "enum": [
+        "UVC",
+        "UVB",
+        "UVA",
+        "violet_blue",
+        "green",
+        "yellow_amber",
+        "red",
+        "NIR_IRA",
+        "longwave_IR"
+      ]
+    },
+    "enum_direction": {
+      "enum": [
+        "beneficial",
+        "harmful",
+        "context_dependent"
+      ]
+    },
+    "enum_system": {
+      "enum": [
+        "visual",
+        "circadian_neuroendocrine",
+        "skin",
+        "musculoskeletal",
+        "nervous",
+        "immune",
+        "metabolic",
+        "cardiovascular",
+        "cellular",
+        "other"
+      ]
+    },
+    "enum_hardware_kind": {
+      "enum": [
+        "consumer_display",
+        "led_panel",
+        "lamp",
+        "laser",
+        "ultraviolet_source",
+        "infrared_source",
+        "daylight",
+        "optical_instrument",
+        "other"
+      ]
+    },
+    "enum_protocol_type": {
+      "enum": [
+        "experimental",
+        "clinical"
+      ]
+    },
+    "enum_recommendation_status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "approved",
+        "retired"
+      ]
+    },
+    "enum_mode": {
+      "enum": [
+        "L.01",
+        "L.02",
+        "L.03",
+        "L.04",
+        "L.05",
+        "L.06"
+      ]
+    },
+    "enum_objective_kind": {
+      "enum": [
+        "prevention",
+        "optimization",
+        "therapeutic"
+      ]
+    },
+    "enum_feasibility_claim": {
+      "enum": [
+        "feasible",
+        "uncertain",
+        "not_feasible",
+        "unknown"
+      ]
+    },
+    "q_wavelength": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A wavelength quantity in nm (canonical nm): a value or [low, high] range with unit and provenance, or explicitly unavailable (value null, never zero).",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "derived",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "nm",
+            null
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "unit",
+              "provenance"
+            ]
+          }
+        }
+      ]
+    },
+    "q_bandwidth": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A bandwidth quantity in nm (canonical nm): a value or [low, high] range with unit and provenance, or explicitly unavailable (value null, never zero).",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "derived",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "nm",
+            null
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "unit",
+              "provenance"
+            ]
+          }
+        }
+      ]
+    },
+    "q_irradiance": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A irradiance quantity in mW/cm2, W/m2, uW/cm2 (canonical mW/cm2): a value or [low, high] range with unit and provenance, or explicitly unavailable (value null, never zero).",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "derived",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "mW/cm2",
+            "W/m2",
+            "uW/cm2",
+            null
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "unit",
+              "provenance"
+            ]
+          }
+        }
+      ]
+    },
+    "q_illuminance": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A illuminance quantity in lx (canonical lx): a value or [low, high] range with unit and provenance, or explicitly unavailable (value null, never zero).",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "derived",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "lx",
+            null
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "unit",
+              "provenance"
+            ]
+          }
+        }
+      ]
+    },
+    "q_luminance": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A luminance quantity in cd/m2 (canonical cd/m2): a value or [low, high] range with unit and provenance, or explicitly unavailable (value null, never zero).",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "derived",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "cd/m2",
+            null
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "unit",
+              "provenance"
+            ]
+          }
+        }
+      ]
+    },
+    "q_duration": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A duration quantity in s, min, h (canonical s): a value or [low, high] range with unit and provenance, or explicitly unavailable (value null, never zero).",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "derived",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "s",
+            "min",
+            "h",
+            null
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "unit",
+              "provenance"
+            ]
+          }
+        }
+      ]
+    },
+    "q_energy_density": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A energy density quantity in J/cm2, mJ/cm2, J/m2 (canonical J/cm2): a value or [low, high] range with unit and provenance, or explicitly unavailable (value null, never zero).",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "derived",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "J/cm2",
+            "mJ/cm2",
+            "J/m2",
+            null
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "unit",
+              "provenance"
+            ]
+          }
+        }
+      ]
+    },
+    "q_area": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A area quantity in cm2, mm2, m2 (canonical cm2): a value or [low, high] range with unit and provenance, or explicitly unavailable (value null, never zero).",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "derived",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "cm2",
+            "mm2",
+            "m2",
+            null
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "unit",
+              "provenance"
+            ]
+          }
+        }
+      ]
+    },
+    "q_distance": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A distance quantity in cm, mm, m (canonical cm): a value or [low, high] range with unit and provenance, or explicitly unavailable (value null, never zero).",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "derived",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "cm",
+            "mm",
+            "m",
+            null
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "unit",
+              "provenance"
+            ]
+          }
+        }
+      ]
+    },
+    "q_count": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A count quantity in count (canonical count): a value or [low, high] range with unit and provenance, or explicitly unavailable (value null, never zero).",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "derived",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "count",
+            null
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "unit",
+              "provenance"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

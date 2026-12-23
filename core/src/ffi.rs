@@ -7,7 +7,7 @@ use std::sync::Mutex;
 
 use crate::color::{apply_intensity, cct_to_rgb, mix_linear, relative_luminance, Rgb};
 use crate::dose;
-use crate::{as7341, calc, cie, compare, spectral, stats};
+use crate::{as7341, calc, cie, compare, feasibility, spectral, stats};
 use crate::modes::{self, Mode};
 use crate::session::{self, Session};
 use crate::sunrise::{Profile, Sunrise};
@@ -468,7 +468,7 @@ mod tests {
 
     #[test]
     fn version_packs() {
-        assert_eq!(vlp_version(), 0x000300);
+        assert_eq!(vlp_version(), 0x000400);
     }
 
     #[test]
@@ -518,5 +518,59 @@ mod tests {
         assert!(vlp_stats(8).is_nan());
         assert_eq!(vlp_calc_status(7, 0), 11);
         assert!((vlp_compare(2, 120.0, 3.0, 100.0, 4.0) - 1.2).abs() < 1e-12);
+    }
+}
+
+// ---------- v0.4.0: protocol feasibility on a device ----------
+//
+// Codes are those of `feasibility`: kinds 1 to 10, requirement status 0
+// unavailable, 1 reported, 2 derived; device status 0 unavailable,
+// 1 validated, 2 measured but not validated, 3 manufacturer or estimate.
+// Values passed with an unavailable status are ignored.
+
+/// Wavelength range [lo, hi] nm against the device's peak wavelengths in buffer 2.
+#[no_mangle]
+pub extern "C" fn vlp_feas_wavelength(req: u32, lo: f64, hi: f64, dev: u32) -> u32 {
+    with_bufs(|b| feasibility::wavelength(feasibility::Req::from_u32(req), lo, hi, feasibility::Dev::from_u32(dev), &b[2]) as u32)
+}
+
+/// Any other single parameter (see `feasibility::parameter`). Unknown kinds
+/// give 6 (protocol incomplete), never a conclusion.
+#[no_mangle]
+pub extern "C" fn vlp_feas_param(kind: u32, req: u32, lo: f64, hi: f64, dev: u32, dev_lo: f64, dev_hi: f64) -> u32 {
+    match feasibility::Kind::from_u32(kind) {
+        Some(k) => feasibility::parameter(k, feasibility::Req::from_u32(req), lo, hi, feasibility::Dev::from_u32(dev), dev_lo, dev_hi) as u32,
+        None => feasibility::Outcome::ProtocolIncomplete as u32,
+    }
+}
+
+/// Energy density from the irradiance and duration outcomes.
+#[no_mangle]
+pub extern "C" fn vlp_feas_energy(req: u32, irradiance: u32, duration: u32) -> u32 {
+    use feasibility::Outcome;
+    let o = |v: u32| Outcome::from_u32(v).unwrap_or(Outcome::ProtocolIncomplete);
+    feasibility::energy_density(feasibility::Req::from_u32(req), o(irradiance), o(duration)) as u32
+}
+
+/// Overall classification: kinds in buffer 2, outcomes in buffer 3.
+/// 1 achievable, 2 partial, 3 not achievable, 4 insufficient data.
+#[no_mangle]
+pub extern "C" fn vlp_feas_overall() -> u32 {
+    with_bufs(|b| feasibility::overall_codes(&b[2], &b[3]) as u32)
+}
+
+/// 1 if any part of [lo, hi] nm is where consumer displays emit.
+#[no_mangle]
+pub extern "C" fn vlp_feas_emitted(lo: f64, hi: f64) -> u32 {
+    feasibility::emitted(lo, hi) as u32
+}
+
+/// 1 for a core parameter, 2 for a secondary one, 0 for an unknown kind.
+#[no_mangle]
+pub extern "C" fn vlp_feas_role(kind: u32) -> u32 {
+    match feasibility::Kind::from_u32(kind) {
+        Some(k) if k.is_core() => 1,
+        Some(_) => 2,
+        None => 0,
     }
 }

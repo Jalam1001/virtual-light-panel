@@ -1,0 +1,1047 @@
+{
+ "schema": "vlp-knowledge-spec/1",
+ "about": "Source of truth for the knowledge and protocol data (v0.4.0). The JSON Schemas, templates and both apps' validators are built from this file. Edit it, then run node scripts/make-kb-schemas.mjs.",
+ "dataset_schema": "vlp-knowledge/1",
+ "backup_schema": "vlp-knowledge-backup/1",
+ "order": [
+  "publications",
+  "researchers",
+  "targets",
+  "mechanisms",
+  "objectives",
+  "conditions",
+  "effects",
+  "protocols",
+  "recommendations",
+  "contraindications",
+  "hardware"
+ ],
+ "common_fields": [
+  {
+   "name": "id",
+   "type": "id",
+   "required": true
+  },
+  {
+   "name": "synthetic",
+   "type": "bool",
+   "default": false
+  },
+  {
+   "name": "verification",
+   "type": "verification",
+   "required": true
+  },
+  {
+   "name": "provenance",
+   "type": "provenance"
+  },
+  {
+   "name": "monograph",
+   "type": "monograph"
+  },
+  {
+   "name": "notes",
+   "type": "text"
+  },
+  {
+   "name": "tags",
+   "type": "strings"
+  }
+ ],
+ "types": {
+  "researchers": {
+   "prefix": "RES",
+   "label": "Researcher",
+   "title_field": "name",
+   "description": "A researcher (PRD 4.1).",
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "max": 200
+    },
+    {
+     "name": "affiliation",
+     "type": "string",
+     "max": 300
+    },
+    {
+     "name": "specialization",
+     "type": "strings"
+    },
+    {
+     "name": "profile_url",
+     "type": "url"
+    },
+    {
+     "name": "publications",
+     "type": "refs",
+     "to": "publications"
+    },
+    {
+     "name": "mechanisms",
+     "type": "refs",
+     "to": "mechanisms"
+    },
+    {
+     "name": "regions",
+     "type": "enums",
+     "enum": "region"
+    }
+   ]
+  },
+  "publications": {
+   "prefix": "PUB",
+   "label": "Publication",
+   "title_field": "title",
+   "description": "A scientific publication (PRD 4.2). Study design, evidence classification and certainty are separate fields.",
+   "fields": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "max": 600
+    },
+    {
+     "name": "authors",
+     "type": "strings",
+     "required": true,
+     "min": 1
+    },
+    {
+     "name": "year",
+     "type": "int",
+     "min": 1600,
+     "max": 2100
+    },
+    {
+     "name": "journal",
+     "type": "string",
+     "max": 300
+    },
+    {
+     "name": "doi",
+     "type": "doi"
+    },
+    {
+     "name": "pmid",
+     "type": "pmid"
+    },
+    {
+     "name": "url",
+     "type": "url"
+    },
+    {
+     "name": "study_design",
+     "type": "enum",
+     "enum": "study_design",
+     "required": true
+    },
+    {
+     "name": "population",
+     "type": "string",
+     "max": 1000
+    },
+    {
+     "name": "sample_size",
+     "type": "quantity",
+     "unit": "count"
+    },
+    {
+     "name": "findings",
+     "type": "strings"
+    },
+    {
+     "name": "limitations",
+     "type": "strings"
+    },
+    {
+     "name": "evidence",
+     "type": "enum",
+     "enum": "evidence",
+     "required": true
+    },
+    {
+     "name": "certainty",
+     "type": "enum",
+     "enum": "certainty",
+     "default": "not_assessed"
+    },
+    {
+     "name": "researchers",
+     "type": "refs",
+     "to": "researchers"
+    },
+    {
+     "name": "regions",
+     "type": "enums",
+     "enum": "region"
+    }
+   ]
+  },
+  "targets": {
+   "prefix": "TGT",
+   "label": "Biological target",
+   "title_field": "name",
+   "description": "A biological target, such as a photoreceptor or tissue, grouped by biological system.",
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "max": 200
+    },
+    {
+     "name": "system",
+     "type": "enum",
+     "enum": "system",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "text"
+    },
+    {
+     "name": "regions",
+     "type": "enums",
+     "enum": "region"
+    }
+   ]
+  },
+  "mechanisms": {
+   "prefix": "MEC",
+   "label": "Mechanism of interaction",
+   "title_field": "name",
+   "description": "A mechanism by which light interacts with a biological target.",
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "max": 200
+    },
+    {
+     "name": "description",
+     "type": "text"
+    },
+    {
+     "name": "targets",
+     "type": "refs",
+     "to": "targets"
+    },
+    {
+     "name": "publications",
+     "type": "refs",
+     "to": "publications"
+    }
+   ]
+  },
+  "objectives": {
+   "prefix": "OBJ",
+   "label": "Health objective",
+   "title_field": "name",
+   "description": "A health objective. The three principal objectives are built in; datasets can add narrower ones under them.",
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "max": 200
+    },
+    {
+     "name": "kind",
+     "type": "enum",
+     "enum": "objective_kind",
+     "required": true
+    },
+    {
+     "name": "parent",
+     "type": "ref",
+     "to": "objectives"
+    },
+    {
+     "name": "description",
+     "type": "text"
+    }
+   ]
+  },
+  "conditions": {
+   "prefix": "CON",
+   "label": "Health condition",
+   "title_field": "name",
+   "description": "A health condition that effects, protocols or recommendations refer to.",
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "max": 200
+    },
+    {
+     "name": "description",
+     "type": "text"
+    },
+    {
+     "name": "objectives",
+     "type": "refs",
+     "to": "objectives"
+    }
+   ]
+  },
+  "effects": {
+   "prefix": "EFF",
+   "label": "Biological effect",
+   "title_field": "title",
+   "description": "A documented biological effect of light (PRD 4.3).",
+   "fields": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "max": 300
+    },
+    {
+     "name": "regions",
+     "type": "enums",
+     "enum": "region",
+     "required": true,
+     "min": 1
+    },
+    {
+     "name": "wavelength",
+     "type": "quantity",
+     "unit": "wavelength"
+    },
+    {
+     "name": "target",
+     "type": "ref",
+     "to": "targets",
+     "required": true
+    },
+    {
+     "name": "mechanism",
+     "type": "ref",
+     "to": "mechanisms"
+    },
+    {
+     "name": "response",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "direction",
+     "type": "enum",
+     "enum": "direction",
+     "required": true
+    },
+    {
+     "name": "objectives",
+     "type": "refs",
+     "to": "objectives"
+    },
+    {
+     "name": "conditions",
+     "type": "refs",
+     "to": "conditions"
+    },
+    {
+     "name": "publications",
+     "type": "refs",
+     "to": "publications"
+    },
+    {
+     "name": "evidence",
+     "type": "enum",
+     "enum": "evidence",
+     "required": true
+    },
+    {
+     "name": "certainty",
+     "type": "enum",
+     "enum": "certainty",
+     "default": "not_assessed"
+    },
+    {
+     "name": "uncertainties",
+     "type": "strings"
+    },
+    {
+     "name": "related_modes",
+     "type": "enums",
+     "enum": "mode"
+    }
+   ]
+  },
+  "protocols": {
+   "prefix": "PRO",
+   "label": "Exposure protocol",
+   "title_field": "title",
+   "description": "A published experimental or clinical exposure protocol, as reported (PRD 4.4). It is never a recommendation. Every quantitative parameter is present, with its unit and provenance, or explicitly unavailable.",
+   "fields": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "max": 300
+    },
+    {
+     "name": "protocol_type",
+     "type": "enum",
+     "enum": "protocol_type",
+     "required": true
+    },
+    {
+     "name": "objective",
+     "type": "ref",
+     "to": "objectives",
+     "required": true
+    },
+    {
+     "name": "conditions",
+     "type": "refs",
+     "to": "conditions"
+    },
+    {
+     "name": "target",
+     "type": "ref",
+     "to": "targets",
+     "required": true
+    },
+    {
+     "name": "publications",
+     "type": "refs",
+     "to": "publications",
+     "required": true,
+     "min": 1
+    },
+    {
+     "name": "regions",
+     "type": "enums",
+     "enum": "region",
+     "required": true,
+     "min": 1
+    },
+    {
+     "name": "wavelength",
+     "type": "quantity",
+     "unit": "wavelength",
+     "required": true
+    },
+    {
+     "name": "bandwidth",
+     "type": "quantity",
+     "unit": "bandwidth",
+     "required": true
+    },
+    {
+     "name": "spd",
+     "type": "spd",
+     "required": true
+    },
+    {
+     "name": "irradiance",
+     "type": "quantity",
+     "unit": "irradiance",
+     "required": true
+    },
+    {
+     "name": "illuminance",
+     "type": "quantity",
+     "unit": "illuminance",
+     "required": true
+    },
+    {
+     "name": "luminance",
+     "type": "quantity",
+     "unit": "luminance",
+     "required": true
+    },
+    {
+     "name": "duration",
+     "type": "quantity",
+     "unit": "duration",
+     "required": true
+    },
+    {
+     "name": "energy_density",
+     "type": "quantity",
+     "unit": "energy_density",
+     "required": true
+    },
+    {
+     "name": "area",
+     "type": "quantity",
+     "unit": "area",
+     "required": true
+    },
+    {
+     "name": "distance",
+     "type": "quantity",
+     "unit": "distance",
+     "required": true
+    },
+    {
+     "name": "orientation",
+     "type": "tquantity",
+     "required": true
+    },
+    {
+     "name": "anatomical_location",
+     "type": "tquantity",
+     "required": true
+    },
+    {
+     "name": "time_of_day",
+     "type": "tquantity",
+     "required": true
+    },
+    {
+     "name": "frequency",
+     "type": "tquantity",
+     "required": true
+    },
+    {
+     "name": "period",
+     "type": "tquantity",
+     "required": true
+    },
+    {
+     "name": "population",
+     "type": "tquantity",
+     "required": true
+    },
+    {
+     "name": "ocular",
+     "type": "bool",
+     "required": true
+    },
+    {
+     "name": "outcomes",
+     "type": "strings"
+    },
+    {
+     "name": "adverse_effects",
+     "type": "strings"
+    },
+    {
+     "name": "contraindications",
+     "type": "refs",
+     "to": "contraindications"
+    },
+    {
+     "name": "equipment",
+     "type": "refs",
+     "to": "hardware"
+    },
+    {
+     "name": "equipment_note",
+     "type": "text"
+    },
+    {
+     "name": "evidence",
+     "type": "enum",
+     "enum": "evidence",
+     "required": true
+    },
+    {
+     "name": "certainty",
+     "type": "enum",
+     "enum": "certainty",
+     "default": "not_assessed"
+    },
+    {
+     "name": "consumer_display_feasibility",
+     "type": "enum",
+     "enum": "feasibility_claim",
+     "default": "unknown"
+    },
+    {
+     "name": "related_modes",
+     "type": "enums",
+     "enum": "mode"
+    }
+   ]
+  },
+  "recommendations": {
+   "prefix": "REC",
+   "label": "Practical recommendation",
+   "title_field": "title",
+   "description": "A practical recommendation (PRD 4.5), kept apart from published protocols. It is shown as guidance only when its status is approved and its scientific review status is approved for practical guidance.",
+   "fields": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "max": 300
+    },
+    {
+     "name": "objective",
+     "type": "ref",
+     "to": "objectives",
+     "required": true
+    },
+    {
+     "name": "conditions",
+     "type": "refs",
+     "to": "conditions"
+    },
+    {
+     "name": "population",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "supporting_publications",
+     "type": "refs",
+     "to": "publications"
+    },
+    {
+     "name": "supporting_protocols",
+     "type": "refs",
+     "to": "protocols"
+    },
+    {
+     "name": "supporting_effects",
+     "type": "refs",
+     "to": "effects"
+    },
+    {
+     "name": "evidence_summary",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "regions",
+     "type": "enums",
+     "enum": "region",
+     "required": true,
+     "min": 1
+    },
+    {
+     "name": "wavelength",
+     "type": "quantity",
+     "unit": "wavelength",
+     "required": true
+    },
+    {
+     "name": "irradiance",
+     "type": "quantity",
+     "unit": "irradiance",
+     "required": true
+    },
+    {
+     "name": "illuminance",
+     "type": "quantity",
+     "unit": "illuminance",
+     "required": true
+    },
+    {
+     "name": "duration",
+     "type": "quantity",
+     "unit": "duration",
+     "required": true
+    },
+    {
+     "name": "energy_density",
+     "type": "quantity",
+     "unit": "energy_density",
+     "required": true
+    },
+    {
+     "name": "distance",
+     "type": "quantity",
+     "unit": "distance",
+     "required": true
+    },
+    {
+     "name": "time_of_day",
+     "type": "tquantity",
+     "required": true
+    },
+    {
+     "name": "frequency",
+     "type": "tquantity",
+     "required": true
+    },
+    {
+     "name": "hardware",
+     "type": "refs",
+     "to": "hardware"
+    },
+    {
+     "name": "precautions",
+     "type": "strings",
+     "required": true,
+     "min": 1
+    },
+    {
+     "name": "contraindications",
+     "type": "refs",
+     "to": "contraindications"
+    },
+    {
+     "name": "ocular",
+     "type": "bool",
+     "required": true
+    },
+    {
+     "name": "status",
+     "type": "enum",
+     "enum": "recommendation_status",
+     "required": true
+    },
+    {
+     "name": "related_modes",
+     "type": "enums",
+     "enum": "mode"
+    }
+   ]
+  },
+  "contraindications": {
+   "prefix": "CI",
+   "label": "Contraindication",
+   "title_field": "title",
+   "description": "A contraindication or safety precaution.",
+   "fields": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "max": 300
+    },
+    {
+     "name": "description",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "conditions",
+     "type": "refs",
+     "to": "conditions"
+    },
+    {
+     "name": "regions",
+     "type": "enums",
+     "enum": "region"
+    },
+    {
+     "name": "publications",
+     "type": "refs",
+     "to": "publications"
+    }
+   ]
+  },
+  "hardware": {
+   "prefix": "HW",
+   "label": "Lighting hardware",
+   "title_field": "name",
+   "description": "Lighting hardware a protocol or recommendation uses. A consumer display can point to its device calibration profile.",
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "max": 200
+    },
+    {
+     "name": "kind",
+     "type": "enum",
+     "enum": "hardware_kind",
+     "required": true
+    },
+    {
+     "name": "regions",
+     "type": "enums",
+     "enum": "region"
+    },
+    {
+     "name": "description",
+     "type": "text"
+    },
+    {
+     "name": "device_profile",
+     "type": "device"
+    },
+    {
+     "name": "publications",
+     "type": "refs",
+     "to": "publications"
+    }
+   ]
+  }
+ },
+ "enums": {
+  "evidence": [
+   "established_clinical_or_guideline",
+   "systematic_review_human",
+   "controlled_human",
+   "preliminary_or_observational_human",
+   "animal",
+   "cellular_or_laboratory",
+   "hypothesis_or_theoretical"
+  ],
+  "verification": [
+   "unreviewed",
+   "source_verified",
+   "scientifically_reviewed",
+   "approved_for_guidance",
+   "superseded_or_withdrawn"
+  ],
+  "study_design": [
+   "clinical_guideline",
+   "systematic_review",
+   "meta_analysis",
+   "randomized_controlled_trial",
+   "non_randomized_controlled_trial",
+   "crossover_trial",
+   "cohort",
+   "case_control",
+   "cross_sectional",
+   "case_series",
+   "case_report",
+   "laboratory_human",
+   "animal_in_vivo",
+   "in_vitro",
+   "computational_or_theoretical",
+   "narrative_review",
+   "standard_or_technical_report",
+   "other"
+  ],
+  "certainty": [
+   "high",
+   "moderate",
+   "low",
+   "very_low",
+   "not_assessed"
+  ],
+  "region": [
+   "UVC",
+   "UVB",
+   "UVA",
+   "violet_blue",
+   "green",
+   "yellow_amber",
+   "red",
+   "NIR_IRA",
+   "longwave_IR"
+  ],
+  "direction": [
+   "beneficial",
+   "harmful",
+   "context_dependent"
+  ],
+  "system": [
+   "visual",
+   "circadian_neuroendocrine",
+   "skin",
+   "musculoskeletal",
+   "nervous",
+   "immune",
+   "metabolic",
+   "cardiovascular",
+   "cellular",
+   "other"
+  ],
+  "hardware_kind": [
+   "consumer_display",
+   "led_panel",
+   "lamp",
+   "laser",
+   "ultraviolet_source",
+   "infrared_source",
+   "daylight",
+   "optical_instrument",
+   "other"
+  ],
+  "protocol_type": [
+   "experimental",
+   "clinical"
+  ],
+  "recommendation_status": [
+   "draft",
+   "proposed",
+   "approved",
+   "retired"
+  ],
+  "mode": [
+   "L.01",
+   "L.02",
+   "L.03",
+   "L.04",
+   "L.05",
+   "L.06"
+  ],
+  "objective_kind": [
+   "prevention",
+   "optimization",
+   "therapeutic"
+  ],
+  "feasibility_claim": [
+   "feasible",
+   "uncertain",
+   "not_feasible",
+   "unknown"
+  ]
+ },
+ "units": {
+  "wavelength": {
+   "canonical": "nm",
+   "units": {
+    "nm": 1
+   }
+  },
+  "bandwidth": {
+   "canonical": "nm",
+   "units": {
+    "nm": 1
+   }
+  },
+  "irradiance": {
+   "canonical": "mW/cm2",
+   "units": {
+    "mW/cm2": 1,
+    "W/m2": 0.1,
+    "uW/cm2": 0.001
+   }
+  },
+  "illuminance": {
+   "canonical": "lx",
+   "units": {
+    "lx": 1
+   }
+  },
+  "luminance": {
+   "canonical": "cd/m2",
+   "units": {
+    "cd/m2": 1
+   }
+  },
+  "duration": {
+   "canonical": "s",
+   "units": {
+    "s": 1,
+    "min": 60,
+    "h": 3600
+   }
+  },
+  "energy_density": {
+   "canonical": "J/cm2",
+   "units": {
+    "J/cm2": 1,
+    "mJ/cm2": 0.001,
+    "J/m2": 0.0001
+   }
+  },
+  "area": {
+   "canonical": "cm2",
+   "units": {
+    "cm2": 1,
+    "mm2": 0.01,
+    "m2": 10000
+   }
+  },
+  "distance": {
+   "canonical": "cm",
+   "units": {
+    "cm": 1,
+    "mm": 0.1,
+    "m": 100
+   }
+  },
+  "count": {
+   "canonical": "count",
+   "units": {
+    "count": 1
+   }
+  }
+ },
+ "regions": [
+  {
+   "code": "UVC",
+   "name": "UVC",
+   "min_nm": 100,
+   "max_nm": 280,
+   "display_emits": false
+  },
+  {
+   "code": "UVB",
+   "name": "UVB",
+   "min_nm": 280,
+   "max_nm": 315,
+   "display_emits": false
+  },
+  {
+   "code": "UVA",
+   "name": "UVA",
+   "min_nm": 315,
+   "max_nm": 400,
+   "display_emits": false
+  },
+  {
+   "code": "violet_blue",
+   "name": "Violet and blue",
+   "min_nm": 400,
+   "max_nm": 495,
+   "display_emits": true
+  },
+  {
+   "code": "green",
+   "name": "Green",
+   "min_nm": 495,
+   "max_nm": 570,
+   "display_emits": true
+  },
+  {
+   "code": "yellow_amber",
+   "name": "Yellow and amber",
+   "min_nm": 570,
+   "max_nm": 620,
+   "display_emits": true
+  },
+  {
+   "code": "red",
+   "name": "Red",
+   "min_nm": 620,
+   "max_nm": 750,
+   "display_emits": true
+  },
+  {
+   "code": "NIR_IRA",
+   "name": "Near-infrared (IR-A)",
+   "min_nm": 750,
+   "max_nm": 1400,
+   "display_emits": false
+  },
+  {
+   "code": "longwave_IR",
+   "name": "Longer-wave infrared",
+   "min_nm": 1400,
+   "max_nm": 1000000,
+   "display_emits": false
+  }
+ ],
+ "builtin": {
+  "objectives": [
+   {
+    "id": "OBJ-PREVENTION",
+    "name": "Disease prevention and avoidance of harmful exposure",
+    "kind": "prevention"
+   },
+   {
+    "id": "OBJ-OPTIMIZATION",
+    "name": "Health optimization and physiological performance",
+    "kind": "optimization"
+   },
+   {
+    "id": "OBJ-THERAPEUTIC",
+    "name": "Evidence-supported therapeutic interventions",
+    "kind": "therapeutic"
+   }
+  ]
+ },
+ "synthetic_marker": "SYN",
+ "synthetic_title_prefix": "SYNTHETIC",
+ "synthetic_url_prefix": "https://example.org/synthetic/"
+}

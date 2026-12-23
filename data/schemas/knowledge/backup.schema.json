@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jalam1001.github.io/virtual-light-panel/data/schemas/knowledge/backup.schema.json",
+  "title": "VLP knowledge backup (vlp-knowledge-backup/1)",
+  "description": "Every imported dataset, as stored by an app. Restoring validates each dataset again.",
+  "type": "object",
+  "required": [
+    "schema",
+    "datasets"
+  ],
+  "properties": {
+    "schema": {
+      "const": "vlp-knowledge-backup/1"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "app": {
+      "type": "object"
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "$ref": "dataset.schema.json"
+      }
+    }
+  }
+}

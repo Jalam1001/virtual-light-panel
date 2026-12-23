@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jalam1001.github.io/virtual-light-panel/data/schemas/knowledge/recommendations.schema.json",
+  "title": "VLP knowledge: Practical recommendation",
+  "description": "A practical recommendation (PRD 4.5), kept apart from published protocols. It is shown as guidance only when its status is approved and its scientific review status is approved for practical guidance. Generated from spec.json by scripts/make-kb-schemas.mjs.",
+  "type": "object",
+  "required": [
+    "id",
+    "verification",
+    "title",
+    "objective",
+    "population",
+    "evidence_summary",
+    "regions",
+    "wavelength",
+    "irradiance",
+    "illuminance",
+    "duration",
+    "energy_density",
+    "distance",
+    "time_of_day",
+    "frequency",
+    "precautions",
+    "ocular",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^REC-[A-Z0-9]+(-[A-Z0-9]+)*$"
+    },
+    "synthetic": {
+      "type": "boolean",
+      "default": false
+    },
+    "verification": {
+      "$ref": "common.schema.json#/$defs/verification"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "monograph": {
+      "$ref": "common.schema.json#/$defs/monograph"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "objective": {
+      "type": "string",
+      "pattern": "^OBJ-",
+      "description": "Id of a health objective record"
+    },
+    "conditions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^CON-"
+      },
+      "description": "Ids of health condition records"
+    },
+    "population": {
+      "type": "string"
+    },
+    "supporting_publications": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^PUB-"
+      },
+      "description": "Ids of publication records"
+    },
+    "supporting_protocols": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^PRO-"
+      },
+      "description": "Ids of exposure protocol records"
+    },
+    "supporting_effects": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^EFF-"
+      },
+      "description": "Ids of biological effect records"
+    },
+    "evidence_summary": {
+      "type": "string"
+    },
+    "regions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/enum_region"
+      },
+      "minItems": 1
+    },
+    "wavelength": {
+      "$ref": "common.schema.json#/$defs/q_wavelength"
+    },
+    "irradiance": {
+      "$ref": "common.schema.json#/$defs/q_irradiance"
+    },
+    "illuminance": {
+      "$ref": "common.schema.json#/$defs/q_illuminance"
+    },
+    "duration": {
+      "$ref": "common.schema.json#/$defs/q_duration"
+    },
+    "energy_density": {
+      "$ref": "common.schema.json#/$defs/q_energy_density"
+    },
+    "distance": {
+      "$ref": "common.schema.json#/$defs/q_distance"
+    },
+    "time_of_day": {
+      "$ref": "common.schema.json#/$defs/tquantity"
+    },
+    "frequency": {
+      "$ref": "common.schema.json#/$defs/tquantity"
+    },
+    "hardware": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^HW-"
+      },
+      "description": "Ids of lighting hardware records"
+    },
+    "precautions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "contraindications": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^CI-"
+      },
+      "description": "Ids of contraindication records"
+    },
+    "ocular": {
+      "type": "boolean"
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/enum_recommendation_status"
+    },
+    "related_modes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/enum_mode"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "verification": {
+            "properties": {
+              "status": {
+                "const": "approved_for_guidance"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
