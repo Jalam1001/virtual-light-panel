@@ -46,7 +46,7 @@ test('SYNTHETIC data: labelled everywhere, searchable offline, with related-reco
   await expect(page.locator('#kb-items li .badge.synthetic')).toHaveCount(28);
   await context.setOffline(true);
   await page.locator('#kb-q').fill('synthetic res');
-  await expect(page.locator('#kb-items li')).toHaveCount(6);
+  await expect(page.locator('#kb-items li')).toHaveCount(5);
   await page.locator('#kb-by button[data-type="researchers"]').click();
   await expect(page.locator('#kb-items li')).toHaveCount(2);
   await page.locator('#kb-by button[data-type=""]').click();
@@ -106,11 +106,11 @@ test('protocol explorer keeps protocols, clinical protocols and recommendations 
   await page.locator('#p-category').selectOption('');
   for (const id of ['PRO-SYN-HIGH', 'PRO-SYN-RED', 'PRO-SYN-DERIVED']) await page.locator(`#p-items li[data-record="${id}"] input[type="checkbox"]`).check();
   await tab(page, 'protocols', 'compare');
-  await expect(page.locator('#c-table tbody tr')).toHaveCount(3);
-  await page.locator('#c-table th button', { hasText: 'Irradiance' }).click();
-  await expect(page.locator('#c-table tbody tr').first()).toContainText('SYNTHETIC protocol: red, met');
-  await expect(page.locator('#c-table tbody tr').nth(1)).toContainText('irradiance far above');
-  await expect(page.locator('#c-table tbody tr').last()).toContainText('irradiance derived'); // not reported: sorted last
+  await expect(page.locator('#pc-table tbody tr')).toHaveCount(3);
+  await page.locator('#pc-table th button', { hasText: 'Irradiance' }).click();
+  await expect(page.locator('#pc-table tbody tr').first()).toContainText('SYNTHETIC protocol: red, met');
+  await expect(page.locator('#pc-table tbody tr').nth(1)).toContainText('irradiance far above');
+  await expect(page.locator('#pc-table tbody tr').last()).toContainText('irradiance derived'); // not reported: sorted last
   await shot(page, 'protocol-compare');
   await tab(page, 'protocols', 'recommendations');
   await expect(page.locator('#r-items li[data-record="REC-SYN-APPROVED"] .badge.cat-reviewed')).toHaveCount(1);

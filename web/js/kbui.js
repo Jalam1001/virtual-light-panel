@@ -510,7 +510,7 @@ let compareSort = null;
 
 function renderCompare() {
   const ids = compareIds.filter((id) => index.records.has(id));
-  if (ids.length < 1) { $('#c-table').replaceChildren(el('p', { className: 'hint', textContent: 'No protocols selected.' })); return; }
+  if (ids.length < 1) { $('#pc-table').replaceChildren(el('p', { className: 'hint', textContent: 'No protocols selected.' })); return; }
   const val = (id, key) => {
     const r = index.records.get(id).rec;
     if (key === 'target' || key === 'objective') return label(r[key]);
@@ -530,7 +530,7 @@ function renderCompare() {
   }
   const head = el('tr', {}, el('th', { textContent: 'Protocol' }), ...COMPARE_COLS.map(([k, name]) => { const th = el('th', {}, el('button', { type: 'button', className: 'linklike', textContent: `${name}${compareSort === k ? ' ▲' : ''}` })); th.querySelector('button').addEventListener('click', () => { compareSort = k; renderCompare(); }); return th; }));
   const body = rows.map((id) => el('tr', {}, el('td', {}, el('a', { href: `#kb/${encodeURIComponent(id)}`, textContent: index.records.get(id).title }), ...(index.records.get(id).synthetic ? [' ', el('span', { className: 'badge synthetic', textContent: 'SYNTHETIC' })] : [])), ...COMPARE_COLS.map(([k]) => el('td', { textContent: val(id, k) }))));
-  $('#c-table').replaceChildren(el('table', { className: 'data' }, el('thead', {}, head), el('tbody', {}, ...body)), el('p', { className: 'hint', textContent: 'Values as reported, with units; "Unavailable" means the source did not report it. Sorting uses each value converted to one unit.' }));
+  $('#pc-table').replaceChildren(el('table', { className: 'data' }, el('thead', {}, head), el('tbody', {}, ...body)), el('p', { className: 'hint', textContent: 'Values as reported, with units; "Unavailable" means the source did not report it. Sorting uses each value converted to one unit.' }));
 }
 
 // ---------- feasibility ----------
