@@ -59,6 +59,37 @@ jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_measureColor(t: i32, r: f64, g
 jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_thermalAction(status: i32, headroom: f64) -> i32 => ffi::vlp_thermal_action(status, headroom) as i32);
 jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_clampHwBrightness(v: f64) -> f64 => ffi::vlp_clamp_hw_brightness(v));
 
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_secondsForEnergyDensity(irr: f64, d: f64) -> f64 => ffi::vlp_seconds_for_energy_density(irr, d));
+// v0.3.0: buffers, spectral, statistics, comparison, calculation rules, AS7341.
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_bufClear(id: i32) -> i32 => ffi::vlp_buf_clear(id as u32) as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_bufPush(id: i32, x: f64) -> i32 => ffi::vlp_buf_push(id as u32, x) as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_bufLen(id: i32) -> i32 => ffi::vlp_buf_len(id as u32) as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_spdValidate() -> i32 => ffi::vlp_spd_validate() as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_spdMaxStep() -> f64 => ffi::vlp_spd_max_step());
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_spdCoversCie() -> i32 => ffi::vlp_spd_covers_cie() as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_spdInterp(x: f64) -> f64 => ffi::vlp_spd_interp(x));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_spdBand(lo: f64, hi: f64) -> f64 => ffi::vlp_spd_band(lo, hi));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_spdFraction(lo: f64, hi: f64, tlo: f64, thi: f64) -> f64 => ffi::vlp_spd_fraction(lo, hi, tlo, thi));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_spdBlue() -> f64 => ffi::vlp_spd_blue());
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_cieTables() -> i32 => ffi::vlp_cie_tables() as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_spdMelanopicIrradiance() -> f64 => ffi::vlp_spd_melanopic_irradiance());
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_spdIlluminance() -> f64 => ffi::vlp_spd_illuminance());
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_spdMelDer() -> f64 => ffi::vlp_spd_mel_der());
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_spdMelEdi() -> f64 => ffi::vlp_spd_mel_edi());
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_melEdiFromDer(der: f64, lux: f64) -> f64 => ffi::vlp_mel_edi_from_der(der, lux));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_wM2ToMwCm2(x: f64) -> f64 => ffi::vlp_w_m2_to_mw_cm2(x));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_stats(which: i32) -> f64 => ffi::vlp_stats(which as u32));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_tQuantile(p: f64, nu: f64) -> f64 => ffi::vlp_t_quantile(p, nu));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_logLogFit(which: i32) -> f64 => ffi::vlp_loglog_fit(which as u32));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_compare(which: i32, a: f64, ua: f64, b: f64, ub: f64) -> f64 => ffi::vlp_compare(which as u32, a, ua, b, ub));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_calcStatus(calc: i32, flags: i32) -> i32 => ffi::vlp_calc_status(calc as u32, flags as u32) as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_asGain(again: i32) -> f64 => ffi::vlp_as_gain(again as u32));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_asIntegrationMs(atime: i32, astep: i32) -> f64 => ffi::vlp_as_integration_ms(atime as u32, astep as u32));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_asFullScale(atime: i32, astep: i32) -> f64 => ffi::vlp_as_full_scale(atime as u32, astep as u32));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_asSaturated(raw: f64, atime: i32, astep: i32) -> i32 => ffi::vlp_as_saturated(raw, atime as u32, astep as u32) as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_asDarkCorrected(raw: f64, dark: f64) -> f64 => ffi::vlp_as_dark_corrected(raw, dark));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_asBasicCounts(c: f64, again: i32, atime: i32, astep: i32) -> f64 => ffi::vlp_as_basic_counts(c, again as u32, atime as u32, astep as u32));
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -69,7 +100,7 @@ mod tests {
 
     #[test]
     fn wrappers_match_the_c_abi() {
-        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_version(E, C), 0x000200);
+        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_version(E, C), 0x000300);
         assert_eq!(
             Java_io_github_jalam1001_vlp_core_VlpCore_modeColor(E, C, 6, 255.0, 0.0, 0.0, 1.0),
             0xff0000
@@ -84,5 +115,9 @@ mod tests {
             Java_io_github_jalam1001_vlp_core_VlpCore_cctToRgb(E, C, 5000.0, 1.0),
             ffi::vlp_cct_to_rgb(5000.0, 1.0) as i32
         );
+        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_calcStatus(E, C, 5, 0), 4);
+        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_bufPush(E, C, -1, 1.0), 0);
+        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_asGain(E, C, 4), 8.0);
+        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_cieTables(E, C), 0);
     }
 }

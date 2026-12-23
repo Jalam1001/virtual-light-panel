@@ -42,6 +42,45 @@ object VlpCore {
     @JvmStatic external fun measureColor(target: Int, r: Double, g: Double, b: Double, intensity: Double): Int
     @JvmStatic external fun thermalAction(status: Int, headroom: Double): Int
     @JvmStatic external fun clampHwBrightness(v: Double): Double
+    @JvmStatic external fun secondsForEnergyDensity(irradianceMwCm2: Double, jPerCm2: Double): Double
+
+    // v0.3.0. Arrays are staged in numbered buffers, one value per call (see
+    // core/src/ffi.rs): 0 SPD wavelengths, 1 SPD values, 2 readings or series
+    // x, 3 series y.
+    @JvmStatic external fun bufClear(id: Int): Int
+    @JvmStatic external fun bufPush(id: Int, x: Double): Int
+    @JvmStatic external fun bufLen(id: Int): Int
+    @JvmStatic external fun spdValidate(): Int
+    @JvmStatic external fun spdMaxStep(): Double
+    @JvmStatic external fun spdCoversCie(): Int
+    @JvmStatic external fun spdInterp(x: Double): Double
+    @JvmStatic external fun spdBand(lo: Double, hi: Double): Double
+    @JvmStatic external fun spdFraction(lo: Double, hi: Double, tlo: Double, thi: Double): Double
+    @JvmStatic external fun spdBlue(): Double
+    @JvmStatic external fun cieTables(): Int
+    @JvmStatic external fun spdMelanopicIrradiance(): Double
+    @JvmStatic external fun spdIlluminance(): Double
+    @JvmStatic external fun spdMelDer(): Double
+    @JvmStatic external fun spdMelEdi(): Double
+    @JvmStatic external fun melEdiFromDer(der: Double, lux: Double): Double
+    @JvmStatic external fun wM2ToMwCm2(x: Double): Double
+    @JvmStatic external fun stats(which: Int): Double
+    @JvmStatic external fun tQuantile(p: Double, nu: Double): Double
+    @JvmStatic external fun logLogFit(which: Int): Double
+    @JvmStatic external fun compare(which: Int, a: Double, ua: Double, b: Double, ub: Double): Double
+    @JvmStatic external fun calcStatus(calc: Int, flags: Int): Int
+    @JvmStatic external fun asGain(again: Int): Double
+    @JvmStatic external fun asIntegrationMs(atime: Int, astep: Int): Double
+    @JvmStatic external fun asFullScale(atime: Int, astep: Int): Double
+    @JvmStatic external fun asSaturated(raw: Double, atime: Int, astep: Int): Int
+    @JvmStatic external fun asDarkCorrected(raw: Double, dark: Double): Double
+    @JvmStatic external fun asBasicCounts(corrected: Double, again: Int, atime: Int, astep: Int): Double
+
+    /** Replaces buffer [id] with [values]. The core is single-threaded per call; callers synchronise on [VlpCore]. */
+    fun fill(id: Int, values: List<Double>) {
+        bufClear(id)
+        values.forEach { bufPush(id, it) }
+    }
 
     val versionName: String
         get() {

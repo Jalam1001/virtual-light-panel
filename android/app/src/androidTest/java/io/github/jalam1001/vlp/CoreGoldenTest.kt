@@ -42,6 +42,32 @@ class CoreGoldenTest {
             "durationMinMs" -> VlpCore.durationMinMs()
             "durationMaxMs" -> VlpCore.durationMaxMs()
             "version" -> VlpCore.version().toDouble()
+            "secondsForEnergyDensity" -> VlpCore.secondsForEnergyDensity(a[0], a[1])
+            "tQuantile" -> VlpCore.tQuantile(a[0], a[1])
+            "compare" -> VlpCore.compare(i(0), a[1], a[2], a[3], a[4])
+            "calcStatus" -> VlpCore.calcStatus(i(0), i(1)).toDouble()
+            "asGain" -> VlpCore.asGain(i(0))
+            "asIntegrationMs" -> VlpCore.asIntegrationMs(i(0), i(1))
+            "asFullScale" -> VlpCore.asFullScale(i(0), i(1))
+            "asSaturated" -> VlpCore.asSaturated(a[0], i(1), i(2)).toDouble()
+            "asDarkCorrected" -> VlpCore.asDarkCorrected(a[0], a[1])
+            "asBasicCounts" -> VlpCore.asBasicCounts(a[0], i(1), i(2), i(3))
+            "melEdiFromDer" -> VlpCore.melEdiFromDer(a[0], a[1])
+            "wM2ToMwCm2" -> VlpCore.wM2ToMwCm2(a[0])
+            "cieTables" -> VlpCore.cieTables().toDouble()
+            "spdValidate" -> VlpCore.spdValidate().toDouble()
+            "spdMaxStep" -> VlpCore.spdMaxStep()
+            "spdCoversCie" -> VlpCore.spdCoversCie().toDouble()
+            "spdBand" -> VlpCore.spdBand(a[0], a[1])
+            "spdFraction" -> VlpCore.spdFraction(a[0], a[1], a[2], a[3])
+            "spdBlue" -> VlpCore.spdBlue()
+            "spdInterp" -> VlpCore.spdInterp(a[0])
+            "spdMelanopicIrradiance" -> VlpCore.spdMelanopicIrradiance()
+            "spdIlluminance" -> VlpCore.spdIlluminance()
+            "spdMelDer" -> VlpCore.spdMelDer()
+            "spdMelEdi" -> VlpCore.spdMelEdi()
+            "stats" -> VlpCore.stats(i(0))
+            "logLogFit" -> VlpCore.logLogFit(i(0))
             else -> throw IllegalArgumentException(f)
         }
     }
@@ -51,15 +77,16 @@ class CoreGoldenTest {
         val ctx = InstrumentationRegistry.getInstrumentation().context
         val g = JSONObject(ctx.assets.open("core-golden.json").bufferedReader().readText())
         val cases = g.getJSONArray("cases")
-        assertTrue(cases.length() > 200)
+        assertTrue(cases.length() > 400)
         var checked = 0
         for (n in 0 until cases.length()) {
             val c = cases.getJSONObject(n)
             val f = c.getString("f")
             val aj = c.getJSONArray("a")
             val a = List(aj.length()) { aj.getDouble(it) }
-            val want = c.getDouble("r")
             val got = call(f, a)
+            if (c.isNull("r")) { assertTrue("$f$a = $got, want NaN", got.isNaN()); checked++; continue }
+            val want = c.getDouble("r")
             if (f in setOf("modeColor", "cctToRgb", "sunriseColor", "measureColor", "mix", "scale", "version")) {
                 assertEquals("$f$a", want.toLong(), got.toLong())
             } else {
@@ -68,7 +95,42 @@ class CoreGoldenTest {
             checked++
         }
         assertEquals(cases.length(), checked)
-        assertEquals("0.2.0", VlpCore.versionName)
+        assertEquals("0.3.0", VlpCore.versionName)
         assertEquals(BuildConfig.VERSION_NAME.removeSuffix("-debug"), VlpCore.versionName)
+    }
+
+    @Test
+    fun jniMatchesGoldenSequences() {
+        val ctx = InstrumentationRegistry.getInstrumentation().context
+        val g = JSONObject(ctx.assets.open("core-golden.json").bufferedReader().readText())
+        val seqs = g.getJSONArray("sequences")
+        assertTrue(seqs.length() >= 8)
+        var calls = 0
+        synchronized(VlpCore) {
+            for (n in 0 until seqs.length()) {
+                val s = seqs.getJSONObject(n)
+                for (id in 0 until 4) VlpCore.bufClear(id)
+                val bufs = s.getJSONObject("bufs")
+                bufs.keys().forEach { k ->
+                    val arr = bufs.getJSONArray(k)
+                    for (j in 0 until arr.length()) assertTrue(VlpCore.bufPush(k.toInt(), arr.getDouble(j)) > 0)
+                }
+                val cs = s.getJSONArray("calls")
+                for (j in 0 until cs.length()) {
+                    val c = cs.getJSONObject(j)
+                    val aj = c.getJSONArray("a")
+                    val a = List(aj.length()) { aj.getDouble(it) }
+                    val got = call(c.getString("f"), a)
+                    val name = s.getString("name") + ": " + c.getString("f") + a
+                    if (c.isNull("r")) assertTrue("$name = $got, want NaN", got.isNaN())
+                    else {
+                        val want = c.getDouble("r")
+                        assertTrue("$name = $got, want $want", abs(got - want) <= 1e-12 * max(1.0, abs(want)))
+                    }
+                    calls++
+                }
+            }
+        }
+        assertTrue(calls > 50)
     }
 }

@@ -11,17 +11,27 @@
 //! - [`sunrise`]: the sunrise sequence generator.
 //! - [`session`]: the exposure timer state machine.
 //! - [`dose`]: optical exposure arithmetic (energy density).
-//! - [`calibration`]: the calibration data model with value provenance. It
-//!   holds structure only; no measurements ship yet (v0.3.0).
+//! - [`calibration`]: the calibration data model with value provenance.
 //! - [`evidence`]: shared codes for evidence classes and spectral bands used
 //!   by the knowledge and protocol data in `data/` (no scientific content).
 //! - [`measure`]: measurement targets for optical characterisation.
 //! - [`safety`]: thermal and brightness rules shared by every platform.
+//! - [`spectral`]: band integration, spectral fractions, 440 to 495 nm blue
+//!   irradiance and CIE S 026 melanopic quantities from a measured SPD.
+//! - [`cie`]: the CIE weighting tables (empty until the official files are in).
+//! - [`stats`]: repeatability statistics and Student's t.
+//! - [`compare`]: device comparison with uncertainty propagation.
+//! - [`as7341`]: AS7341 raw-count handling (relative units only).
+//! - [`calc`]: which calculations the available inputs allow.
 //! - [`ffi`]: the C ABI exported to WebAssembly.
 //! - [`jni`]: the same functions for Android through JNI (Android builds only).
 
+pub mod as7341;
+pub mod calc;
 pub mod calibration;
+pub mod cie;
 pub mod color;
+pub mod compare;
 pub mod dose;
 pub mod evidence;
 pub mod ffi;
@@ -31,10 +41,12 @@ pub mod measure;
 pub mod modes;
 pub mod safety;
 pub mod session;
+pub mod spectral;
+pub mod stats;
 pub mod sunrise;
 
 /// Semantic version of the core, kept in step with the app release.
-pub const VERSION: (u32, u32, u32) = (0, 2, 0);
+pub const VERSION: (u32, u32, u32) = (0, 3, 0);
 
 /// Packs a version triple into one integer: major << 16 | minor << 8 | patch.
 pub const fn packed_version() -> u32 {

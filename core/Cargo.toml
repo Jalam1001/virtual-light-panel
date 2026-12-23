@@ -1,9 +1,9 @@
 [package]
 name = "vlp-core"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 license = "MIT"
-description = "Shared computational core for Virtual Light Panel: color, sequences, exposure timing and optical dose math."
+description = "Shared computational core for Virtual Light Panel: color, sequences, exposure timing, optical dose, spectral and statistics math."
 publish = false
 
 [lib]

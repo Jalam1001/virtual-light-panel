@@ -12,14 +12,97 @@ fn main() {
 }
 
 fn num(v: f64) -> String {
-    assert!(v.is_finite(), "golden values must be finite");
-    let s = format!("{v:?}");
-    s
+    assert!(v.is_finite(), "golden arguments must be finite");
+    format!("{v:?}")
+}
+
+/// Results may be NaN (an unavailable calculation); that is written as null.
+fn res(v: f64) -> String {
+    if v.is_nan() { "null".into() } else { num(v) }
 }
 
 fn case(out: &mut Vec<String>, f: &str, args: &[f64], r: f64) {
     let a: Vec<String> = args.iter().map(|v| num(*v)).collect();
-    out.push(format!("    {{\"f\": \"{f}\", \"a\": [{}], \"r\": {}}}", a.join(", "), num(r)));
+    out.push(format!("    {{\"f\": \"{f}\", \"a\": [{}], \"r\": {}}}", a.join(", "), res(r)));
+}
+
+
+fn grid(lo: f64, hi: f64, step: f64) -> Vec<f64> {
+    let n = ((hi - lo) / step).round() as usize;
+    (0..=n).map(|i| lo + step * i as f64).collect()
+}
+
+fn list(v: &[f64]) -> String {
+    v.iter().map(|x| num(*x)).collect::<Vec<_>>().join(", ")
+}
+
+/// A sequence case: fill the buffers, then call functions that read them.
+fn sequence(out: &mut Vec<String>, name: &str, bufs: &[(u32, Vec<f64>)], calls: &[(&str, Vec<f64>, fn(&[f64]) -> f64)]) {
+    for id in 0..4 {
+        vlp_buf_clear(id);
+    }
+    for (id, v) in bufs {
+        for x in v {
+            vlp_buf_push(*id, *x);
+        }
+    }
+    let b: Vec<String> = bufs.iter().map(|(id, v)| format!("\"{id}\": [{}]", list(v))).collect();
+    let cs: Vec<String> = calls
+        .iter()
+        .map(|(f, a, g)| format!("        {{\"f\": \"{f}\", \"a\": [{}], \"r\": {}}}", list(a), res(g(a))))
+        .collect();
+    out.push(format!("    {{\"name\": \"{name}\", \"bufs\": {{{}}},\n      \"calls\": [\n{}\n      ]}}", b.join(", "), cs.join(",\n")));
+}
+
+fn spd_calls() -> Vec<(&'static str, Vec<f64>, fn(&[f64]) -> f64)> {
+    vec![
+        ("spdValidate", vec![], |_| vlp_spd_validate() as f64),
+        ("spdMaxStep", vec![], |_| vlp_spd_max_step()),
+        ("spdCoversCie", vec![], |_| vlp_spd_covers_cie() as f64),
+        ("spdBand", vec![440.0, 495.0], |a| vlp_spd_band(a[0], a[1])),
+        ("spdBand", vec![380.0, 780.0], |a| vlp_spd_band(a[0], a[1])),
+        ("spdBand", vec![443.0, 497.0], |a| vlp_spd_band(a[0], a[1])),
+        ("spdFraction", vec![440.0, 495.0, 380.0, 780.0], |a| vlp_spd_fraction(a[0], a[1], a[2], a[3])),
+        ("spdBlue", vec![], |_| vlp_spd_blue()),
+        ("spdInterp", vec![452.5], |a| vlp_spd_interp(a[0])),
+        ("spdMelanopicIrradiance", vec![], |_| vlp_spd_melanopic_irradiance()),
+        ("spdIlluminance", vec![], |_| vlp_spd_illuminance()),
+        ("spdMelDer", vec![], |_| vlp_spd_mel_der()),
+        ("spdMelEdi", vec![], |_| vlp_spd_mel_edi()),
+    ]
+}
+
+fn stats_calls() -> Vec<(&'static str, Vec<f64>, fn(&[f64]) -> f64)> {
+    (0..=7).map(|w| ("stats", vec![w as f64], (|a: &[f64]| vlp_stats(a[0] as u32)) as fn(&[f64]) -> f64)).collect()
+}
+
+pub fn vlp_core_sequences() -> Vec<String> {
+    let mut s = Vec::new();
+    let flat_wl = grid(380.0, 780.0, 5.0);
+    sequence(&mut s, "flat SPD 1 W/m2/nm, 380-780 nm at 5 nm", &[(0, flat_wl.clone()), (1, vec![1.0; flat_wl.len()])], &spd_calls());
+    let g_wl = grid(380.0, 780.0, 1.0);
+    let g_v: Vec<f64> = g_wl.iter().map(|x| (-(x - 460.0f64).powi(2) / 200.0).exp()).collect();
+    sequence(&mut s, "Gaussian SPD peak 460 nm, sigma 10 nm, 1 nm steps", &[(0, g_wl), (1, g_v)], &spd_calls());
+    let l_wl = grid(400.0, 600.0, 10.0);
+    let l_v: Vec<f64> = l_wl.iter().map(|x| 2.0 * x).collect();
+    sequence(&mut s, "linear SPD 2*nm, 400-600 nm at 10 nm (band outside range is null)", &[(0, l_wl), (1, l_v)], &spd_calls());
+    sequence(&mut s, "invalid SPD (wavelengths not increasing)", &[(0, vec![500.0, 450.0, 460.0]), (1, vec![1.0, 1.0, 1.0])], &spd_calls());
+    sequence(&mut s, "repeatability 2,4,4,4,5,5,7,9", &[(2, vec![2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])], &stats_calls());
+    let mut big = vec![10_000_000.2];
+    for _ in 0..500 {
+        big.push(10_000_000.1);
+        big.push(10_000_000.3);
+    }
+    sequence(&mut s, "repeatability 1001 values around 10000000.2", &[(2, big)], &stats_calls());
+    sequence(&mut s, "repeatability single value", &[(2, vec![3.0])], &stats_calls());
+    let xs = vec![5.0, 10.0, 20.0, 30.0, 50.0];
+    let ys: Vec<f64> = xs.iter().map(|x: &f64| 1000.0 * x.powf(-1.37)).collect();
+    sequence(&mut s, "power-law fit of exact y = 1000 x^-1.37", &[(2, xs), (3, ys)], &[
+        ("logLogFit", vec![0.0], |a| vlp_loglog_fit(a[0] as u32)),
+        ("logLogFit", vec![1.0], |a| vlp_loglog_fit(a[0] as u32)),
+        ("logLogFit", vec![2.0], |a| vlp_loglog_fit(a[0] as u32)),
+    ]);
+    s
 }
 
 pub fn vlp_core_golden() -> String {
@@ -76,9 +159,44 @@ pub fn vlp_core_golden() -> String {
     for v in [-1.0, 0.0, 0.25, 1.0, 3.0] {
         case(&mut c, "clampHwBrightness", &[v], vlp_clamp_hw_brightness(v));
     }
+    // v0.3.0 scalar functions.
+    for (p, nu) in [(0.975, 1.0), (0.975, 4.0), (0.975, 9.0), (0.975, 29.0), (0.95, 12.0), (0.025, 7.0)] {
+        case(&mut c, "tQuantile", &[p, nu], vlp_t_quantile(p, nu));
+    }
+    for (a, ua, b, ub) in [(120.0, 3.0, 100.0, 4.0), (0.5, 0.01, 2.0, 0.05), (1.0, -1.0, 2.0, 0.1), (3.0, 0.1, 0.0, 0.1)] {
+        for w in 0..5u32 {
+            case(&mut c, "compare", &[w as f64, a, ua, b, ub], vlp_compare(w, a, ua, b, ub));
+        }
+    }
+    for calc in 0..=9u32 {
+        for f in [0u32, 0x20, 0x60, 0x460, 0x7, 0x6, 0x17, 0x13, 0x0f, 0x20f, 0x38d, 0x30d, 0x800, 0x2000, 0x3000, 0x3fff] {
+            case(&mut c, "calcStatus", &[calc as f64, f as f64], vlp_calc_status(calc, f) as f64);
+        }
+    }
+    for g in 0..=11u32 {
+        case(&mut c, "asGain", &[g as f64], vlp_as_gain(g));
+    }
+    for (at, st) in [(29u32, 599u32), (0, 0), (100, 999), (255, 65534), (256, 1)] {
+        case(&mut c, "asIntegrationMs", &[at as f64, st as f64], vlp_as_integration_ms(at, st));
+        case(&mut c, "asFullScale", &[at as f64, st as f64], vlp_as_full_scale(at, st));
+        case(&mut c, "asSaturated", &[18000.0, at as f64, st as f64], vlp_as_saturated(18000.0, at, st) as f64);
+    }
+    for (r, d) in [(1250.0, 50.0), (40.0, 50.0), (0.0, 0.0), (-1.0, 0.0)] {
+        case(&mut c, "asDarkCorrected", &[r, d], vlp_as_dark_corrected(r, d));
+    }
+    for (x, g) in [(1200.0, 4u32), (2400.0, 5), (-10.0, 0), (5.0, 11)] {
+        case(&mut c, "asBasicCounts", &[x, g as f64, 29.0, 599.0], vlp_as_basic_counts(x, g, 29, 599));
+    }
+    case(&mut c, "melEdiFromDer", &[0.5, 300.0], vlp_mel_edi_from_der(0.5, 300.0));
+    case(&mut c, "melEdiFromDer", &[0.5, -1.0], vlp_mel_edi_from_der(0.5, -1.0));
+    case(&mut c, "wM2ToMwCm2", &[55.0], vlp_w_m2_to_mw_cm2(55.0));
+    case(&mut c, "secondsForEnergyDensity", &[10.0, 0.6], vlp_seconds_for_energy_density(10.0, 0.6));
+    case(&mut c, "energyDensity", &[2.5, 1200.0], vlp_energy_density(2.5, 1200.0));
+    case(&mut c, "cieTables", &[], vlp_cie_tables() as f64);
     case(&mut c, "defaultIntensity", &[], vlp_default_intensity());
     case(&mut c, "durationMinMs", &[], vlp_duration_min_ms());
     case(&mut c, "durationMaxMs", &[], vlp_duration_max_ms());
     case(&mut c, "version", &[], vlp_version() as f64);
-    format!("{{\n  \"about\": \"Golden values from the Rust core. The WASM and Android JNI builds must return exactly these. Regenerate with: cargo run --manifest-path core/Cargo.toml --example golden > tests/golden/core-golden.json\",\n  \"cases\": [\n{}\n  ]\n}}\n", c.join(",\n"))
+    let seqs = vlp_core_sequences();
+    format!("{{\n  \"about\": \"Golden values from the Rust core. The WASM and Android JNI builds must return exactly these (null means NaN: the calculation is unavailable). Sequences fill the data buffers first. Regenerate with: cargo run --manifest-path core/Cargo.toml --example golden > tests/golden/core-golden.json\",\n  \"cases\": [\n{}\n  ],\n  \"sequences\": [\n{}\n  ]\n}}\n", c.join(",\n"), seqs.join(",\n"))
 }

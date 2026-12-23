@@ -1,4 +1,4 @@
-//! C ABI exported to WebAssembly (and, later, wrapped for JNI).
+//! C ABI exported to WebAssembly and wrapped one to one for JNI (jni.rs).
 //!
 //! Colours are returned packed as 0xRRGGBB. Unknown mode numbers return 0
 //! (black), so a bad call can never light the screen.
@@ -7,6 +7,7 @@ use std::sync::Mutex;
 
 use crate::color::{apply_intensity, cct_to_rgb, mix_linear, relative_luminance, Rgb};
 use crate::dose;
+use crate::{as7341, calc, cie, compare, spectral, stats};
 use crate::modes::{self, Mode};
 use crate::session::{self, Session};
 use crate::sunrise::{Profile, Sunrise};
@@ -231,6 +232,229 @@ pub extern "C" fn vlp_clamp_hw_brightness(v: f64) -> f64 {
     crate::safety::clamp_hw_brightness(v)
 }
 
+// ---------- v0.3.0: data buffers ----------
+//
+// Array inputs (spectra, repeated readings, distance series) are staged in a
+// few numbered buffers, one value per call, so the WebAssembly and JNI
+// interfaces stay primitive-only and identical. Buffer use:
+//   0: SPD wavelengths (nm)        1: SPD values
+//   2: readings, or x of a series  3: y of a series
+
+pub const BUFFERS: usize = 4;
+pub const BUFFER_MAX: usize = 200_000;
+
+static BUFS: Mutex<[Vec<f64>; BUFFERS]> = Mutex::new([Vec::new(), Vec::new(), Vec::new(), Vec::new()]);
+
+fn with_bufs<T>(f: impl FnOnce(&mut [Vec<f64>; BUFFERS]) -> T) -> T {
+    let mut b = BUFS.lock().unwrap_or_else(|e| e.into_inner());
+    f(&mut b)
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_buf_clear(id: u32) -> u32 {
+    with_bufs(|b| match b.get_mut(id as usize) {
+        Some(v) => {
+            v.clear();
+            1
+        }
+        None => 0,
+    })
+}
+
+/// Appends a value; returns the new length, or 0 if the buffer is unknown or full.
+#[no_mangle]
+pub extern "C" fn vlp_buf_push(id: u32, x: f64) -> u32 {
+    with_bufs(|b| match b.get_mut(id as usize) {
+        Some(v) if v.len() < BUFFER_MAX => {
+            v.push(x);
+            v.len() as u32
+        }
+        _ => 0,
+    })
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_buf_len(id: u32) -> u32 {
+    with_bufs(|b| b.get(id as usize).map(|v| v.len() as u32).unwrap_or(0))
+}
+
+fn spd<T>(f: impl FnOnce(&[f64], &[f64]) -> T) -> T {
+    with_bufs(|b| f(&b[0], &b[1]))
+}
+
+// ---------- v0.3.0: spectral ----------
+
+/// 0 if buffers 0 and 1 hold a usable SPD, else the spectral::SpdError code.
+#[no_mangle]
+pub extern "C" fn vlp_spd_validate() -> u32 {
+    spd(|w, v| spectral::validate(w, v).err().map(|e| e.code()).unwrap_or(0))
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_spd_max_step() -> f64 {
+    spd(|w, _| spectral::max_step(w))
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_spd_covers_cie() -> u32 {
+    spd(|w, v| (spectral::validate(w, v).is_ok() && spectral::covers_cie_range(w)) as u32)
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_spd_interp(x: f64) -> f64 {
+    spd(|w, v| spectral::interp(w, v, x))
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_spd_band(lo: f64, hi: f64) -> f64 {
+    spd(|w, v| spectral::band_integral(w, v, lo, hi))
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_spd_fraction(lo: f64, hi: f64, tlo: f64, thi: f64) -> f64 {
+    spd(|w, v| spectral::band_fraction(w, v, lo, hi, tlo, thi))
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_spd_blue() -> f64 {
+    spd(|w, v| spectral::blue_integral(w, v))
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_cie_tables() -> u32 {
+    (cie::AVAILABLE && cie::s_mel().is_some() && cie::v_lambda().is_some()) as u32
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_spd_melanopic_irradiance() -> f64 {
+    match cie::s_mel() {
+        Some(s) => spd(|w, v| spectral::melanopic_irradiance(w, v, &s)),
+        None => f64::NAN,
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_spd_illuminance() -> f64 {
+    match cie::v_lambda() {
+        Some(vl) => spd(|w, v| spectral::illuminance(w, v, &vl)),
+        None => f64::NAN,
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_spd_mel_der() -> f64 {
+    match (cie::s_mel(), cie::v_lambda()) {
+        (Some(s), Some(vl)) => spd(|w, v| spectral::melanopic_der(w, v, &s, &vl)),
+        _ => f64::NAN,
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_spd_mel_edi() -> f64 {
+    match cie::s_mel() {
+        Some(s) => spd(|w, v| spectral::melanopic_edi(w, v, &s)),
+        None => f64::NAN,
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_mel_edi_from_der(der: f64, lux: f64) -> f64 {
+    spectral::melanopic_edi_from_der(der, lux)
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_w_m2_to_mw_cm2(x: f64) -> f64 {
+    if x.is_finite() { x * spectral::W_M2_TO_MW_CM2 } else { f64::NAN }
+}
+
+// ---------- v0.3.0: statistics ----------
+
+/// Summary of buffer 2. which: 0 n, 1 mean, 2 sd, 3 cv %, 4 sem, 5 min,
+/// 6 max, 7 half-width of the 95 % confidence interval.
+#[no_mangle]
+pub extern "C" fn vlp_stats(which: u32) -> f64 {
+    let s = with_bufs(|b| stats::summarize(&b[2]));
+    match which {
+        0 => s.n as f64,
+        1 => s.mean,
+        2 => s.sd,
+        3 => s.cv_percent,
+        4 => s.sem,
+        5 => s.min,
+        6 => s.max,
+        7 => s.ci95_half,
+        _ => f64::NAN,
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_t_quantile(p: f64, nu: f64) -> f64 {
+    stats::t_quantile(p, nu)
+}
+
+/// Power-law fit of buffer 3 (y) against buffer 2 (x). which: 0 slope, 1 R², 2 points used.
+#[no_mangle]
+pub extern "C" fn vlp_loglog_fit(which: u32) -> f64 {
+    let (slope, r2, n) = with_bufs(|b| stats::log_log_fit(&b[2], &b[3]));
+    match which {
+        0 => slope,
+        1 => r2,
+        2 => n as f64,
+        _ => f64::NAN,
+    }
+}
+
+/// which: 0 a−b, 1 its uncertainty, 2 a/b, 3 its uncertainty, 4 % difference.
+#[no_mangle]
+pub extern "C" fn vlp_compare(which: u32, a: f64, ua: f64, b: f64, ub: f64) -> f64 {
+    let c = compare::compare(a, ua, b, ub);
+    match which {
+        0 => c.difference,
+        1 => c.u_difference,
+        2 => c.ratio,
+        3 => c.u_ratio,
+        4 => c.percent_difference,
+        _ => f64::NAN,
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_calc_status(calc: u32, flags: u32) -> u32 {
+    calc::status(calc, flags) as u32
+}
+
+// ---------- v0.3.0: AS7341 ----------
+
+#[no_mangle]
+pub extern "C" fn vlp_as_gain(again: u32) -> f64 {
+    as7341::gain_factor(again)
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_as_integration_ms(atime: u32, astep: u32) -> f64 {
+    as7341::integration_ms(atime, astep)
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_as_full_scale(atime: u32, astep: u32) -> f64 {
+    as7341::full_scale(atime, astep)
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_as_saturated(raw: f64, atime: u32, astep: u32) -> u32 {
+    as7341::is_saturated(raw, atime, astep) as u32
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_as_dark_corrected(raw: f64, dark: f64) -> f64 {
+    as7341::dark_corrected(raw, dark)
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_as_basic_counts(corrected: f64, again: u32, atime: u32, astep: u32) -> f64 {
+    as7341::basic_counts(corrected, again, atime, astep)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -244,7 +468,7 @@ mod tests {
 
     #[test]
     fn version_packs() {
-        assert_eq!(vlp_version(), 0x000200);
+        assert_eq!(vlp_version(), 0x000300);
     }
 
     #[test]
@@ -257,5 +481,42 @@ mod tests {
         assert_eq!(vlp_session_stop(25_000.0), 1);
         assert_eq!(vlp_session_state(25_000.0), 4);
         assert_eq!(vlp_session_elapsed(25_000.0), 15_000.0);
+    }
+
+    #[test]
+    fn buffers_and_spectral_through_the_abi() {
+        // Buffers 0 and 1 only: tests run in parallel and the stats test uses 2.
+        assert_eq!(vlp_buf_clear(0), 1);
+        assert_eq!(vlp_buf_clear(1), 1);
+        assert_eq!(vlp_buf_clear(4), 0);
+        assert_eq!(vlp_buf_push(9, 1.0), 0);
+        for i in 0..=80 {
+            vlp_buf_push(0, 380.0 + 5.0 * i as f64);
+            vlp_buf_push(1, 1.0);
+        }
+        assert_eq!(vlp_buf_len(0), 81);
+        assert_eq!(vlp_spd_validate(), 0);
+        assert_eq!(vlp_spd_covers_cie(), 1);
+        assert!((vlp_spd_blue() - 55.0).abs() < 1e-12);
+        assert!((vlp_w_m2_to_mw_cm2(vlp_spd_blue()) - 5.5).abs() < 1e-12);
+        assert_eq!(vlp_cie_tables(), 0);
+        assert!(vlp_spd_mel_edi().is_nan(), "no CIE tables: no mEDI");
+        vlp_buf_push(1, 2.0);
+        assert_eq!(vlp_spd_validate(), 1);
+        assert!(vlp_spd_blue().is_nan());
+    }
+
+    #[test]
+    fn stats_through_the_abi() {
+        vlp_buf_clear(2);
+        for x in [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0] {
+            vlp_buf_push(2, x);
+        }
+        assert_eq!(vlp_stats(0), 8.0);
+        assert_eq!(vlp_stats(1), 5.0);
+        assert!((vlp_stats(2) - (32.0f64 / 7.0).sqrt()).abs() < 1e-15);
+        assert!(vlp_stats(8).is_nan());
+        assert_eq!(vlp_calc_status(7, 0), 11);
+        assert!((vlp_compare(2, 120.0, 3.0, 100.0, 4.0) - 1.2).abs() < 1e-12);
     }
 }

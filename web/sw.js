@@ -1,7 +1,7 @@
 // Offline support. Every file the app needs is stored on install; the page
 // and version.json are fetched from the network first when online so an
 // update is seen, and everything falls back to the stored copy offline.
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 const CACHE = `vlp-${VERSION}`;
 const FILES = [
   './',
