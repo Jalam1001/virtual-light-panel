@@ -59,7 +59,7 @@ How to measure: [docs/MEASUREMENT-PROCEDURE.md](docs/MEASUREMENT-PROCEDURE.md). 
 - No device has been measured or calibrated: there is no instrument yet. Every optical value for the test devices is *Unavailable* and calibration is pending. Pixel values and "nominal relative luminance" assume an sRGB display and are not measurements.
 - The web app cannot read or set the device's hardware brightness. Set brightness yourself and enter it, or use the Android app.
 - Knowledge Base and Protocols are labelled placeholders (planned for v0.4.0); the datasets will be supplied after a separate literature review.
-- The AS7341 firmware compiles but has not been tested on hardware. See the [verification report](docs/VERIFICATION-0.3.0.md).
+- Hardware testing so far: the owner's install check of v0.3.0 on the OnePlus 8 Pro. The Galaxy Tab A9+ and Galaxy S26 are untested with v0.3.0, and the AS7341 firmware compiles but has not run on hardware. See the [verification report](docs/VERIFICATION-0.3.0.md).
 
 ## Repository layout
 
@@ -109,7 +109,7 @@ Supplemental PRD No. 1 widens the long-term goal to a Light and Human Biology Pl
 
 ## Roadmap
 
-v0.2.0 native Android instrument (released). v0.3.0 optical calibration and measurement infrastructure (this release; device calibration itself waits for instruments). v0.4.0 scientific knowledge and protocol database. v1.0.0 integrated Light and Human Biology Platform. External hardware integration is a later phase with separate approval. Each phase starts only after approval.
+v0.2.0 native Android instrument (released). v0.3.0 optical calibration and measurement infrastructure (released; device calibration itself waits for instruments). v0.4.0 scientific knowledge and protocol database. v1.0.0 integrated Light and Human Biology Platform. External hardware integration is a later phase with separate approval. Each phase starts only after approval.
 
 ## License
 

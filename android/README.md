@@ -1,6 +1,6 @@
-# Virtual Light Panel for Android (v0.2.0)
+# Virtual Light Panel for Android (v0.3.0)
 
-A native Kotlin app on the same Rust core as the web app. It adds what a browser cannot do: hardware (window) brightness, immersive full screen, screen-awake control, device, display, battery, thermal and ambient light sensor readings, a measurement mode, and local session and measurement records with JSON and CSV export. It works offline, has no internet permission and needs no account.
+A native Kotlin app on the same Rust core as the web app. It adds what a browser cannot do: hardware (window) brightness, immersive full screen, screen-awake control, device, display, battery, thermal and ambient light sensor readings, and, since v0.3.0, the optical measurement and calibration workflow (device profiles, measurement mode with a reading form, distance and brightness runs, the calibration dashboard, measurement import and export, and the optional AS7341 sensor over Bluetooth), plus local session records with JSON and CSV export. It works offline, has no internet permission and needs no account.
 
 - Package: `io.github.jalam1001.vlp` (debug builds: `io.github.jalam1001.vlp.debug`)
 - Android 13 (API 33) and later, targets API 35
@@ -16,18 +16,19 @@ Download `virtual-light-panel.apk` from the [latest release](https://github.com/
 android/
   app/src/main/java/io/github/jalam1001/vlp/
     core/       VlpCore.kt (JNI to libvlp_core.so), mode and measurement metadata
-    data/       Configuration, presets, records (Store.kt), JSON and CSV export (Records.kt)
+    data/       Configuration, presets, records (Store.kt, Records.kt); measurements, profiles, files and runs (Measurements.kt, MeasureStore.kt)
     device/     Device, display, battery, thermal and light sensor readings
+    sensor/     BleSensor.kt (optional AS7341 sensor, Nordic UART Service)
     session/    SessionActivity (full-screen light), DisplayController (apply and restore)
     ui/         MainActivity and the six sections (Compose, Material 3)
-  app/src/test/         JVM unit tests (export, configuration)
+  app/src/test/         JVM unit tests (export; the measurement model against the host-built core)
   app/src/androidTest/  Instrumented tests (core golden values, full app flows, screenshots)
   ci/emulator-tests.sh  What CI runs on each emulator
 ```
 
 ## How it uses the core
 
-`core/src/jni.rs` exports `Java_io_github_jalam1001_vlp_core_VlpCore_*` functions that wrap the same C ABI the web app calls through WebAssembly. They pass only numbers, so no `jni` crate is needed. `tests/golden/core-golden.json` holds 246 reference values produced by the Rust core; the WASM build (`tests/wasm/golden.test.mjs`) and the Android build (`CoreGoldenTest`) must both return exactly these, so the two apps compute the same colours, limits and timings.
+`core/src/jni.rs` exports `Java_io_github_jalam1001_vlp_core_VlpCore_*` functions that wrap the same C ABI the web app calls through WebAssembly. They pass only numbers, so no `jni` crate is needed. `tests/golden/core-golden.json` holds 473 reference values and 8 buffer sequences produced by the Rust core; the WASM build (`tests/wasm/golden.test.mjs`) and the Android build (`CoreGoldenTest`) must both return exactly these, so the two apps compute the same colours, limits and timings.
 
 ## Native behaviour
 
@@ -40,11 +41,11 @@ android/
 
 ## Measurement mode
 
-Calibration → Measurement mode: pick red, green, blue, white, cyan, amber or custom RGB, hardware brightness, software intensity and duration (10 s to 60 min). The settings are shown before the full-screen measurement starts. RGB values are requested pixel values, never measured wavelengths; brightness and intensity are settings, never measured irradiance. After a measurement the record opens so external instrument readings, the distance and notes can be added.
+Calibration → Measure: pick the device, red, green, blue, white, cyan, amber or custom RGB, hardware brightness, software intensity and duration, the instrument and its calibration status, and the distance and orientation. The settings are shown before the full-screen light starts; when it ends, the reading form opens for repeated readings, the environment, an optional spectrum file and notes. RGB values are requested pixel values, never measured wavelengths; brightness and intensity are settings, never measured irradiance. Distance and brightness runs, device profiles and the optional sensor are the other Calibration tabs; Experiments holds the dashboard, the measurement list, device comparison and import and export. The procedure is in [docs/MEASUREMENT-PROCEDURE.md](../docs/MEASUREMENT-PROCEDURE.md).
 
 ## Records and export
 
-Every session and measurement is saved as a record (device identification, times, mode, RGB, hardware brightness, software intensity, planned and actual exposure, ambient light sensor reading if available, battery, thermal status, instrument readings, distance, notes). Experiments → Share JSON / Share CSV uses Android's share sheet; Save JSON / CSV file writes through the system file picker. The JSON format is described by `data/schemas/record.schema.json`.
+Every light session is also saved as a v0.2.0-style record (device identification, times, mode, RGB, hardware brightness, software intensity, planned and actual exposure, ambient light sensor reading if available, battery, thermal status, instrument readings, distance, notes). Experiments → Session records → Share JSON / Share CSV uses Android's share sheet; Save JSON / CSV file writes through the system file picker. The JSON format is described by `data/schemas/record.schema.json`.
 
 ## Build
 
@@ -70,4 +71,4 @@ Every APK, debug and release, is signed with the fixed test key in `android/debu
 
 ## Continuous integration
 
-`.github/workflows/android.yml` builds the core for both ABIs, runs the host JNI tests, the JVM unit tests, builds the debug, test and release APKs, then runs every instrumented test on three emulators (Android 13 phone, Android 16 tablet, Android 16 phone). It also installs and launches the release APK on each. Results, screenshots and logs are pushed to the `evidence/android-<emulator>` branches. Emulator results are not hardware results; see `docs/VERIFICATION-0.2.0.md`.
+`.github/workflows/android.yml` builds the core for both ABIs, runs the host JNI tests, the JVM unit tests, builds the debug, test and release APKs, then runs every instrumented test on three emulators (Android 13 phone, Android 16 tablet, Android 16 phone). It also installs and launches the release APK on each. Results, screenshots and logs are pushed to the `evidence/android-<emulator>` branches. Emulator results are not hardware results; see `docs/VERIFICATION-0.3.0.md`. The workflow also installs the published v0.2.0 APK first and checks that this build installs over it with the app data kept.

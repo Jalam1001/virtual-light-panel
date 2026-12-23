@@ -7,7 +7,17 @@ This report covers **software verification only**. Two things are separate and s
 - **Physical validation**: no lux meter, radiometer, spectrometer or AS7341 was used. No optical value of any device was measured.
 - **Device calibration**: every bundled device profile (Galaxy Tab A9+ SM-X210, Galaxy S26, OnePlus 8 Pro, generic monitor) has every optical value Unavailable and calibration status Pending. No profile values were invented or estimated.
 
-Every Android result below is from **emulators**. Every web result is from headless Chromium in CI. Nothing was run on the owner's devices yet.
+Every automated Android result below is from **emulators**, and every web result is from headless Chromium in CI. On hardware, the owner installed the released APK on his OnePlus 8 Pro and reported that it works (see Physical device).
+
+## Physical device
+
+| Device | Step | Expected | Actual | Result |
+|---|---|---|---|---|
+| OnePlus 8 Pro | Install the released v0.3.0 APK over v0.2.0 and use it | installs and works | owner reported 2026-12-23 03:45 UTC: "Apk work" | PASS (hardware, owner's check; which features he checked was not itemised) |
+| Samsung Galaxy Tab A9+ (SM-X210) | all | | | NOT TESTED |
+| Samsung Galaxy S26 | all | | | NOT TESTED |
+| Any device | optical measurements with an instrument | | | NOT TESTED (no instrument yet); calibration pending |
+
 
 ## Environment
 
@@ -38,7 +48,8 @@ Evidence: `ci-evidence` (core, WASM and browser logs, Playwright JSON, screensho
 | Android | Release APK installs over the published v0.2.0 APK (checksum verified) without uninstalling, launches and keeps running | versionName 0.3.0, same first install time (app data kept), no crash | as expected on all 3 | PASS (emulator) |
 | Firmware | `vlp-as7341.ino` compiles for ESP32 | compiles | compiled, binary in the artifact | PASS (compile only) |
 | Firmware | Runs on an ESP32 with an AS7341; packets read by both apps over USB, BLE and log file | | | NOT TESTED (no hardware) |
-| Hardware | Android app on the Galaxy Tab A9+, Galaxy S26, OnePlus 8 Pro | | | NOT TESTED |
+| Hardware | Android app on the OnePlus 8 Pro | installs and works | owner's check, see Physical device | PASS (hardware) |
+| Hardware | Android app on the Galaxy Tab A9+ and Galaxy S26 | | | NOT TESTED |
 
 ## Calculations against reference examples
 
@@ -78,7 +89,7 @@ All inputs are the labelled SYNTHETIC fixtures (a fictional "Synthetic test devi
 - The firmware is compile-checked only. USB serial (web), Bluetooth (web and Android) and the sensor itself are not tested.
 - Browser limits: hardware brightness can't be set or read; Web Serial and Web Bluetooth work only in Chromium-based browsers.
 - The upgrade test confirms that the app data directory is kept and the app starts; it did not create v0.2.0 records through the v0.2.0 interface first.
-- No hardware test on the owner's devices yet.
+- Hardware: only the owner's install check on the OnePlus 8 Pro. The Galaxy Tab A9+ and Galaxy S26 are not tested.
 
 ## Final run
 
