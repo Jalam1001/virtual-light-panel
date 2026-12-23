@@ -1,6 +1,6 @@
 {
  "schema": "vlp-knowledge-spec/1",
- "about": "Source of truth for the knowledge and protocol data (v0.4.0). The JSON Schemas, templates and both apps' validators are built from this file. Edit it, then run node scripts/make-kb-schemas.mjs.",
+ "about": "Source of truth for the knowledge and protocol data (v0.4.0; melanopic EDI field added in v0.5.0). The JSON Schemas, templates and both apps' validators are built from this file. Edit it, then run node scripts/make-kb-schemas.mjs.",
  "dataset_schema": "vlp-knowledge/1",
  "backup_schema": "vlp-knowledge-backup/1",
  "order": [
@@ -453,6 +453,11 @@
      "required": true
     },
     {
+     "name": "melanopic_edi",
+     "type": "quantity",
+     "unit": "melanopic_edi"
+    },
+    {
      "name": "luminance",
      "type": "quantity",
      "unit": "luminance",
@@ -636,6 +641,11 @@
      "type": "quantity",
      "unit": "illuminance",
      "required": true
+    },
+    {
+     "name": "melanopic_edi",
+     "type": "quantity",
+     "unit": "melanopic_edi"
     },
     {
      "name": "duration",
@@ -954,6 +964,12 @@
    "canonical": "count",
    "units": {
     "count": 1
+   }
+  },
+  "melanopic_edi": {
+   "canonical": "lx",
+   "units": {
+    "lx": 1
    }
   }
  },

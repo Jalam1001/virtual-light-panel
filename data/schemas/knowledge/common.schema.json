@@ -1082,6 +1082,76 @@
           }
         }
       ]
+    },
+    "q_melanopic_edi": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A melanopic edi quantity in lx (canonical lx): a value or [low, high] range with unit and provenance, or explicitly unavailable (value null, never zero).",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "derived",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "lx",
+            null
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "unit",
+              "provenance"
+            ]
+          }
+        }
+      ]
     }
   }
 }

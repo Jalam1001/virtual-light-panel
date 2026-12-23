@@ -120,6 +120,9 @@
     "illuminance": {
       "$ref": "common.schema.json#/$defs/q_illuminance"
     },
+    "melanopic_edi": {
+      "$ref": "common.schema.json#/$defs/q_melanopic_edi"
+    },
     "duration": {
       "$ref": "common.schema.json#/$defs/q_duration"
     },

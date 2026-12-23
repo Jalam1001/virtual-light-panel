@@ -309,6 +309,16 @@
           "note": null
         }
       },
+      "melanopic_edi": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "lx",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
       "luminance": {
         "status": "unavailable",
         "value": null,
@@ -474,6 +484,16 @@
         }
       },
       "illuminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "lx",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "melanopic_edi": {
         "status": "unavailable",
         "value": null,
         "unit": "lx",

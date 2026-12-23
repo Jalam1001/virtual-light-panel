@@ -133,6 +133,7 @@ A published experimental or clinical exposure protocol, as reported (PRD 4.4). I
 | `spd` | yes | spectrum |
 | `irradiance` | yes | quantity (mW/cm2, W/m2, uW/cm2) |
 | `illuminance` | yes | quantity (lx) |
+| `melanopic_edi` |  | quantity (lx) |
 | `luminance` | yes | quantity (cd/m2) |
 | `duration` | yes | quantity (s, min, h) |
 | `energy_density` | yes | quantity (J/cm2, mJ/cm2, J/m2) |
@@ -173,6 +174,7 @@ A practical recommendation (PRD 4.5), kept apart from published protocols. It is
 | `wavelength` | yes | quantity (nm) |
 | `irradiance` | yes | quantity (mW/cm2, W/m2, uW/cm2) |
 | `illuminance` | yes | quantity (lx) |
+| `melanopic_edi` |  | quantity (lx) |
 | `duration` | yes | quantity (s, min, h) |
 | `energy_density` | yes | quantity (J/cm2, mJ/cm2, J/m2) |
 | `distance` | yes | quantity (cm, mm, m) |
@@ -224,6 +226,7 @@ Lighting hardware a protocol or recommendation uses. A consumer display can poin
 | area | cm2, mm2, m2 | cm2 |
 | distance | cm, mm, m | cm |
 | count | count | count |
+| melanopic edi | lx | lx |
 
 ## Spectral regions
 
