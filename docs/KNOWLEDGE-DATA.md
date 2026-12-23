@@ -1,17 +1,21 @@
-# Preparing and importing knowledge datasets (v0.4.0)
+# Preparing and importing knowledge datasets (v0.4.0, updated for v0.5.0)
 
 The Knowledge Base and the protocol explorer read **datasets**: JSON files in
-the `vlp-knowledge/1` format. The app ships with no scientific dataset. The
-reviewed datasets are prepared outside this repository (for example with
-ChatGPT doing the literature extraction) and imported into the app, or added
-to `data/knowledge/datasets/` for a release. This guide is for whoever
-prepares those files.
+the `vlp-knowledge/1` format. Since v0.5.0 the apps bundle one scientific
+dataset, `light-biology` (`data/knowledge/datasets/light-biology.json`,
+described in [docs/science/](science/README.md)). Further datasets can be
+imported into the app, or added to `data/knowledge/datasets/` for a release.
+This guide is for whoever prepares those files.
 
 The software does not create scientific content. Every publication,
 researcher, measurement, result and recommendation in a dataset must come from
 the cited sources. The only records shipped with the code are the SYNTHETIC
 test fixtures in `tests/fixtures/knowledge/`, which are labelled as invented
-everywhere.
+everywhere. The bundled `light-biology` dataset is built from the extraction
+files in `research/light-biology/extraction/` by
+`scripts/build-light-biology.py`; edit those files and rebuild rather than
+editing the dataset by hand (a test checks that the committed file matches
+the build).
 
 Field reference (generated from the specification): [KNOWLEDGE-FIELDS.md](KNOWLEDGE-FIELDS.md).
 Specification (source of truth): [data/schemas/knowledge/spec.json](../data/schemas/knowledge/spec.json).
@@ -94,6 +98,10 @@ Every physical parameter is a quantity object:
   for an unknown value is rejected.
 - Units are fixed per quantity (see KNOWLEDGE-FIELDS.md). Values are compared
   after conversion, but stored as written.
+- `melanopic_edi` (v0.5.0, optional on protocols and recommendations) holds
+  melanopic equivalent daylight illuminance (CIE S 026) in lx. It is not
+  photopic illuminance: keep the two apart. Feasibility does not compare it
+  yet, because no device profile holds a measured melanopic EDI.
 - Text quantities (time of day, frequency, period, population) take a string
   value with the same status rules.
 - A spectral power distribution (`spd`) is `reported` with `value` as
@@ -176,8 +184,12 @@ Android). Export backup writes every imported dataset to one
 replacing the current ones. The same files work in both apps.
 
 To bundle a dataset with a release, put it in `data/knowledge/datasets/` and
-add its file name to `data/knowledge/library.json`. The tests then validate
-it on every build.
+add its file name to `data/knowledge/library.json`, and add it to the offline
+file list in `web/sw.js`. The tests then validate it on every build. A
+bundled dataset cannot be removed or replaced in the app, and the app refuses
+an imported file with a bundled dataset's id, so corrections to a bundled
+dataset come with a release (edit the source files, rebuild, raise its
+version).
 
 ### Checking a file on a computer
 

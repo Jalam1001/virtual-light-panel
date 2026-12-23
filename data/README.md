@@ -8,7 +8,7 @@ data/
   schemas/knowledge/messages.json        texts for validation codes (both apps)
   schemas/knowledge/*.schema.json        JSON Schemas generated from spec.json (dataset, backup, common, one per type)
   templates/*.template.json              blank templates: full dataset, update (patch), one per record type
-  knowledge/library.json                 bundled datasets (none yet)
+  knowledge/library.json                 bundled datasets (light-biology.json since v0.5.0)
   knowledge/datasets/                    bundled dataset files
   reference/cie/                         CIE S 026 and V(λ) tables (CC BY-SA 4.0) with checksums
   schemas/measurement.schema.json        measurement export (v0.3.0); calc-status.json, sensor-packet, record: see docs/DATA-SCHEMAS.md
@@ -25,4 +25,4 @@ Rules the format enforces:
 - SYNTHETIC test data is labelled in every record and cannot be referred to by genuine records.
 - Spectral regions are organisational categories, not biological boundaries.
 
-How to prepare and import a dataset: [docs/KNOWLEDGE-DATA.md](../docs/KNOWLEDGE-DATA.md). The datasets themselves are prepared outside this repository after literature extraction and review; the repository ships none.
+How to prepare and import a dataset: [docs/KNOWLEDGE-DATA.md](../docs/KNOWLEDGE-DATA.md). The bundled dataset `light-biology` (v0.5.0) is built from `research/light-biology/extraction/` by `scripts/build-light-biology.py`; its reports are in [docs/science/](../docs/science/README.md). It is source verified, not yet scientifically reviewed.

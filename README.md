@@ -4,7 +4,8 @@ A software-defined optical instrument: it turns an ordinary phone, tablet, lapto
 
 **Live app:** https://jalam1001.github.io/virtual-light-panel/
 **Android app:** [Download the APK](https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk) (Android 13 and later)
-**Status:** v0.4.0: web light generator and native Android app on the same core, with optical measurement and calibration (v0.3.0) and now a scientific knowledge and exposure-protocol database: schemas, validated import, a knowledge browser, spectrum navigator, knowledge graph, protocol explorer and a device feasibility check. No scientific dataset is installed yet (they are prepared separately), and no device has been calibrated yet.
+**Status:** v0.5.0: web light generator and native Android app on the same core, with optical measurement and calibration (v0.3.0), a scientific knowledge and exposure-protocol database (v0.4.0) and now its first scientific dataset: 73 publications checked at their sources, 69 biological effects, 48 published exposure protocols and 8 proposed recommendations across UVC to longer-wave infrared. The records are source verified but not yet scientifically reviewed, and no device has been calibrated yet.
+**Scientific dataset:** [docs/science/](docs/science/README.md) (coverage, evidence, missing data, practical implementation); download from the release as `light-biology-dataset-0.5.0.json`.
 
 > Research instrument, not a medical device. It makes no therapeutic claim and does not replace prescribed treatment. Ordinary displays cannot produce meaningful therapeutic ultraviolet (UVB), near-infrared or far-infrared output.
 
@@ -69,13 +70,17 @@ Both apps now hold a local, offline knowledge database for light biology and exp
 
 How to prepare and import a dataset: [docs/KNOWLEDGE-DATA.md](docs/KNOWLEDGE-DATA.md). Field reference: [docs/KNOWLEDGE-FIELDS.md](docs/KNOWLEDGE-FIELDS.md).
 
+## Scientific dataset (v0.5.0)
+
+The apps bundle the `light-biology` dataset (`data/knowledge/datasets/light-biology.json`): researchers (the 22 priority researchers plus two others, each marked as original researcher or communicator), publications with DOI or source link, biological targets, mechanisms, effects with evidence class and direction, published exposure protocols with every parameter reported, derived or explicitly unavailable, separate recommendations from guidelines and consensus statements, contraindications and hardware classes linked to the device profiles. See [docs/science/](docs/science/README.md) for how it was made and the coverage, evidence and missing-data reports.
+
 ## What it does not do yet
 
 - No device has been measured or calibrated: there is no instrument yet. Every optical value for the test devices is *Unavailable* and calibration is pending. Pixel values and "nominal relative luminance" assume an sRGB display and are not measurements.
 - The web app cannot read or set the device's hardware brightness. Set brightness yourself and enter it, or use the Android app.
-- No scientific dataset is installed: the Knowledge Base holds only the three built-in health objectives until the reviewed datasets are imported. The SYNTHETIC test data is invented and says nothing about any study or device.
+- The scientific records are source verified, not scientifically reviewed: no protocol shows as an established clinical protocol and no recommendation as reviewed guidance until a scientist reviews them. Certainty is not assessed. The SYNTHETIC test data is invented and says nothing about any study or device.
 - Feasibility results stay "insufficient measurement data" for every real device until it is measured with calibrated instruments. Display bandwidth is not in the device profile yet, and spectra are flagged for expert comparison rather than matched automatically.
-- Hardware testing: see the [verification report](docs/VERIFICATION-0.4.0.md). The AS7341 firmware compiles but has not run on hardware.
+- Hardware testing: see the [verification report](docs/VERIFICATION-0.5.0.md). The AS7341 firmware compiles but has not run on hardware.
 
 ## Repository layout
 
@@ -116,17 +121,18 @@ GitHub Actions runs all of this on every push to `main` (and compiles the sensor
 - [Measurement procedure](docs/MEASUREMENT-PROCEDURE.md) and [data schemas](docs/DATA-SCHEMAS.md)
 - [Preparing and importing knowledge datasets](docs/KNOWLEDGE-DATA.md) and the [field reference](docs/KNOWLEDGE-FIELDS.md)
 - [Optional sensor firmware and wiring](firmware/README.md)
-- [Verification report for v0.4.0](docs/VERIFICATION-0.4.0.md), [v0.3.0](docs/VERIFICATION-0.3.0.md), [v0.2.0](docs/VERIFICATION-0.2.0.md) and [v0.1.0](docs/VERIFICATION-0.1.0.md)
+- [Scientific dataset and reports](docs/science/README.md)
+- [Verification report for v0.5.0](docs/VERIFICATION-0.5.0.md), [v0.4.0](docs/VERIFICATION-0.4.0.md), [v0.3.0](docs/VERIFICATION-0.3.0.md), [v0.2.0](docs/VERIFICATION-0.2.0.md) and [v0.1.0](docs/VERIFICATION-0.1.0.md)
 - [Android app](android/README.md)
 - [References](research/REFERENCES.md)
 
 ## Platform scope
 
-Supplemental PRD No. 1 widens the long-term goal to a Light and Human Biology Platform with five components: (A) Light Biology Knowledge Base, (B) Light Exposure Protocol Database, (C) Optical Characterization and Calibration, (D) Virtual Light Panel, (E) External Light Hardware Integration. v0.1.0 implemented D for the web; v0.2.0 added D as a native Android app; v0.3.0 implemented C (optical characterisation and calibration infrastructure); v0.4.0 implements A and B (the knowledge and protocol database) in both apps, without datasets. E is laid out structurally. See [Architecture](docs/ARCHITECTURE.md).
+Supplemental PRD No. 1 widens the long-term goal to a Light and Human Biology Platform with five components: (A) Light Biology Knowledge Base, (B) Light Exposure Protocol Database, (C) Optical Characterization and Calibration, (D) Virtual Light Panel, (E) External Light Hardware Integration. v0.1.0 implemented D for the web; v0.2.0 added D as a native Android app; v0.3.0 implemented C (optical characterisation and calibration infrastructure); v0.4.0 implements A and B (the knowledge and protocol database) in both apps; v0.5.0 adds the first scientific dataset. E is laid out structurally. See [Architecture](docs/ARCHITECTURE.md).
 
 ## Roadmap
 
-v0.2.0 native Android instrument (released). v0.3.0 optical calibration and measurement infrastructure (released; device calibration itself waits for instruments). v0.4.0 scientific knowledge and protocol database (this release; datasets to follow). v1.0.0 integrated Light and Human Biology Platform. External hardware integration is a later phase with separate approval. Each phase starts only after approval.
+v0.2.0 native Android instrument (released). v0.3.0 optical calibration and measurement infrastructure (released; device calibration itself waits for instruments). v0.4.0 scientific knowledge and protocol database (released). v0.5.0 light and biology scientific dataset (this release). v1.0.0 integrated Light and Human Biology Platform. External hardware integration is a later phase with separate approval. Each phase starts only after approval.
 
 ## License
 

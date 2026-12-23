@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.5.0 (2026-12-23): light and human biology scientific dataset
+
+Release: https://github.com/Jalam1001/virtual-light-panel/releases/tag/v0.5.0 · APK: https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk
+
+- Bundled dataset `light-biology` 1.0.0 in both apps: 73 publications (each fetched from PubMed, PubMed Central, the publisher, a guideline body or an institutional repository), 24 researchers (original researchers and communicators marked), 26 targets, 20 mechanisms, 32 conditions, 69 effects, 48 published exposure protocols, 8 proposed recommendations, 7 contraindications and 22 hardware records, across all nine spectral regions and broadband daylight.
+- Every protocol parameter is reported (number in the quoted source text), derived (how is stated) or unavailable; values in units the format does not take are kept as text. Source material, builder and conversion log in `research/light-biology/` and `scripts/build-light-biology.py`.
+- Reports: coverage, evidence classification and validation, missing measurements and unresolved questions, practical implementation by hardware class (`docs/science/`).
+- Records are source verified, not scientifically reviewed: no recommendation shows as guidance and the Knowledge Base says so. Eye-targeted and ultraviolet records are high risk and never run.
+- Format: optional `melanopic_edi` quantity (lx, CIE S 026) on protocols and recommendations, kept apart from photopic illuminance.
+- The dataset is cached for offline use on the web; the release also carries the dataset file and a zip with its reports and source files.
+- Tests: the bundled dataset validates with no errors or warnings, every value has provenance, nothing is synthetic, and web and Android give identical search, graph, category, feasibility and export results on it (`bundled-expected.json`, BundledKnowledgeTest).
+- Verification: [docs/VERIFICATION-0.5.0.md](docs/VERIFICATION-0.5.0.md).
+
 ## v0.4.0 (2026-12-23): scientific knowledge and exposure-protocol database
 
 Release: https://github.com/Jalam1001/virtual-light-panel/releases/tag/v0.4.0 · APK: https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk
