@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- No internet permission: the app works entirely offline. No other
-         permission is needed: window brightness, sensors, battery and thermal
-         status are all available without one. -->
+    <!-- No internet permission: the app works entirely offline. Window
+         brightness, sensors, battery and thermal status need no permission.
+         v0.3.0: Bluetooth permissions for the optional ESP32 + AS7341 sensor,
+         asked for only when the user taps Connect. The scan never derives
+         location (neverForLocation). -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
 
     <application
         android:name=".VlpApp"

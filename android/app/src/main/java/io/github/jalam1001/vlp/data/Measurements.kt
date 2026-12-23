@@ -431,8 +431,8 @@ object Conditions {
         return listOf(s.target, s.rgb.joinToString("."), r(s.softwareIntensity), r(s.hardwareBrightness), r(g.distanceCm, 10.0), (g.orientation ?: "").trim().lowercase(), r(g.angleDeg, 10.0)).joinToString("|")
     }
     fun match(a: Measurement, b: Measurement) = key(a) == key(b)
-    fun text(m: Measurement): String {
-        val s = m.stimulus; val g = m.geometry
+    fun text(m: Measurement): String = text(m.stimulus, m.geometry)
+    fun text(s: Stimulus, g: Geometry): String {
         val t = MeasureModel.target(s.target)!!
         val hw = if (s.hardwareBrightness == null) "brightness not recorded" else "brightness ${(s.hardwareBrightness * 100).roundToInt()} %"
         val light = if (t.key == "custom") "RGB ${s.rgb.joinToString(", ")}" else t.name

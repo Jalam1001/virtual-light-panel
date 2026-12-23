@@ -7,6 +7,8 @@ import android.net.Uri
 import android.os.SystemClock
 import android.view.WindowManager
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -57,7 +59,7 @@ class AppFlowTest {
         device.wakeUp()
         device.executeShellCommand("wm dismiss-keyguard")
         dismissSystemDialogs()
-        onMain { app.store.clearAll() }
+        onMain { app.store.clearAll(); app.measureStore.clearAll() }
         DisplayController.lastReport = null
         scenario = ActivityScenario.launch(MainActivity::class.java)
         compose.waitForIdle()
@@ -301,7 +303,29 @@ class AppFlowTest {
         assertEquals(0.5, rec.softwareIntensity, 1e-9)
         assertTrue(rec.device["model"]!!.isNotBlank())
 
-        // The record editor opens for the instrument readings.
+        // v0.3.0: the reading form opens for the instrument readings.
+        compose.waitUntil(5_000) { runCatching { compose.onNodeWithTag("m-form").assertExists(); true }.getOrDefault(false) }
+        compose.onNodeWithTag("mf-v0").performScrollTo().performTextReplacement("123.4, 124.0, 122.8")
+        compose.onNodeWithTag("mf-notes").performScrollTo().performTextReplacement("Automated test; the readings are typed by the test, not measured.")
+        shot("11a-reading-form")
+        compose.onNodeWithTag("mf-save").performScrollTo().performClick()
+        compose.waitForIdle()
+        val m = onMain { ma.mstate.measurements.first() }
+        assertEquals("red", m.stimulus.target)
+        assertEquals(listOf(255, 0, 0), m.stimulus.rgb)
+        assertEquals(0.6, m.stimulus.hardwareBrightness!!, 1e-9)
+        assertEquals("android-window", m.stimulus.hardwareBrightnessSource)
+        assertEquals(0.5, m.stimulus.softwareIntensity, 1e-9)
+        assertEquals(10.0, m.stimulus.durationS!!, 0.1)
+        assertEquals(20.0, m.geometry.distanceCm!!, 1e-9)
+        assertEquals(listOf(123.4, 124.0, 122.8), m.readings[0].values)
+        assertEquals("illuminance", m.readings[0].quantity)
+        assertEquals("measured", m.readings[0].provenance)
+        assertFalse(m.synthetic)
+        assertTrue(m.notes.contains("Session record ${rec.id}"))
+
+        // The v0.2.0 session record is kept and still editable.
+        onMain { ma.section = Section.EXPERIMENTS; ma.expSub = "records"; ma.editRecordId = rec.id }
         compose.waitUntil(5_000) { runCatching { compose.onNodeWithTag("record-editor").assertExists(); true }.getOrDefault(false) }
         compose.onNodeWithTag("ed-instrument").performTextReplacement("Lux meter (test entry)")
         compose.onNodeWithTag("ed-q0").performTextReplacement("Illuminance")
@@ -343,6 +367,68 @@ class AppFlowTest {
         assertTrue("share sheet opened (now ${device.currentPackageName})", device.currentPackageName != pkg)
         shot("13-share-sheet")
         device.pressBack()
+    }
+
+    @Test fun t12_v03FixturesCalculationsRunExport() {
+        val ma = main()
+        val added = onMain { ma.mstate.loadFixtures(ma).added }
+        assertEquals(18, added)
+        assertTrue(onMain { ma.mstate.measurements.all { it.synthetic } })
+        assertTrue(onMain { ma.mstate.profile("synthetic-test-device")!!.isSynthetic })
+
+        // Measurement detail: energy density is available from the calibrated radiometer; melanopic EDI is not.
+        onMain { ma.section = Section.EXPERIMENTS; ma.expSub = "measurements" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("x-item-fx-radiometer").performScrollTo().performClick()
+        compose.onNodeWithTag("x-detail").assertExists()
+        compose.onNodeWithTag("x-calc-1-result").performScrollTo().assertTextContains("0.0303 J/cm²", substring = true)
+        compose.onNodeWithTag("x-calc-1-result").assertTextContains("SYNTHETIC", substring = true)
+        compose.onNodeWithTag("x-calc-5-result").performScrollTo().assertTextEquals("Unavailable")
+        shot("30-measurement-detail")
+        compose.onNodeWithTag("x-close").performScrollTo().performClick()
+
+        // Dashboard for the synthetic device, with the SYNTHETIC warning and the distance chart.
+        onMain { ma.mstate.updateExtras { it.copy(profileId = "synthetic-test-device") }; ma.expSub = "compare"; }
+        compose.waitForIdle()
+        onMain { ma.expSub = "dashboard" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("d-synthetic").assertExists()
+        compose.onNodeWithTag("d-dist-canvas").performScrollTo().assertExists()
+        compose.onNodeWithTag("d-fit").performScrollTo().assertTextContains("distance^", substring = true)
+        shot("31-dashboard")
+        assertEquals("pending", onMain { io.github.jalam1001.vlp.data.Profiles.status(ma.mstate.profile("samsung-galaxy-tab-a9-plus")!!, ma.mstate.measurements).status })
+
+        // A distance run: 1 light x 3 levels x 5 distances, first step entered without the light.
+        onMain { ma.mstate.removeFixtures(); ma.mstate.updateExtras { it.copy(profileId = "samsung-galaxy-tab-a9-plus") }; ma.section = Section.CALIBRATION; ma.calSub = "run" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("r-create").performScrollTo().performClick()
+        compose.onNodeWithTag("r-progress").assertTextEquals("0 of 15 steps recorded")
+        compose.onNodeWithTag("r-entry").performScrollTo().performClick()
+        compose.onNodeWithTag("mf-plan").assertExists()
+        compose.onNodeWithTag("mf-v0").performScrollTo().performTextReplacement("10, 11, 12")
+        compose.onNodeWithTag("mf-save").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("r-progress").assertTextEquals("1 of 15 steps recorded")
+        val m = onMain { ma.mstate.measurements.first() }
+        assertEquals(5.0, m.geometry.distanceCm!!, 1e-9)
+        assertEquals(0.25, m.stimulus.hardwareBrightness!!, 1e-9)
+        assertEquals("white", m.stimulus.target)
+        shot("32-run")
+
+        // Export and import round trip.
+        val json = onMain { io.github.jalam1001.vlp.data.MeasureFiles.exportJson(ma.mstate.measurements, ma.mstate.profiles, "test") }
+        val back = io.github.jalam1001.vlp.data.MeasureFiles.import(json, "x.json")
+        assertEquals("measurements", back.kind)
+        assertEquals(1, back.measurements.size)
+        assertEquals(listOf(10.0, 11.0, 12.0), back.measurements[0].readings[0].values)
+        val csv = onMain { io.github.jalam1001.vlp.data.MeasureFiles.exportCsv(ma.mstate.measurements) }
+        assertEquals(1, io.github.jalam1001.vlp.data.MeasureFiles.import(csv, "x.csv").measurements.size)
+
+        // Profiles: a value other than Unavailable needs a source.
+        onMain { ma.calSub = "profiles" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("p-status-samsung-galaxy-tab-a9-plus").performScrollTo().assertTextEquals("Measured, not validated")
+        shot("33-profiles")
     }
 
     @Test fun t09_intensityLimitCapsEverything() {

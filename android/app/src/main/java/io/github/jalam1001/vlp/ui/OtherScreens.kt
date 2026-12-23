@@ -94,10 +94,11 @@ fun SettingsScreen(act: MainActivity, st: MainState) {
         AlertDialog(
             onDismissRequest = { confirm = false },
             title = { Text("Erase all stored data?") },
-            text = { Text("This erases every preset, record and setting stored by this app on this device.") },
+            text = { Text("This erases every preset, record, measurement, device profile edit and setting stored by this app on this device.") },
             confirmButton = {
                 Button(onClick = {
                     st.store().clearAll()
+                    (act.application as io.github.jalam1001.vlp.VlpApp).measureStore.clearAll(); act.mstate.reload()
                     confirm = false
                     act.recreate()
                 }) { Text("Erase", color = Color.White) }

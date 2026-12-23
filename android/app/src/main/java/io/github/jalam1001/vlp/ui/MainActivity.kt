@@ -1,7 +1,11 @@
 package io.github.jalam1001.vlp.ui
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
+import android.provider.OpenableColumns
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -35,8 +39,11 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import io.github.jalam1001.vlp.BuildConfig
 import io.github.jalam1001.vlp.VlpApp
+import io.github.jalam1001.vlp.data.MeasureModel
 import io.github.jalam1001.vlp.data.RecordExport
+import io.github.jalam1001.vlp.data.RunPlan
 import io.github.jalam1001.vlp.data.SessionRequest
+import io.github.jalam1001.vlp.sensor.BleSensor
 import io.github.jalam1001.vlp.session.SessionActivity
 import io.github.jalam1001.vlp.ui.theme.Bg
 import io.github.jalam1001.vlp.ui.theme.Muted
@@ -65,14 +72,120 @@ class MainActivity : ComponentActivity() {
 
     private var pendingSave: Pair<String, String>? = null
 
+    lateinit var mstate: MeasureState
+        private set
+    var calSub by mutableStateOf("measure")
+    var expSub by mutableStateOf("dashboard")
+    var sensorStatus by mutableStateOf("Not connected.")
+    private var pendingStep: RunPlan.Step? = null
+    private var lastRequest: SessionRequest? = null
+    private var onOpened: ((String, String) -> Unit)? = null
+    private var onPermitted: (() -> Unit)? = null
+    var ble: BleSensor? = null
+        private set
+
     private val sessionLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
         state.refreshRecords()
-        val data = res.data ?: return@registerForActivityResult
+        val data = res.data
+        val req = lastRequest
+        val step = pendingStep
+        pendingStep = null
+        if (data == null) return@registerForActivityResult
         lastSessionReason = data.getStringExtra(SessionActivity.RESULT_REASON)
-        if (data.getStringExtra(SessionActivity.RESULT_KIND) == SessionRequest.KIND_MEASUREMENT) {
-            section = Section.EXPERIMENTS
-            editRecordId = data.getStringExtra(SessionActivity.RESULT_RECORD)
+        if (data.getStringExtra(SessionActivity.RESULT_KIND) == SessionRequest.KIND_MEASUREMENT && req != null) {
+            // v0.3.0: the reading form opens for the instrument readings. The
+            // v0.2.0 session record is still saved (Experiments, Records).
+            val rec = data.getStringExtra(SessionActivity.RESULT_RECORD)?.let { state.store().record(it) }
+            openMeasurementForm(req, step, rec?.exposureS, lastSessionReason ?: "ended", rec?.id, rec?.ambientLux)
         }
+    }
+
+    /** Opens the reading form for a measurement light that has just ended (or none, from "Enter readings"). */
+    fun openMeasurementForm(req: SessionRequest, step: RunPlan.Step?, exposureS: Double?, ended: String, legacyId: String?, sensorLux: Double?) {
+        val t = MeasureModel.TARGETS.firstOrNull { it.id == req.target } ?: MeasureModel.TARGETS[3]
+        val hw = if (req.hwBrightness < 0) null else req.hwBrightness
+        val plan = mstate.plan
+        val instrument = if (step != null && plan != null) plan.instrument else mstate.extras.instrument
+        mstate.form = PendingForm(
+            stimulus = mstate.stimulusFrom(t.key, req.custom, req.intensity, hw, exposureS?.let { Math.round(it * 10) / 10.0 }),
+            geometry = if (step != null) mstate.geometry(step.distanceCm).copy(orientation = plan?.orientation?.ifBlank { null }) else mstate.geometry(),
+            instrument = instrument, ended = ended, step = step, legacyRecordId = legacyId,
+            sensorLux = if (instrument.type == "android-light-sensor") sensorLux else null,
+        )
+        section = Section.CALIBRATION
+        if (step == null && calSub == "run") calSub = "measure"
+    }
+
+    fun startMeasurement(step: RunPlan.Step? = null) {
+        var req = state.measurementRequest()
+        val plan = mstate.plan
+        if (step != null && plan != null) {
+            val t = MeasureModel.target(step.target)!!
+            req = req.copy(
+                target = t.id, durationMs = plan.durationS * 1000.0,
+                hwBrightness = if (plan.levelKind == "hardware") step.level else req.hwBrightness,
+                intensity = (if (plan.levelKind == "software") step.level else plan.softwareIntensity).coerceIn(0.0, state.limit),
+            )
+        }
+        pendingStep = step
+        lastRequest = req
+        startSession(req)
+    }
+
+    fun openFile(onText: (String, String) -> Unit) {
+        onOpened = onText
+        openLauncher.launch(arrayOf("*/*"))
+    }
+
+    private val openLauncher = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+        val cb = onOpened ?: return@registerForActivityResult
+        onOpened = null
+        if (uri == null) return@registerForActivityResult
+        val name = contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null } ?: "file"
+        val text = runCatching { contentResolver.openInputStream(uri)?.use { it.bufferedReader().readText() } }.getOrNull() ?: return@registerForActivityResult
+        cb(text, name)
+    }
+
+    private val permLauncher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { res ->
+        val cb = onPermitted
+        onPermitted = null
+        if (res.values.all { it }) cb?.invoke() else sensorStatus = "Bluetooth permission was not granted."
+    }
+
+    /** Connects to the optional sensor over Bluetooth, asking for the permissions first. */
+    fun connectSensor() {
+        val perms = arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
+        val go = {
+            val b = ble ?: BleSensor(this, { line -> onSensorLine(line) }, { sensorStatus = it }).also { ble = it }
+            if (!b.available) sensorStatus = "This device has no Bluetooth Low Energy." else b.connect()
+        }
+        if (perms.all { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }) go() else { onPermitted = go; permLauncher.launch(perms) }
+    }
+
+    fun onSensorLine(line: String) {
+        val (p, _) = io.github.jalam1001.vlp.data.MeasureFiles.parsePackets(line)
+        if (p.isNotEmpty()) mstate.sensorPackets = (mstate.sensorPackets + p).takeLast(200)
+    }
+
+    fun shareText(name: String, content: String, mime: String) {
+        val dir = File(cacheDir, "exports").apply { mkdirs() }
+        dir.listFiles()?.forEach { it.delete() }
+        val f = File(dir, name).apply { writeText(content) }
+        val uri = FileProvider.getUriForFile(this, "$packageName.files", f)
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = mime; putExtra(Intent.EXTRA_STREAM, uri); putExtra(Intent.EXTRA_SUBJECT, name); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        startActivity(Intent.createChooser(send, "Export measurements"))
+    }
+
+    fun saveText(name: String, content: String) {
+        pendingSave = name to content
+        saveLauncher.launch(name)
+    }
+
+    override fun onDestroy() {
+        ble?.close()
+        super.onDestroy()
     }
 
     private val saveLauncher = registerForActivityResult(ActivityResultContracts.CreateDocument("*/*")) { uri ->
@@ -88,6 +201,7 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
         state = MainState((application as VlpApp).store)
+        mstate = MeasureState((application as VlpApp).measureStore, MeasureState.builtins(this))
         setContent { VlpTheme { App() } }
     }
 
