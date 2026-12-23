@@ -12,6 +12,7 @@ val vlpVersionCode = 400
 val repoRoot: File = rootDir.parentFile
 val jniLibsDir = file("src/main/jniLibs")
 val sharedAssets = layout.buildDirectory.dir("generated/sharedAssets")
+val kbTestAssets = layout.buildDirectory.dir("generated/kbTestAssets")
 
 android {
     namespace = "io.github.jalam1001.vlp"
@@ -68,7 +69,7 @@ android {
         getByName("main").assets.srcDir(sharedAssets)
         getByName("androidTest").assets.srcDir(File(repoRoot, "tests/golden"))
         getByName("androidTest").assets.srcDir(File(repoRoot, "tests/fixtures/synthetic"))
-        getByName("androidTest").assets.srcDir(File(repoRoot, "tests/fixtures/knowledge"))
+        getByName("androidTest").assets.srcDir(kbTestAssets)
     }
 
     testOptions {
@@ -87,6 +88,13 @@ val copySharedData by tasks.registering(Copy::class) {
     from(File(repoRoot, "tests/fixtures/synthetic")) { include("measurements.synthetic.json"); into("fixtures") }
     from(File(repoRoot, "tests/fixtures/knowledge")) { include("knowledge.synthetic.json", "devices.synthetic.json"); into("fixtures") }
     into(sharedAssets)
+}
+
+// Knowledge fixtures for the instrumented tests, under kb/ (the synthetic
+// fixture folder also has an expected.json).
+val copyKbTestAssets by tasks.registering(Copy::class) {
+    from(File(repoRoot, "tests/fixtures/knowledge")) { into("kb") }
+    into(kbTestAssets)
 }
 
 // Builds the Rust core for Android with cargo-ndk. Skip with
@@ -118,6 +126,7 @@ tasks.withType<Test>().configureEach {
 
 tasks.named("preBuild") {
     dependsOn(copySharedData)
+    dependsOn(copyKbTestAssets)
     dependsOn(buildRustCore)
 }
 

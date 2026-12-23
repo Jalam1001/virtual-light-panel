@@ -91,6 +91,7 @@ fun PanelScreen(act: MainActivity, st: MainState) {
                 val mode = Modes.byId(c.mode)
                 Text(mode.description, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("mode-desc"))
                 mode.experimentalText?.let { Note("Experimental mode. $it", Warn, Modifier.testTag("experimental")) }
+                ModeKnowledgeLink(act, mode.code)
             }
             VCard("Light") { LightControls(st) }
             VCard("Screen brightness") {

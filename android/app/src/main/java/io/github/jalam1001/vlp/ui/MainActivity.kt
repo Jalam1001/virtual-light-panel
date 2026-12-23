@@ -76,6 +76,10 @@ class MainActivity : ComponentActivity() {
         private set
     var calSub by mutableStateOf("measure")
     var expSub by mutableStateOf("dashboard")
+    lateinit var kb: KbState
+        private set
+    var kbSub by mutableStateOf("browse")
+    var protSub by mutableStateOf("protocols")
     var sensorStatus by mutableStateOf("Not connected.")
     private var pendingStep: RunPlan.Step? = null
     private var lastRequest: SessionRequest? = null
@@ -175,7 +179,7 @@ class MainActivity : ComponentActivity() {
         val send = Intent(Intent.ACTION_SEND).apply {
             type = mime; putExtra(Intent.EXTRA_STREAM, uri); putExtra(Intent.EXTRA_SUBJECT, name); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        startActivity(Intent.createChooser(send, "Export measurements"))
+        startActivity(Intent.createChooser(send, "Export"))
     }
 
     fun saveText(name: String, content: String) {
@@ -202,6 +206,7 @@ class MainActivity : ComponentActivity() {
         )
         state = MainState((application as VlpApp).store)
         mstate = MeasureState((application as VlpApp).measureStore, MeasureState.builtins(this))
+        kb = KbState(this)
         setContent { VlpTheme { App() } }
     }
 

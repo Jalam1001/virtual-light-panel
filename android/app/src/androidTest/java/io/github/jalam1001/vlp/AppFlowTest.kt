@@ -59,7 +59,7 @@ class AppFlowTest {
         device.wakeUp()
         device.executeShellCommand("wm dismiss-keyguard")
         dismissSystemDialogs()
-        onMain { app.store.clearAll(); app.measureStore.clearAll() }
+        onMain { app.store.clearAll(); app.measureStore.clearAll(); java.io.File(app.filesDir, "knowledge.json").delete() }
         DisplayController.lastReport = null
         scenario = ActivityScenario.launch(MainActivity::class.java)
         compose.waitForIdle()
@@ -490,5 +490,127 @@ class AppFlowTest {
         shot("21-calibration-device")
         onMain { ma.section = Section.KNOWLEDGE }
         compose.onNodeWithTag("kb-count").assertExists()
+    }
+
+    private fun kbAsset(name: String) = inst.context.assets.open("kb/$name").bufferedReader().readText()
+
+    /** v0.4.0: Knowledge Base and protocol explorer with the SYNTHETIC fixtures. */
+    @Test fun t13_knowledgeBaseAndProtocols() {
+        val ma = main()
+        // Empty state: no datasets, the references and the display card stay.
+        onMain { ma.section = Section.KNOWLEDGE; ma.kbSub = "browse" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("kb-banner").assertTextContains("No scientific datasets are installed yet", substring = true)
+        compose.onNodeWithTag("kb-count").assertTextEquals("3 records.")
+        compose.onNodeWithTag("kb-refs").performScrollTo().assertExists()
+        shot("40-kb-empty")
+
+        // Load the SYNTHETIC test data from the Data screen.
+        onMain { ma.kbSub = "data" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("kb-load-demo").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertTrue(onMain { ma.kb.syntheticLoaded })
+        compose.onNodeWithTag("kb-msg").performScrollTo().assertTextContains("SYNTHETIC test records", substring = true)
+        compose.onNodeWithTag("kb-ds-synthetic-demo").performScrollTo().assertExists()
+        shot("41-kb-data")
+
+        // Search, open a record, follow a related record.
+        onMain { ma.kbSub = "browse" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("kb-synthetic").assertExists()
+        compose.onNodeWithTag("kb-q").performScrollTo().performTextReplacement("red")
+        compose.waitForIdle()
+        compose.onNodeWithTag("kb-item-PRO-SYN-RED").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("kb-detail-title").performScrollTo().assertTextContains("SYNTHETIC", substring = true)
+        val rel = onMain { io.github.jalam1001.vlp.data.Kb.related(ma.kb.index, "PRO-SYN-RED").first { ma.kb.index.records.containsKey(it.id) }.id }
+        compose.onNodeWithTag("kb-rel-$rel").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(rel, onMain { ma.kb.selected })
+        shot("42-kb-detail")
+        onMain { ma.kb.selected = null; ma.kb.query = "" }
+
+        // Spectrum navigator and graph.
+        onMain { ma.kbSub = "spectrum" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("kb-region-red").performScrollTo().performClick()
+        compose.onNodeWithTag("kb-region-detail").performScrollTo().assertExists()
+        shot("43-kb-spectrum")
+        onMain { ma.kb.graphCenter = "PRO-SYN-RED"; ma.kbSub = "graph" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("g-view").performScrollTo().assertExists()
+        compose.onNodeWithTag("g-info").performScrollTo().assertTextContains("nodes", substring = true)
+        shot("44-kb-graph")
+
+        // Protocol explorer: 9 protocols; the categories stay apart.
+        onMain { ma.section = Section.PROTOCOLS; ma.protSub = "protocols" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("p-count").performScrollTo().assertTextEquals("9 protocol records.")
+        assertEquals("clinical", onMain { io.github.jalam1001.vlp.data.Kb.protocolCategory(ma.kb.index.records.getValue("PRO-SYN-HIGH").rec) })
+        shot("45-protocols")
+        onMain { ma.protSub = "recommendations" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("r-count").performScrollTo().assertTextEquals("2 recommendation records; 1 reviewed as guidance.")
+
+        // Comparison sorted by irradiance; the unreported one sorts last.
+        onMain { ma.kb.compare = listOf("PRO-SYN-HIGH", "PRO-SYN-RED", "PRO-SYN-DERIVED"); ma.protSub = "compare" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("c-sort-irradiance").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("c-row-0-PRO-SYN-RED").performScrollTo().assertExists()
+        compose.onNodeWithTag("c-row-1-PRO-SYN-HIGH").performScrollTo().assertExists()
+        compose.onNodeWithTag("c-row-2-PRO-SYN-DERIVED").performScrollTo().assertExists()
+        shot("46-compare")
+
+        // Feasibility against the SYNTHETIC validated panel.
+        onMain { ma.protSub = "feasibility" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("f-load-devices").performScrollTo().performClick()
+        onMain { ma.kb.feasDevice = "synthetic-validated-panel"; ma.kb.feasProtocol = "PRO-SYN-RED" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("f-overall-achievable").performScrollTo().assertExists()
+        shot("47-feasibility")
+        onMain { ma.kb.feasProtocol = "PRO-SYN-HIGH" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("f-overall-not_achievable").performScrollTo().assertExists()
+        compose.onNodeWithTag("f-row-energy_density-1").performScrollTo().assertExists()
+        onMain { ma.kb.feasDevice = "synthetic-unvalidated-panel"; ma.kb.feasProtocol = "PRO-SYN-RED" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("f-overall-insufficient").performScrollTo().assertExists()
+
+        // Mode L.06 links to its records; opening them starts nothing.
+        onMain { ma.section = Section.PANEL; ma.state.updatePanel { it.copy(mode = 6) } }
+        compose.waitForIdle()
+        compose.onNodeWithTag("mode-kb-open").performScrollTo().assertTextEquals("3 linked knowledge records")
+        compose.onNodeWithTag("mode-kb-open").performClick()
+        compose.waitForIdle()
+        assertEquals(Section.KNOWLEDGE, onMain { ma.section })
+        compose.onNodeWithTag("kb-count").assertTextEquals("3 records.")
+        assertTrue(onMain { SessionActivity.current == null })
+
+        // Patch update, backup, persistence and restore.
+        onMain { ma.kb.check(kbAsset("patch.synthetic.json"), "patch.synthetic.json", emptyList()) }
+        assertEquals("patched", onMain { ma.kb.pending!!.action })
+        onMain { ma.kb.confirmImport() }
+        assertEquals("1.1.0", onMain { io.github.jalam1001.vlp.data.Kb.dsVersion(ma.kb.imported.single()) })
+        val backup = onMain { ma.kb.backupText("test") }
+        assertEquals("vlp-knowledge-backup/1", JSONObject(backup).getString("schema"))
+        val again = onMain { io.github.jalam1001.vlp.ui.KbState(ma) }
+        assertEquals("1.1.0", io.github.jalam1001.vlp.data.Kb.dsVersion(again.imported.single()))
+        onMain { ma.kb.removeDemo() }
+        assertTrue(onMain { ma.kb.imported.isEmpty() })
+        assertTrue(onMain { ma.kb.restore(backup) })
+        assertEquals("1.1.0", onMain { io.github.jalam1001.vlp.data.Kb.dsVersion(ma.kb.imported.single()) })
+
+        // An invalid file is reported and nothing is stored.
+        onMain { ma.kb.check("{\"schema\": \"vlp-knowledge/1\"}", "bad.json", emptyList()) }
+        assertFalse(onMain { ma.kb.report!!.second!!.ok })
+        assertEquals(null, onMain { ma.kb.pending })
+        onMain { ma.section = Section.KNOWLEDGE; ma.kbSub = "data" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("kb-report-head").performScrollTo().assertTextContains("not imported", substring = true)
+        shot("48-kb-report")
+        onMain { ma.kb.removeDemo() }
     }
 }
