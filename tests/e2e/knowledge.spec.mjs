@@ -270,8 +270,10 @@ test('bundled dataset: feasibility on uncalibrated devices is never a conclusion
   await expect(page.locator('#f-result')).toHaveAttribute('data-overall', 'insufficient');
   await page.locator('#f-protocol').selectOption('REC-MEL-EVENING');
   await expect(page.locator('#f-result')).not.toHaveAttribute('data-overall', 'achievable');
-  await page.locator('#f-protocol').selectOption('PRO-LIU2014-1');
+  await page.locator('#f-protocol').selectOption('PRO-BUONANNO2020-1'); // 222 nm far-UVC: no display emits it
   await expect(page.locator('#f-result')).toHaveAttribute('data-overall', 'not_achievable');
+  await page.locator('#f-protocol').selectOption('PRO-LIU2014-1'); // 320-410 nm reaches into violet, so the answer needs measurements
+  await expect(page.locator('#f-result')).toHaveAttribute('data-overall', 'insufficient');
   await shot(page, 'bundled-feasibility');
 });
 
