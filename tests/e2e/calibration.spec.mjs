@@ -103,7 +103,9 @@ test('measurement mode: full-screen colour from the core, then readings are save
   await expect(page.locator('#mlight')).toBeHidden();
   await expect(page.locator('#m-form')).toBeVisible();
   await expect(page.locator('#mf-summary')).toContainText('Red · intensity 80 % · brightness 50 % · 20 cm');
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(false);
   await page.locator('#mf-rows .rv').first().fill('101.2, 100.8, 101.5');
+  await expect(page.locator('#mf-rows .rv').first()).toHaveValue('101.2, 100.8, 101.5');
   await page.locator('#mf-room').fill('dark room');
   await page.locator('#mf-save').click();
   await expect(page.locator('#m-form')).toBeHidden();
@@ -160,7 +162,9 @@ test('distance and brightness run: five PRD distances, one step at a time', asyn
   await page.clock.runFor(6000);
   await expect(page.locator('#m-form')).toBeVisible();
   await expect(page.locator('#mf-plan')).toContainText('Run step 1 of 12');
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(false);
   await page.locator('#mf-rows .rv').first().fill('300, 301, 299');
+  await expect(page.locator('#mf-rows .rv').first()).toHaveValue('300, 301, 299');
   await page.locator('#mf-save').click();
   await expect(page.locator('#r-progress')).toContainText('1 of 12 steps');
   await expect(page.locator('#r-steps li.done')).toHaveCount(1);

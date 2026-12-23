@@ -266,7 +266,9 @@ function showLight(stim, label) {
     window.__vlp_mlight = { finish };
     raf = requestAnimationFrame(frame);
     if ('wakeLock' in navigator) navigator.wakeLock.request('screen').then((w) => { wake = w; }).catch(() => {});
-    if (light.requestFullscreen) light.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+    // Full screen can be granted after the light has already ended (a short
+    // or stopped measurement); leave it again then, or the page stays hidden.
+    if (light.requestFullscreen) light.requestFullscreen({ navigationUI: 'hide' }).then(() => { if (done && document.fullscreenElement) document.exitFullscreen().catch(() => {}); }).catch(() => {});
   });
 }
 

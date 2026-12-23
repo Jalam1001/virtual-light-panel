@@ -67,6 +67,7 @@ android {
     sourceSets {
         getByName("main").assets.srcDir(sharedAssets)
         getByName("androidTest").assets.srcDir(File(repoRoot, "tests/golden"))
+        getByName("androidTest").assets.srcDir(File(repoRoot, "tests/fixtures/synthetic"))
     }
 
     testOptions {
@@ -81,6 +82,8 @@ val copySharedData by tasks.registering(Copy::class) {
         into("sci")
     }
     from(File(repoRoot, "calibration/devices")) { into("devices") }
+    // Synthetic test fixtures, loaded only when the user asks (labelled SYNTHETIC).
+    from(File(repoRoot, "tests/fixtures/synthetic")) { include("measurements.synthetic.json"); into("fixtures") }
     into(sharedAssets)
 }
 
@@ -93,6 +96,20 @@ val buildRustCore by tasks.registering(Exec::class) {
         "cargo", "ndk", "-t", "arm64-v8a", "-t", "x86_64",
         "-o", jniLibsDir.absolutePath, "build", "--release",
     )
+}
+
+// The host (desktop) build of the core, with the JNI entry points, so the
+// JVM unit tests run the Kotlin model against the real core.
+val buildHostCore by tasks.registering(Exec::class) {
+    onlyIf { !project.hasProperty("skipRust") }
+    workingDir = File(repoRoot, "core")
+    commandLine("cargo", "build", "--release", "--features", "jni-host")
+}
+
+tasks.withType<Test>().configureEach {
+    dependsOn(buildHostCore)
+    systemProperty("java.library.path", File(repoRoot, "core/target/release").absolutePath)
+    systemProperty("vlp.fixtures", File(repoRoot, "tests/fixtures/synthetic").absolutePath)
 }
 
 tasks.named("preBuild") {
