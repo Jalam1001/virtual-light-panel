@@ -81,3 +81,8 @@ All inputs are the labelled SYNTHETIC fixtures (a fictional "Synthetic test devi
 - No hardware test on the owner's devices yet.
 
 ## Final run
+
+- Commit `30d689a` on `main` (tag `v0.3.0`). CI and Pages: core, WASM and 76 browser tests passed, deployed, and the live-site check passed 76 of 76 against https://jalam1001.github.io/virtual-light-panel/. Android: 14 of 14 instrumented tests and the v0.2.0 upgrade passed on all 3 emulators. Firmware: compiled.
+- Release published by the owner 2026-12-23 03:15 UTC. Checked 03:18 UTC: 7 assets (both APK names, APK-SIGNATURE.txt, SHA256SUMS.txt, VERIFICATION-0.3.0.md, the web zip, the WASM core); every SHA-256 matches SHA256SUMS.txt; the APK is 19,651,952 bytes, signed with certificate SHA-256 `497ce280…8a3e`; the website's `releases/latest/download/virtual-light-panel.apk` link returns the same file (SHA-256 `8ee90851…e49f`); the release WASM core is byte-identical to the live site's (`7ad5847d…5739`).
+- The released APK was built by the release workflow from the same commit as the emulator-tested build; the two builds are not byte-identical.
+- This section was added after publishing, so the copy of this report attached to the release ends before it.
