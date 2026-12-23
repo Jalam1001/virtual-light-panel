@@ -33,7 +33,7 @@ export function fmt(v, digits = 3) {
   if (v === null || v === undefined || Number.isNaN(v)) return '—';
   const a = Math.abs(v);
   if (a !== 0 && (a < 0.001 || a >= 1e6)) return v.toExponential(digits - 1);
-  return Number(v.toPrecision(digits + 1)).toLocaleString('en-US', { maximumFractionDigits: 6 });
+  return Number(v.toPrecision(digits + 1)).toLocaleString('en-US', { maximumFractionDigits: 6, useGrouping: false });
 }
 
 function tooltip(host) {

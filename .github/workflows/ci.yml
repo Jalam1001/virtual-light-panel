@@ -49,6 +49,7 @@ jobs:
           mkdir -p /tmp/evidence
           cp -r test-results/screens /tmp/evidence/ 2>/dev/null || true
           cp test-results/e2e.json /tmp/evidence/ 2>/dev/null || true
+          mkdir -p /tmp/evidence/failures && find test-results -name 'error-context.md' -exec sh -c 'cp "$1" "/tmp/evidence/failures/$(basename "$(dirname "$1")").md"' _ {} \; 2>/dev/null || true
           cp core-tests.log wasm-tests.log e2e-tests.log /tmp/evidence/ 2>/dev/null || true
           sha256sum web/core/vlp_core.wasm > /tmp/evidence/wasm.sha256
           echo "${GITHUB_SHA}" > /tmp/evidence/commit.txt

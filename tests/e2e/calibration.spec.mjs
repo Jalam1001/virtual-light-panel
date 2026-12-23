@@ -17,6 +17,21 @@ async function open(page, { clock = true } = {}) {
   await expect(page.locator('html[data-ready="1"]')).toHaveCount(1, { timeout: 20_000 });
   await expect(page.locator('html[data-cal-ready="1"]')).toHaveCount(1, { timeout: 20_000 });
 }
+// Any uncaught page error fails the test with its message.
+let pageErrors = [];
+test.beforeEach(async ({ page }) => {
+  pageErrors = [];
+  page.on('pageerror', (e) => pageErrors.push(`${e.message}\n${e.stack || ''}`));
+  page.on('console', (m) => { if (m.type() === 'error') pageErrors.push(`console: ${m.text()}`); });
+});
+test.afterEach(async ({ page }, info) => {
+  if (info.status !== info.expectedStatus) {
+    const msg = await page.locator('#mf-msg').textContent().catch(() => '');
+    console.log(`[debug ${info.title}] mf-msg="${msg}" errors=${JSON.stringify(pageErrors)}`);
+  }
+  expect(pageErrors, 'page errors').toEqual([]);
+});
+
 const tab = (page, t) => page.locator(`.tabs button[data-tab="${t}"]`).click();
 const sub = (page, t, s) => page.locator(`#tab-${t} .subtabs button[data-sub="${s}"]`).click();
 async function raiseLimit(page) {
