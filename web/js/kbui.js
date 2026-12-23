@@ -504,7 +504,9 @@ function renderProtocols() {
 function renderRecommendations() {
   const ids = K.search(index, '', { types: ['recommendations'] });
   $('#r-count').textContent = ids.length ? `${ids.length} recommendation record${ids.length === 1 ? '' : 's'}; ${ids.filter((id) => K.recommendationCategory(index.records.get(id).rec) === 'reviewed').length} reviewed as guidance.` : 'No practical recommendations in the installed datasets.';
-  $('#r-items').replaceChildren(...ids.map((id) => item(id)));
+  const apps = ids.filter((id) => (index.records.get(id).rec.tags || []).includes('application'));
+  $('#ra-items').replaceChildren(...(apps.length ? apps.map((id) => item(id)) : [el('li', { className: 'hint', textContent: 'No application records in the installed datasets.' })]));
+  $('#r-items').replaceChildren(...ids.filter((id) => !apps.includes(id)).map((id) => item(id)));
 }
 
 const COMPARE_COLS = [

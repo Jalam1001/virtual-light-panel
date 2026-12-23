@@ -131,6 +131,28 @@ test('bundled feasibility: uncalibrated devices never give a conclusion; UV and 
   }
 });
 
+test('bundled real applications copy their parameters from one published protocol and every summary number is in the cited records', () => {
+  const recs = K.search(bIndex, '', { types: ['recommendations'] }).map((id) => bIndex.records.get(id).rec).filter((r) => (r.tags || []).includes('application'));
+  assert.equal(recs.length, 12);
+  for (const r of recs) {
+    assert.equal(r.status, 'proposed', r.id);
+    assert.equal(r.ocular, false, r.id);
+    assert.ok(r.hardware.length > 0 && r.precautions.length >= 2 && r.supporting_publications.length > 0, r.id);
+    const m = /Parameters copied unchanged from (PRO-[A-Z0-9-]+)/.exec(r.notes || '');
+    if (m) {
+      const src = bIndex.records.get(m[1]).rec;
+      for (const f of ['wavelength', 'irradiance', 'illuminance', 'duration', 'energy_density', 'distance']) {
+        if (src[f] && src[f].status !== 'unavailable') assert.deepEqual(r[f], src[f], `${r.id} ${f}`);
+        else assert.equal(r[f].status, 'unavailable', `${r.id} ${f}`);
+      }
+    } else {
+      for (const f of ['wavelength', 'irradiance', 'illuminance', 'duration', 'energy_density', 'distance']) assert.equal(r[f].status, 'unavailable', `${r.id} ${f}`);
+    }
+    const cited = [...r.supporting_publications, ...r.supporting_protocols, ...r.supporting_effects].map((id) => JSON.stringify(bIndex.records.get(id).rec)).join(' ');
+    for (const n of r.evidence_summary.match(/\d+(?:\.\d+)?/g) || []) assert.ok(cited.includes(n), `${r.id}: ${n} is not in the cited records`);
+  }
+});
+
 test('the dataset file is what the builder makes from the extraction files', () => {
   const before = read('data/knowledge/datasets/light-biology.json');
   try { execFileSync('python3', ['-I', new URL('scripts/build-light-biology.py', root).pathname], { stdio: 'pipe' }); }

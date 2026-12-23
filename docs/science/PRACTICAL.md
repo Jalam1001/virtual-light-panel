@@ -1,6 +1,6 @@
 # Practical implementation: what each kind of hardware can and cannot do (dataset light-biology 1.0.0)
 
-This page answers PRD section 8 from the records in the dataset and from the app's own rules. It gives requirements and limits, not recommendations. No record here is approved as guidance, and feasibility is not efficacy.
+This page answers PRD section 8 from the records in the dataset and from the app's own rules. It gives requirements and limits, not recommendations. The twelve real applications, each with its evidence, published parameters, the hardware that can deliver it and its limits, are in [APPLICATIONS.md](APPLICATIONS.md) and in both apps under Protocols > Recommendations > Real applications. No record here is approved as guidance, and feasibility is not efficacy.
 
 Three rules apply everywhere:
 
@@ -12,7 +12,7 @@ Three rules apply everywhere:
 
 - Circadian: Brown et al. 2022 recommend daylight first to reach at least 250 lux melanopic EDI at the eye during the day (REC-MEL-DAYTIME). Wright et al. 2013 (camping, n = 8) report earlier and better aligned melatonin timing under the natural light-dark cycle.
 - Myopia: He et al. 2015 (cluster randomized trial) added a 40-minute outdoor class each school day; light was not measured, so no dose is recorded.
-- Ultraviolet: sunlight carries UVB and UVA. Previtamin D3 synthesis depends on UVB (MacLaughlin 1982, laboratory). IARC classifies solar radiation as carcinogenic to humans, and ICNIRP limits apply (REC-ICNIRP-UV). The dataset holds no verified sunlight dose protocol for vitamin D.
+- Ultraviolet: sunlight carries UVB and UVA. Previtamin D3 synthesis depends on UVB (MacLaughlin 1982, laboratory). IARC classifies solar radiation as carcinogenic to humans, and ICNIRP limits apply (REC-ICNIRP-UV). Rhodes 2010 (n = 120) and Felton 2016 (n = 16) used simulated UK summer sunlight three times a week for 6 weeks; their doses are in standard erythema doses, which the format does not store as numbers, so they are kept as text. Felton 2016 also measured low-level DNA damage from the same exposures. No self-exposure dose is recommended.
 - Limit: no app can reproduce daylight; its dose at the eye or skin varies with place, season, time and weather and must be measured.
 
 ## Smartphones and tablets (HW-DISPLAY-TAB-A9-PLUS, HW-DISPLAY-ONEPLUS-8-PRO, HW-DISPLAY-GALAXY-S26, HW-TABLET-STUDY)
@@ -30,6 +30,8 @@ Three rules apply everywhere:
 - Bright light therapy trials used 10,000 lux white light boxes for 30 minutes in the morning (Lam 2016, Terman 1998 and 2001), with clinical screening; side effects include hypomania (CI-BRIGHT-LIGHT-THERAPY).
 - Green light studies used 525 nm LED strips at 4 to 100 lux, 1 to 2 hours a day, in a dark room, at 1 to 2 m (Martin 2021 migraine and fibromyalgia, preliminary, n = 29 and 21).
 - Amber blue-blocking glasses for 2 to 3 hours before bed were tested in insomnia and in volunteers (Shechter 2018, Burkhart 2009).
+- Dawn simulators (HW-DAWN-SIMULATOR) rise from darkness to 100 to 250 lux over the 30 to 90 minutes before waking (Avery 2001, Terman 2006, Danilenko 2015, Gabel 2013 and 2015). The app's Sunrise mode (L.03) follows the idea, but its light at the eye is unmeasured.
+- Skin and acne lamps (HW-SKIN-LIGHT, HW-ACNE-LIGHT): mixed 415 and 660 nm light 15 minutes daily (Papageorgiou 2000) and large-area red and near-infrared light twice a week (Wunsch 2014), used close to the skin; a 31-trial review grades LED therapy B for acne (Jagdeo 2018).
 - Limit: the illuminance a light box states holds only at its specified distance.
 
 ## Red-light panels (HW-RED-LED)
@@ -45,10 +47,12 @@ Three rules apply everywhere:
 
 ## Specialized ultraviolet equipment (HW-PHOTOTHERAPY-UV, HW-UVA-SOURCE, HW-FAR-UVC-222, HW-GERMICIDAL-254)
 
-- Recorded only as published research and clinical practice: NB-UVB and PUVA phototherapy for psoriasis under medical supervision (Elmets 2019; dosing not extracted), UVA and blood pressure (Liu 2014, 20 J/cm2), far-UVC 222 nm disinfection and skin studies (Buonanno 2020, Fukui 2020, Eadie 2021), and the hazards of germicidal 254 nm lamps (Sengillo 2021, ICNIRP 2020).
+- Recorded only as published research and clinical practice: NB-UVB and PUVA phototherapy for psoriasis under medical supervision (Elmets 2019; dosing not extracted), UVA and blood pressure (Liu 2014, 20 J/cm2), far-UVC 222 nm disinfection and skin studies (Buonanno 2020, Fukui 2020, Eadie 2021), the hazards of germicidal 254 nm lamps (Sengillo 2021, ICNIRP 2020), and small human eye studies of 222 nm lamps in occupied rooms (Kousha 2023, n = 37; Sugihara 2024, n = 5; Sugihara 2025, n = 4, 36 months). Newborn jaundice is treated with blue LED light around 475 nm (Kemper 2022, HW-NEONATAL-PHOTOTHERAPY), and NB-UVB is dosed from a minimal erythema dose test under the British guideline (Goulden 2022).
 - The app has no ultraviolet functions and recommends no ultraviolet self-treatment (CI-NO-UV-SELF-TREATMENT).
 
-## Longer-wave infrared and heat (HW-FIR-SAUNA, HW-SAUNA)
+## Longer-wave infrared and heat (HW-FIR-EMITTER, HW-FIR-SAUNA, HW-SAUNA)
+
+- Far-infrared emitters (3 to 25 um) held 25 cm over a dialysis fistula for 40 minutes three times a week improved fistula patency (Chen 2022 randomized trial; Wan 2017 meta-analysis), in hospital settings.
 
 - Published: Waon far-infrared dry sauna at 60 C for 15 minutes daily for 10 days in advanced heart failure (Tei 2016; 6-minute walk improved, BNP did not differ), and observational associations of frequent Finnish sauna use with lower cardiovascular mortality (Laukkanen 2015). These are heat exposures, not defined optical doses.
 

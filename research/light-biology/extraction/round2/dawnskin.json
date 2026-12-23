@@ -1,0 +1,2317 @@
+{
+ "worker": "dawnskin",
+ "amendments": [],
+ "publications": [
+  {
+   "key": "AVERY2001",
+   "title": "Dawn simulation and bright light in the treatment of SAD: a controlled study",
+   "authors": [
+    "Avery DH",
+    "Eder DN",
+    "Bolte MA",
+    "Hellekson CJ",
+    "Dunner DL",
+    "Vitiello MV",
+    "Prinz PN"
+   ],
+   "year": 2001,
+   "journal": "Biological Psychiatry",
+   "volume": "50",
+   "issue": "3",
+   "pages": "205-16",
+   "doi": "10.1016/s0006-3223(01)01200-8",
+   "pmid": "11513820",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11513820/",
+   "verified_via": [
+    "https://pubmed.ncbi.nlm.nih.gov/11513820/"
+   ],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "randomized_controlled_trial",
+   "evidence": "controlled_human",
+   "population": "Medication-free adults with seasonal affective disorder (winter depression)",
+   "sample_size": {
+    "value": 95,
+    "where": "Abstract",
+    "quote": "The sample consisted of 95 subjects who were randomized to the three conditions"
+   },
+   "findings": [
+    "Randomized to bright light (n = 33), dawn simulation (n = 31) or dim red dawn placebo (n = 31); blinded SIGH-SAD ratings over 6 weeks.",
+    "Dawn simulation had greater remission (p < .05) and response (p < .001) than placebo.",
+    "Bright light (10,000 lux, 30 min) did not differ significantly from placebo.",
+    "Dawn simulation had greater remission (p < .01) and response (p < .001) than bright light.",
+    "Mean daily hours of sunshine in the week before each visit were associated with remission (p < .001) and response (p < .001)."
+   ],
+   "limitations": [
+    "Only the abstract was read; light source, spectrum, distance and device not stated there.",
+    "Bright light arm failing to beat placebo is atypical and may reflect timing or adherence; abstract gives no explanation.",
+    "Region codes for the dawn and bright-light arms assume visible light; the abstract does not state the spectrum.",
+    "Sunshine hours were a significant confounder of response."
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber",
+    "red"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Dawn simulation 4:30-6:00 AM peaking at 250 lux, 6 weeks",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "seasonal affective disorder (winter depression)",
+     "target": "retina (light reaching eyes during final sleep hours)",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": 250,
+       "unit": "lx",
+       "where": "Abstract",
+       "quote": "1.5 hour dawn signal from 4:30 AM to 6:00 AM peaking at 250 lux",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 1.5,
+       "unit": "h",
+       "where": "Abstract",
+       "quote": "1.5 hour dawn signal from 4:30 AM to 6:00 AM",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "04:30-06:00",
+       "unit": "clock time",
+       "where": "Abstract",
+       "quote": "dawn signal from 4:30 AM to 6:00 AM",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": {
+       "value": 6,
+       "unit": "weeks",
+       "where": "Abstract",
+       "quote": "Over the subsequent 6 weeks, the subjects were blindly rated by a psychiatrist",
+       "status": "reported"
+      },
+      "population": {
+       "value": "medication-free SAD patients",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "Medication-free patients with SAD were randomly assigned to one of three conditions",
+       "status": "reported"
+      }
+     },
+     "control": "Placebo dim red dawn signal 4:30-6:00 AM peaking at 0.5 lux; and bright light 10,000 lux 6:00-6:30 AM",
+     "outcomes": [
+      "SIGH-SAD remission (<= 8) and response (>= 50% decrease), Cox models"
+     ],
+     "effect_size": "Remission p < .05 and response p < .001 vs placebo; remission p < .01 and response p < .001 vs bright light (hazard ratios not given in abstract)",
+     "adverse_effects": [
+      "not reported in abstract"
+     ],
+     "contraindications": [],
+     "hardware": null,
+     "target_hint": "retina / circadian system, winter depression"
+    },
+    {
+     "title": "Bright light 10,000 lux 6:00-6:30 AM, 6 weeks",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "seasonal affective disorder (winter depression)",
+     "target": "retina",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": 10000,
+       "unit": "lx",
+       "where": "Abstract",
+       "quote": "bright light therapy (10,000 lux for 30 min, from 6:00 AM to 6:30 AM)",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 30,
+       "unit": "min",
+       "where": "Abstract",
+       "quote": "10,000 lux for 30 min",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "06:00-06:30",
+       "unit": "clock time",
+       "where": "Abstract",
+       "quote": "from 6:00 AM to 6:30 AM",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": {
+       "value": 6,
+       "unit": "weeks",
+       "where": "Abstract",
+       "quote": "Over the subsequent 6 weeks",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": "Dim red dawn placebo (0.5 lux peak)",
+     "outcomes": [
+      "SIGH-SAD remission and response"
+     ],
+     "effect_size": "Did not differ significantly from placebo (abstract)",
+     "adverse_effects": [
+      "not reported in abstract"
+     ],
+     "contraindications": [],
+     "hardware": null,
+     "target_hint": "retina / circadian system, winter depression"
+    },
+    {
+     "title": "Placebo: dim red dawn signal peaking at 0.5 lux",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "seasonal affective disorder (winter depression)",
+     "target": "retina",
+     "ocular": true,
+     "regions": [
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "dim red light",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "a placebo condition, a dim red light",
+       "status": "reported"
+      },
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": 0.5,
+       "unit": "lx",
+       "where": "Abstract",
+       "quote": "1.5 hour dawn signal from 4:30 am to 6:00 AM peaking at 0.5 lux",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 1.5,
+       "unit": "h",
+       "where": "Abstract",
+       "quote": "1.5 hour dawn signal from 4:30 am to 6:00 AM",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "04:30-06:00",
+       "unit": "clock time",
+       "where": "Abstract",
+       "quote": "from 4:30 am to 6:00 AM",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": null,
+      "population": null
+     },
+     "control": null,
+     "outcomes": [
+      "placebo arm"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "not reported in abstract"
+     ],
+     "contraindications": [],
+     "hardware": null,
+     "target_hint": "placebo control"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Dawn simulation reduces winter depression symptoms",
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red"
+     ],
+     "wavelength_nm": null,
+     "target": "retina / circadian system",
+     "mechanism": "Gradual light during late sleep acting through the eyes (mechanism not tested)",
+     "response": "Higher remission and response rates than dim red placebo and than 10,000 lux bright light",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "Single trial; bright light arm unexpectedly ineffective",
+      "Spectrum and device not stated in abstract"
+     ],
+     "target_hint": "circadian/mood via retina",
+     "condition": "seasonal affective disorder"
+    }
+   ]
+  },
+  {
+   "key": "TERMAN2006",
+   "title": "Controlled trial of naturalistic dawn simulation and negative air ionization for seasonal affective disorder",
+   "authors": [
+    "Terman M",
+    "Terman JS"
+   ],
+   "year": 2006,
+   "journal": "American Journal of Psychiatry",
+   "volume": "163",
+   "issue": "12",
+   "pages": "2126-33",
+   "doi": "10.1176/ajp.2006.163.12.2126",
+   "pmid": "17151164",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17151164/",
+   "verified_via": [
+    "https://pubmed.ncbi.nlm.nih.gov/17151164/",
+    "https://ajp.psychiatryonline.org/doi/abs/10.1176/ajp.2006.163.12.2126",
+    "https://psychiatryonline.org/doi/10.1176/ajp.2006.163.12.2126",
+    "https://psychiatryonline.org/toc/ajp/163/12"
+   ],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "other",
+   "evidence": "controlled_human",
+   "population": "Adults with winter-pattern major depressive disorder (94) or bipolar II disorder (5)",
+   "sample_size": {
+    "value": 99,
+    "where": "Abstract",
+    "quote": "The patients were 99 adults (77 women and 22 men)"
+   },
+   "findings": [
+    "Five parallel groups for 3 weeks: naturalistic dawn simulation, dawn light pulse, post-awakening bright light, high-flow and low-flow negative air ionization.",
+    "Post-treatment SIGH-SAD improvement: bright light 57.1%, dawn simulation 49.5%, dawn pulse 42.7%, high-density ions 47.9%, low-density ions 22.7% (low-density ions significantly lower than the others).",
+    "Dawn simulation was not shown superior to the dawn pulse or to bright light (authors' hypothesis not supported).",
+    "50% response rate differed between groups (chi2=10.55, df=4, p=0.03), lowest under low-density ions; remission did not differ significantly (chi2=3.15, df=4, p=0.53) (article Results).",
+    "Combined residual/exacerbated depressive symptoms were higher under the dawn pulse than dawn simulation (mean 0.50 vs 0.19; chi2=4.36, df=1, p=0.04); both HAM-D suicidality cases were under the dawn pulse (article Results).",
+    "Erratum published: Am J Psychiatry 2007 Mar;164(3):529 (PubMed record)."
+   ],
+   "limitations": [
+    "Randomization is not stated in the abstract or the parts of the article read; Methods section was not available on the pages read.",
+    "Low-flow ionization served as the placebo; no dim-light placebo for the dawn arms.",
+    "3-week treatment period.",
+    "Spectrum, light source, dawn duration and distance were not on the pages read."
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber",
+    "red"
+   ],
+   "priority_researchers": [
+    "Michael Terman"
+   ],
+   "protocols": [
+    {
+     "title": "Naturalistic dawn simulation 0.0003-250 lux (May 5, 45 deg N profile) during final sleep hours",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "seasonal affective disorder (winter depression)",
+     "target": "retina (light reaching eyes during final hours of sleep)",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "naturalistic dawn profile of May 5 at 45 degrees north latitude",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "dawn simulation (0.0003-250 lux in the pattern of May 5 at 45 degrees north latitude)",
+       "status": "reported"
+      },
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": [
+        0.0003,
+        250
+       ],
+       "unit": "lx",
+       "where": "Abstract",
+       "quote": "dawn simulation (0.0003-250 lux in the pattern of May 5 at 45 degrees north latitude)",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "final hours of sleep",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "delivered during the final hours of sleep",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": {
+       "value": 3,
+       "unit": "weeks",
+       "where": "Abstract",
+       "quote": "The symptoms were assessed over 3 weeks",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": "Dawn pulse (13 min, 250 lux, matched dose); post-awakening bright light; high- and low-flow negative ions",
+     "outcomes": [
+      "SIGH-SAD improvement, remission, response"
+     ],
+     "effect_size": "Improvement 49.5% (abstract); not superior to dawn pulse or bright light",
+     "adverse_effects": [
+      "fewer residual/exacerbated symptoms than dawn pulse (0.19 vs 0.50; p=0.04)"
+     ],
+     "contraindications": [],
+     "hardware": null,
+     "target_hint": "retina / circadian system, winter depression"
+    },
+    {
+     "title": "Dawn light pulse: 13 min at 250 lux, dose matched to simulated dawn",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "seasonal affective disorder (winter depression)",
+     "target": "retina",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": 250,
+       "unit": "lx",
+       "where": "Abstract",
+       "quote": "a dawn light pulse (13 minutes, 250 lux",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 13,
+       "unit": "min",
+       "where": "Abstract",
+       "quote": "a dawn light pulse (13 minutes, 250 lux",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": 3250,
+       "unit": "lux-minutes",
+       "where": "Abstract",
+       "quote": "with an illuminant dose of 3.25x10(3) lux-minutes matched to the simulated dawn",
+       "status": "reported"
+      },
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "final hours of sleep",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "delivered during the final hours of sleep",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": {
+       "value": 3,
+       "unit": "weeks",
+       "where": "Abstract",
+       "quote": "assessed over 3 weeks",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": "Comparison arm",
+     "outcomes": [
+      "SIGH-SAD"
+     ],
+     "effect_size": "Improvement 42.7% (abstract)",
+     "adverse_effects": [
+      "residual or exacerbated depressive symptoms (mean 0.50); both HAM-D suicidality cases, both without active intent (article Results)"
+     ],
+     "contraindications": [],
+     "hardware": null,
+     "target_hint": "retina; comparison arm"
+    },
+    {
+     "title": "Post-awakening bright light: 30 min at 10,000 lux",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "seasonal affective disorder (winter depression)",
+     "target": "retina",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": 10000,
+       "unit": "lx",
+       "where": "Abstract",
+       "quote": "postawakening bright light (30 minutes, 10,000 lux)",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 30,
+       "unit": "min",
+       "where": "Abstract",
+       "quote": "postawakening bright light (30 minutes, 10,000 lux)",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "after habitual wake-up (0530-0900 h)",
+       "unit": "",
+       "where": "Discussion (article page)",
+       "quote": "ranged from 0530 hours to 0900 hours",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": {
+       "value": 3,
+       "unit": "weeks",
+       "where": "Abstract",
+       "quote": "assessed over 3 weeks",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": "Comparison arm",
+     "outcomes": [
+      "SIGH-SAD"
+     ],
+     "effect_size": "Improvement 57.1% (abstract)",
+     "adverse_effects": [
+      "not reported separately on pages read"
+     ],
+     "contraindications": [],
+     "hardware": null,
+     "target_hint": "retina / circadian system"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Naturalistic dawn simulation as an antidepressant in winter depression",
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red"
+     ],
+     "wavelength_nm": null,
+     "target": "retina / circadian system",
+     "mechanism": "Light during late sleep through closed eyelids (mechanism not tested)",
+     "response": "Improvement 49.5%, comparable to bright light 57.1%; dawn pulse associated with more residual symptoms",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "Randomization and Methods not verified on pages read",
+      "No dim-light placebo for dawn arms"
+     ],
+     "target_hint": "circadian/mood via retina",
+     "condition": "seasonal affective disorder"
+    }
+   ]
+  },
+  {
+   "key": "GABEL2013",
+   "title": "Effects of artificial dawn and morning blue light on daytime cognitive performance, well-being, cortisol and melatonin levels",
+   "authors": [
+    "Gabel V",
+    "Maire M",
+    "Reichert CF",
+    "Chellappa SL",
+    "Schmidt C",
+    "Hommes V",
+    "Viola AU",
+    "Cajochen C"
+   ],
+   "year": 2013,
+   "journal": "Chronobiology International",
+   "volume": "30",
+   "issue": "8",
+   "pages": "988-97",
+   "doi": "10.3109/07420528.2013.793196",
+   "pmid": "23841684",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23841684/",
+   "verified_via": [
+    "https://pubmed.ncbi.nlm.nih.gov/23841684/?format=pubmed",
+    "https://orbi.uliege.be/bitstream/2268/171514/1/Gabel_CI_2013.pdf"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "crossover_trial",
+   "evidence": "controlled_human",
+   "population": "Young healthy men (20-33 years) under two 6-h sleep-restriction nights",
+   "sample_size": {
+    "value": 17,
+    "where": "Abstract",
+    "quote": "Seventeen participants took part of a 48h laboratory protocol"
+   },
+   "findings": [
+    "Three morning light conditions (separated by 2 weeks) after two 6-h sleep-restriction nights: dawn simulation (DsL), blue LED (BL), dim light (DL).",
+    "After the first sleep-restriction night, cognitive performance decreased under DL, stayed stable under BL and significantly improved after DsL; no significant light effect on the second day.",
+    "Mood and well-being were significantly enhanced after DsL compared with DL and BL after both sleep-restriction nights.",
+    "Melatonin onset occurred earlier after morning BL than after DsL and DL (DLMO 21:20 +/- 19 min BL vs 21:50 +/- 23 min DL, p = 0.003; vs 21:38 +/- 17 min DsL, p = 0.05; author manuscript).",
+    "Salivary cortisol in the first hour after waking was higher after DsL (31.99 +/- 2.13 ng/mL) than BL (22.96 +/- 1.49) and DL (20.35 +/- 1.43), F(2,32) = 15.65, p < 0.0001 (author manuscript)."
+   ],
+   "limitations": [
+    "Small sample (n = 17), men only, young adults.",
+    "Laboratory study with mild sleep restriction; acute effects over 48 h.",
+    "One co-author's later affiliation (Gabel 2015 record) is Philips Consumer Lifestyle (dawn simulator maker); funding/device link not assessed.",
+    "Dim-light level: abstract says <8 lux; the author manuscript as read via a summarising fetch gave a different figure, so only the abstract value is used.",
+    "Full text read was the author manuscript in the ORBi university repository, not the publisher page."
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber",
+    "red"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Dawn simulation 0 to 250 lux starting 30 min before wake, ~250 lux for 20 min after wake",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": null,
+     "target": "retina / circadian and arousal systems",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "polychromatic light",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "polychromatic light gradually increasing from 0 to 250 lux",
+       "status": "reported"
+      },
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": [
+        0,
+        250
+       ],
+       "unit": "lx",
+       "where": "Abstract",
+       "quote": "polychromatic light gradually increasing from 0 to 250 lux",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": "30 min ramp before wake + 20 min after wake",
+       "unit": "min",
+       "where": "Abstract",
+       "quote": "starting 30 min before and ending 20 min after scheduled wake-up time",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": {
+       "value": "near the bed at eye level",
+       "unit": "",
+       "where": "Methods (author manuscript)",
+       "quote": "near the bed at eye level",
+       "status": "reported"
+      },
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "ramp begins 30 min before scheduled wake-up",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "starting 30 min before and ending 20 min after scheduled wake-up time",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": {
+       "value": "one morning per segment; segments separated by >= 2 weeks",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "three different light settings (separated by 2 wks) were administered each morning",
+       "status": "reported"
+      },
+      "population": {
+       "value": "healthy young men",
+       "unit": "",
+       "where": "Methods (author manuscript)",
+       "quote": "Eighteen young healthy men (20–33 years old",
+       "status": "reported"
+      }
+     },
+     "control": "Dim light <8 lux for 2 h from wake (DL) and blue LED 100 lux at 470 nm (BL)",
+     "outcomes": [
+      "cognitive composite (SART, PVSAT, N-back)",
+      "well-being, mood",
+      "salivary cortisol and melatonin"
+     ],
+     "effect_size": "Cortisol after waking 31.99 vs 20.35 ng/mL (DL), p < 0.0001; well-being main effect F(2,658) = 12.00, p < 0.0001 (author manuscript)",
+     "adverse_effects": [
+      "none reported"
+     ],
+     "contraindications": [],
+     "hardware": "Dawn-simulating light placed near the bed (model not named on pages read)",
+     "target_hint": "retina; morning arousal, mood, cortisol awakening response"
+    },
+    {
+     "title": "Blue monochromatic LED 100 lux at 470 nm for 20 min, 2 h after wake",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": null,
+     "target": "retina ipRGC/melanopsin (blue-sensitive circadian input)",
+     "ocular": true,
+     "regions": [
+      "violet_blue"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 470,
+       "unit": "nm",
+       "where": "Abstract",
+       "quote": "BL; 100 lux at 470 nm for 20 min",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": 100,
+       "unit": "lx",
+       "where": "Abstract",
+       "quote": "BL; 100 lux at 470 nm for 20 min",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 20,
+       "unit": "min",
+       "where": "Abstract",
+       "quote": "100 lux at 470 nm for 20 min",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "2 h after scheduled wake-up",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "starting 2 h after scheduled wake-up time",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": null,
+      "population": null
+     },
+     "control": "Dim light <8 lux",
+     "outcomes": [
+      "DLMO, cortisol, cognition, mood"
+     ],
+     "effect_size": "DLMO earlier after BL (21:20 vs 21:50 under DL, p = 0.003; author manuscript)",
+     "adverse_effects": [
+      "none reported"
+     ],
+     "contraindications": [],
+     "hardware": "goLITE BLU LED light (author manuscript)",
+     "target_hint": "retina ipRGC; circadian phase"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Dawn simulation boosts morning cortisol, mood and well-being under mild sleep restriction",
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red"
+     ],
+     "wavelength_nm": null,
+     "target": "retina / HPA axis / arousal",
+     "mechanism": "Gradual light before waking, possibly enhancing cortisol awakening response",
+     "response": "Higher cortisol after waking; better well-being and mood than dim or blue light; minimal circadian phase change",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "n = 17 men",
+      "Acute lab protocol only"
+     ],
+     "target_hint": "cortisol awakening response, mood",
+     "condition": "mild sleep restriction"
+    },
+    {
+     "title": "Morning blue light advances melatonin onset",
+     "regions": [
+      "violet_blue"
+     ],
+     "wavelength_nm": {
+      "value": 470,
+      "where": "Abstract",
+      "quote": "100 lux at 470 nm for 20 min"
+     },
+     "target": "retina ipRGC / SCN",
+     "mechanism": "Melanopsin-driven circadian phase advance",
+     "response": "Earlier evening melatonin onset after one morning exposure",
+     "direction": "context_dependent",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "Single exposure, n = 17"
+     ],
+     "target_hint": "circadian phase",
+     "condition": "none"
+    }
+   ]
+  },
+  {
+   "key": "GABEL2015",
+   "title": "Dawn simulation light impacts on different cognitive domains under sleep restriction",
+   "authors": [
+    "Gabel V",
+    "Maire M",
+    "Reichert CF",
+    "Chellappa SL",
+    "Schmidt C",
+    "Hommes V",
+    "Cajochen C",
+    "Viola AU"
+   ],
+   "year": 2015,
+   "journal": "Behavioural Brain Research",
+   "volume": "281",
+   "issue": null,
+   "pages": "258-66",
+   "doi": "10.1016/j.bbr.2014.12.043",
+   "pmid": "25549858",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25549858/",
+   "verified_via": [
+    "https://pubmed.ncbi.nlm.nih.gov/25549858/?format=pubmed"
+   ],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "crossover_trial",
+   "evidence": "controlled_human",
+   "population": "Healthy participants after 6 h sleep restriction",
+   "sample_size": {
+    "value": 17,
+    "where": "Abstract",
+    "quote": "Seventeen participants were enrolled in a 24-h balanced cross-over study"
+   },
+   "findings": [
+    "Dawn simulation vs dim light (<8 lx) after 6-h sleep restriction; cognitive tests every 2 h.",
+    "Main effect of light for motor tracking, sustained attention to response, visual 1- and 3-back working memory and simple reaction time: better performance through the day after dawn simulation.",
+    "Low performers benefited more than high performers.",
+    "No significant effect on the Psychomotor Vigilance Task; a contrary effect on the digit symbol substitution test.",
+    "No light effects on subjective sleepiness, mental effort, concentration or motivation."
+   ],
+   "limitations": [
+    "Small sample (n = 17); same lab, conditions and sample size as GABEL2013, so data may overlap (not stated in abstract).",
+    "Effect sizes not given in abstract.",
+    "One co-author affiliated with Philips Consumer Lifestyle (IT VitaLight), a dawn-simulator maker."
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber",
+    "red"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Dawn simulation 0 to 250 lx over 30 min before wake, ~250 lx for 20 min after wake",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": "mild sleep restriction",
+     "target": "retina / arousal and cognitive systems",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "polychromatic light",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "polychromatic light gradually increasing from 0 to 250 lx during 30 min before wake-up time",
+       "status": "reported"
+      },
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": [
+        0,
+        250
+       ],
+       "unit": "lx",
+       "where": "Abstract",
+       "quote": "gradually increasing from 0 to 250 lx during 30 min before wake-up time",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": "30 min ramp before wake + 20 min at ~250 lx after wake",
+       "unit": "min",
+       "where": "Abstract",
+       "quote": "with light around 250 lx for 20 min after wake-up time",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "ramp during 30 min before wake-up",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "during 30 min before wake-up time",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": null,
+      "population": null
+     },
+     "control": "Dim light <8 lx",
+     "outcomes": [
+      "motor tracking, SART, 1- and 3-back, simple reaction time, PVT, DSST, subjective ratings"
+     ],
+     "effect_size": "Main effects of light condition reported; magnitudes not in abstract",
+     "adverse_effects": [
+      "not reported in abstract"
+     ],
+     "contraindications": [],
+     "hardware": null,
+     "target_hint": "retina; daytime cognition"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Dawn simulation improves some cognitive domains after sleep restriction",
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red"
+     ],
+     "wavelength_nm": null,
+     "target": "brain cognitive networks via retina",
+     "mechanism": "Morning light before waking (mechanism not tested)",
+     "response": "Better attention, working memory, motor tracking and reaction time; no PVT effect; DSST worse",
+     "direction": "context_dependent",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "Domain-specific and mixed results",
+      "n = 17"
+     ],
+     "target_hint": "daytime cognition",
+     "condition": "mild sleep restriction"
+    }
+   ]
+  },
+  {
+   "key": "DANILENKO2015",
+   "title": "Dawn simulation vs. bright light in seasonal affective disorder: Treatment effects and subjective preference",
+   "authors": [
+    "Danilenko KV",
+    "Ivanova IA"
+   ],
+   "year": 2015,
+   "journal": "Journal of Affective Disorders",
+   "volume": "180",
+   "issue": null,
+   "pages": "87-9",
+   "doi": "10.1016/j.jad.2015.03.055",
+   "pmid": "25885065",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25885065/",
+   "verified_via": [
+    "https://pubmed.ncbi.nlm.nih.gov/25885065/?format=pubmed"
+   ],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "crossover_trial",
+   "evidence": "controlled_human",
+   "population": "Patients with winter depression (seasonal affective disorder)",
+   "sample_size": {
+    "value": 40,
+    "where": "Abstract",
+    "quote": "Forty winter depressives were treated for a week with bright light"
+   },
+   "findings": [
+    "Crossover: one week each of bright light and dawn simulation; self-rated SIGH-SAD-SR.",
+    "Median depression score reduction 43.8% (bright light) and 42.2% (dawn simulation); efficacy ratio 23:17.",
+    "Preference was similar (21:19); among those preferring bright light, 19/21 perceived it more effective (it was more effective, p=0.0096; this subgroup tended to be more severely depressed).",
+    "Dawn simulator preferred for a more natural action (9/19), compactness/time-saving (10/19), and in 4 cases where bright light caused eyestrain."
+   ],
+   "limitations": [
+    "Self-rated depression; no placebo arm.",
+    "One week per treatment.",
+    "Authors note dawn simulation was not overhead naturalistic light."
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber",
+    "red"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Dawn simulation: 30 min ramp to 100 lx before alarm, then 15 min at 250 lx near open eyes",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "seasonal affective disorder (winter depression)",
+     "target": "retina",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": [
+        100,
+        250
+       ],
+       "unit": "lx",
+       "where": "Abstract",
+       "quote": "achieving 100lx before alarm beep, with the dawn simulator placed closer to the open eyes for a further 15min: 250lx",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": "30 min ramp + 15 min at 250 lx",
+       "unit": "min",
+       "where": "Abstract",
+       "quote": "gradually increasing light during the last 30min of sleep",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": {
+       "value": "placed closer to the open eyes (distance not stated)",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "the dawn simulator placed closer to the open eyes for a further 15min",
+       "status": "reported"
+      },
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "last 30 min of sleep, then after alarm",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "during the last 30min of sleep achieving 100lx before alarm beep",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": {
+       "value": 1,
+       "unit": "week",
+       "where": "Abstract",
+       "quote": "treated for a week",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": "Crossover with bright light 4,300 lx for 30-45 min after awakening",
+     "outcomes": [
+      "SIGH-SAD-SR",
+      "treatment preference"
+     ],
+     "effect_size": "Median reduction 42.2% (vs 43.8% bright light)",
+     "adverse_effects": [
+      "none reported for dawn simulation in abstract"
+     ],
+     "contraindications": [],
+     "hardware": "Bedside dawn simulator (model not stated in abstract)",
+     "target_hint": "retina; winter depression"
+    },
+    {
+     "title": "Bright light 4,300 lx for 30-45 min shortly after awakening",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "seasonal affective disorder (winter depression)",
+     "target": "retina",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": 4300,
+       "unit": "lx",
+       "where": "Abstract",
+       "quote": "bright light (4.300lx for 30-45min shortly after awakening)",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": [
+        30,
+        45
+       ],
+       "unit": "min",
+       "where": "Abstract",
+       "quote": "4.300lx for 30-45min shortly after awakening",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "shortly after awakening",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "shortly after awakening",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": {
+       "value": 1,
+       "unit": "week",
+       "where": "Abstract",
+       "quote": "treated for a week",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": "Crossover with dawn simulation",
+     "outcomes": [
+      "SIGH-SAD-SR"
+     ],
+     "effect_size": "Median reduction 43.8%",
+     "adverse_effects": [
+      "eyestrain in 4 cases (reason for preferring dawn simulator)"
+     ],
+     "contraindications": [],
+     "hardware": null,
+     "target_hint": "retina; winter depression"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Dawn simulation comparable to bright light for winter depression",
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red"
+     ],
+     "wavelength_nm": null,
+     "target": "retina / circadian system",
+     "mechanism": "Light during late sleep (mechanism not tested)",
+     "response": "Similar median symptom reduction (42.2% vs 43.8%)",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "Self-rated outcome, short treatment, no placebo"
+     ],
+     "target_hint": "mood via retina",
+     "condition": "seasonal affective disorder"
+    }
+   ]
+  },
+  {
+   "key": "WUNSCH2014",
+   "title": "A Controlled Trial to Determine the Efficacy of Red and Near-Infrared Light Treatment in Patient Satisfaction, Reduction of Fine Lines, Wrinkles, Skin Roughness, and Intradermal Collagen Density Increase",
+   "authors": [
+    "Wunsch A",
+    "Matuschka K"
+   ],
+   "year": 2014,
+   "journal": "Photomedicine and Laser Surgery",
+   "volume": "32",
+   "issue": "2",
+   "pages": "93-100",
+   "doi": "10.1089/pho.2013.3616",
+   "pmid": "24286286",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3926176",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3926176"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "non_randomized_controlled_trial",
+   "evidence": "controlled_human",
+   "population": "Adult volunteers seeking skin rejuvenation",
+   "sample_size": {
+    "value": 136,
+    "where": "Abstract/Methods",
+    "quote": "136 volunteers, 113 randomized into four treatment groups and 23 controls"
+   },
+   "findings": [
+    "Four treatment groups (randomized between devices) vs 23 untreated controls; 128 completed (57 RLT, 48 ELT, 23 controls).",
+    "Skin complexion change t30-t0: RLT -1.29 and ELT -1.72 (both p<0.001); between-group p = 0.064.",
+    "Skin roughness (Ra): RLT -1.79, ELT -1.58 (p<0.001) vs controls +0.95 (p=0.003, worsening); between-group p = 0.003.",
+    "Collagen intensity score: RLT +5.75, ELT +6.40 (p<0.001) vs controls -0.26 (p=0.84); between-group p<0.001.",
+    "Blinded expert wrinkle assessment: improved in 69% RLT, 75% ELT and 4% of controls; worse in 74% of controls (p<0.001).",
+    "Broadband (570-850 nm) spectrum showed no advantage over the red-light-dominant spectrum."
+   ],
+   "limitations": [
+    "Control group was not randomized (recruited from company employees) and received no treatment; no sham, treatment not blinded to participants.",
+    "Second author affiliated with JK-International GmbH, a maker of the devices (possible conflict of interest).",
+    "Distance and eye protection not stated in the text read.",
+    "Device irradiance/fluence values were read via a summarising fetch of the table; check against the article table."
+   ],
+   "regions": [
+    "yellow_amber",
+    "red",
+    "NIR_IRA"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "ELT 2: full/partial-body polychromatic red-NIR, twice weekly, 30 sessions",
+     "protocol_type": "clinical",
+     "objective": "optimization",
+     "condition": "skin photoaging (fine lines, wrinkles, roughness)",
+     "target": "skin (dermis collagen)",
+     "ocular": false,
+     "regions": [
+      "yellow_amber",
+      "red",
+      "NIR_IRA"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "medium-pressure gas discharge lamps filtered to eliminate emissions <570 and >850 nm (ELT 2, partial body)",
+       "unit": "",
+       "where": "Methods",
+       "quote": "medium-pressure gas discharge lamps filtered to eliminate emissions <570 and >850 nm (ELT 2, partial body)",
+       "status": "reported"
+      },
+      "irradiance": {
+       "value": "7.1 (611-650 nm); 42.8 (570-850 nm)",
+       "unit": "mW/cm2",
+       "where": "Methods table (device parameters; values as read via summarising fetch)",
+       "quote": "ELT 2: 7.1 / 42.8 mW/cm2 (611–650 / 570–850 nm)",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 20,
+       "unit": "min",
+       "where": "Methods table",
+       "quote": "session duration 20 min",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": "8.5 (611-650 nm); 51.4 (570-850 nm)",
+       "unit": "J/cm2",
+       "where": "Methods table (device parameters; values as read via summarising fetch)",
+       "quote": "ELT 2: 8.5 / 51.4 J/cm2 per session",
+       "status": "reported"
+      },
+      "area": {
+       "value": "face and decollete",
+       "unit": "",
+       "where": "Methods",
+       "quote": "Unit 1 was designed for the local treatment of the face and décolletage area.",
+       "status": "reported"
+      },
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": {
+       "value": "twice a week",
+       "unit": "",
+       "where": "Methods",
+       "quote": "Groups 1–4 were treated twice a week with 30 treatments in total.",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "January to June 2012 (30 sessions)",
+       "unit": "",
+       "where": "Methods",
+       "quote": "all of the volunteers finished treatment 30 (t30) in June 2012",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": "Untreated control group (company employees, not randomized)",
+     "outcomes": [
+      "skin complexion and feeling scores",
+      "profilometry roughness",
+      "ultrasound collagen density",
+      "blinded wrinkle photo assessment"
+     ],
+     "effect_size": "ELT group: complexion -1.72, roughness -1.58, collagen +6.40 (all p<0.001)",
+     "adverse_effects": [
+      "No dropouts for adverse events; no severe adverse events",
+      "One volunteer with facial telangiectasia noticed increased visibility",
+      "One volunteer had reddening of an old knee scar (ELT 30), healed within 1 week"
+     ],
+     "contraindications": [],
+     "hardware": "medium-pressure gas discharge lamps filtered to eliminate emissions <570 and >850 nm (ELT 2, partial body)",
+     "target_hint": "dermal collagen / skin texture"
+    },
+    {
+     "title": "ELT 30: full/partial-body polychromatic red-NIR, twice weekly, 30 sessions",
+     "protocol_type": "clinical",
+     "objective": "optimization",
+     "condition": "skin photoaging (fine lines, wrinkles, roughness)",
+     "target": "skin (dermis collagen)",
+     "ocular": false,
+     "regions": [
+      "yellow_amber",
+      "red",
+      "NIR_IRA"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "medium-pressure gas discharge lamps filtered to eliminate emissions <570 and >850 nm (ELT 30, full body)",
+       "unit": "",
+       "where": "Methods",
+       "quote": "medium-pressure gas discharge lamps filtered to eliminate emissions <570 and >850 nm (ELT 30, full body)",
+       "status": "reported"
+      },
+      "irradiance": {
+       "value": "10.4 (611-650 nm); 54.8 (570-850 nm)",
+       "unit": "mW/cm2",
+       "where": "Methods table (device parameters; values as read via summarising fetch)",
+       "quote": "ELT 30: 10.4 / 54.8 mW/cm2 (611–650 / 570–850 nm)",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 15,
+       "unit": "min",
+       "where": "Methods table",
+       "quote": "session duration 15 min",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": "9.4 (611-650 nm); 49.3 (570-850 nm)",
+       "unit": "J/cm2",
+       "where": "Methods table (device parameters; values as read via summarising fetch)",
+       "quote": "ELT 30: 9.4 / 49.3 J/cm2 per session",
+       "status": "reported"
+      },
+      "area": {
+       "value": "full body",
+       "unit": "",
+       "where": "Methods",
+       "quote": "Treatment units 2, 3, and 4 provided full-body irradiation.",
+       "status": "reported"
+      },
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": {
+       "value": "twice a week",
+       "unit": "",
+       "where": "Methods",
+       "quote": "Groups 1–4 were treated twice a week with 30 treatments in total.",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "January to June 2012 (30 sessions)",
+       "unit": "",
+       "where": "Methods",
+       "quote": "all of the volunteers finished treatment 30 (t30) in June 2012",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": "Untreated control group (company employees, not randomized)",
+     "outcomes": [
+      "skin complexion and feeling scores",
+      "profilometry roughness",
+      "ultrasound collagen density",
+      "blinded wrinkle photo assessment"
+     ],
+     "effect_size": "ELT group: complexion -1.72, roughness -1.58, collagen +6.40 (all p<0.001)",
+     "adverse_effects": [
+      "No dropouts for adverse events; no severe adverse events",
+      "One volunteer with facial telangiectasia noticed increased visibility",
+      "One volunteer had reddening of an old knee scar (ELT 30), healed within 1 week"
+     ],
+     "contraindications": [],
+     "hardware": "medium-pressure gas discharge lamps filtered to eliminate emissions <570 and >850 nm (ELT 30, full body)",
+     "target_hint": "dermal collagen / skin texture"
+    },
+    {
+     "title": "C 46 sun: full/partial-body polychromatic red-NIR, twice weekly, 30 sessions",
+     "protocol_type": "clinical",
+     "objective": "optimization",
+     "condition": "skin photoaging (fine lines, wrinkles, roughness)",
+     "target": "skin (dermis collagen)",
+     "ocular": false,
+     "regions": [
+      "yellow_amber",
+      "red",
+      "NIR_IRA"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "low-pressure gas discharge fluorescent lamp tubes (C 46 sun, red light technology)",
+       "unit": "",
+       "where": "Methods",
+       "quote": "low-pressure gas discharge fluorescent lamp tubes (C 46 sun, red light technology)",
+       "status": "reported"
+      },
+      "irradiance": {
+       "value": "5.9 (611-650 nm); 10.3 (570-850 nm)",
+       "unit": "mW/cm2",
+       "where": "Methods table (device parameters; values as read via summarising fetch)",
+       "quote": "C 46 sun: 5.9 / 10.3 mW/cm2 (611–650 / 570–850 nm)",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 25,
+       "unit": "min",
+       "where": "Methods table",
+       "quote": "session duration 25 min",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": "8.9 (611-650 nm); 15.5 (570-850 nm)",
+       "unit": "J/cm2",
+       "where": "Methods table (device parameters; values as read via summarising fetch)",
+       "quote": "C 46 sun: 8.9 / 15.5 J/cm2 per session",
+       "status": "reported"
+      },
+      "area": {
+       "value": "full body",
+       "unit": "",
+       "where": "Methods",
+       "quote": "Treatment units 2, 3, and 4 provided full-body irradiation.",
+       "status": "reported"
+      },
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": {
+       "value": "twice a week",
+       "unit": "",
+       "where": "Methods",
+       "quote": "Groups 1–4 were treated twice a week with 30 treatments in total.",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "January to June 2012 (30 sessions)",
+       "unit": "",
+       "where": "Methods",
+       "quote": "all of the volunteers finished treatment 30 (t30) in June 2012",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": "Untreated control group (company employees, not randomized)",
+     "outcomes": [
+      "skin complexion and feeling scores",
+      "profilometry roughness",
+      "ultrasound collagen density",
+      "blinded wrinkle photo assessment"
+     ],
+     "effect_size": "RLT group: complexion -1.29, roughness -1.79, collagen +5.75 (all p<0.001)",
+     "adverse_effects": [
+      "No dropouts for adverse events; no severe adverse events",
+      "One volunteer with facial telangiectasia noticed increased visibility",
+      "One volunteer had reddening of an old knee scar (ELT 30), healed within 1 week"
+     ],
+     "contraindications": [],
+     "hardware": "low-pressure gas discharge fluorescent lamp tubes (C 46 sun, red light technology)",
+     "target_hint": "dermal collagen / skin texture"
+    },
+    {
+     "title": "CVT/RVT: full/partial-body polychromatic red-NIR, twice weekly, 30 sessions",
+     "protocol_type": "clinical",
+     "objective": "optimization",
+     "condition": "skin photoaging (fine lines, wrinkles, roughness)",
+     "target": "skin (dermis collagen)",
+     "ocular": false,
+     "regions": [
+      "yellow_amber",
+      "red",
+      "NIR_IRA"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "low-pressure gas discharge fluorescent lamp tubes (CVT/RVT, red light technology)",
+       "unit": "",
+       "where": "Methods",
+       "quote": "low-pressure gas discharge fluorescent lamp tubes (CVT/RVT, red light technology)",
+       "status": "reported"
+      },
+      "irradiance": {
+       "value": "13.3 (611-650 nm); 23.4 (570-850 nm)",
+       "unit": "mW/cm2",
+       "where": "Methods table (device parameters; values as read via summarising fetch)",
+       "quote": "CVT/RVT: 13.3 / 23.4 mW/cm2 (611–650 / 570–850 nm)",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 12,
+       "unit": "min",
+       "where": "Methods table",
+       "quote": "session duration 12 min",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": "9.6 (611-650 nm); 16.8 (570-850 nm)",
+       "unit": "J/cm2",
+       "where": "Methods table (device parameters; values as read via summarising fetch)",
+       "quote": "CVT/RVT: 9.6 / 16.8 J/cm2 per session",
+       "status": "reported"
+      },
+      "area": {
+       "value": "full body",
+       "unit": "",
+       "where": "Methods",
+       "quote": "Treatment units 2, 3, and 4 provided full-body irradiation.",
+       "status": "reported"
+      },
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": {
+       "value": "twice a week",
+       "unit": "",
+       "where": "Methods",
+       "quote": "Groups 1–4 were treated twice a week with 30 treatments in total.",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "January to June 2012 (30 sessions)",
+       "unit": "",
+       "where": "Methods",
+       "quote": "all of the volunteers finished treatment 30 (t30) in June 2012",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": "Untreated control group (company employees, not randomized)",
+     "outcomes": [
+      "skin complexion and feeling scores",
+      "profilometry roughness",
+      "ultrasound collagen density",
+      "blinded wrinkle photo assessment"
+     ],
+     "effect_size": "RLT group: complexion -1.29, roughness -1.79, collagen +5.75 (all p<0.001)",
+     "adverse_effects": [
+      "No dropouts for adverse events; no severe adverse events",
+      "One volunteer with facial telangiectasia noticed increased visibility",
+      "One volunteer had reddening of an old knee scar (ELT 30), healed within 1 week"
+     ],
+     "contraindications": [],
+     "hardware": "low-pressure gas discharge fluorescent lamp tubes (CVT/RVT, red light technology)",
+     "target_hint": "dermal collagen / skin texture"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Large-area red/NIR light improves skin roughness and dermal collagen density",
+     "regions": [
+      "yellow_amber",
+      "red",
+      "NIR_IRA"
+     ],
+     "wavelength_nm": {
+      "value": [
+       570,
+       850
+      ],
+      "where": "Methods",
+      "quote": "to eliminate spectral emissions in wavelengths <570 and >850 nm"
+     },
+     "target": "skin dermis / fibroblasts",
+     "mechanism": "Photobiomodulation of dermal cells (mechanism not tested)",
+     "response": "Lower roughness, higher ultrasound collagen score, fewer wrinkles on blinded photo review vs untreated controls",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "Non-randomized untreated control, no sham",
+      "Manufacturer-affiliated author"
+     ],
+     "target_hint": "dermal collagen",
+     "condition": "skin photoaging"
+    }
+   ]
+  },
+  {
+   "key": "PAPAGEORGIOU2000",
+   "title": "Phototherapy with blue (415 nm) and red (660 nm) light in the treatment of acne vulgaris",
+   "authors": [
+    "Papageorgiou P",
+    "Katsambas A",
+    "Chu A"
+   ],
+   "year": 2000,
+   "journal": "The British journal of dermatology",
+   "volume": "142",
+   "issue": "5",
+   "pages": "973-8",
+   "doi": "10.1046/j.1365-2133.2000.03481.x",
+   "pmid": "10809858",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10809858/",
+   "verified_via": [
+    "https://pubmed.ncbi.nlm.nih.gov/?term=Papageorgiou+P+Katsambas+A+Chu+A+blue+red+acne&format=pubmed"
+   ],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "randomized_controlled_trial",
+   "evidence": "controlled_human",
+   "population": "Patients with mild to moderate acne vulgaris",
+   "sample_size": {
+    "value": 107,
+    "where": "Abstract",
+    "quote": "One hundred and seven patients with mild to moderate acne vulgaris were randomized into four treatment groups"
+   },
+   "findings": [
+    "Four randomized arms: blue light, mixed blue and red light, cool white light, 5% benzoyl peroxide cream; daily 15-min home irradiation with portable sources.",
+    "After 12 weeks, blue-red light gave a mean 76% (95% CI 66-87) improvement in inflammatory lesions, superior to blue light at weeks 4 and 8 (not week 12), to benzoyl peroxide at weeks 8 and 12, and to white light at every assessment.",
+    "Comedones improved 58% (95% CI 45-71) with blue-red light; differences vs other treatments not significant.",
+    "No significant short-term adverse effects reported."
+   ],
+   "limitations": [
+    "Only the abstract was read: irradiance, dose and distance not available.",
+    "Observer blinding between light sources only; benzoyl peroxide arm unblinded.",
+    "12 weeks; short-term safety only."
+   ],
+   "regions": [
+    "violet_blue",
+    "red"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Mixed blue (415 nm) and red (660 nm) light, 15 min daily, 12 weeks",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "acne vulgaris (mild to moderate)",
+     "target": "skin (pilosebaceous unit, C. acnes porphyrins, inflammation)",
+     "ocular": false,
+     "regions": [
+      "violet_blue",
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": [
+        415,
+        660
+       ],
+       "unit": "nm",
+       "where": "Abstract",
+       "quote": "a mixed blue and red light (peaks at 415 and 660 nm)",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 15,
+       "unit": "min",
+       "where": "Abstract",
+       "quote": "irradiation was carried out daily for 15 min",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": {
+       "value": "daily",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "irradiation was carried out daily for 15 min",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": 12,
+       "unit": "weeks",
+       "where": "Abstract",
+       "quote": "After 12 weeks of active treatment",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": "Blue light alone; cool white light; 5% benzoyl peroxide",
+     "outcomes": [
+      "inflammatory lesion count",
+      "comedone count"
+     ],
+     "effect_size": "Inflammatory lesions -76% (95% CI 66-87); comedones -58% (95% CI 45-71)",
+     "adverse_effects": [
+      "no significant short-term adverse effects"
+     ],
+     "contraindications": [],
+     "hardware": "Portable light sources (details not in abstract)",
+     "target_hint": "skin acne lesions"
+    },
+    {
+     "title": "Blue light (peak 415 nm), 15 min daily, 12 weeks",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "acne vulgaris (mild to moderate)",
+     "target": "skin (C. acnes porphyrins)",
+     "ocular": false,
+     "regions": [
+      "violet_blue"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 415,
+       "unit": "nm",
+       "where": "Abstract",
+       "quote": "blue light (peak at 415 nm)",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 15,
+       "unit": "min",
+       "where": "Abstract",
+       "quote": "irradiation was carried out daily for 15 min",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": {
+       "value": "daily",
+       "unit": "",
+       "where": "Abstract",
+       "quote": "irradiation was carried out daily for 15 min",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": 12,
+       "unit": "weeks",
+       "where": "Abstract",
+       "quote": "After 12 weeks of active treatment",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": "Comparison arm",
+     "outcomes": [
+      "inflammatory lesions",
+      "comedones"
+     ],
+     "effect_size": "Inferior to blue-red at weeks 4 and 8, not at week 12 (values not in abstract)",
+     "adverse_effects": [
+      "no significant short-term adverse effects"
+     ],
+     "contraindications": [],
+     "hardware": "Portable light source",
+     "target_hint": "skin acne lesions"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Blue plus red light reduces acne lesions",
+     "regions": [
+      "violet_blue",
+      "red"
+     ],
+     "wavelength_nm": {
+      "value": [
+       415,
+       660
+      ],
+      "where": "Abstract",
+      "quote": "peaks at 415 and 660 nm"
+     },
+     "target": "skin pilosebaceous unit",
+     "mechanism": "Authors propose combined antibacterial (blue) and anti-inflammatory (red) action",
+     "response": "Inflammatory lesions -76% at 12 weeks",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "Dose parameters not in abstract",
+      "Benzoyl peroxide arm unblinded"
+     ],
+     "target_hint": "acne lesions",
+     "condition": "acne vulgaris"
+    }
+   ]
+  },
+  {
+   "key": "HUANG2021DFU",
+   "title": "The effect of low-level laser therapy on diabetic foot ulcers: A meta-analysis of randomised controlled trials",
+   "authors": [
+    "Huang J",
+    "Chen J",
+    "Xiong S",
+    "Huang J",
+    "Liu Z"
+   ],
+   "year": 2021,
+   "journal": "International wound journal",
+   "volume": "18",
+   "issue": "6",
+   "pages": "763-776",
+   "doi": "10.1111/iwj.13577",
+   "pmid": "33751853",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613395",
+   "verified_via": [
+    "https://pubmed.ncbi.nlm.nih.gov/33751853/?format=pubmed",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613395"
+   ],
+   "read": "full text",
+   "kind": "review",
+   "study_design": "meta_analysis",
+   "evidence": "systematic_review_human",
+   "population": "Patients with diabetic foot ulcers in randomized trials",
+   "sample_size": {
+    "value": 413,
+    "where": "Abstract",
+    "quote": "A total of 13 randomised controlled trials (RCTs) and 413 patients were analysed."
+   },
+   "findings": [
+    "13 RCTs, 413 patients; databases searched to August 27, 2020; PROSPERO CRD42020220496.",
+    "LLLT increased complete healing rate vs control: RR = 2.10, 95% CI 1.56-2.83, P < .00001.",
+    "Ulcer area reduction: SMD = 3.52, 95% CI 1.65-5.38, P = .0002 (high heterogeneity, I2 = 92%).",
+    "Mean healing time shortened: SMD = -1.40, 95% CI -1.90 to -0.91, P < .00001.",
+    "GRADE certainty very low for all outcomes.",
+    "None of the included studies reported adverse effects of LLLT."
+   ],
+   "limitations": [
+    "Very low certainty (risk of bias, inconsistency, small samples, suspected publication bias).",
+    "Nine of 13 trials compared with conventional treatment only (no sham).",
+    "Wide variation in wavelength, dose and schedule; optimal parameters not established."
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber",
+    "red",
+    "NIR_IRA"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "LLLT adjunct for diabetic foot ulcers (parameter ranges across included RCTs)",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "diabetic foot ulcer",
+     "target": "skin / wound bed",
+     "ocular": false,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red",
+      "NIR_IRA"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": [
+        400,
+        904
+       ],
+       "unit": "nm",
+       "where": "Section 3.2 Study characteristics",
+       "quote": "The wavelength of LLLT in the included studies ranged from 400 to 904 nm.",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": {
+       "value": "study values include 60, 100 and 180",
+       "unit": "mW/cm2",
+       "where": "Table 2",
+       "quote": "60 mW/cm2 (Kajagar) ... 100 mW/cm2 (Minatel) ... 180 mW/cm2 (Landau)",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": {
+       "value": "study values include 2-4 and 10",
+       "unit": "J/cm2",
+       "where": "Table 2",
+       "quote": "2‐4 J/cm2 (Kajagar) ... 10 J/cm2 (Kaviani)",
+       "status": "reported"
+      },
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": {
+       "value": "daily to three times weekly, varying by trial",
+       "unit": "",
+       "where": "Table 2",
+       "quote": "Three times a week for 12 sessions, 4 weeks in total",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "15 days to 20 weeks",
+       "unit": "",
+       "where": "Discussion",
+       "quote": "the treatment time ranged from 15 days to 20 weeks",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": "Conventional treatment (9 trials) or placebo/sham irradiation (4 trials)",
+     "outcomes": [
+      "complete healing rate",
+      "ulcer area",
+      "healing time"
+     ],
+     "effect_size": "Complete healing RR 2.10 (95% CI 1.56-2.83)",
+     "adverse_effects": [
+      "none reported in included studies"
+     ],
+     "contraindications": [],
+     "hardware": "Low-level lasers (varied)",
+     "target_hint": "wound bed / diabetic foot ulcer healing"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Low-level laser therapy as adjunct to heal diabetic foot ulcers",
+     "regions": [
+      "red",
+      "NIR_IRA"
+     ],
+     "wavelength_nm": {
+      "value": [
+       400,
+       904
+      ],
+      "where": "Section 3.2",
+      "quote": "ranged from 400 to 904 nm"
+     },
+     "target": "wound bed tissue",
+     "mechanism": "Photobiomodulation of wound-healing cells (not tested in review)",
+     "response": "Higher complete healing rate and faster healing",
+     "direction": "beneficial",
+     "evidence": "systematic_review_human",
+     "uncertainties": [
+      "Very low GRADE certainty",
+      "Parameter heterogeneity"
+     ],
+     "target_hint": "wound healing",
+     "condition": "diabetic foot ulcer"
+    }
+   ]
+  },
+  {
+   "key": "JAGDEO2018",
+   "title": "Light-emitting diodes in dermatology: A systematic review of randomized controlled trials",
+   "authors": [
+    "Jagdeo J",
+    "Austin E",
+    "Mamalis A",
+    "Wong C",
+    "Ho D",
+    "Siegel DM"
+   ],
+   "year": 2018,
+   "journal": "Lasers in surgery and medicine",
+   "volume": "50",
+   "issue": "6",
+   "pages": "613-28",
+   "doi": "10.1002/lsm.22791",
+   "pmid": "29356026",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29356026/",
+   "verified_via": [
+    "https://pubmed.ncbi.nlm.nih.gov/29356026/?format=pubmed",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6099480"
+   ],
+   "read": "full text",
+   "kind": "review",
+   "study_design": "systematic_review",
+   "evidence": "systematic_review_human",
+   "population": "Randomized controlled trials of LED treatment for skin conditions",
+   "sample_size": {
+    "value": 31,
+    "where": "Abstract",
+    "quote": "Thirty-one original RCTs were suitable for review."
+   },
+   "findings": [
+    "31 RCTs (search 13 September 2017): acne vulgaris (8), herpes simplex and zoster (3), skin rejuvenation (6), acute wound healing (5), psoriasis (3), others 1-2 each.",
+    "Grade of recommendation B: acne vulgaris, herpes simplex and zoster, acute wound healing; skin rejuvenation and psoriasis grade C; atopic dermatitis, chronic wounds, oral mucositis, radiation dermatitis, thigh cellulite grade D.",
+    "Example trial parameters: acne LED-BL 414 nm 17.6 J/cm2; acute wound LED-RL 633 nm 96 J/cm2, 80 mW/cm2; skin rejuvenation LED-RL 633 nm 126 J/cm2, 55 mW/cm2, 20 min and LED-nIR 830 nm 66 J/cm2, 55 mW/cm2, 20 min.",
+    "Adverse events were mild (pigment changes, dryness, erythema, desquamation, stinging); no severe adverse events; authors note a theoretical risk of malignancy and photoaging from LED blue light."
+   ],
+   "limitations": [
+    "Included trials often small (n < 20), unblinded, without sham, with varied parameters (authors).",
+    "Section heading for acute wound healing lists 4 RCTs while Results lists 5 (internal inconsistency).",
+    "Eye protection and contraindications not discussed."
+   ],
+   "regions": [
+    "violet_blue",
+    "yellow_amber",
+    "red",
+    "NIR_IRA"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Authors' acne recommendation: LED blue or red light, 20 min, twice weekly for 4-8 weeks",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "acne vulgaris",
+     "target": "skin (pilosebaceous unit)",
+     "ocular": false,
+     "regions": [
+      "violet_blue",
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": {
+       "value": "blue 6-40; red 8-100",
+       "unit": "mW/cm2",
+       "where": "Acne, Clinical recommendation",
+       "quote": "We recommend LED‐BL or LED‐RL with power densities of 6–40 mW/cm2 or 8–100 mW/cm2, respectively, for 20 minutes",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 20,
+       "unit": "min",
+       "where": "Acne, Clinical recommendation",
+       "quote": "for 20 minutes",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": {
+       "value": "twice weekly",
+       "unit": "",
+       "where": "Acne, Clinical recommendation",
+       "quote": "Treatments may be offered twice weekly for 4–8 weeks for best efficacy.",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": [
+        4,
+        8
+       ],
+       "unit": "weeks",
+       "where": "Acne, Clinical recommendation",
+       "quote": "twice weekly for 4–8 weeks",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": null,
+     "outcomes": [
+      "acne lesion counts in included RCTs"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "mild: pigment changes, dryness, erythema, desquamation, stinging (review-wide)"
+     ],
+     "contraindications": [],
+     "hardware": "LED devices (various)",
+     "target_hint": "acne lesions"
+    },
+    {
+     "title": "Example included-trial parameters for skin rejuvenation: 633 nm and 830 nm LED, 55 mW/cm2, 20 min",
+     "protocol_type": "clinical",
+     "objective": "optimization",
+     "condition": "skin photoaging",
+     "target": "skin (dermis)",
+     "ocular": false,
+     "regions": [
+      "red",
+      "NIR_IRA"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": [
+        633,
+        830
+       ],
+       "unit": "nm",
+       "where": "Skin Rejuvenation, Results",
+       "quote": "LED‐RL (633‐nm, 126 J/cm2, 55 mW/cm2, 20 minutes)",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": {
+       "value": 55,
+       "unit": "mW/cm2",
+       "where": "Skin Rejuvenation, Results",
+       "quote": "LED‐nIR (830‐nm, 55 mW/cm2, 66 J/cm2, 20 minutes)",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 20,
+       "unit": "min",
+       "where": "Skin Rejuvenation, Results",
+       "quote": "55 mW/cm2, 66 J/cm2, 20 minutes",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": "126 (633 nm); 66 (830 nm)",
+       "unit": "J/cm2",
+       "where": "Skin Rejuvenation, Results",
+       "quote": "LED‐RL (633‐nm, 126 J/cm2, 55 mW/cm2, 20 minutes)",
+       "status": "reported"
+      },
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": null,
+      "population": null
+     },
+     "control": null,
+     "outcomes": [
+      "wrinkles/photoaging scores in included RCTs"
+     ],
+     "effect_size": "Grade C recommendation for skin rejuvenation",
+     "adverse_effects": [
+      "ocular symptoms listed for an LED-RL arm (Nam et al., Table 1)"
+     ],
+     "contraindications": [],
+     "hardware": "LED devices",
+     "target_hint": "dermal rejuvenation"
+    }
+   ],
+   "effects": [
+    {
+     "title": "LED therapy for skin conditions (acne, herpes, acute wounds) supported at grade B",
+     "regions": [
+      "violet_blue",
+      "red",
+      "NIR_IRA"
+     ],
+     "wavelength_nm": null,
+     "target": "skin",
+     "mechanism": "Blue: antibacterial; red/NIR: photobiomodulation (as summarised by review)",
+     "response": "Grade B for acne, herpes simplex/zoster and acute wound healing; C/D for others",
+     "direction": "beneficial",
+     "evidence": "systematic_review_human",
+     "uncertainties": [
+      "Small, often unblinded trials with varied parameters"
+     ],
+     "target_hint": "skin",
+     "condition": "acne, herpes, acute wounds"
+    }
+   ]
+  }
+ ],
+ "researchers": [
+  {
+   "name": "Michael Terman",
+   "affiliation": null,
+   "profile_url": null,
+   "role": "original researcher",
+   "role_basis": "First author of the controlled dawn simulation and negative-ion trial (TERMAN2006)",
+   "specialization": [
+    "light therapy",
+    "seasonal affective disorder",
+    "dawn simulation"
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber",
+    "red"
+   ],
+   "key_publications": [
+    "TERMAN2006"
+   ]
+  },
+  {
+   "name": "David H Avery",
+   "affiliation": null,
+   "profile_url": null,
+   "role": "original researcher",
+   "role_basis": "First author of the largest randomized dawn simulation trial (AVERY2001) and earlier dawn simulation trials listed on PubMed",
+   "specialization": [
+    "dawn simulation",
+    "seasonal affective disorder"
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber",
+    "red"
+   ],
+   "key_publications": [
+    "AVERY2001"
+   ]
+  },
+  {
+   "name": "Christian Cajochen",
+   "affiliation": "Centre for Chronobiology, Psychiatric Hospital of the University of Basel, 4012 Basel, Switzerland",
+   "profile_url": null,
+   "role": "original researcher",
+   "role_basis": "Senior author of laboratory dawn-simulation studies (GABEL2013, GABEL2015)",
+   "specialization": [
+    "chronobiology",
+    "non-visual light effects",
+    "sleep"
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber",
+    "red"
+   ],
+   "key_publications": [
+    "GABEL2013",
+    "GABEL2015"
+   ]
+  },
+  {
+   "name": "Jared Jagdeo",
+   "affiliation": "Department of Dermatology, University of California at Davis, Sacramento, California",
+   "profile_url": null,
+   "role": "original researcher",
+   "role_basis": "First author of the systematic review of LED RCTs in dermatology (JAGDEO2018); affiliation as on the 2018 PubMed record",
+   "specialization": [
+    "dermatology",
+    "LED photobiomodulation"
+   ],
+   "regions": [
+    "violet_blue",
+    "red",
+    "NIR_IRA"
+   ],
+   "key_publications": [
+    "JAGDEO2018"
+   ]
+  }
+ ],
+ "unresolved": [
+  "Thompson A et al. 2014 Sleep Med (dawn simulation and waking): not found by PubMed search for 'Thompson A dawn simulation Sleep Med 2014'; left out.",
+  "No dedicated systematic review or meta-analysis of dawn simulation was located; Golden 2005 (already in daylight.json as GOLDEN2005) covers it within light therapy.",
+  "AVERY2001: Elsevier full text not read; spectrum, device, distance and effect sizes (hazard ratios) unknown.",
+  "TERMAN2006: Methods not on the pages read; ramp duration, light source, diffuser and randomization not verified (study_design set to 'other').",
+  "PAPAGEORGIOU2000: irradiance, energy density and distance not in abstract; publisher full text not read.",
+  "GABEL2013: dawn-simulator CCT values seen only through a summarising fetch of the ORBi author manuscript; not recorded. Dim-light control level differs between abstract (<8 lux) and that summary.",
+  "WUNSCH2014: per-device irradiance and fluence values came from a summarising fetch of the PMC table; recommend a direct check of the table before use.",
+  "No Cochrane review of photobiomodulation for wounds was fetched; Europe PMC REST lookups were rate-limited by the fetch service, so PubMed pages were read via the browser instead."
+ ]
+}

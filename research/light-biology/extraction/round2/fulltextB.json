@@ -1,0 +1,52 @@
+{
+ "worker": "fulltextB",
+ "amendments": [
+  {
+   "key": "LIU2023",
+   "set": { "pmid": "37227712" },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:37227712&resultType=core&format=json",
+    "https://jamanetwork.com/journals/jamaophthalmology/article-abstract/2805391"
+   ],
+   "findings_add": [],
+   "limitations_add": [
+    "Full text still not read: JAMA Network page shows the case summary only (paywall); Europe PMC lists isOpenAccess N, inPMC N. Device wavelength, power and use schedule remain unreported in this record.",
+    "PMID 37227712 confirmed on the Europe PMC record (DOI 10.1001/jamaophthalmol.2023.1548, JAMA ophthalmology 2023;141(7):693-695); PubMed itself could not be fetched from this environment."
+   ],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": []
+  },
+  {
+   "key": "KARU1999",
+   "set": { "pmid": "10365442" },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33215961%20OR%20EXT_ID:6281884%20OR%20EXT_ID:12437452%20OR%20DOI:%2210.1016/S1011-1344(98)00219-X%22&resultType=lite&format=json"
+   ],
+   "findings_add": [],
+   "limitations_add": [
+    "PMID 10365442 taken from the Europe PMC record matching DOI 10.1016/s1011-1344(98)00219-x (J Photochem Photobiol B 1999;49(1):1-17); PubMed page itself could not be fetched. Full text not open access (Europe PMC isOpenAccess N)."
+   ],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": []
+  }
+ ],
+ "publications": [],
+ "researchers": [],
+ "unresolved": [
+  "BUONANNO2020: PMC full text (https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750) is open, but the fetch tool's content filter refused to process the page on three tries (including a lamp-hardware-only prompt). Lamp irradiance and exposure times from Methods were NOT extracted. Not worked around. A human reader of the PMC page could fill these.",
+  "ELMETS2019: NB-UVB dosing (starting dose, increments, frequency, maximum) NOT extracted. jaad.org full text and PDF refused the fetch and showed a Cloudflare security verification page in the browser; sciencedirect.com refused the fetch; Europe PMC lists isOpenAccess N, inPMC N; Henry Ford repository record has no file. Only secondary summaries (mdedge, healio) were found, and these may not be used as a number source.",
+  "JIANG2022: full text not reachable. aaojournal.org and sciencedirect.com refused the fetch; Europe PMC isOpenAccess N, inPMC N; ANU repository record has DOI link only. Device power, wavelength and schedule beyond the existing abstract values not added. A third-party PDF copy (binasss.sa.cr) was found by search and deliberately not used.",
+  "LIU2023: full text paywalled (JAMA Network 'Get Access'); device power, wavelength and use schedule not available. Only PMID added.",
+  "SHINHMAR2020: academic.oup.com page states 'You do not currently have access to this article'; Europe PMC isOpenAccess N, inPMC N; no UCL Discovery copy of this paper found (only the 2021 Sci Rep paper, a different study).",
+  "WEINRICH2017: ScienceDirect shows abstract and truncated section snippets only (paywall); Europe PMC isOpenAccess N. Snippets did not state irradiance, duration or sample sizes.",
+  "KARU1999: not open access; full text not read.",
+  "HOLICK2007: Europe PMC isOpenAccess N, inPMC N; NEJM full text not attempted beyond the earlier recorded bot check; no content added.",
+  "MACLAUGHLIN1982: Science 1982, Europe PMC isOpenAccess N, inPMC N; no open full text found.",
+  "SENGILLO2021: Europe PMC isOpenAccess N, inPMC N; no open copy found (only news releases and secondary pages).",
+  "FISHER2002: JAMA Network page (article-abstract/479061) shows abstract only behind 'Get Access'; Europe PMC isOpenAccess N.",
+  "pubmed.ncbi.nlm.nih.gov returned client errors for every fetch in this session, so PMIDs were confirmed via Europe PMC instead.",
+  "The project browser window is shared with other workers (another worker's PDF appeared in it during use), so browser-based reading was stopped after one attempt to avoid interfering."
+ ]
+}

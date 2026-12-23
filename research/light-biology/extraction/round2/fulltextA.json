@@ -1,0 +1,146 @@
+{
+ "worker": "fulltextA",
+ "amendments": [
+  {
+   "key": "SCHROEDER2008",
+   "set": {
+    "read": "full text",
+    "authors": ["Schroeder P", "Lademann J", "Darvin ME", "Stege H", "Marks C", "Bruhnke S", "Krutmann J"],
+    "population": "Healthy human volunteers (buttock skin in vivo, non-smokers) plus cultured human dermal fibroblasts",
+    "sample_size": {"value": 23, "where": "Results (MMP-1 in vivo study)", "quote": "normal buttock skin of 23 healthy human volunteers was irradiated with a single dose of 360 or 720 J cm−2 IRA radiation"}
+   },
+   "add_verified_via": ["https://www.sciencedirect.com/science/article/pii/S0022202X15336241"],
+   "findings_add": [
+    "MMP-1 mRNA upregulation (>1.5-fold, responder definition) occurred in 19 of 23 volunteers (about 80%); in responders it varied from 3- to 14-fold versus sham-irradiated skin; increased MMP-1 protein was seen in the dermis, not the epidermis; TIMP-1 was not concomitantly upregulated.",
+    "IRA irradiation significantly decreased skin antioxidant content (Raman measurement, 9 volunteers) within 5 minutes after exposure (P<0.05); levels recovered by 24 h.",
+    "Topical mixture (grape seed extract, ubiquinone, vitamin C, vitamin E; 1% antioxidant mixture) applied 20 min before 720 J/cm2 IRA reduced the MMP-1 response in all 6 of 9 volunteers who showed a significant response; protection ranged from 25 to 100%.",
+    "In fibroblasts (360 J/cm2), EGCG, epicatechin and vitamin C inhibited IRA-induced MMP-1; vitamin E and phenylpropionic acid did not give significant protection.",
+    "Source device: water-filtered IR-A lamp, Hydrosun 500 (Hydrosun Medizintechnik, Müllheim, Germany). Biopsies (4 mm punch) taken 24 and 48 h after irradiation."
+   ],
+   "limitations_add": [
+    "Very high single doses (360-720 J/cm2) over 57-114 min, far above typical daily solar IRA; skin temperature was not reported (only 'none of the volunteers experienced extensive heating').",
+    "No p values given for in vivo MMP-1 changes or for the in vivo protection result; small n (9) for the antioxidant study; large interindividual variation.",
+    "Methods state n=32 volunteers in total (23 MMP-1 study + 9 antioxidant study)."
+   ],
+   "protocol_params": [
+    {"protocol_index": 0, "params": {
+      "wavelength_nm": {"value": [760, 1440], "unit": "nm", "where": "Materials and Methods", "quote": "This device emits wavelengths between 760 and 1440 nm", "status": "reported"},
+      "spd_description": {"value": "water-filtered IR-A (Hydrosun 500)", "unit": "n/a", "where": "Materials and Methods", "quote": "water-filtered IR-A irradiation source (Hydrosun 500; Hydrosun Medizintechnik, Müllheim, Germany)", "status": "reported"},
+      "irradiance": {"value": 105, "unit": "mW/cm2", "where": "Materials and Methods", "quote": "found to be 105 mW cm−2 at a lamp-to-target distance of 40 cm", "status": "reported"},
+      "distance": {"value": 40, "unit": "cm", "where": "Materials and Methods", "quote": "found to be 105 mW cm−2 at a lamp-to-target distance of 40 cm", "status": "reported"},
+      "energy_density": {"value": [360, 720], "unit": "J/cm2", "where": "Materials and Methods", "quote": "The IRA radiation doses of 360–720 J cm−2 were applied in 57–114 minutes", "status": "reported"},
+      "duration": {"value": [57, 114], "unit": "min", "where": "Materials and Methods", "quote": "The IRA radiation doses of 360–720 J cm−2 were applied in 57–114 minutes", "status": "reported"},
+      "anatomical_location": {"value": "buttock skin", "unit": "n/a", "where": "Results", "quote": "normal buttock skin of 23 healthy human volunteers was irradiated with a single dose of 360 or 720 J cm−2 IRA radiation", "status": "reported"},
+      "frequency": {"value": "single dose", "unit": "n/a", "where": "Results", "quote": "irradiated with a single dose of 360 or 720 J cm−2 IRA radiation", "status": "reported"},
+      "population": {"value": "healthy volunteers, non-smokers (n=32 total)", "unit": "n/a", "where": "Materials and Methods", "quote": "buttock skin of healthy human volunteers (n=32; non smokers", "status": "reported"}
+    }}
+   ],
+   "add_protocols": [
+    {
+     "title": "In vitro IRA irradiation of human dermal fibroblasts with or without antioxidant pre-treatment",
+     "protocol_type": "experimental", "objective": "prevention", "condition": "IRA-induced MMP-1 (photoaging mechanism)",
+     "target": "human dermal fibroblasts (cultured)", "target_hint": "dermal fibroblasts, MMP-1 expression", "ocular": false, "regions": ["NIR_IRA"],
+     "params": {
+      "wavelength_nm": {"value": [760, 1440], "unit": "nm", "where": "Materials and Methods", "quote": "This device emits wavelengths between 760 and 1440 nm", "status": "reported"},
+      "bandwidth_nm": null, "spd_description": null, "irradiance": null, "illuminance_lx": null, "luminance_cd_m2": null, "duration": null,
+      "energy_density": {"value": 360, "unit": "J/cm2", "where": "Figure 3 legend", "quote": "exposed to IRA (360 J cm−2) radiation", "status": "reported"},
+      "area": null, "distance": null, "orientation": null, "anatomical_location": null, "time_of_day": null, "frequency": null, "study_period": null, "population": null
+     },
+     "control": "sham (unirradiated) cells; antioxidant vs no antioxidant",
+     "outcomes": ["MMP-1 mRNA upregulation 2.2 ± 0.4-fold (three donors) and 5.3 ± 1.3-fold (nine experiments) without antioxidant; EGCG, epicatechin, vitamin C inhibited; vitamin E and phenylpropionic acid not significant"],
+     "effect_size": null, "adverse_effects": ["not applicable (in vitro)"], "contraindications": [], "hardware": "Hydrosun 500 water-filtered IR-A source"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "key": "LAUKKANEN2015",
+   "set": {"read": "full text", "authors": ["Laukkanen T", "Khan H", "Zaccardi F", "Laukkanen JA"]},
+   "add_verified_via": ["https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2130724"],
+   "findings_add": [
+    "Exposure groups: 601, 1513 and 201 men reported 1, 2-3 and 4-7 sauna sessions per week (Abstract, Results).",
+    "Median follow-up 20.7 years (IQR 18.1-22.6); events: 190 sudden cardiac deaths, 281 fatal CHD, 407 fatal CVD, 929 all-cause deaths.",
+    "Multivariable-adjusted HR for SCD 0.37 (95% CI 0.18-0.75) for 4-7 vs 1 session/week; for sessions >19 min HR 0.48 (95% CI 0.31-0.75).",
+    "Multivariable-adjusted HR (Table 2) for 4-7 sessions/week: fatal CVD 0.50 (0.33-0.77); all-cause mortality 0.60 (0.46-0.80); fatal CHD 0.52 (0.31-0.88).",
+    "Sauna conditions: traditional Finnish dry sauna, humidity 10%-20%; recommended temperature 80°C to 100°C at face level; reported mean temperature 78.9°C (SD 9.6; range 40-100°C)."
+   ],
+   "limitations_add": [
+    "Observational, men only, single Finnish region; self-reported sauna habits at baseline only.",
+    "Exposure is heat (convective/radiant sauna), not a characterised optical source; no spectral or irradiance data.",
+    "Authors caution that people prone to orthostatic hypotension should be careful; alcohol with sauna bathing was a major contributing factor in sauna-related adverse events (Discussion)."
+   ],
+   "protocol_params": [
+    {"protocol_index": 0, "params": {
+      "study_period": {"value": 20.7, "unit": "years (median follow-up)", "where": "Abstract, Results", "quote": "During a median follow-up of 20.7 years (interquartile range, 18.1-22.6 years)", "status": "reported"},
+      "population": {"value": "601, 1513 and 201 men in the 1, 2-3, 4-7 sessions/week groups", "unit": "n/a", "where": "Abstract, Results", "quote": "A total of 601, 1513, and 201 participants reported having a sauna bathing session", "status": "reported"}
+    }}
+   ],
+   "add_protocols": [],
+   "corrections": []
+  },
+  {
+   "key": "GOLDEN2005",
+   "set": {"read": "full text"},
+   "add_verified_via": ["https://psychiatryonline.org/doi/10.1176/appi.ajp.162.4.656"],
+   "findings_add": [
+    "Only 23 of the 173 studies identified met selection criteria; 20 distinct articles had sufficient data for meta-analysis (Results).",
+    "For the subset of four SAD bright-light studies with remission data, summary odds ratio of remission 2.9 (95% CI 1.6 to 5.4); study-specific ORs heterogeneous (p<0.04) but consistently positive.",
+    "Effect sizes were significant for bright light in SAD, dawn simulation in SAD and bright light in nonseasonal depression; the effect size for bright light as adjunct to medication in nonseasonal depression was not significant. Numeric effect sizes are in Table 2/figures, which the fetched page did not show."
+   ],
+   "limitations_add": ["Q test showed significant heterogeneity (p<0.0001) among the SAD bright-light studies, although effect sizes were consistently positive."],
+   "protocol_params": [],
+   "add_protocols": [
+    {
+     "title": "Bright light therapy as defined for inclusion in the meta-analysis (SAD and nonseasonal depression)",
+     "protocol_type": "clinical", "objective": "therapeutic", "condition": "seasonal affective disorder; nonseasonal depression",
+     "target": "retina/ipRGC-mediated circadian and mood pathways", "target_hint": "retina, mood/circadian", "ocular": true, "regions": ["violet_blue", "green", "yellow_amber", "red"],
+     "params": {
+      "wavelength_nm": null, "bandwidth_nm": null, "spd_description": null, "irradiance": null,
+      "illuminance_lx": {"value": 3000, "unit": "lux-hours (minimum daily dose criterion)", "where": "Method, Selection Criteria", "quote": "the definition was a minimum of 4 days of at least 3,000 lux-hours", "status": "reported"},
+      "luminance_cd_m2": null, "duration": null, "energy_density": null, "area": null, "distance": null, "orientation": null, "anatomical_location": null, "time_of_day": null, "frequency": null,
+      "study_period": {"value": "minimum of 4 days", "unit": "days", "where": "Method, Selection Criteria", "quote": "the definition was a minimum of 4 days of at least 3,000 lux-hours", "status": "reported"},
+      "population": null
+     },
+     "control": "placebo comparison groups receiving a maximum of 300 lux (quote: 'We required placebo comparison groups to receive a maximum of 300 lux.')",
+     "outcomes": ["depression severity effect size; remission OR 2.9 (95% CI 1.6-5.4) in four SAD studies"], "effect_size": "remission OR 2.9 (95% CI 1.6 to 5.4), SAD subset of four studies", "adverse_effects": ["not reported in fetched text"], "contraindications": [], "hardware": null
+    },
+    {
+     "title": "Dawn simulation as defined for inclusion in the meta-analysis (SAD)",
+     "protocol_type": "clinical", "objective": "therapeutic", "condition": "seasonal affective disorder",
+     "target": "retina/circadian system (light through closed eyelids before waking)", "target_hint": "retina, circadian phase", "ocular": true, "regions": ["violet_blue", "green", "yellow_amber", "red"],
+     "params": {
+      "wavelength_nm": null, "bandwidth_nm": null, "spd_description": null, "irradiance": null,
+      "illuminance_lx": {"value": [200, 300], "unit": "lx (end level of 0-to-200-300 lux ramp)", "where": "Method, Selection Criteria", "quote": "the active intervention consist of increasing light exposure from 0 to 200–300 lux over 1.0–2.5 hours", "status": "reported"},
+      "luminance_cd_m2": null,
+      "duration": {"value": [1.0, 2.5], "unit": "h (ramp duration)", "where": "Method, Selection Criteria", "quote": "the active intervention consist of increasing light exposure from 0 to 200–300 lux over 1.0–2.5 hours", "status": "reported"},
+      "energy_density": null, "area": null, "distance": null, "orientation": null, "anatomical_location": null, "time_of_day": null, "frequency": null, "study_period": null, "population": null
+     },
+     "control": "placebo increase of less than 5 lux and/or less than 15 minutes (quote: 'the placebo condition consist of an increase that was less than 5 lux and/or less than 15 minutes in duration')",
+     "outcomes": ["depression severity effect size (significant per Results)"], "effect_size": null, "adverse_effects": ["not reported in fetched text"], "contraindications": [], "hardware": null
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "key": "LINDQVIST2014",
+   "set": {},
+   "add_verified_via": ["https://www.lunduniversity.lu.se/lup/publication/c0300b35-18cc-4e3a-b294-7cee5077373a"],
+   "findings_add": ["2545 deaths among the 29 518 women; mortality rate among avoiders of sun exposure approximately twofold higher than the highest sun exposure group; population attributable risk 3% (Abstract, Lund University repository record)."],
+   "limitations_add": [], "protocol_params": [], "add_protocols": [], "corrections": []
+  }
+ ],
+ "publications": [],
+ "researchers": [],
+ "unresolved": [
+  "BARRETT2013: own full text not reachable (Elsevier Neuroscience, paywalled; PubMed record shows no free full text; a gwern.net copy exists but is not an allowed source). Beam area and duration NOT confirmed from Barrett 2013 itself. Same-lab later papers state: Blanco, Maddox, Gonzalez-Lima 2015 J Neuropsychol (https://pmc.ncbi.nlm.nih.gov/articles/PMC4662930) 1064 nm, 3.4 W, 250 mW/cm2, 'uniform circular beam area that measured 13.6 cm2', 4 min per location (816 J/location), two right-forehead locations, 8 min total, 60 J/cm2; Vargas et al. 'Beneficial neurocognitive effects of transcranial laser in older adults' (https://pmc.ncbi.nlm.nih.gov/articles/PMC6802936) says 'following the same stimulation procedure as ... reported in Barrett and Gonzalez-Lima', with 13.6 cm2, 3.4 W, two sites alternated every minute, 8 min total. Internal consistency only (not a confirmation): 3.4 W / 13.6 cm2 = 250 mW/cm2; 250 mW/cm2 x 240 s = 60 J/cm2. GONZALEZLIMA2014 (PMC3953713) gives no beam area or duration. Whether Barrett 2013 used one site (240 s) or two sites cannot be confirmed.",
+  "WOOD2013: ScienceDirect shows abstract and partial snippets only (paywall); PubMed returned a bot-check page. PMID 22850476 appears in a search-result title only, not on a fetched page, so not set.",
+  "BURKHART2009: Informa/T&F page shows abstract only, no authors or DOI shown; PubMed returned a bot-check page. PMID 20030543 seen only in a search-result title, not set. Lens transmission data not available.",
+  "TERMAN2005: Cambridge Core shows abstract only (paywall). A PDF copy is hosted on cet.org (Center for Environmental Therapeutics, the authors' nonprofit), which is not in the brief's allowed source list, so not used; the integrator may decide whether that host qualifies.",
+  "GOLDEN2005: numeric effect sizes in Table 2/figures were not included in the fetched publisher page text. A copy on chronobiology.ch was not used (not an author's repository).",
+  "LINDQVIST2014: Wiley full text fetch failed at the site; Lund University repository has no attached file (links to publisher). Exposure questions and HRs not extracted.",
+  "MACLEAN2010: no full text; Strathclyde Pure record has no file; Elsevier JHI paywalled. Irradiance, unit count and duration still unknown.",
+  "MACLEAN2014: Strathprints holds only the accepted author manuscript, not the publisher version, so not used per amendment brief; JHI publisher page fetch failed at the site.",
+  "CHOW2009: Lancet full text paywalled; DOI resolver fetch rate-limited twice by the fetch service. PEDro record reconfirms PMID 19913903 and DOI. No parameters extracted.",
+  "PubMed pages for 22850476, 20030543 and 18449210 returned a reCAPTCHA interstitial; not worked around."
+ ]
+}

@@ -1,0 +1,361 @@
+{
+ "worker": "idscheck",
+ "amendments": [
+  {
+   "key": "WOOD2013",
+   "set": {
+    "pmid": "22850476"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": []
+  },
+  {
+   "key": "LAM2016",
+   "set": {
+    "pmid": "26580307"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": []
+  },
+  {
+   "key": "TERMAN1998",
+   "set": {
+    "pmid": "9783557"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": []
+  },
+  {
+   "key": "TERMAN2001",
+   "set": {
+    "pmid": "11146760"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": []
+  },
+  {
+   "key": "TERMAN2005",
+   "set": {
+    "pmid": "16041296"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": [
+    "Europe PMC pageInfo reads '647-63; quiz 672' (existing '647-663' is consistent; the quiz page is extra)."
+   ]
+  },
+  {
+   "key": "KEMPER2022",
+   "set": {
+    "pmid": "35927462"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50",
+    "https://renaissance.stonybrookmedicine.edu/system/files/Clinical%20Practice%20Guideline%202022%20Management%20of%20Hyperbilirubinemia%20in%20the%20Newborn.pdf"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": [
+    "NOT RESOLVED: unit glyph of intensive phototherapy irradiance. The only verbatim copy read (Stony Brook-hosted publisher PDF, read earlier via stored text, now returns 'Access Restricted') gives text layer 'an irradiance of at least 30 mW/cm2 per nm at a wavelength around 475 nm' followed by 'Light outside the 460 to 490 nm range provides unnecessary heat and potentially harmful wavelengths.' (printed p. 7). The text layer may map a micro sign to 'm'; publications.aap.org showed a Cloudflare human check (left untouched); guideline not in PMC (Europe PMC inPMC N); AAP FAQ and AAFP summary give no irradiance. Keep value 30 with unit flagged unverified; wavelength 475 nm and 460-490 nm band confirmed in the same text."
+   ]
+  },
+  {
+   "key": "HE2015",
+   "set": {
+    "pmid": "26372583"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": []
+  },
+  {
+   "key": "MACLEAN2014",
+   "set": {
+    "pmid": "25066049",
+    "volume": "88",
+    "issue": "1",
+    "pages": "1-11"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": [
+    "Existing record lacks volume/issue/pages; Europe PMC record 25066049 shows J Hosp Infect journalVolume '88', issue '1', pageInfo '1-11' (2014), pubType 'review; journal article'."
+   ]
+  },
+  {
+   "key": "TEI2016WAON",
+   "set": {
+    "pmid": "27001189"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": []
+  },
+  {
+   "key": "ZADIK2019",
+   "set": {
+    "pmid": "31286228"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": []
+  },
+  {
+   "key": "GONZALEZLIMA2014",
+   "set": {
+    "pmid": "24672439"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": []
+  },
+  {
+   "key": "MORO2013",
+   "set": {
+    "pmid": "23531041"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": []
+  },
+  {
+   "key": "POWNER2024",
+   "set": {
+    "pmid": "38378043"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": []
+  },
+  {
+   "key": "KARU1999",
+   "set": {
+    "pmid": "10365442"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": []
+  },
+  {
+   "key": "LIU2023",
+   "set": {
+    "pmid": "37227712"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": []
+  },
+  {
+   "key": "ICNIRP2004",
+   "set": {
+    "pmid": "15257218",
+    "authors": [
+     "International Commission on Non-Ionizing Radiation Protection (ICNIRP)"
+    ]
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50",
+    "https://www.icnirp.org/cms/upload/publications/ICNIRPUV2004.pdf"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": [
+    "Existing authors empty; Europe PMC authorString 'International Commission on Non-Ionizing Radiation Protection (ICNIRP).'",
+    "CONFIRMED visually on typeset p. 174 (Exposure of the eyes): 'should not exceed 30 J m^-2 effective spectrally weighted using the spectral weighting factors contained in Table 1' within an 8-h period ('For the EL for both general and occupational exposure to UVR incident upon the skin or eye within an 8-h period').",
+    "CONFIRMED visually p. 174: 'the total (unweighted) ultraviolet radiant exposure in the spectral region 315 to 400 nm should not exceed 10^4 J m^-2' (superscript 4 visible in render; existing 'possible superscript loss' caveat can be removed).",
+    "CONFIRMED p. 174: effective irradiance 'normalized to a monochromatic source at 270 nm' and 'the peak of the spectral effectiveness curve (270 nm)'; Table 1 (p. 172) row '270 30 3.0 1.000' (S = 1.000 at 270 nm; Table 1 read from text layer only).",
+    "CONFIRMED visually Table 2 (p. 174): '8 h 0.001 [W m-2] 0.1 [uW cm-2]'. The second column unit is uW cm-2 (printed 'Eeff (uW cm-2)'), so 0.1 is correct; earlier text-layer doubt about this column is resolved.",
+    "Skin: same 30 J m-2 value for the most sensitive ('melano-compromised') skin phototypes, 'should be considered a desirable goal' (p. 174)."
+   ]
+  },
+  {
+   "key": "SCHOLLHORN2023",
+   "set": {
+    "pmid": "36854795",
+    "doi": "10.1038/s42003-023-04598-4"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": [],
+   "note": "Key not present in existing extraction files; record: Schöllhorn I, Stefani O, Lucas RJ, Spitschan M, Slawik HC, Cajochen C. Melanopic irradiance defines the impact of evening display light on sleep latency, melatonin and alertness. Commun Biol 2023;6(1):228. doi 10.1038/s42003-023-04598-4, PMCID PMC9974389."
+  },
+  {
+   "key": "OH2015",
+   "set": {
+    "pmid": "26085126",
+    "doi": "10.1038/srep11325"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": [],
+   "note": "Key not present in existing extraction files; record: Oh JH, Yoo H, Park HK, Do YR. Analysis of circadian properties and healthy levels of blue light from smartphones at night. Sci Rep 2015;5:11325. doi 10.1038/srep11325, PMCID PMC4471664."
+  },
+  {
+   "key": "ICNIRP2013",
+   "set": {
+    "pmid": "35606999"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50",
+    "https://www.icnirp.org/cms/upload/publications/ICNIRPVisible_Infrared2013.pdf"
+   ],
+   "findings_add": [
+    "Infrared limit for cornea and lens: E_IR = 18 t^-0.75 kW m-2 for t < 1000 s and 100 W m-2 for t >= 1000 s (Eqs. 20-21, p. 88).",
+    "Skin thermal limit: H_skin = 2.0 x 10^4 t^0.25 J m-2 for t <= 10 s (Eq. 22, p. 88).",
+    "Aphakic blue-light limit: D_Aphakic <= 1.0 MJ m-2 sr-1 for t <= 10,000 s (Eq. 18, p. 88, A(lambda)-weighted 300-700 nm)."
+   ],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": [
+    "CONFIRMED blue-light radiance dose limit: Eq. 13, p. 87, text layer 'DEL B = 1 x 10^6 J m-2 sr-1' (OCR: 'DEL B ¼ 1 × 106 J mj2 srj1'), valid 0.25 s <= t <= 10,000 s (lower bound 0.25 s, not just t <= 10^4 s).",
+    "CONFIRMED blue-light radiance limit: Eq. 14, p. 87, 'LEL B = 100 W m-2 sr-1' (OCR 'LEL B ¼ 100 W mj2 srj1') for t > 10,000 s; the errata sheet bundled in the PDF restates the condition as t > 10,000 s.",
+    "CONFIRMED small-source limits: Eq. 16, p. 87, 'HEL B = 100 J m-2' for 0.25 s <= t < 100 s (OCR '0:25 e t G 100 s'); Eq. 17, p. 87, 'EEL B = 1 W m-2' for 100 s <= t < 30,000 s (OCR '100 e t G 30; 000 s'). Existing finding says '0.25-100 s' and '100 s to 30,000 s': consistent; upper bounds are strict (<).",
+    "CONFIRMED infrared eye (cornea/lens) limit: Eq. 20, p. 88, 'EEL IR = 18 t^-0.75 x 10^3 W m-2 for t < 1000 s' (OCR '18 t j0:75 103 W mj2 for t G 1000 s') = 18 t^-0.75 kW m-2; Eq. 21, p. 88, 'EEL IR = 100 W m-2 for t >= 1000 s'.",
+    "CONFIRMED skin thermal limit: Eq. 22, p. 88, 'HEL skin = 2.0 t^0.25 x 10^4 J m-2 (t <= 10 s and t in seconds)' (OCR 'HEL skin ¼ 2:0 t0:25 104 J mj2 (t e 10 s ...)').",
+    "Caveat: these values were read from the icnirp.org PDF text layer (superscripts and minus signs lost in OCR: 'j' = minus, '¼' = '=', 'G' = '<', 'e' = '<=', 'Q' = '>='); a visual check of the typeset pages 87-88 was not completed because the shared browser window was in use by other workers. Journal page numbering was confirmed visually on PDF page 14 = printed page 84."
+   ]
+  },
+  {
+   "key": "BURKHART2009",
+   "set": {
+    "pmid": "20030543",
+    "doi": "10.3109/07420520903523719",
+    "authors": [
+     "Burkhart K",
+     "Phelps JR"
+    ],
+    "volume": "26",
+    "issue": "8",
+    "pages": "1602-1612",
+    "journal": "Chronobiology International"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.apergo.2012.07.008%22%20OR%20DOI%3A%2210.3389/fphot.2023.1272934%22%20OR%20DOI%3A%2210.1097/HP.0b013e318289a611%22%20OR%20DOI%3A%2210.1001/jamapsychiatry.2015.2235%22%20OR%20DOI%3A%2210.1001/archpsyc.55.10.875%22%20OR%20DOI%3A%2210.1001/archpsyc.58.1.69%22%20OR%20DOI%3A%2210.1017/S1092852900019611%22%20OR%20DOI%3A%2210.1542/peds.2022-058859%22%20OR%20DOI%3A%2210.1001/jama.2015.10803%22%20OR%20DOI%3A%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI%3A%2210.1253/circj.CJ-16-0051%22%20OR%20DOI%3A%2210.1007/s00520-019-04890-2%22%20OR%20DOI%3A%2210.3389/fnsys.2014.00036%22%20OR%20DOI%3A%2210.1186/1471-2202-14-40%22%20OR%20DOI%3A%2210.1002/jbio.202300521%22%20OR%20DOI%3A%2210.1016/S1011-1344%2898%2900219-X%22%20OR%20DOI%3A%2210.1001/jamaophthalmol.2023.1548%22%20OR%20DOI%3A%2210.1097/00004032-200408000-00006%22%20OR%20DOI%3A%2210.1038/s42003-023-04598-4%22%20OR%20DOI%3A%2210.1038/srep11325%22%20OR%20DOI%3A%2210.3109/07420520903523719%22&format=json&resultType=lite&pageSize=50"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": [
+    "Existing record has doi null and authors null; Europe PMC MED record 20030543 shows doi '10.3109/07420520903523719', authorString 'Burkhart K, Phelps JR.', Chronobiol Int 26(8):1602-1612, title 'Amber lenses to block blue light and improve sleep: a randomized trial.' (DOI also matches the informahealthcare URL already in verified_via)."
+   ]
+  },
+  {
+   "key": "MACLEAN2010",
+   "set": {
+    "pmid": "20864210",
+    "doi": "10.1016/j.jhin.2010.07.010",
+    "volume": "76",
+    "issue": "3",
+    "pages": "247-251"
+   },
+   "add_verified_via": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22Lights%20should%20support%20circadian%20rhythms%22%20OR%20TITLE%3A%22Environmental%20decontamination%20of%20a%20hospital%20isolation%20room%20using%20high-intensity%20narrow-spectrum%20light%22&format=json&resultType=lite&pageSize=10"
+   ],
+   "findings_add": [],
+   "limitations_add": [],
+   "protocol_params": [],
+   "add_protocols": [],
+   "corrections": [
+    "Existing record has doi and volume null; Europe PMC MED record 20864210 shows doi '10.1016/j.jhin.2010.07.010', J Hosp Infect, issue '3', journalVolume '76', pageInfo '247-251', pubYear 2010, same title and 10 authors (Maclean M ... Gettinby G)."
+   ]
+  }
+ ],
+ "publications": [],
+ "researchers": [],
+ "unresolved": [
+  "MOOREEDE2023 (10.3389/fphot.2023.1272934, Frontiers in Photonics): no PMID. Europe PMC DOI search returned no MED record; title search found only the Research Square preprint (PPR599353, doi 10.21203/rs.3.rs-2481185/v1). Journal appears not indexed in PubMed; pmid stays null.",
+  "KEMPER2022 intensive phototherapy irradiance unit (mW vs uW per cm2 per nm) not confirmed: publisher page behind a Cloudflare human check (not attempted), Stony Brook copy now access-restricted, no PMC copy.",
+  "ICNIRP2013 equations confirmed from icnirp.org PDF text layer only (OCR'd, superscripts lost); visual check of pp. 87-88 not done.",
+  "PubMed itself rate-limited via fetch; all PMIDs taken from Europe PMC REST records (source MED) that show the same DOI and title."
+ ]
+}

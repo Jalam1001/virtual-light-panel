@@ -4,8 +4,8 @@ A software-defined optical instrument: it turns an ordinary phone, tablet, lapto
 
 **Live app:** https://jalam1001.github.io/virtual-light-panel/
 **Android app:** [Download the APK](https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk) (Android 13 and later)
-**Status:** v0.5.0: web light generator and native Android app on the same core, with optical measurement and calibration (v0.3.0), a scientific knowledge and exposure-protocol database (v0.4.0) and now its first scientific dataset: 73 publications checked at their sources, 69 biological effects, 48 published exposure protocols and 8 proposed recommendations across UVC to longer-wave infrared. The records are source verified but not yet scientifically reviewed, and no device has been calibrated yet.
-**Scientific dataset:** [docs/science/](docs/science/README.md) (coverage, evidence, missing data, practical implementation); download from the release as `light-biology-dataset-0.5.0.json`.
+**Status:** v0.5.0: web light generator and native Android app on the same core, with optical measurement and calibration (v0.3.0), a scientific knowledge and exposure-protocol database (v0.4.0) and now its first scientific dataset: 92 publications checked at their sources, 87 biological effects, 82 published exposure protocols and 20 proposed recommendations, 12 of them real applications by hardware, across UVC to longer-wave infrared. The records are source verified but not yet scientifically reviewed, and no device has been calibrated yet.
+**Scientific dataset:** [docs/science/](docs/science/README.md) (coverage, evidence, missing data, real applications, practical implementation); download from the release as `light-biology-dataset-0.5.0.json`.
 
 > Research instrument, not a medical device. It makes no therapeutic claim and does not replace prescribed treatment. Ordinary displays cannot produce meaningful therapeutic ultraviolet (UVB), near-infrared or far-infrared output.
 
@@ -72,7 +72,7 @@ How to prepare and import a dataset: [docs/KNOWLEDGE-DATA.md](docs/KNOWLEDGE-DAT
 
 ## Scientific dataset (v0.5.0)
 
-The apps bundle the `light-biology` dataset (`data/knowledge/datasets/light-biology.json`): researchers (the 22 priority researchers plus two others, each marked as original researcher or communicator), publications with DOI or source link, biological targets, mechanisms, effects with evidence class and direction, published exposure protocols with every parameter reported, derived or explicitly unavailable, separate recommendations from guidelines and consensus statements, contraindications and hardware classes linked to the device profiles. See [docs/science/](docs/science/README.md) for how it was made and the coverage, evidence and missing-data reports.
+The apps bundle the `light-biology` dataset (`data/knowledge/datasets/light-biology.json`): researchers (the 22 priority researchers plus five others, each marked as original researcher or communicator), publications with DOI or source link, biological targets, mechanisms, effects with evidence class and direction, published exposure protocols with every parameter reported, derived or explicitly unavailable, separate recommendations from guidelines and consensus statements, contraindications and hardware classes linked to the device profiles. See [docs/science/](docs/science/README.md) for how it was made and the coverage, evidence and missing-data reports.
 
 ## What it does not do yet
 

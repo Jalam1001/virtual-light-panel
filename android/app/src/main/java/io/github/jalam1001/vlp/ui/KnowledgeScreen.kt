@@ -618,8 +618,14 @@ private fun RecommendationsView(act: MainActivity) {
         right = {
             val ids = Kb.search(kb.index, "", Kb.Filters(types = listOf("recommendations")))
             val reviewed = ids.count { Kb.recommendationCategory(kb.index.records.getValue(it).rec) == "reviewed" }
+            val apps = ids.filter { id -> (kb.index.records.getValue(id).rec.optJSONArray("tags")?.let { a -> (0 until a.length()).any { a.optString(it) == "application" } }) == true }
+            Text("Real applications", style = MaterialTheme.typography.titleMedium, modifier = Modifier.testTag("ra-head"))
+            Hint("Each application sums up what the cited studies and guidelines found, which hardware can deliver it and its limits. The parameters are copied unchanged from one published protocol. Not reviewed by a scientist yet, so none is shown as guidance.")
+            if (apps.isEmpty()) Hint("No application records in the installed datasets.")
+            apps.forEach { id -> ItemRow(kb, id) { openRecord(act, id) } }
+            Text("Other recommendation records", style = MaterialTheme.typography.titleMedium)
             Text(if (ids.isEmpty()) "No practical recommendations in the installed datasets." else "${ids.size} recommendation record${if (ids.size == 1) "" else "s"}; $reviewed reviewed as guidance.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("r-count"))
-            ids.forEach { id -> ItemRow(kb, id) { openRecord(act, id) } }
+            ids.filter { it !in apps }.forEach { id -> ItemRow(kb, id) { openRecord(act, id) } }
         },
     )
 }

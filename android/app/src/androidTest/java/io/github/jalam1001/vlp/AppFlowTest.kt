@@ -567,6 +567,8 @@ class AppFlowTest {
         onMain { ma.protSub = "recommendations" }
         compose.waitForIdle()
         compose.onNodeWithTag("r-count").performScrollTo().assertTextEquals("${2 + bundledRecs} recommendation records; 1 reviewed as guidance.")
+        compose.onNodeWithTag("ra-head").performScrollTo().assertTextEquals("Real applications")
+        compose.onNodeWithTag("kb-item-REC-APP-GREEN-PAIN").performScrollTo().assertExists()
 
         // Comparison sorted by irradiance; the unreported one sorts last.
         onMain { ma.kb.compare = listOf("PRO-SYN-HIGH", "PRO-SYN-RED", "PRO-SYN-DERIVED"); ma.protSub = "compare" }

@@ -288,3 +288,25 @@ test('bundled dataset: the green mode links to its records and starts nothing', 
   await expect(page.locator('#kb-items li[data-record="EFF-MARTIN2021CEPH-1"]')).toHaveCount(1);
   await expect(page.locator('#light')).toBeHidden();
 });
+
+test('bundled dataset: real applications are listed by hardware, not as guidance, and a display never reaches UV', async ({ page }) => {
+  const APPS = BIO.recommendations.filter((r) => (r.tags || []).includes('application')).map((r) => r.id);
+  expect(APPS.length).toBe(12);
+  await open(page);
+  await tab(page, 'protocols', 'recommendations');
+  await expect(page.locator('#ra-items li')).toHaveCount(APPS.length);
+  for (const id of APPS) await expect(page.locator(`#ra-items li[data-record="${id}"] .badge.cat-not_approved`)).toHaveCount(1);
+  await expect(page.locator('#r-items li[data-record="REC-APP-GREEN-PAIN"]')).toHaveCount(0);
+  await shot(page, 'bundled-applications');
+  await page.goto('./#kb/REC-APP-GREEN-PAIN');
+  await expect(page.locator('html[data-kb-ready="1"]')).toHaveCount(1, { timeout: 30_000 });
+  await expect(page.locator('#kb-detail h2')).toContainText('green light for migraine');
+  await expect(page.locator('#kb-detail')).toContainText('A longer session does not make up for too little light.');
+  await expect(page.locator('#kb-detail')).toContainText('525');
+  await tab(page, 'protocols', 'feasibility');
+  await page.locator('#f-device').selectOption('samsung-galaxy-tab-a9-plus');
+  await page.locator('#f-protocol').selectOption('REC-APP-VITAMIN-D');
+  await expect(page.locator('#f-result')).toHaveAttribute('data-overall', 'not_achievable');
+  await page.locator('#f-protocol').selectOption('REC-APP-GREEN-PAIN');
+  await expect(page.locator('#f-result')).not.toHaveAttribute('data-overall', 'achievable');
+});

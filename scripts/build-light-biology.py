@@ -74,6 +74,9 @@ TARGETS = {
     'TGT-CARDIO-THERMAL': ('Cardiovascular system under whole-body heat', 'cardiovascular', 'Cardiovascular responses to sauna and far-infrared heat; the exposure is thermal, not a defined waveband.', ['longwave_IR']),
     'TGT-MICROBES': ('Bacteria, fungi and viruses (environment, air, skin surface)', 'other', 'Microorganisms inactivated by 405 nm and far-UVC light; not a human tissue.', ['UVC', 'violet_blue']),
     'TGT-WHOLE-BODY-SUN': ('Whole body under habitual sun exposure', 'other', 'Population exposure to sunlight (skin and eyes), studied observationally.', ['UVB', 'UVA'] + VIS + ['NIR_IRA']),
+    'TGT-ACNE': ('Pilosebaceous units and acne lesions', 'skin', 'Skin sites of acne vulgaris treated with blue and red light in the cited trials.', ['violet_blue', 'red']),
+    'TGT-WOUND': ('Chronic wounds (diabetic foot ulcers)', 'skin', 'Wound bed of chronic ulcers treated with low-level light as an adjunct.', ['red', 'NIR_IRA']),
+    'TGT-AVF': ('Arteriovenous fistula vessels in hemodialysis', 'cardiovascular', 'Surgically created vein-artery connection used for dialysis; far-infrared emitters are placed over it during treatment.', ['longwave_IR']),
 }
 
 MECHS = {
@@ -96,6 +99,7 @@ MECHS = {
     'MEC-IRA-MITO-RETROGRADE': ('Infrared A induction of MMP-1 through mitochondrial signalling', 'Infrared A raised matrix metalloproteinase-1 in human skin through mitochondrial reactive oxygen species; topical antioxidants reduced it.', ['TGT-SKIN-DERMIS'], ['SCHROEDER2008']),
     'MEC-THERMAL-CARDIO': ('Cardiovascular responses to whole-body heat (proposed)', 'Repeated heat exposure is proposed to act through vasodilation and neurohumoral changes; not established by the cited studies.', ['TGT-CARDIO-THERMAL'], ['TEI2016WAON', 'LAUKKANEN2015']),
     'MEC-NIR-PENETRATION': ('Deep tissue penetration of red and near-infrared light', 'Long wavelengths are weakly absorbed by tissue and can pass through the body; sunlight near-infrared was measured after passing through the human thorax.', ['TGT-BODY-OPTICS'], ['JEFFERY2025']),
+    'MEC-FIR-TISSUE': ('Far-infrared absorption by tissue water (proposed vascular effects)', 'Far-infrared is absorbed by water in the outer tissue; reviews propose vasodilation and nitric oxide related effects beyond heating. Mechanism not established in humans.', ['TGT-AVF', 'TGT-CARDIO-THERMAL'], ['VATANSEVER2012']),
     'MEC-MITO-MELATONIN-HYPOTHESIS': ('Hypothesis: near-infrared drives mitochondrial melatonin production', 'Proposed, not tested: deep-penetrating near-infrared in sunlight stimulates melatonin synthesis in mitochondria.', ['TGT-MITOCHONDRIA-CCO'], ['ZIMMERMAN2019']),
 }
 
@@ -132,6 +136,9 @@ CONDS = {
     'CON-DENTAL-PULP': ('Exposed dental pulp (repair)', 'OBJ-THERAPEUTIC'),
     'CON-COGNITION': ('Attention, working memory and mood in healthy adults', 'OBJ-OPTIMIZATION'),
     'CON-MORTALITY': ('All-cause mortality', 'OBJ-PREVENTION'),
+    'CON-ACNE': ('Acne vulgaris', 'OBJ-THERAPEUTIC'),
+    'CON-DFU': ('Diabetic foot ulcer', 'OBJ-THERAPEUTIC'),
+    'CON-AVF': ('Arteriovenous fistula maturation and patency in hemodialysis', 'OBJ-THERAPEUTIC'),
 }
 
 HW = {
@@ -159,6 +166,11 @@ HW = {
     'HW-GERMICIDAL-254': ('Germicidal low-pressure mercury lamps (254 nm)', 'ultraviolet_source', ['UVC'], 'Conventional germicidal lamps. Direct exposure causes photokeratitis and erythema (ICNIRP 2020, Sengillo 2021).', None),
     'HW-FIR-SAUNA': ('Far-infrared dry sauna (Waon therapy)', 'infrared_source', ['longwave_IR'], 'Far-infrared heated dry sauna at 60 C used in Waon therapy trials (Tei 2016).', None),
     'HW-SAUNA': ('Traditional Finnish sauna', 'other', ['longwave_IR'], 'Hot-air sauna; heat exposure rather than a defined light source (Laukkanen 2015).', None),
+    'HW-DAWN-SIMULATOR': ('Dawn simulators (bedside light that rises before waking)', 'lamp', VIS, 'Bedside lamps programmed to rise from darkness to about 100-300 lux at the eye before the alarm, as in the dawn simulation trials (Avery 2001, Terman 2006, Gabel 2013, Danilenko 2015).', None),
+    'HW-SKIN-LIGHT': ('Large-area red and near-infrared skin light units', 'lamp', ['yellow_amber', 'red', 'NIR_IRA'], 'Full-body or partial-body polychromatic light units used in skin studies (Wunsch 2014). Output and spectrum vary by model.', None),
+    'HW-ACNE-LIGHT': ('Blue and red light units for acne', 'lamp', ['violet_blue', 'red'], 'Lamps with blue (about 415 nm) and red (about 660 nm) output used in acne trials (Papageorgiou 2000).', None),
+    'HW-FIR-EMITTER': ('Far-infrared emitters for hemodialysis access (5-25 um)', 'infrared_source', ['longwave_IR'], 'Ceramic far-infrared radiators held 20-25 cm above the fistula during dialysis (Wan 2017, Chen 2022). Medical use.', None),
+    'HW-SOLAR-SIMULATOR': ('Solar simulators (research UV sources)', 'ultraviolet_source', ['UVB', 'UVA'], 'Lamps that reproduce the ultraviolet part of sunlight for controlled studies (Rhodes 2010, Felton 2016).', None),
 }
 
 # mapping of each extracted protocol (P) and effect (E): key:index -> target, mechanism, conditions, hardware, modes
@@ -166,6 +178,59 @@ M = {
     'SCHOLLHORN2023:P0': ('TGT-IPRGC-MELANOPSIN', None, ['CON-CIRCADIAN-DISRUPTION', 'CON-SLEEP-QUALITY'], ['HW-TABLET-STUDY'], ['L.04']),
     'SCHOLLHORN2023:E0': ('TGT-IPRGC-MELANOPSIN', 'MEC-MELATONIN-SUPPRESSION', ['CON-CIRCADIAN-DISRUPTION', 'CON-SLEEP-QUALITY'], None, ['L.04']),
     'WOOD2013:P0': ('TGT-IPRGC-MELANOPSIN', None, ['CON-CIRCADIAN-DISRUPTION'], ['HW-TABLET-STUDY'], ['L.02', 'L.04']),
+    # round 2
+    'GOLDEN2005:P0': ('TGT-RETINA-MOOD', None, ['CON-SAD', 'CON-MDD'], ['HW-LIGHT-BOX'], ['L.01']),
+    'GOLDEN2005:P1': ('TGT-RETINA-MOOD', None, ['CON-SAD'], ['HW-DAWN-SIMULATOR'], ['L.03']),
+    'SCHROEDER2008:P1': ('TGT-SKIN-DERMIS', None, ['CON-PHOTOAGING'], [], []),
+    'AVERY2001:P0': ('TGT-RETINA-MOOD', None, ['CON-SAD'], ['HW-DAWN-SIMULATOR'], ['L.03']),
+    'AVERY2001:P1': ('TGT-RETINA-MOOD', None, ['CON-SAD'], ['HW-LIGHT-BOX'], ['L.01']),
+    'AVERY2001:P2': ('TGT-RETINA-MOOD', None, ['CON-SAD'], ['HW-DAWN-SIMULATOR'], ['L.03']),
+    'AVERY2001:E0': ('TGT-RETINA-MOOD', 'MEC-CIRCADIAN-PHASE', ['CON-SAD'], None, ['L.03']),
+    'TERMAN2006:P0': ('TGT-RETINA-MOOD', None, ['CON-SAD'], ['HW-DAWN-SIMULATOR'], ['L.03']),
+    'TERMAN2006:P1': ('TGT-RETINA-MOOD', None, ['CON-SAD'], ['HW-DAWN-SIMULATOR'], ['L.03']),
+    'TERMAN2006:P2': ('TGT-RETINA-MOOD', None, ['CON-SAD'], ['HW-LIGHT-BOX'], ['L.01']),
+    'TERMAN2006:E0': ('TGT-RETINA-MOOD', 'MEC-CIRCADIAN-PHASE', ['CON-SAD'], None, ['L.03']),
+    'GABEL2013:P0': ('TGT-CIRCADIAN-CLOCK', None, ['CON-SLEEP-QUALITY'], ['HW-DAWN-SIMULATOR'], ['L.03']),
+    'GABEL2013:P1': ('TGT-IPRGC-MELANOPSIN', None, ['CON-SLEEP-QUALITY'], [], ['L.02']),
+    'GABEL2013:E0': ('TGT-CIRCADIAN-CLOCK', None, ['CON-SLEEP-QUALITY'], None, ['L.03']),
+    'GABEL2013:E1': ('TGT-CIRCADIAN-CLOCK', 'MEC-CIRCADIAN-PHASE', ['CON-SLEEP-QUALITY'], None, ['L.02']),
+    'GABEL2015:P0': ('TGT-CIRCADIAN-CLOCK', None, ['CON-COGNITION'], ['HW-DAWN-SIMULATOR'], ['L.03']),
+    'GABEL2015:E0': ('TGT-CIRCADIAN-CLOCK', None, ['CON-COGNITION'], None, ['L.03']),
+    'DANILENKO2015:P0': ('TGT-RETINA-MOOD', None, ['CON-SAD'], ['HW-DAWN-SIMULATOR'], ['L.03']),
+    'DANILENKO2015:P1': ('TGT-RETINA-MOOD', None, ['CON-SAD'], ['HW-LIGHT-BOX'], ['L.01']),
+    'DANILENKO2015:E0': ('TGT-RETINA-MOOD', None, ['CON-SAD'], None, ['L.03']),
+    'WUNSCH2014:P0': ('TGT-SKIN-DERMIS', None, ['CON-PHOTOAGING'], ['HW-SKIN-LIGHT'], ['L.06']),
+    'WUNSCH2014:P1': ('TGT-SKIN-DERMIS', None, ['CON-PHOTOAGING'], ['HW-SKIN-LIGHT'], ['L.06']),
+    'WUNSCH2014:P2': ('TGT-SKIN-DERMIS', None, ['CON-PHOTOAGING'], ['HW-SKIN-LIGHT'], ['L.06']),
+    'WUNSCH2014:P3': ('TGT-SKIN-DERMIS', None, ['CON-PHOTOAGING'], ['HW-SKIN-LIGHT'], ['L.06']),
+    'WUNSCH2014:E0': ('TGT-SKIN-DERMIS', None, ['CON-PHOTOAGING'], None, ['L.06']),
+    'PAPAGEORGIOU2000:P0': ('TGT-ACNE', None, ['CON-ACNE'], ['HW-ACNE-LIGHT'], []),
+    'PAPAGEORGIOU2000:P1': ('TGT-ACNE', None, ['CON-ACNE'], ['HW-ACNE-LIGHT'], []),
+    'PAPAGEORGIOU2000:E0': ('TGT-ACNE', None, ['CON-ACNE'], None, []),
+    'HUANG2021DFU:P0': ('TGT-WOUND', None, ['CON-DFU'], ['HW-PBM-LASER'], []),
+    'HUANG2021DFU:E0': ('TGT-WOUND', None, ['CON-DFU'], None, []),
+    'JAGDEO2018:P0': ('TGT-ACNE', None, ['CON-ACNE'], ['HW-ACNE-LIGHT'], []),
+    'JAGDEO2018:P1': ('TGT-SKIN-DERMIS', None, ['CON-PHOTOAGING'], ['HW-SKIN-LIGHT'], ['L.06']),
+    'JAGDEO2018:E0': ('TGT-SKIN-DERMIS', None, ['CON-ACNE', 'CON-PHOTOAGING'], None, []),
+    'VATANSEVER2012:P0': ('TGT-AVF', None, ['CON-AVF'], ['HW-FIR-EMITTER'], []),
+    'VATANSEVER2012:E0': ('TGT-AVF', 'MEC-FIR-TISSUE', ['CON-AVF'], None, []),
+    'WAN2017:P0': ('TGT-AVF', None, ['CON-AVF'], ['HW-FIR-EMITTER'], []),
+    'WAN2017:E0': ('TGT-AVF', 'MEC-FIR-TISSUE', ['CON-AVF'], None, []),
+    'CHEN2022FIR:P0': ('TGT-AVF', None, ['CON-AVF'], ['HW-FIR-EMITTER'], []),
+    'CHEN2022FIR:E0': ('TGT-AVF', 'MEC-FIR-TISSUE', ['CON-AVF'], None, []),
+    'RHODES2010:P0': ('TGT-SKIN-EPIDERMIS', None, ['CON-VITAMIN-D'], ['HW-SOLAR-SIMULATOR'], []),
+    'RHODES2010:E0': ('TGT-SKIN-EPIDERMIS', 'MEC-PREVITAMIN-D3', ['CON-VITAMIN-D'], None, []),
+    'FELTON2016:P0': ('TGT-SKIN-EPIDERMIS', None, ['CON-VITAMIN-D', 'CON-SKIN-CANCER'], ['HW-SOLAR-SIMULATOR'], []),
+    'FELTON2016:E0': ('TGT-SKIN-EPIDERMIS', 'MEC-UV-PHOTODAMAGE', ['CON-VITAMIN-D', 'CON-SKIN-CANCER'], None, []),
+    'GOULDEN2022:P0': ('TGT-SKIN-EPIDERMIS', None, ['CON-PSORIASIS'], ['HW-PHOTOTHERAPY-UV'], []),
+    'MINH2024:P0': ('TGT-SKIN-EPIDERMIS', None, ['CON-PSORIASIS'], ['HW-PHOTOTHERAPY-UV'], []),
+    'MINH2024:P1': ('TGT-SKIN-EPIDERMIS', None, ['CON-PSORIASIS'], ['HW-PHOTOTHERAPY-UV'], []),
+    'KOUSHA2023:P0': ('TGT-CORNEA', None, ['CON-HOSPITAL-INFECTION', 'CON-PHOTOKERATITIS'], ['HW-FAR-UVC-222'], []),
+    'KOUSHA2023:E0': ('TGT-CORNEA', 'MEC-FAR-UVC', ['CON-PHOTOKERATITIS'], None, []),
+    'SUGIHARA2024:P0': ('TGT-CORNEA', None, ['CON-PHOTOKERATITIS'], ['HW-FAR-UVC-222'], []),
+    'SUGIHARA2024:E0': ('TGT-CORNEA', 'MEC-FAR-UVC', ['CON-PHOTOKERATITIS'], None, []),
+    'SUGIHARA2025:P0': ('TGT-CORNEA', None, ['CON-PHOTOKERATITIS'], ['HW-FAR-UVC-222'], []),
+    'SUGIHARA2025:E0': ('TGT-CORNEA', 'MEC-FAR-UVC', ['CON-PHOTOKERATITIS'], None, []),
     'WOOD2013:P1': ('TGT-IPRGC-MELANOPSIN', None, ['CON-CIRCADIAN-DISRUPTION'], ['HW-TABLET-STUDY'], ['L.02']),
     'WOOD2013:E0': ('TGT-IPRGC-MELANOPSIN', 'MEC-MELATONIN-SUPPRESSION', ['CON-CIRCADIAN-DISRUPTION'], None, ['L.02', 'L.04']),
     'BRAINARD2001:P0': ('TGT-IPRGC-MELANOPSIN', None, [], ['HW-GANZFELD'], []),
@@ -300,7 +365,7 @@ REGION_FALLBACK = {
 # "ocular" means a device aimed at or worn over the eyes (goggles, a tube over the eye, a ganzfeld, eye-directed lasers).
 # Ordinary viewing of rooms, daylight, light boxes and screens reaches the eyes too but is not eye-targeted delivery;
 # those records keep ocular false and say "through the eyes (ordinary viewing)" in their notes.
-OCULAR_DIRECT = {'WOOD2013:P1', 'BRAINARD2001:P0', 'NOSEDA2016:P0', 'SHINHMAR2021:P0', 'SHINHMAR2020:P0', 'JIANG2022:P0'}
+OCULAR_DIRECT = {'SUGIHARA2024:P0', 'WOOD2013:P1', 'BRAINARD2001:P0', 'NOSEDA2016:P0', 'SHINHMAR2021:P0', 'SHINHMAR2020:P0', 'JIANG2022:P0'}
 OCULAR_RECS = {'REC-ICNIRP-BLUE', 'REC-ICNIRP-IR-EYE', 'REC-ICNIRP-UV', 'REC-RLRL-CAUTION'}
 MERGE_PUBS = {'ICNIRP2013VISIR': 'ICNIRP2013'}  # same guideline found by two workers
 
@@ -393,6 +458,108 @@ RECS = [
      'A randomized trial reports slower axial elongation with repeated 650 nm light, but measured outputs of commercial devices can exceed retinal maximum permissible exposure and a case of foveal damage is reported. The app never runs eye-directed protocols.',
      ['red'], {}, ['Never look into red or near-infrared LEDs or lasers.', 'Eye-directed light only under an eye specialist\'s care.'],
      True, ['HW-RLRL-DEVICE'], ['L.06']),
+]
+
+# Real applications (PRD section 8): one record per application, kept with the recommendations so both apps show
+# them under Protocols > Recommendations and in feasibility. Each says what the published evidence shows, which
+# hardware can and cannot deliver it, and copies the parameters of one named published protocol unchanged.
+# Status proposed, not reviewed: shown as "Not approved as guidance".
+DISPLAY_LIMIT = ('Phones, tablets and monitors: they emit only visible light (about 400 to 750 nm), and none of the bundled '
+                 'device profiles is calibrated yet, so whether a screen reaches the published level at the stated distance is unknown '
+                 'until it is measured (Calibration). A longer session does not make up for too little light.')
+APPS = [
+    dict(id='REC-APP-BRIGHT-LIGHT', title='Application: bright light therapy for winter and nonseasonal depression', objective='OBJ-THERAPEUTIC',
+         conditions=['CON-SAD', 'CON-MDD'], population='Adults with seasonal affective disorder or nonseasonal major depression, in the cited trials under clinical care.',
+         pubs=['GOLDEN2005', 'LAM2016', 'TERMAN1998', 'TERMAN2001', 'TERMAN2006', 'AVERY2001', 'DANILENKO2015', 'TERMAN2005'], from_protocol='PRO-LAM2016-1',
+         summary='A meta-analysis (Golden 2005) found bright light effective for winter depression (effect size 0.84, eight studies) and for nonseasonal depression (0.53, three studies), but not as an add-on to antidepressants in nonseasonal depression. In a randomized trial (Lam 2016, n = 122) 10,000 lux white light for 30 minutes each morning gave response in 50% (light alone) and 75.9% (with fluoxetine) against 33.3% with placebo. Morning timing worked better than evening (Terman 1998, 2001). The parameters shown are those of the Lam 2016 trial.',
+         regions=VIS, hardware=['HW-LIGHT-BOX', 'HW-DAYLIGHT', 'HW-DISPLAY-TAB-A9-PLUS', 'HW-DISPLAY-ONEPLUS-8-PRO', 'HW-DISPLAY-MONITOR'], modes=['L.01'],
+         precautions=['Clinical treatment in the trials, with screening; side effects include hypomania (CI-BRIGHT-LIGHT-THERAPY). Not a replacement for prescribed care.',
+                      'Light boxes: the stated lux level holds only at the distance the device specifies.',
+                      DISPLAY_LIMIT + ' No study here tested a phone or tablet as a light therapy device.'],
+         contra=['CI-BRIGHT-LIGHT-THERAPY'], tags=['application', 'broadband']),
+    dict(id='REC-APP-DAWN', title='Application: dawn simulation (light rising before waking)', objective='OBJ-THERAPEUTIC',
+         conditions=['CON-SAD', 'CON-SLEEP-QUALITY', 'CON-COGNITION'], population='Adults with winter depression (Avery 2001, Terman 2006, Danilenko 2015) and healthy adults under mild sleep restriction (Gabel 2013, 2015).',
+         pubs=['AVERY2001', 'TERMAN2006', 'DANILENKO2015', 'GABEL2013', 'GABEL2015', 'GOLDEN2005'], from_protocol='PRO-AVERY2001-1',
+         summary='Bedside light rising from darkness to 100 to 250 lux over the 30 to 90 minutes before waking. In Avery 2001 (n = 95) dawn simulation beat a dim red placebo and 10,000 lux bright light for remission; in Terman 2006 (n = 99) it was not superior to a dawn pulse or bright light; in Danilenko 2015 (crossover, n = 40) it worked about as well as bright light (42.2% vs 43.8% score reduction). Golden 2005 pooled an effect size of 0.73 for dawn simulation in winter depression (five studies). Gabel 2013 and 2015 report better morning mood and some cognitive gains after mild sleep restriction. The parameters shown are those of Avery 2001.',
+         regions=VIS, hardware=['HW-DAWN-SIMULATOR', 'HW-DISPLAY-TAB-A9-PLUS', 'HW-DISPLAY-ONEPLUS-8-PRO'], modes=['L.03'],
+         precautions=['The trials used dedicated bedside dawn simulators; the app\'s Sunrise mode (L.03) follows the same idea but its light at the eye is unmeasured.',
+                      DISPLAY_LIMIT, 'Winter depression is treated with clinical care in the cited trials.'],
+         contra=[], tags=['application', 'broadband']),
+    dict(id='REC-APP-GREEN-PAIN', title='Application: low-level green light for migraine and fibromyalgia', objective='OBJ-THERAPEUTIC',
+         conditions=['CON-MIGRAINE', 'CON-FIBROMYALGIA'], population='Adults with episodic or chronic migraine (n = 29) and fibromyalgia (n = 21) in preliminary one-way crossover studies.',
+         pubs=['MARTIN2021CEPH', 'MARTIN2021PM', 'NOSEDA2016', 'IBRAHIM2017'], from_protocol='PRO-MARTIN2021CEPH-1',
+         summary='Home exposure to a 525 nm green LED strip at 4 to 100 lux for 1 to 2 hours a day in a dark room reduced headache days (chronic migraine 22.3 to 9.4 per month) and fibromyalgia pain (8.38 to 4.86 of 10) in small preliminary studies without a sham-green control. Green light also intensified migraine headache least of the colours tested (Noseda 2016), and reduced pain behaviour in rats through the eyes (Ibrahim 2017). The parameters shown are those of Martin 2021 (migraine).',
+         regions=['green'], hardware=['HW-GREEN-LED-STRIP', 'HW-DISPLAY-TAB-A9-PLUS', 'HW-DISPLAY-ONEPLUS-8-PRO', 'HW-DISPLAY-MONITOR'], modes=['L.05'],
+         precautions=['Preliminary evidence (small, no randomized sham control); keep prescribed treatment.',
+                      'The studies used narrow green LEDs (525 plus or minus 10 nm). A display\'s green primary has its own spectrum, which has to be measured before comparing.',
+                      DISPLAY_LIMIT],
+         contra=[], tags=['application']),
+    dict(id='REC-APP-RED-BODY', title='Application: red light on the body (non-ocular)', objective='OBJ-OPTIMIZATION',
+         conditions=['CON-GLUCOSE', 'CON-AGEING-VISION'], population='Healthy adults in small preliminary studies (Powner 2024: 15 plus 15; Jeffery 2025: small groups).',
+         pubs=['POWNER2024', 'JEFFERY2025', 'WEINRICH2019', 'HAMBLIN2017', 'HUANG2009'], from_protocol='PRO-POWNER2024-1',
+         summary='670 nm at 40 mW/cm2 for 15 minutes on 800 cm2 of the upper back at 400 mm, 45 minutes before a glucose drink, reduced the rise in blood glucose by 27.7% (Powner 2024). Near-infrared (850 nm) on the back lowered colour contrast thresholds, and the blue-yellow (tritan) change remained with the head shielded (Jeffery 2025). Mechanisms are proposed from cellular and animal work (cytochrome c oxidase); the dose response is biphasic (Huang 2009). The parameters shown are those of Powner 2024.',
+         regions=['red'], hardware=['HW-RED-LED', 'HW-NIR-LED', 'HW-DISPLAY-TAB-A9-PLUS', 'HW-DISPLAY-ONEPLUS-8-PRO'], modes=['L.06'],
+         precautions=['Small preliminary studies; not a treatment for diabetes.', 'Never shine red or near-infrared panels into the eyes (CI-NO-OCULAR-PBM).',
+                      'Red panels: irradiance falls with distance; measure it at the stated distance and area.', DISPLAY_LIMIT + ' Near-infrared is not emitted by any display.'],
+         contra=['CI-NO-OCULAR-PBM'], tags=['application']),
+    dict(id='REC-APP-SKIN', title='Application: red, near-infrared and blue light for skin (appearance and acne)', objective='OBJ-THERAPEUTIC',
+         conditions=['CON-PHOTOAGING', 'CON-ACNE'], population='Adults with skin ageing concerns (Wunsch 2014, n = 136) or mild to moderate acne (Papageorgiou 2000, n = 107).',
+         pubs=['WUNSCH2014', 'PAPAGEORGIOU2000', 'JAGDEO2018'], from_protocol='PRO-PAPAGEORGIOU2000-1',
+         summary='Large-area red and near-infrared light twice a week for 30 sessions improved skin roughness and dermal collagen density against untreated controls (Wunsch 2014; controls not randomized, an author worked for the device maker). Daily 15-minute mixed blue (415 nm) and red (660 nm) light reduced inflammatory acne lesions by 76% at 12 weeks (Papageorgiou 2000). A systematic review of 31 LED trials gives grade B support for acne and acute wound healing and grade C for skin rejuvenation (Jagdeo 2018). The parameters shown are those of Papageorgiou 2000.',
+         regions=['violet_blue', 'red', 'NIR_IRA'], hardware=['HW-SKIN-LIGHT', 'HW-ACNE-LIGHT', 'HW-RED-LED'], modes=['L.06'],
+         precautions=['Mild adverse events reported in LED trials (pigment changes, dryness, erythema, stinging) (Jagdeo 2018).', 'Protect the eyes from bright LED sources.',
+                      DISPLAY_LIMIT + ' The skin studies used dedicated lamps close to the skin; no display was tested.'],
+         contra=['CI-NO-OCULAR-PBM'], tags=['application']),
+    dict(id='REC-APP-PBM-CLINICAL', title='Application: clinical photobiomodulation (oral mucositis, wounds, pain)', objective='OBJ-THERAPEUTIC',
+         conditions=['CON-ORAL-MUCOSITIS', 'CON-DFU', 'CON-NECK-PAIN'], population='Patients under clinical care: cancer therapy (Zadik 2019), diabetic foot ulcers (Huang 2021), neck pain (Chow 2009).',
+         pubs=['ZADIK2019', 'HUANG2021DFU', 'CHOW2009', 'ARANY2014'], from_protocol='PRO-ZADIK2019-1',
+         summary='The MASCC/ISOO guideline recommends intra-oral low-level laser protocols to prevent oral mucositis in stem cell transplant and head and neck radiotherapy (levels of evidence I and II). A meta-analysis of 13 trials found laser therapy doubled complete healing of diabetic foot ulcers (RR 2.10) at very low certainty. A meta-analysis supports low-level laser for neck pain (Chow 2009). The parameters shown are those of the first MASCC/ISOO protocol.',
+         regions=['red', 'NIR_IRA'], hardware=['HW-PBM-LASER'], modes=[],
+         precautions=['Clinical use by trained staff; follow a published protocol exactly and do not mix its parameters (Zadik 2019).', 'Some protocols have a potential thermal effect (CI-PBM-THERMAL).',
+                      'Not reproducible with a display: these protocols use lasers at tens to hundreds of mW/cm2 on small spots.'],
+         contra=['CI-PBM-THERMAL'], tags=['application']),
+    dict(id='REC-APP-TRANSCRANIAL', title='Application: transcranial red and near-infrared light (brain)', objective='OBJ-THERAPEUTIC',
+         conditions=['CON-TBI', 'CON-PARKINSONS', 'CON-COGNITION'], population='Small studies: chronic mild TBI (Naeser 2014, n = 11), Parkinson\'s disease (Liebert 2021, n = 12), healthy adults (Barrett 2013).',
+         pubs=['NAESER2014', 'LIEBERT2021', 'BARRETT2013', 'GONZALEZLIMA2014', 'MORO2013'], from_protocol='PRO-NAESER2014-1',
+         summary='Open-label and pilot studies report improved executive function and memory after 18 sessions of transcranial LEDs in chronic mild TBI, and improved mobility and cognition in Parkinson\'s disease (no sham arm); 1064 nm laser on the forehead improved attention and memory in healthy adults in a controlled study. Evidence is preliminary. The parameters shown are those of Naeser 2014.',
+         regions=['red', 'NIR_IRA'], hardware=['HW-TRANSCRANIAL-LED', 'HW-PBM-LASER'], modes=[],
+         precautions=['Research and clinical settings only in the cited studies.', 'Protect the eyes from near-infrared and laser sources (CI-IR-EYE).', 'Not reproducible with a display: near-infrared is not emitted.'],
+         contra=['CI-IR-EYE'], tags=['application']),
+    dict(id='REC-APP-DISINFECTION', title='Application: 405 nm and far-UVC (222 nm) disinfection of rooms', objective='OBJ-PREVENTION',
+         conditions=['CON-HOSPITAL-INFECTION', 'CON-PHOTOKERATITIS'], population='Occupied rooms: hospital isolation room (MacLean 2010), office (Kousha 2023), eye clinic (Sugihara 2025).',
+         pubs=['MACLEAN2009', 'MACLEAN2010', 'MACLEAN2014', 'BUONANNO2020', 'KOUSHA2023', 'SUGIHARA2024', 'SUGIHARA2025', 'ICNIRP2020UVC', 'SENGILLO2021'], from_protocol='PRO-MACLEAN2009-1',
+         summary='405 nm light kills bacteria in the laboratory and reduced surface bacteria by 56 to 86% in an occupied isolation room. Filtered 222 nm far-UVC inactivated airborne coronaviruses in the laboratory and, in occupied rooms, showed no measurable eye discomfort (Kousha 2023, n = 37) or eye changes over 36 months (Sugihara 2025, n = 4); deliberate eye exposure caused only transient symptoms (Sugihara 2024, n = 5). Conventional 254 nm germicidal lamps cause photokeratitis. The parameters shown are those of MacLean 2009 (laboratory).',
+         regions=['violet_blue', 'UVC'], hardware=['HW-405-DECONTAMINATION', 'HW-FAR-UVC-222', 'HW-GERMICIDAL-254'], modes=[],
+         precautions=['Germicidal 254 nm lamps must never expose people (CI-GERMICIDAL-UVC).', 'Human far-UVC eye data are small (4 to 37 people); exposure limits apply.', 'This app has no ultraviolet functions; displays do not emit 405 nm at germicidal levels as far as any measurement here shows.'],
+         contra=['CI-GERMICIDAL-UVC', 'CI-NO-UV-SELF-TREATMENT'], tags=['application']),
+    dict(id='REC-APP-VITAMIN-D', title='Application: sunlight, ultraviolet and vitamin D (with skin risk)', objective='OBJ-OPTIMIZATION',
+         conditions=['CON-VITAMIN-D', 'CON-SKIN-CANCER'], population='White adults (Rhodes 2010, n = 120) and white and South Asian adults (Felton 2016, n = 16) in the UK.',
+         pubs=['MACLAUGHLIN1982', 'RHODES2010', 'FELTON2016', 'HOLICK2007', 'IARC55-1992', 'ICNIRP2004'], from_protocol=None,
+         summary='UVB converts 7-dehydrocholesterol in skin to previtamin D3 (MacLaughlin 1982). Simulated UK summer sunlight of 1.3 standard erythema doses three times a week for 6 weeks on about 35% of the skin brought 90% of white adults to at least 20 ng/ml 25(OH)D (Rhodes 2010); the same regimen produced low-level DNA damage that cleared within a day, and smaller vitamin D gains in South Asian skin (Felton 2016). Solar radiation is carcinogenic to humans (IARC). No ultraviolet parameter is stored as a value here because the doses are in standard erythema doses.',
+         regions=['UVB', 'UVA'], hardware=['HW-DAYLIGHT', 'HW-SOLAR-SIMULATOR'], modes=[],
+         precautions=['No ultraviolet self-treatment is recommended, and this app has no ultraviolet functions (CI-NO-UV-SELF-TREATMENT).', 'Keep within ICNIRP ultraviolet limits (REC-ICNIRP-UV).', 'Not reproducible with a display.'],
+         contra=['CI-NO-UV-SELF-TREATMENT'], tags=['application']),
+    dict(id='REC-APP-PHOTOTHERAPY', title='Application: medical phototherapy (newborn jaundice, psoriasis)', objective='OBJ-THERAPEUTIC',
+         conditions=['CON-NEONATAL-JAUNDICE', 'CON-PSORIASIS'], population='Newborns of 35 weeks or more (AAP 2022) and people with psoriasis treated by dermatology services (BAD 2022, AAD-NPF 2019).',
+         pubs=['KEMPER2022', 'GOULDEN2022', 'ELMETS2019', 'MINH2024'], from_protocol='PRO-KEMPER2022-1',
+         summary='Narrow-band blue LED light around 475 nm (460 to 490 nm) treats newborn jaundice (AAP 2022). Narrowband UVB (311 nm) phototherapy treats psoriasis under supervision; the British guideline advises minimal erythema dose testing before starting and skin cancer surveillance after more than 500 treatments (Goulden 2022). The parameters shown are those of the AAP guideline.',
+         regions=['violet_blue', 'UVB'], hardware=['HW-NEONATAL-PHOTOTHERAPY', 'HW-PHOTOTHERAPY-UV'], modes=[],
+         precautions=['Medical treatment only, under clinical supervision.', 'No ultraviolet self-treatment (CI-NO-UV-SELF-TREATMENT).', 'Not reproducible with a display.'],
+         contra=['CI-NO-UV-SELF-TREATMENT'], tags=['application']),
+    dict(id='REC-APP-FAR-INFRARED', title='Application: far infrared and whole-body heat', objective='OBJ-THERAPEUTIC',
+         conditions=['CON-AVF', 'CON-HEART-FAILURE', 'CON-CARDIOVASCULAR'], population='Hemodialysis patients (Wan 2017, 1899 patients; Chen 2022, n = 101), advanced heart failure (Tei 2016, n = 149), Finnish men (Laukkanen 2015, observational).',
+         pubs=['WAN2017', 'CHEN2022FIR', 'VATANSEVER2012', 'TEI2016WAON', 'LAUKKANEN2015'], from_protocol='PRO-CHEN2022FIR-1',
+         summary='A far-infrared emitter (about 3 to 25 um) held 25 cm above the dialysis fistula for 40 minutes three times a week improved fistula blood flow and patency (meta-analysis of 21 studies; randomized trial: 12-month failure 16% vs 35.3%). Repeated far-infrared sauna (Waon) improved 6-minute walk distance in heart failure, though its primary endpoint did not differ. Frequent Finnish sauna use is associated with lower cardiovascular mortality in an observational cohort. The parameters shown are those of Chen 2022.',
+         regions=['longwave_IR'], hardware=['HW-FIR-EMITTER', 'HW-FIR-SAUNA', 'HW-SAUNA'], modes=[],
+         precautions=['Medical settings in the dialysis and heart failure studies.', 'Heat exposure, not a defined optical dose; protect the eyes from intense infrared (CI-IR-EYE).', 'Not reproducible with a display.'],
+         contra=['CI-IR-EYE'], tags=['application']),
+    dict(id='REC-APP-OUTDOOR-MYOPIA', title='Application: outdoor time at school to prevent myopia', objective='OBJ-PREVENTION',
+         conditions=['CON-MYOPIA'], population='First-grade children in Guangzhou schools (He 2015, cluster randomized, 1903 children).',
+         pubs=['HE2015', 'JIANG2022', 'OSTRIN2024', 'LIU2023'], from_protocol='PRO-HE2015-1',
+         summary='One extra 40-minute outdoor class each school day for 3 years lowered 3-year myopia incidence from 39.5% to 30.4%; light levels were not measured. Eye-directed red light devices slowed eye growth in a trial (Jiang 2022) but bench measurements show three minutes of viewing two such devices exceeds laser exposure limits (Ostrin 2024) and one case of retinal damage is reported (Liu 2023), so they are recorded as research only. The parameters shown are those of He 2015.',
+         regions=VIS, hardware=['HW-DAYLIGHT'], modes=['L.01'],
+         precautions=['Outdoors, sun protection and ICNIRP ultraviolet limits apply.', 'Eye-directed red light devices: research only, never from this app (CI-NO-OCULAR-PBM).', 'Not reproducible with a display: the studied exposure is daylight.'],
+         contra=['CI-NO-OCULAR-PBM'], tags=['application', 'broadband']),
 ]
 
 CONTRA = [
@@ -584,6 +751,40 @@ def main():
     for p in EXTRA_PUBS:
         p['_worker'] = 'integrator'
         pubs[p['key']] = p
+    # round 2 (2026-12-23): new sources and amendments to existing ones (extraction/round2, brief AMENDMENT-BRIEF.md)
+    for f in sorted(glob.glob(os.path.join(EXT, 'round2', '*.json'))):
+        d = json.load(open(f, encoding='utf-8'))
+        w = 'round2/' + d['worker']
+        for p in d.get('publications', []):
+            p['_worker'] = w
+            pubs[p['key']] = p
+        for r in d.get('researchers', []):
+            k = r['name'].split()[-1].upper().replace('-', '')
+            if k in researchers:
+                researchers[k]['key_publications'] = sorted(set(researchers[k].get('key_publications', [])) | set(r.get('key_publications', [])))
+            else:
+                researchers[k] = dict(r)
+        for a in d.get('amendments', []):
+            p = pubs.get(a['key'])
+            if p is None:
+                print('amendment for unknown key', a['key'])
+                sys.exit(1)
+            for k, v in (a.get('set') or {}).items():
+                if v not in (None, '', []):
+                    p[k] = v
+            p['verified_via'] = list(p.get('verified_via') or []) + list(a.get('add_verified_via') or [])
+            p['findings'] = list(p.get('findings') or []) + list(a.get('findings_add') or [])
+            p['limitations'] = list(p.get('limitations') or []) + list(a.get('limitations_add') or [])
+            for pp in a.get('protocol_params') or []:
+                tgt = p['protocols'][pp['protocol_index']]
+                for k, v in (pp.get('params') or {}).items():
+                    if v:
+                        tgt['params'][k] = v
+            p['protocols'] = list(p.get('protocols') or []) + list(a.get('add_protocols') or [])
+            if a.get('corrections'):
+                p['_checks'] = list(p.get('_checks') or []) + list(a['corrections'])
+            p['_amended_by'] = sorted(set(p.get('_amended_by', [])) | {w})
+            L(f'- {a["key"]} amended by {w}: ' + ', '.join(x for x in ['set ' + '/'.join((a.get('set') or {}).keys()) if a.get('set') else '', f'{len(a.get("protocol_params") or [])} protocol updates' if a.get('protocol_params') else '', f'{len(a.get("add_protocols") or [])} protocols added' if a.get('add_protocols') else '', 'checks noted' if a.get('corrections') else ''] if x))
     # merged publications contribute protocols/effects under the surviving key
     for p in workers.get('merge', []):
         tgt = pubs[MERGE_PUBS[p['key']]]
@@ -618,6 +819,10 @@ def main():
                'provenance': {'source': 'research/light-biology/extraction/' + p['_worker'] + '.json', 'prepared_by': PROV['prepared_by'], 'note': f'Kind: {p.get("kind")}'},
                'title': clip(p['title'], 600), 'authors': p['authors'] or ['(authors not shown on the source page)'],
                'study_design': p['study_design'], 'evidence': p['evidence'], 'certainty': 'not_assessed'}
+        if p.get('_checks'):
+            rec['notes'] = clip('Value and citation checks (2026-12-23): ' + ' | '.join(p['_checks']), 4000)
+        if p.get('_amended_by'):
+            rec['provenance']['note'] += '; amended by ' + ', '.join(p['_amended_by'])
         if p.get('year'):
             rec['year'] = int(p['year'])
         j = p.get('journal')
@@ -830,6 +1035,40 @@ def main():
         rec['contraindications'] = {'REC-MEL-DAYTIME': ['CI-NIGHT-SHIFT'], 'REC-MEL-EVENING': ['CI-NIGHT-SHIFT'], 'REC-MEL-SLEEP': ['CI-NIGHT-SHIFT'], 'REC-ICNIRP-UV': ['CI-NO-UV-SELF-TREATMENT', 'CI-GERMICIDAL-UVC'],
                                     'REC-RLRL-CAUTION': ['CI-NO-OCULAR-PBM'], 'REC-ICNIRP-IR-EYE': ['CI-IR-EYE']}.get(rid_, [])
         used_c.update(conds)
+        out['recommendations'].append(rec)
+
+    prot_by_id = {r['id']: r for r in out['protocols']}
+    for a in APPS:
+        apubs = [pid(k) for k in a['pubs']]
+        rec = {'id': a['id'], 'verification': dict(VER_SOURCE, note='Application summary written from the cited records; every number is in those records. Not reviewed by a scientist, so not approved as guidance.'),
+               'title': a['title'], 'objective': a['objective'], 'conditions': a['conditions'], 'population': a['population'], 'supporting_publications': apubs,
+               'supporting_protocols': [r['id'] for r in out['protocols'] if set(r['publications']) & set(apubs)],
+               'supporting_effects': [r['id'] for r in out['effects'] if set(r['publications']) & set(apubs)],
+               'evidence_summary': a['summary'], 'regions': a['regions']}
+        src = prot_by_id.get(a['from_protocol']) if a['from_protocol'] else None
+        if a['from_protocol'] and not src:
+            print('application source protocol missing', a['from_protocol'])
+            sys.exit(1)
+        for f in ['wavelength', 'irradiance', 'illuminance', 'duration', 'energy_density', 'distance']:
+            q = src.get(f) if src else None
+            rec[f] = json.loads(json.dumps(q)) if q and q.get('status') != 'unavailable' else unavailable(f)
+        for f in ['time_of_day', 'frequency']:
+            q = src.get(f) if src else None
+            rec[f] = json.loads(json.dumps(q)) if q and q.get('status') != 'unavailable' else {'status': 'unavailable', 'value': None}
+        if src and src.get('melanopic_edi'):
+            rec['melanopic_edi'] = src['melanopic_edi']
+        rec['hardware'] = a['hardware']
+        used_h.update(a['hardware'])
+        rec['precautions'] = a['precautions']
+        rec['contraindications'] = a['contra']
+        rec['ocular'] = False
+        rec['status'] = 'proposed'
+        if a['modes']:
+            rec['related_modes'] = a['modes']
+        rec['tags'] = a['tags']
+        if src:
+            rec['notes'] = f'Parameters copied unchanged from {src["id"]} ({src["title"]}).'
+        used_c.update(a['conditions'])
         out['recommendations'].append(rec)
 
     for (cid, title, desc, conds, rs, cpubs) in CONTRA:

@@ -1,0 +1,1709 @@
+{
+ "worker": "thinareas",
+ "amendments": [],
+ "publications": [
+  {
+   "key": "VATANSEVER2012",
+   "title": "Far infrared radiation (FIR): its biological effects and medical applications",
+   "authors": [
+    "Vatansever F",
+    "Hamblin MR"
+   ],
+   "year": 2012,
+   "journal": "Photonics Lasers Med",
+   "volume": "4",
+   "issue": null,
+   "pages": "255-266",
+   "doi": "10.1515/plm-2012-0034",
+   "pmid": "23833705",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878"
+   ],
+   "read": "full text",
+   "kind": "review",
+   "study_design": "narrative_review",
+   "evidence": "preliminary_or_observational_human",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "Defines FIR in the abstract as lambda = 3-100 um; the paper's Table 2 also gives the ISO 20473 range (FIR 50-1000 um), so definitions differ between sources.",
+    "Proposes water, not cytochrome c oxidase, as the principal chromophore at FIR wavelengths; a NO-release explanation for increased blood flow is described by the authors as hypothetical.",
+    "Summarises the Lin et al. hemodialysis arteriovenous fistula work (WS TY-101N FIR emitter, 40 min sessions, 1 year of therapy) and infrared sauna (Waon) uses; infrared sauna heating elements described at about 300-400 C with cabin air about 40 C or less."
+   ],
+   "limitations": [
+    "Narrative review, no systematic search or quality grading.",
+    "No dedicated safety section; adverse effects and contraindications not discussed.",
+    "Irradiance and distance not given for the summarised AVF studies."
+   ],
+   "regions": [
+    "longwave_IR"
+   ],
+   "priority_researchers": [
+    "Michael Hamblin"
+   ],
+   "protocols": [
+    {
+     "title": "FIR emitter over arteriovenous fistula during hemodialysis (as summarised from Lin et al.)",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "hemodialysis arteriovenous fistula dysfunction",
+     "target": "arteriovenous fistula vasculature / skin",
+     "target_hint": "AV fistula blood vessels",
+     "ocular": false,
+     "regions": [
+      "longwave_IR"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": [
+        3000,
+        100000
+       ],
+       "unit": "nm",
+       "where": "Abstract",
+       "quote": "Far infrared (FIR) radiation (λ = 3–100 μm)  [general FIR definition of the review, not the device spectrum; original unit um]",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 40,
+       "unit": "min",
+       "where": "Body text (hemodialysis section)",
+       "quote": "FIR was used for 40 min",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": {
+       "value": "1 year",
+       "unit": "original",
+       "where": "Body text (hemodialysis section)",
+       "quote": "patients who received FIR therapy for 1 year",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": null,
+     "outcomes": [
+      "AVF blood flow and patency (as summarised)"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "not reported in the review"
+     ],
+     "contraindications": [],
+     "hardware": "WS TY-101N FIR emitter"
+    }
+   ],
+   "effects": [
+    {
+     "title": "FIR absorption by tissue water with proposed vasodilatory/NO effects",
+     "regions": [
+      "longwave_IR"
+     ],
+     "wavelength_nm": {
+      "value": [
+       3000,
+       100000
+      ],
+      "where": "Abstract",
+      "quote": "Far infrared (FIR) radiation (λ = 3–100 μm)"
+     },
+     "target": "tissue water; vascular endothelium",
+     "target_hint": "tissue water, blood vessels",
+     "mechanism": "FIR absorbed mainly by water; proposed NO release causing vasodilation (stated as hypothetical)",
+     "response": "increased local blood flow reported in summarised studies",
+     "direction": "beneficial",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": [
+      "Mechanism described by the authors as a hypothetical explanation",
+      "Non-thermal versus thermal effects not separated"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "WAN2017",
+   "title": "Effects of far infrared therapy on arteriovenous fistulas in hemodialysis patients: a meta-analysis",
+   "authors": [
+    "Wan Q",
+    "Yang S",
+    "Li L",
+    "Chu F"
+   ],
+   "year": 2017,
+   "journal": "Ren Fail",
+   "volume": "39",
+   "issue": "1",
+   "pages": "613-622",
+   "doi": "10.1080/0886022X.2017.1361835",
+   "pmid": "28805538",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/"
+   ],
+   "read": "full text",
+   "kind": "review",
+   "study_design": "meta_analysis",
+   "evidence": "systematic_review_human",
+   "population": "hemodialysis patients with arteriovenous fistulas (RCTs and quasi-RCTs)",
+   "sample_size": {
+    "value": 1899,
+    "where": "Results",
+    "quote": "These 21 studies involved a total of 1899 HD patients"
+   },
+   "findings": [
+    "FIR increased access blood flow (MD 81.69 ml/min; 95% CI 46.17-117.21; p < .001; 10 studies, n = 864, I2 = 86%).",
+    "AVF diameter MD 0.36 mm (95% CI 0.22-0.51; p < .001); primary AVF patency pooled RR 1.24 (95% CI 1.12-1.37; p < .001).",
+    "AVF occlusion pooled RR 0.20 (95% CI 0.08-0.46; p < .001); needling pain pooled RR 0.08 (95% CI 0.06-0.10; I2 = 99%).",
+    "None of the included studies reported on adverse events."
+   ],
+   "limitations": [
+    "Includes quasi-RCTs; high heterogeneity for blood flow and pain outcomes.",
+    "Adverse events unreported in all included trials.",
+    "Most trials from one device type and region (Taiwan/China); sham control uncommon."
+   ],
+   "regions": [
+    "longwave_IR"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "FIR radiator over AVF during hemodialysis (typical regimen across included trials)",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "hemodialysis arteriovenous fistula maturation/patency",
+     "target": "arteriovenous fistula vasculature / skin",
+     "target_hint": "AV fistula blood vessels",
+     "ocular": false,
+     "regions": [
+      "longwave_IR"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": [
+        5000,
+        25000
+       ],
+       "unit": "nm",
+       "where": "Methods/Discussion (device description)",
+       "quote": "generates FIR rays with wavelengths between 5 and 25 µm  [original unit um]",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 40,
+       "unit": "min",
+       "where": "Methods/Discussion",
+       "quote": "with the treatment time of 40 min during HD",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": {
+       "value": 20,
+       "unit": "cm",
+       "where": "Methods/Discussion",
+       "quote": "The FIR radiator was set at a height of 20 cm above the AVF",
+       "status": "reported"
+      },
+      "orientation": {
+       "value": "radiator above the fistula",
+       "unit": "original",
+       "where": "Methods/Discussion",
+       "quote": "set at a height of 20 cm above the AVF",
+       "status": "reported"
+      },
+      "anatomical_location": {
+       "value": "arteriovenous fistula (arm)",
+       "unit": "original",
+       "where": "Methods/Discussion",
+       "quote": "20 cm above the AVF",
+       "status": "reported"
+      },
+      "time_of_day": null,
+      "frequency": {
+       "value": "three times per week during dialysis in most trials (one trial 45 min twice weekly)",
+       "unit": "original",
+       "where": "Results (study characteristics)",
+       "quote": "three times per week during HD [as read; one trial (Feng et al.) 45 min twice weekly]",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "3 weeks to 12 months",
+       "unit": "original",
+       "where": "Results (study characteristics)",
+       "quote": "trial durations ranged from 3 weeks to 12 months [paraphrase of study table]",
+       "status": "reported"
+      },
+      "population": {
+       "value": "hemodialysis patients",
+       "unit": "original",
+       "where": "Abstract",
+       "quote": "FIR therapy for HD patients",
+       "status": "reported"
+      }
+     },
+     "control": "usual care or placebo/control (as pooled)",
+     "outcomes": [
+      "access blood flow",
+      "AVF diameter",
+      "primary patency",
+      "occlusion",
+      "needling pain"
+     ],
+     "effect_size": "primary patency RR 1.24 (95% CI 1.12-1.37); occlusion RR 0.20 (95% CI 0.08-0.46)",
+     "adverse_effects": [
+      "not reported by any included study"
+     ],
+     "contraindications": [],
+     "hardware": "WS TY101 FIR emitter (most commonly used)"
+    }
+   ],
+   "effects": [
+    {
+     "title": "FIR improves AVF blood flow and patency in hemodialysis",
+     "regions": [
+      "longwave_IR"
+     ],
+     "wavelength_nm": {
+      "value": [
+       5000,
+       25000
+      ],
+      "where": "Methods/Discussion",
+      "quote": "generates FIR rays with wavelengths between 5 and 25 µm"
+     },
+     "target": "vascular access (AVF)",
+     "target_hint": "AV fistula blood vessels",
+     "mechanism": "not established in the meta-analysis",
+     "response": "higher access flow and patency, fewer occlusions",
+     "direction": "beneficial",
+     "evidence": "systematic_review_human",
+     "uncertainties": [
+      "heterogeneity",
+      "quasi-randomised trials included",
+      "no adverse event data"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "CHEN2022FIR",
+   "title": "Far-Infrared Therapy Improves Arteriovenous Fistula Patency and Decreases Plasma Asymmetric Dimethylarginine in Patients with Advanced Diabetic Kidney Disease: A Prospective Randomized Controlled Trial",
+   "authors": [
+    "Chen CF",
+    "Lee CY",
+    "Chen FA",
+    "Yang CY",
+    "Chen TH",
+    "Ou SM",
+    "Lee KH",
+    "Li CP",
+    "Chan CH",
+    "Lee PC",
+    "Chen YT",
+    "Lee TL",
+    "Ho Y",
+    "Chen FY",
+    "Ma HW",
+    "et al."
+   ],
+   "year": 2022,
+   "journal": "J Clin Med",
+   "volume": "11",
+   "issue": "14",
+   "pages": "4168",
+   "doi": "10.3390/jcm11144168",
+   "pmid": "35887935",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "randomized_controlled_trial",
+   "evidence": "controlled_human",
+   "population": "adults 18-80 y with advanced diabetic kidney disease (eGFR 5-20 mL/min/1.73m2) after AVF creation, single centre, Taiwan",
+   "sample_size": {
+    "value": 101,
+    "where": "Results",
+    "quote": "101 patients were randomly allocated to the FIR therapy group (N = 50) and control group (N = 51)"
+   },
+   "findings": [
+    "AVF failure within 12 months 16% (FIR) vs 35.3% (control), p = 0.027.",
+    "Unassisted 12-month patency 84% vs 64.7%, p = 0.017; physiologic maturation at 3 months 88% vs 68.6%, p = 0.034.",
+    "Rise in plasma ADMA smaller with FIR (12-month change -0.070 vs +0.060, p = 0.001; paper's unit label inconsistent).",
+    "No adverse effects reported by the FIR group."
+   ],
+   "limitations": [
+    "No sham treatment for the control group (authors).",
+    "Single centre in Taiwan (authors).",
+    "Only systemic plasma ADMA measured (authors).",
+    "Irradiance and skin temperature not reported."
+   ],
+   "regions": [
+    "longwave_IR"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "FIR emitter 25 cm above new AVF, 40 min 3x/week for 12 months",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "AVF maturation and patency in advanced diabetic kidney disease",
+     "target": "arteriovenous fistula vasculature / skin",
+     "target_hint": "AV fistula blood vessels",
+     "ocular": false,
+     "regions": [
+      "longwave_IR"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": [
+        3000,
+        25000
+       ],
+       "unit": "nm",
+       "where": "Methods",
+       "quote": "with the wavelength of the machine ranging between 3 and 25 μm (a peak at 5 to 6 μm)  [original unit um]",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "broadband FIR, 3-25 um, peak 5-6 um",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "ranging between 3 and 25 μm (a peak at 5 to 6 μm)",
+       "status": "reported"
+      },
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 40,
+       "unit": "min",
+       "where": "Methods",
+       "quote": "FIR therapy for 40 min per session, 3 times per week",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": {
+       "value": 25,
+       "unit": "cm",
+       "where": "Methods",
+       "quote": "The top radiator was set at a height of approximately 25 cm above the surface of the AVF.",
+       "status": "reported"
+      },
+      "orientation": null,
+      "anatomical_location": {
+       "value": "arteriovenous fistula",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "above the surface of the AVF",
+       "status": "reported"
+      },
+      "time_of_day": null,
+      "frequency": {
+       "value": "3 times per week",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "FIR therapy for 40 min per session, 3 times per week",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "12 months",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "starting from the second day after AVF creation and continued for 12 months",
+       "status": "reported"
+      },
+      "population": {
+       "value": "advanced diabetic kidney disease",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "estimated glomerular filtration rate between 5 and 20 mL/min/1.73m2 body surface area",
+       "status": "reported"
+      }
+     },
+     "control": "no FIR (no sham)",
+     "outcomes": [
+      "AVF failure at 12 months",
+      "unassisted patency",
+      "maturation",
+      "plasma ADMA"
+     ],
+     "effect_size": "AVF failure 16% vs 35.3% (p = 0.027)",
+     "adverse_effects": [
+      "none reported"
+     ],
+     "contraindications": [],
+     "hardware": "WS TY101 FIR emitter (WS Far IR Medical Technology Co., Ltd., Taipei, Taiwan)"
+    }
+   ],
+   "effects": [
+    {
+     "title": "FIR improves AVF patency in advanced diabetic kidney disease",
+     "regions": [
+      "longwave_IR"
+     ],
+     "wavelength_nm": {
+      "value": [
+       3000,
+       25000
+      ],
+      "where": "Methods",
+      "quote": "ranging between 3 and 25 μm (a peak at 5 to 6 μm)"
+     },
+     "target": "vascular access endothelium",
+     "target_hint": "AV fistula blood vessels",
+     "mechanism": "associated with lower rise in plasma ADMA (endothelial NO pathway), association only",
+     "response": "lower AVF failure, higher patency",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "no sham",
+      "single centre",
+      "irradiance not reported"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "RHODES2010",
+   "title": "Recommended Summer Sunlight Exposure Levels Can Produce Sufficient (≥20ngml−1) but Not the Proposed Optimal (≥32ngml−1) 25(OH)D Levels at UK Latitudes",
+   "authors": [
+    "Rhodes LE",
+    "Webb AR",
+    "Fraser HI",
+    "Kift R",
+    "Durkin MT",
+    "Allan D",
+    "O'Brien SJ",
+    "Vail A",
+    "Berry JL"
+   ],
+   "year": 2010,
+   "journal": "Journal of Investigative Dermatology",
+   "volume": "130",
+   "issue": "5",
+   "pages": "1411-1418",
+   "doi": "10.1038/jid.2009.417",
+   "pmid": "20072137",
+   "url": "https://www.pubmed.gov/20072137/",
+   "verified_via": [
+    "https://www.pubmed.gov/20072137/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5946282",
+    "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_733514815"
+   ],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "laboratory_human",
+   "evidence": "controlled_human",
+   "population": "white Caucasian adults aged 20-60 years, Greater Manchester, UK, exposed in winter",
+   "sample_size": {
+    "value": 120,
+    "where": "Abstract",
+    "quote": "120 white Caucasians, aged 20-60 years"
+   },
+   "findings": [
+    "After 6 weeks of simulated summer sunlight, 90% (CI 84.9-93.7) reached 25(OH)D >= 20 ng/ml and 26.2% (CI 20.1-33.2) reached >= 32 ng/ml.",
+    "Authors equate the regimen to short (about 13 minutes) midday summer exposures of 35% skin surface area at UK latitude.",
+    "A later review by the same group (Webb 2018, Nutrients) reports a mean 25(OH)D rise of 26 nmol/L for this intervention."
+   ],
+   "limitations": [
+    "Only the abstract (PubMed) and a secondary description were read.",
+    "Single-arm exposure study; white skin types only.",
+    "Simulated sunlight in winter; outdoor equivalence depends on modelled UVB levels.",
+    "Experimental protocol only; not a recommendation to self-expose."
+   ],
+   "regions": [
+    "UVB",
+    "UVA"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Simulated summer sunlight 1.3 SED, 3x/week for 6 weeks, ~35% skin exposed",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": "vitamin D status (25(OH)D)",
+     "target": "skin (cutaneous previtamin D3 synthesis)",
+     "target_hint": "skin vitamin D synthesis",
+     "ocular": false,
+     "regions": [
+      "UVB",
+      "UVA"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": {
+       "value": 1.3,
+       "unit": "SED",
+       "where": "Abstract",
+       "quote": "1.3 standard erythemal dose, three times weekly for 6 weeks",
+       "status": "reported"
+      },
+      "area": {
+       "value": "35% skin surface area",
+       "unit": "original",
+       "where": "Abstract",
+       "quote": "to 35% skin surface area",
+       "status": "reported"
+      },
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": {
+       "value": "body skin, T-shirt and shorts",
+       "unit": "original",
+       "where": "Abstract",
+       "quote": "while wearing T-shirt and shorts",
+       "status": "reported"
+      },
+      "time_of_day": {
+       "value": "equivalent to midday summer exposure",
+       "unit": "original",
+       "where": "Abstract",
+       "quote": "after a summer's short (13 minutes) sunlight exposures",
+       "status": "reported"
+      },
+      "frequency": {
+       "value": "three times weekly",
+       "unit": "original",
+       "where": "Abstract",
+       "quote": "1.3 standard erythemal dose, three times weekly for 6 weeks",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "6 weeks",
+       "unit": "original",
+       "where": "Abstract",
+       "quote": "three times weekly for 6 weeks",
+       "status": "reported"
+      },
+      "population": {
+       "value": "white adults 20-60 y",
+       "unit": "original",
+       "where": "Abstract",
+       "quote": "120 white Caucasians, aged 20-60 years",
+       "status": "reported"
+      }
+     },
+     "control": null,
+     "outcomes": [
+      "serum 25(OH)D"
+     ],
+     "effect_size": "90% reached >= 20 ng/ml; 26.2% reached >= 32 ng/ml",
+     "adverse_effects": [
+      "not stated in abstract"
+     ],
+     "contraindications": [],
+     "hardware": "simulated summer sunlight source (details not read)"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Low-dose simulated summer sunlight raises 25(OH)D in white adults",
+     "regions": [
+      "UVB",
+      "UVA"
+     ],
+     "wavelength_nm": null,
+     "target": "skin 7-dehydrocholesterol",
+     "target_hint": "skin vitamin D synthesis",
+     "mechanism": "UVB-driven cutaneous previtamin D3 synthesis",
+     "response": "sufficient but not 'optimal' 25(OH)D",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "UV also causes DNA damage and erythema; risk not assessed in abstract",
+      "skin type dependence"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "FELTON2016",
+   "title": "Concurrent beneficial (vitamin D production) and hazardous (cutaneous DNA damage) impact of repeated low‐level summer sunlight exposures",
+   "authors": [
+    "Felton SJ",
+    "Cooke MS",
+    "Kift R",
+    "Berry JL",
+    "Webb AR",
+    "Lam PMW",
+    "de Gruijl FR",
+    "Vail A",
+    "Rhodes LE"
+   ],
+   "year": 2016,
+   "journal": "Br J Dermatol",
+   "volume": "175",
+   "issue": "6",
+   "pages": "1320-1328",
+   "doi": "10.1111/bjd.14863",
+   "pmid": "27411377",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "laboratory_human",
+   "evidence": "controlled_human",
+   "population": "healthy volunteers, 10 white (phototype II) and 6 South Asian (phototype V), Manchester UK (53.5 N)",
+   "sample_size": {
+    "value": 16,
+    "where": "Abstract",
+    "quote": "Ten white (phototype II) and six South Asian volunteers"
+   },
+   "findings": [
+    "White group serum 25(OH)D rose from mean 36.5 +/- 13.0 to 54.3 +/- 10.5 nmol/L; South Asian group rose from 17.2 +/- 6.3 to 25.5 +/- 9.5 nmol/L (gain differed between groups, P < 0.05).",
+    "Skin CPD-positive nuclei cleared a mean 44% at 24 h in phototype II versus 97% in phototype V (P < 0.001); urinary CPDs below detection in both groups.",
+    "Authors conclude low-dose summer sunlight exposures confer vitamin D sufficiency in light-skinned people, with low-level, non-accumulating DNA damage."
+   ],
+   "limitations": [
+    "Small sample (n = 16), two phototypes only.",
+    "No separate unexposed control group; within-subject protected skin used for DNA damage comparison.",
+    "Experimental protocol only; not a recommendation to self-expose."
+   ],
+   "regions": [
+    "UVB",
+    "UVA"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Simulated UK summer sunlight 1.3 SED, 3x/week for 6 weeks, ~35% body surface exposed",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": "vitamin D status and cutaneous DNA damage",
+     "target": "skin (previtamin D3 synthesis; keratinocyte DNA)",
+     "target_hint": "skin vitamin D synthesis and DNA damage",
+     "ocular": false,
+     "regions": [
+      "UVB",
+      "UVA"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": [
+        290,
+        400
+       ],
+       "unit": "nm",
+       "where": "Methods",
+       "quote": "providing UVR emission close to U.K. summer sunlight (95% UVA: 320–400 nm, 5% UVB: 290–320 nm)",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "95% UVA 320-400 nm, 5% UVB 290-320 nm",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "95% UVA: 320–400 nm, 5% UVB: 290–320 nm",
+       "status": "reported"
+      },
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 6.5,
+       "unit": "min",
+       "where": "Methods",
+       "quote": "Doses took ~6·5 min to administer",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": 1.3,
+       "unit": "SED",
+       "where": "Methods",
+       "quote": "UVR exposures of 1·3 SED were given three times weekly",
+       "status": "reported"
+      },
+      "area": {
+       "value": "~35% body surface area",
+       "unit": "original",
+       "where": "Abstract",
+       "quote": "wearing summer clothing exposing ~35% body surface area",
+       "status": "reported"
+      },
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "January and February (winter) exposures",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "in January and February",
+       "status": "reported"
+      },
+      "frequency": {
+       "value": "three times weekly",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "UVR exposures of 1·3 SED were given three times weekly",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "6 weeks",
+       "unit": "original",
+       "where": "Abstract",
+       "quote": "received 6 weeks’ simulated summer sunlight exposures",
+       "status": "reported"
+      },
+      "population": {
+       "value": "phototype II and V adults",
+       "unit": "original",
+       "where": "Abstract",
+       "quote": "Ten white (phototype II) and six South Asian volunteers",
+       "status": "reported"
+      }
+     },
+     "control": "within-subject UVR-protected buttock skin (DNA damage); between-phototype comparison",
+     "outcomes": [
+      "serum 25(OH)D",
+      "skin CPD",
+      "urinary CPD",
+      "urinary 8-oxo-dG"
+     ],
+     "effect_size": "25(OH)D 36.5 to 54.3 nmol/L (phototype II)",
+     "adverse_effects": [
+      "not reported as an outcome"
+     ],
+     "contraindications": [],
+     "hardware": "Philips HB588 Sunstudio cabinet with fluorescent tubes"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Low-level simulated sunlight gives vitamin D gain with concurrent low-level DNA damage",
+     "regions": [
+      "UVB",
+      "UVA"
+     ],
+     "wavelength_nm": {
+      "value": [
+       290,
+       400
+      ],
+      "where": "Methods",
+      "quote": "95% UVA: 320–400 nm, 5% UVB: 290–320 nm"
+     },
+     "target": "skin",
+     "target_hint": "skin vitamin D synthesis and DNA damage",
+     "mechanism": "UVB photoconversion of 7-dehydrocholesterol; UVB-induced cyclobutane pyrimidine dimers",
+     "response": "25(OH)D rise; CPD formation largely repaired, less complete in phototype II",
+     "direction": "context_dependent",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "small n",
+      "long-term cancer risk not measured"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "GOULDEN2022",
+   "title": "British Association of Dermatologists and British Photodermatology Group guidelines for narrowband ultraviolet B phototherapy 2022",
+   "authors": [
+    "Goulden V",
+    "Ling TC",
+    "Babakinejad P",
+    "Dawe R",
+    "Eadie E",
+    "Fassihi H",
+    "Fityan A",
+    "Garibaldinos T",
+    "Ibbotson SH",
+    "Novakovic L",
+    "Rush E",
+    "Weatherhead SC",
+    "Whitehouse H",
+    "Hashme M",
+    "Mohd Mustapa MF",
+    "et al."
+   ],
+   "year": 2022,
+   "journal": "Br J Dermatol",
+   "volume": "187",
+   "issue": "3",
+   "pages": "295-308",
+   "doi": "10.1111/bjd.21669",
+   "pmid": "35604545",
+   "url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+   "verified_via": [
+    "https://academic.oup.com/bjd/article/187/3/295/6966564",
+    "https://www.pubmed.gov/35604545/",
+    "https://eprints.ncl.ac.uk/282979"
+   ],
+   "read": "full text",
+   "kind": "guideline",
+   "study_design": "clinical_guideline",
+   "evidence": "established_clinical_or_guideline",
+   "population": "people receiving NB-UVB phototherapy for skin disease (e.g. psoriasis, vitiligo)",
+   "sample_size": null,
+   "findings": [
+    "R3 (strong for): carry out MED testing or test a small area before starting treatment.",
+    "Evidence statements: three-times-weekly treatment not significantly less effective than five-times-weekly; 20% increments only slightly less effective than 40% increments, with fewer symptomatic erythema episodes.",
+    "R6 (GPP): offer skin cancer surveillance to people who have received more than 500 whole-body NB-UVB treatments.",
+    "UV-protective goggles recommended during treatment; erythema develops 3-5 h after UVB, peaks 12-24 h, resolves by 72 h.",
+    "Lists absolute contraindications including photogenodermatoses such as xeroderma pigmentosum and concurrent oral ciclosporin, azathioprine, mycophenolate or tacrolimus."
+   ],
+   "limitations": [
+    "No single fixed mJ/cm2 starting dose given in the text read; dosing is individualised by MED/test area.",
+    "Last ~20,000 characters of the page not read."
+   ],
+   "regions": [
+    "UVB"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Supervised whole-body NB-UVB (TL-01 type, peak 310-311 nm) phototherapy",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "psoriasis, vitiligo and other photoresponsive dermatoses",
+     "target": "skin",
+     "target_hint": "skin immune cells / keratinocytes",
+     "ocular": false,
+     "regions": [
+      "UVB"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": [
+        310,
+        311
+       ],
+       "unit": "nm",
+       "where": "Light sources section",
+       "quote": "Fluorescent NB‐UVB phototherapy lamps with an emission spectrum that peaks between 310 nm and 311 nm",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": {
+       "value": "MED or small-area test dose before starting; increments 20% vs 40%",
+       "unit": "original",
+       "where": "R3 / evidence statement",
+       "quote": "Carry out minimal erythema dose (MED) testing or test a small area before starting treatment",
+       "status": "reported"
+      },
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": {
+       "value": "whole body in cabinet",
+       "unit": "original",
+       "where": "R6",
+       "quote": "having received more than 500 whole‐body NB‐UVB treatments",
+       "status": "reported"
+      },
+      "time_of_day": null,
+      "frequency": {
+       "value": "2-3 times weekly (vitiligo); 3x weekly not significantly less effective than 5x",
+       "unit": "original",
+       "where": "R13 / evidence statement",
+       "quote": "two to three sessions weekly possible for up to 1 year",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "vitiligo up to 1 year",
+       "unit": "original",
+       "where": "R13 (GPP)",
+       "quote": "two to three sessions weekly possible for up to 1 year",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": null,
+     "outcomes": [
+      "disease clearance",
+      "erythema",
+      "skin cancer surveillance"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "erythema (3-5 h onset, peak 12-24 h, resolves by 72 h)",
+      "burning",
+      "pruritus",
+      "herpes simplex reactivation",
+      "polymorphic light eruption provocation"
+     ],
+     "contraindications": [
+      "photogenodermatoses (e.g. xeroderma pigmentosum)",
+      "genetic syndromes predisposing to skin cancer (e.g. Gorlin syndrome, albinism)",
+      "concurrent oral ciclosporin, azathioprine, mycophenolate or tacrolimus",
+      "medically unfit to stand in cabinet",
+      "relative: prior arsenic or ionising radiation, excessive UV exposure, current or past skin cancer"
+     ],
+     "hardware": "fluorescent NB-UVB phototherapy cabinet, irradiance measured at regular intervals (R4)"
+    }
+   ],
+   "effects": []
+  },
+  {
+   "key": "MINH2024",
+   "title": "New-insight UVB Treatment for Psoriasis Vulgaris in Vietnamese Patients",
+   "authors": [
+    "Minh PPT",
+    "Minh TT",
+    "Thi PH",
+    "Ha GQT",
+    "Thi TB",
+    "Tirant M",
+    "Huu DL"
+   ],
+   "year": 2024,
+   "journal": "Indian J Dermatol",
+   "volume": "69",
+   "issue": "1",
+   "pages": "32-37",
+   "doi": null,
+   "pmid": null,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872",
+    "https://pesquisa.bvsalud.org/portal/resource/pt/mdl-38572050"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "non_randomized_controlled_trial",
+   "evidence": "controlled_human",
+   "population": "patients with plaque psoriasis (psoriasis vulgaris), National Hospital of Dermatology and Venereology, Vietnam, 2016-2019",
+   "sample_size": {
+    "value": 122,
+    "where": "Abstract",
+    "quote": "One hundred and twenty-two patients with psoriasis vulgaris"
+   },
+   "findings": [
+    "More than 68% of patients reached PASI75 by session 36 (overall).",
+    "Fixed skin-type dose group reached PASI75 in fewer sessions (20 +/- 5 vs 25 +/- 7, P = 0.0004) with lower cumulative dose (14.1 +/- 4.3 vs 18 +/- 8 J/cm2, P = 0.0075) than the MED-based group.",
+    "Adverse effects more common in the fixed-dose group: burning/erythema 43.33% vs 14.52%, pruritus 75.00% vs 22.58%."
+   ],
+   "limitations": [
+    "Allocation by even/odd first-visit day (quasi-randomised), described by authors as randomisation.",
+    "Text states no severe adverse effects but Table 5 lists one severe pruritus case.",
+    "No limitations section; single centre; no DOI or PMID confirmed on fetched pages (bvsalud id mdl-38572050)."
+   ],
+   "regions": [
+    "UVB"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "NB-UVB 311 nm, MED-based dosing (start 50% MED, +10% per session), 3x/week to 36 sessions",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "psoriasis vulgaris",
+     "target": "skin",
+     "target_hint": "psoriatic plaques / skin",
+     "ocular": false,
+     "regions": [
+      "UVB"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 311,
+       "unit": "nm",
+       "where": "Methods",
+       "quote": "NBUVB 311 nm therapy",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": {
+       "value": "start 50% MED; +10% of initial dose per session; max 5000 mJ/cm2 or 3x MED",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "The starting dose was 50% of the minimal erythema dose (MED).",
+       "status": "reported"
+      },
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": {
+       "value": "three times weekly, nonconsecutive days",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "Each patient was irradiated three times every week on nonconsecutive days until they got 36 treatment sessions.",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "36 sessions",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "until they got 36 treatment sessions",
+       "status": "reported"
+      },
+      "population": {
+       "value": 62,
+       "unit": "patients",
+       "where": "Abstract/Methods",
+       "quote": "group 1, n=62 [as read]",
+       "status": "reported"
+      }
+     },
+     "control": "fixed skin-type dosing arm",
+     "outcomes": [
+      "PASI50/PASI75",
+      "cumulative dose",
+      "adverse effects"
+     ],
+     "effect_size": "PASI75 at 25 +/- 7 sessions",
+     "adverse_effects": [
+      "burning/erythema 14.52%",
+      "pruritus 22.58%"
+     ],
+     "contraindications": [],
+     "hardware": "UVB Medisun 2800 device (Schulze and Bohm GmbH)"
+    },
+    {
+     "title": "NB-UVB 311 nm, fixed skin-type dosing (e.g. type III start 260, +40, max 3000 mJ/cm2), 3x/week to 36 sessions",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "psoriasis vulgaris",
+     "target": "skin",
+     "target_hint": "psoriatic plaques / skin",
+     "ocular": false,
+     "regions": [
+      "UVB"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 311,
+       "unit": "nm",
+       "where": "Methods",
+       "quote": "NBUVB 311 nm therapy",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": {
+       "value": {
+        "I": [
+         130,
+         15,
+         2000
+        ],
+        "II": [
+         220,
+         25,
+         2000
+        ],
+        "III": [
+         260,
+         40,
+         3000
+        ],
+        "IV": [
+         330,
+         45,
+         3000
+        ],
+        "V": [
+         350,
+         60,
+         5000
+        ],
+        "VI": [
+         400,
+         65,
+         5000
+        ]
+       },
+       "unit": "mJ/cm2 [first dose, increment per session, maximum]",
+       "where": "Table 2",
+       "quote": "First dose mJ/cm2 | Increasing dose each session mJ/cm2 | Maximum dose mJ/cm2",
+       "status": "reported"
+      },
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": {
+       "value": "three times weekly, nonconsecutive days",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "irradiated three times every week on nonconsecutive days",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "36 sessions",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "until they got 36 treatment sessions",
+       "status": "reported"
+      },
+      "population": {
+       "value": 60,
+       "unit": "patients",
+       "where": "Abstract/Methods",
+       "quote": "group 2, n=60 [as read]",
+       "status": "reported"
+      }
+     },
+     "control": "MED-based dosing arm",
+     "outcomes": [
+      "PASI75",
+      "cumulative dose",
+      "adverse effects"
+     ],
+     "effect_size": "PASI75 at 20 +/- 5 sessions; cumulative 14.1 +/- 4.3 J/cm2",
+     "adverse_effects": [
+      "burning/erythema 43.33%",
+      "pruritus 75.00%"
+     ],
+     "contraindications": [],
+     "hardware": "UVB Medisun 2800 device (Schulze and Bohm GmbH)"
+    }
+   ],
+   "effects": []
+  },
+  {
+   "key": "KOUSHA2023",
+   "title": "222 nm Far‐UVC from filtered Krypton‐Chloride excimer lamps does not cause eye irritation when deployed in a simulated office environment",
+   "authors": [
+    "Kousha O",
+    "O'Mahoney P",
+    "Hammond R",
+    "Wood K",
+    "Eadie E"
+   ],
+   "year": 2023,
+   "journal": "Photochemistry and Photobiology",
+   "volume": "100",
+   "issue": "1",
+   "pages": "137-145",
+   "doi": "10.1111/php.13805",
+   "pmid": "37029739",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "crossover_trial",
+   "evidence": "preliminary_or_observational_human",
+   "population": "adult volunteers in a simulated office, St Andrews/Dundee UK",
+   "sample_size": {
+    "value": 37,
+    "where": "Methods",
+    "quote": "A total of 38 participants were recruited for the study with one failing to attend the first study day."
+   },
+   "findings": [
+    "No statistically significant change in SPEED or OSDI eye-discomfort scores under no-lamp, duty-cycle or continuous conditions, and no association with measured head dose.",
+    "Head-top dosimeters recorded exposures of up to 50 mJ/cm2; authors state eye dose was likely a few percent or less of this.",
+    "Tabletop settle plates showed an average 52% reduction in CFU on continuous-exposure days."
+   ],
+   "limitations": [
+    "Pilot, not powered for eye effects (authors).",
+    "Not randomised by participant, not blinded; questionnaires only, no ophthalmic examination.",
+    "Eye-level dose not measured."
+   ],
+   "regions": [
+    "UVC"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Ceiling-mounted filtered KrCl 222 nm lamps in an occupied office, 10:00-16:00, continuous or 30 s on/270 s off",
+     "protocol_type": "experimental",
+     "objective": "prevention",
+     "condition": "airborne/surface microbial load; ocular safety",
+     "target": "room air/surfaces; incidental exposure of cornea and skin",
+     "target_hint": "room disinfection, incidental eye exposure",
+     "ocular": false,
+     "regions": [
+      "UVC"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 222,
+       "unit": "nm",
+       "where": "Methods",
+       "quote": "primary emission wavelength of 222 nm",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": {
+       "value": 11.5,
+       "unit": "uW/cm2",
+       "where": "Methods",
+       "quote": "the measured irradiance was 11.5 μW cm−2 [directly under a lamp at 2 m height]",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": "10:00 to 16:00",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "from ten o'clock in the morning to four o'clock in the afternoon",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": [
+        24.8,
+        248
+       ],
+       "unit": "mJ/cm2",
+       "where": "Methods",
+       "quote": "a 6 h exposure would result in a UV dose of 248 mJ cm−2 with the lamps on continuously [duty cycle: 24.8 mJ cm−2]",
+       "status": "reported"
+      },
+      "area": null,
+      "distance": null,
+      "orientation": {
+       "value": "ceiling-mounted, directed downward",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "lamps mounted on the ceiling directed downward [paraphrase]",
+       "status": "reported"
+      },
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": {
+       "value": "duty cycle 30 s on, 270 s off (1:9), or continuous",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "Far‐UVC Lamps with a DUTY cycle of 30 s on, 270 s off (1:9).",
+       "status": "reported"
+      },
+      "study_period": null,
+      "population": {
+       "value": 37,
+       "unit": "participants",
+       "where": "Methods",
+       "quote": "A total of 38 participants were recruited",
+       "status": "reported"
+      }
+     },
+     "control": "no-lamp study day (within-participant)",
+     "outcomes": [
+      "SPEED",
+      "OSDI",
+      "settle-plate CFU",
+      "adverse events"
+     ],
+     "effect_size": "no significant change in eye-discomfort scores; 52% CFU reduction (tabletop, continuous)",
+     "adverse_effects": [
+      "one chalazion after a no-exposure day, judged unrelated"
+     ],
+     "contraindications": [],
+     "hardware": "eight filtered KrCl excimer lamps (Biotile, Biocare UV)"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Filtered 222 nm room exposure without measurable eye discomfort",
+     "regions": [
+      "UVC"
+     ],
+     "wavelength_nm": {
+      "value": 222,
+      "where": "Methods",
+      "quote": "primary emission wavelength of 222 nm"
+     },
+     "target": "cornea/ocular surface",
+     "target_hint": "ocular surface",
+     "mechanism": "far-UVC absorbed in outer tear film/corneal epithelium (not studied here)",
+     "response": "no change in discomfort scores",
+     "direction": "context_dependent",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": [
+      "pilot size",
+      "eye dose not measured",
+      "questionnaire outcomes only"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "SUGIHARA2024",
+   "title": "Interventional human ocular safety experiments for 222‐nm far‐ultraviolet‐C lamp irradiation",
+   "authors": [
+    "Sugihara K",
+    "Kaidzu S",
+    "Sasaki M",
+    "Tanito M"
+   ],
+   "year": 2024,
+   "journal": null,
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "doi": "10.1111/php.14016",
+   "pmid": null,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "non_randomized_controlled_trial",
+   "evidence": "preliminary_or_observational_human",
+   "population": "healthy adult volunteers, Japan",
+   "sample_size": {
+    "value": 5,
+    "where": "Methods/Results",
+    "quote": "this study included five subjects (age range, 29–47 years; mean ± SD age of 40.0 ± 7.3 years; 4 males)"
+   },
+   "findings": [
+    "Right eyes exposed at 3.1-3.4 uW/cm2 for 2, 4 or 6 h (22, 50, 75 mJ/cm2); fellow eye behind a UV-cut filter as control.",
+    "No clinically significant photokeratitis and no lasting change in visual acuity, refraction or corneal endothelial cell density over 6 months.",
+    "Transient symptoms in irradiated eyes (dry-eye sensation, tearing, discomfort, mild pain, mild photophobia) began 2-2.5 h after start and resolved 4.5-11 h after start."
+   ],
+   "limitations": [
+    "n = 5; dose escalation without randomisation.",
+    "Some corneal erosion scores of 1-2 in Table 2 (including control eyes) not discussed by authors.",
+    "Journal, volume and PMID not shown on fetched page."
+   ],
+   "regions": [
+    "UVC"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Deliberate 222 nm exposure of one eye at 200 cm, 3.1-3.4 uW/cm2, 2-6 h (22-75 mJ/cm2), dose escalation",
+     "protocol_type": "experimental",
+     "objective": "prevention",
+     "condition": "ocular safety of far-UVC germicidal lamps",
+     "target": "cornea/conjunctiva",
+     "target_hint": "cornea and conjunctiva",
+     "ocular": true,
+     "regions": [
+      "UVC"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 222,
+       "unit": "nm",
+       "where": "Methods",
+       "quote": "Each lamp emitted a peak wavelength of 222 nm [filter cut wavelengths longer than 230 nm]",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": {
+       "value": [
+        3.1,
+        3.4
+       ],
+       "unit": "uW/cm2",
+       "where": "Methods",
+       "quote": "at the same irradiance (3.1–3.4 μW/cm^2)",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": [
+        2,
+        4,
+        6
+       ],
+       "unit": "h",
+       "where": "Methods",
+       "quote": "(2‐, 4‐, and 6‐h irradiation for 22, 50, and 75 mJ/cm^2 irradiation doses, respectively)",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": [
+        22,
+        50,
+        75
+       ],
+       "unit": "mJ/cm2",
+       "where": "Methods",
+       "quote": "(2‐, 4‐, and 6‐h irradiation for 22, 50, and 75 mJ/cm^2 irradiation doses, respectively)",
+       "status": "reported"
+      },
+      "area": null,
+      "distance": {
+       "value": 200,
+       "unit": "cm",
+       "where": "Methods",
+       "quote": "adjusted so that the distance between the subject's eyes and the UVC lamp was 200 cm",
+       "status": "reported"
+      },
+      "orientation": {
+       "value": "lamp under a TV monitor the subjects watched",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "not dozing or looking away [camera monitoring; lamp placed under the viewed monitor]",
+       "status": "reported"
+      },
+      "anatomical_location": {
+       "value": "right eye irradiated; left eye behind UV-cut filter",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "right eye irradiated, left eye behind a UV-cut filter [paraphrase]",
+       "status": "reported"
+      },
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": {
+       "value": "follow-up to 6 months",
+       "unit": "original",
+       "where": "Methods",
+       "quote": "Baseline, 24 h, and 1, 3, and 6 months after [paraphrase]",
+       "status": "reported"
+      },
+      "population": {
+       "value": 5,
+       "unit": "subjects",
+       "where": "Methods",
+       "quote": "five subjects (age range, 29–47 years",
+       "status": "reported"
+      }
+     },
+     "control": "contralateral eye behind UV-cut filter (about 0.3% transmittance at 222 nm)",
+     "outcomes": [
+      "visual acuity",
+      "refraction",
+      "slit-lamp findings",
+      "corneal endothelial cell density",
+      "symptoms"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "transient dry-eye sensation, tearing, discomfort, mild pain, mild photophobia, subjective hyperemia (resolved within hours)"
+     ],
+     "contraindications": [],
+     "hardware": "Care222 U3-Z2 KrCl excimer lamp unit (USHIO), cut-off filter >230 nm"
+    }
+   ],
+   "effects": [
+    {
+     "title": "222 nm ocular exposure up to 75 mJ/cm2: transient discomfort, no clinically significant photokeratitis",
+     "regions": [
+      "UVC"
+     ],
+     "wavelength_nm": {
+      "value": 222,
+      "where": "Methods",
+      "quote": "Each lamp emitted a peak wavelength of 222 nm"
+     },
+     "target": "cornea",
+     "target_hint": "cornea",
+     "mechanism": "superficial absorption of far-UVC",
+     "response": "transient irritation, no lasting damage over 6 months",
+     "direction": "context_dependent",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": [
+      "n = 5",
+      "unresolved erosion scores",
+      "higher doses not tested"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "SUGIHARA2025",
+   "title": "Ocular safety of 222‐nm far‐ultraviolet‐c full‐room germicidal irradiation: A 36‐month clinical observation",
+   "authors": [
+    "Sugihara K",
+    "Kaidzu S",
+    "Sasaki M",
+    "Ichioka S",
+    "Sano I",
+    "Hara K",
+    "Tanito M"
+   ],
+   "year": 2025,
+   "journal": "Photochem Photobiol",
+   "volume": "101",
+   "issue": "5",
+   "pages": "1343-1349",
+   "doi": "10.1111/php.14052",
+   "pmid": "39659140",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "case_series",
+   "evidence": "preliminary_or_observational_human",
+   "population": "physicians working in an eye examination room with ceiling 222 nm lamps, Japan",
+   "sample_size": {
+    "value": 4,
+    "where": "Abstract",
+    "quote": "four participants underwent regular ocular examinations"
+   },
+   "findings": [
+    "Over 36 months, no significant changes in visual acuity, refractive error or corneal endothelial cell density; no pterygium, cataract or eyelid changes.",
+    "No participant reported subjective symptoms or systemic/ocular adverse effects.",
+    "Seated eye-level irradiance about 0.002 mW/cm2; lamps set to stay within 22 mJ/cm2 over 8 h; authors' theoretical maximum 13.2-16.5 mJ/cm2 for direct gaze."
+   ],
+   "limitations": [
+    "n = 4; no control group.",
+    "Individual dose estimated, not measured; occupancy about 5-7 h per week.",
+    "Published online 2024, issue year 2025."
+   ],
+   "regions": [
+    "UVC"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Ceiling 222 nm KrCl lamps (filtered >230 nm) in an occupied eye clinic room, 36-month follow-up",
+     "protocol_type": "experimental",
+     "objective": "prevention",
+     "condition": "ocular safety of whole-room far-UVC",
+     "target": "room air/surfaces; incidental eye exposure",
+     "target_hint": "room disinfection, incidental eye exposure",
+     "ocular": false,
+     "regions": [
+      "UVC"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 222,
+       "unit": "nm",
+       "where": "Methods",
+       "quote": "Each lamp emitted a peak wavelength of 222 nm",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": {
+       "value": 0.002,
+       "unit": "mW/cm2",
+       "where": "Methods",
+       "quote": "approximately 0.002 mW/cm2 [seated participant facing a patient]",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": {
+       "value": [
+        13.2,
+        16.5
+       ],
+       "unit": "mJ/cm2",
+       "where": "Discussion",
+       "quote": "13.2–16.5 mJ/cm2 if a person of 170 cm tall stood and directly gazed at the lamp [theoretical maximum]",
+       "status": "reported"
+      },
+      "area": null,
+      "distance": {
+       "value": [
+        230,
+        240
+       ],
+       "unit": "cm",
+       "where": "Methods",
+       "quote": "mounted at heights of 240 cm (lamp 1) and 230 cm (lamp 2) above the floor [lamp height, not eye distance]",
+       "status": "reported"
+      },
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": {
+       "value": "36 months",
+       "unit": "original",
+       "where": "Title/Methods",
+       "quote": "A 36‐month clinical observation",
+       "status": "reported"
+      },
+      "population": {
+       "value": 4,
+       "unit": "participants",
+       "where": "Abstract",
+       "quote": "four participants underwent regular ocular examinations",
+       "status": "reported"
+      }
+     },
+     "control": null,
+     "outcomes": [
+      "visual acuity",
+      "refractive error",
+      "corneal endothelial cell density",
+      "slit-lamp findings"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "none reported"
+     ],
+     "contraindications": [],
+     "hardware": "two mercury-free KrCl excimer lamps fitted with a filter to block wavelengths above 230 nm"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Long-term occupational 222 nm exposure without detected ocular changes",
+     "regions": [
+      "UVC"
+     ],
+     "wavelength_nm": {
+      "value": 222,
+      "where": "Methods",
+      "quote": "Each lamp emitted a peak wavelength of 222 nm"
+     },
+     "target": "cornea, lens, conjunctiva",
+     "target_hint": "anterior eye",
+     "mechanism": "not studied",
+     "response": "no detectable change over 36 months",
+     "direction": "context_dependent",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": [
+      "n = 4",
+      "low and estimated dose"
+     ]
+    }
+   ]
+  }
+ ],
+ "researchers": [],
+ "unresolved": [
+  "Lin CC et al. 2007 J Am Coll Cardiol (far-infrared and AVF patency) not included: PubMed returned a browser check and no publisher page was reachable; its regimen is summarised only via VATANSEVER2012 and WAN2017.",
+  "RHODES2010: dose read from the PubMed abstract as 1.3 SED; the Webb 2018 Nutrients review (PMC5946282) describes the same study as 'a sunlight equivalent dose of 1.1 SED' - possibly lamp SED vs sunlight-equivalent SED; not resolved. Author list taken from a library catalogue record (bib-bvb.de); PMID/DOI confirmed in the PMC5946282 reference list.",
+  "MINH2024: DOI and PMID not shown on fetched pages (bvsalud id mdl-38572050 likely equals PMID 38572050, not confirmed).",
+  "SUGIHARA2024: journal name, volume, pages and PMID not shown on the PMC page (DOI 10.1111/php.14016 suggests Photochem Photobiol, not confirmed).",
+  "GOULDEN2022: the guideline gives no fixed mJ/cm2 starting dose in the text read; final 20,000 characters of the page unread.",
+  "Farrar MD et al. 2011 Am J Clin Nutr (South Asian adults, simulated sunlight) not included: publisher page fetch failed.",
+  "No researcher entries added: no profile pages with affiliations were fetched (candidates: Lesley E Rhodes, Ann R Webb, Masaki Tanito, Ewan Eadie)."
+ ]
+}
