@@ -1,5 +1,7 @@
 {
   "schema": "vlp-knowledge-library/1",
-  "about": "Scientific datasets bundled with both apps (files in datasets/, listed here). Empty until the reviewed datasets are supplied: no scientific records are bundled, and none may be invented. Datasets can also be imported in the apps without a new release.",
-  "datasets": []
+  "about": "Scientific datasets bundled with both apps (files in datasets/, listed here). Each dataset is validated on every build. Datasets can also be imported in the apps without a new release.",
+  "datasets": [
+    "light-biology.json"
+  ]
 }

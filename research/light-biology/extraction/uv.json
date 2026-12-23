@@ -1,0 +1,834 @@
+{
+ "worker": "uv",
+ "publications": [
+  {
+   "key": "HOLICK2007",
+   "title": "Vitamin D deficiency",
+   "authors": ["Holick MF"],
+   "year": 2007,
+   "journal": "N Engl J Med",
+   "volume": "357",
+   "issue": "3",
+   "pages": "266-81",
+   "doi": "10.1056/NEJMra070553",
+   "pmid": "17634462",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17634462/",
+   "verified_via": ["https://pubmed.ncbi.nlm.nih.gov/17634462/"],
+   "read": "abstract",
+   "kind": "review",
+   "study_design": "narrative_review",
+   "evidence": "preliminary_or_observational_human",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "Bibliographic record verified on PubMed only (publication type: Review). PubMed states 'No abstract available' and the NEJM full text could not be opened (site bot check), so no content or numbers from this review are reported here."
+   ],
+   "limitations": [
+    "Content not read: no abstract on PubMed and full text not accessible from this environment.",
+    "Evidence class assigned from publication type and topic only; treat as provisional.",
+    "PubMed lists several published letters commenting on this review (e.g. Bouillon R, Norman AW, Lips P, N Engl J Med 2007;357(19):1980-1)."
+   ],
+   "regions": ["UVB"],
+   "priority_researchers": ["Michael Holick"],
+   "protocols": [],
+   "effects": []
+  },
+  {
+   "key": "MACLAUGHLIN1982",
+   "title": "Spectral character of sunlight modulates photosynthesis of previtamin D3 and its photoisomers in human skin",
+   "authors": ["MacLaughlin JA", "Anderson RR", "Holick MF"],
+   "year": 1982,
+   "journal": "Science",
+   "volume": "216",
+   "issue": "4549",
+   "pages": "1001-3",
+   "doi": "10.1126/science.6281884",
+   "pmid": "6281884",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/6281884/",
+   "verified_via": ["https://pubmed.ncbi.nlm.nih.gov/6281884/", "https://www.osti.gov/biblio/7056507"],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "in_vitro",
+   "evidence": "cellular_or_laboratory",
+   "population": "Human skin samples (PubMed MeSH lists 'In Vitro Techniques'); exposed to narrow-band or simulated solar radiation",
+   "sample_size": null,
+   "findings": [
+    "Optimum wavelengths for previtamin D3 production from 7-dehydrocholesterol in human skin were between 295 and 300 nm.",
+    "At 295 nm, up to 65 percent of the original 7-dehydrocholesterol was converted to previtamin D3; adjacent skin under simulated solar radiation reached a maximum of about 20 percent.",
+    "Formation of the photoisomers lumisterol3 and tachysterol3 differed markedly between narrow-band and simulated solar exposure; authors conclude the spectral character of sunlight strongly affects 7-dehydrocholesterol photochemistry in skin."
+   ],
+   "limitations": [
+    "Skin specimens irradiated in the laboratory, not living subjects; conversion percentages are photochemical yields, not serum vitamin D outcomes.",
+    "Only the abstract was read; doses, irradiances and sample numbers were not available.",
+    "A later review (Norval M, Bjorn LO, de Gruijl FR 2010, Photochem Photobiol Sci) questions the accuracy of the previtamin D3 action spectrum; not evaluated here."
+   ],
+   "regions": ["UVB"],
+   "priority_researchers": ["Michael Holick"],
+   "protocols": [
+    {
+     "title": "Narrow-band UV versus simulated sunlight irradiation of human skin to measure previtamin D3 photosynthesis",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": null,
+     "target": "skin (epidermal 7-dehydrocholesterol)",
+     "ocular": false,
+     "regions": ["UVB"],
+     "params": {
+      "wavelength_nm": {"value": 295, "unit": "nm", "where": "Abstract", "quote": "When human skin was exposed to 295-nanometer radiation, up to 65 percent of the original 7-dehydrocholesterol content was converted", "status": "reported"},
+      "bandwidth_nm": null,
+      "spd_description": {"value": "narrow-band radiation or simulated solar radiation", "unit": "", "where": "Abstract", "quote": "after exposure to narrow-band radiation or simulated solar radiation", "status": "reported"},
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": null,
+      "population": null
+     },
+     "control": "Adjacent skin exposed to simulated solar radiation",
+     "outcomes": ["Up to 65 percent conversion of 7-dehydrocholesterol to previtamin D3 at 295 nm vs about 20 percent maximum under simulated sunlight", "Different photoisomer (lumisterol3, tachysterol3) profiles"],
+     "effect_size": null,
+     "adverse_effects": ["not applicable (ex vivo skin)"],
+     "contraindications": [],
+     "hardware": null
+    }
+   ],
+   "effects": [
+    {
+     "title": "Cutaneous previtamin D3 photosynthesis action peak",
+     "regions": ["UVB"],
+     "wavelength_nm": {"value": [295, 300], "where": "Abstract", "quote": "The optimum wavelengths for the production of previtamin D3 were determined to be between 295 and 300 nanometers."},
+     "target": "skin 7-dehydrocholesterol",
+     "mechanism": "UVB photolysis of 7-dehydrocholesterol to previtamin D3, with further photoisomerisation to lumisterol3 and tachysterol3",
+     "response": "Previtamin D3 formation; yield depends on spectral composition of the exposure",
+     "direction": "beneficial",
+     "evidence": "cellular_or_laboratory",
+     "uncertainties": ["Laboratory skin samples only", "Action spectrum accuracy later questioned by other authors"]
+    }
+   ]
+  },
+  {
+   "key": "IARC55-1992",
+   "title": "Solar and Ultraviolet Radiation",
+   "authors": [],
+   "year": 1992,
+   "journal": "IARC Monographs on the Evaluation of Carcinogenic Risks to Humans",
+   "volume": "55",
+   "issue": null,
+   "pages": null,
+   "doi": null,
+   "pmid": null,
+   "url": "https://publications.iarc.who.int/73",
+   "verified_via": ["https://publications.iarc.who.int/73"],
+   "read": "guideline page",
+   "kind": "standard",
+   "study_design": "standard_or_technical_report",
+   "evidence": "established_clinical_or_guideline",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "IARC Volume 55 (1992) page states that solar radiation is carcinogenic to humans.",
+    "In that 1992 evaluation all three UV segments (UVA, UVB, UVC) were classified as probably carcinogenic to humans; the page quote: 'All three segments of the radiation spectrum were classified as probably carcinogenic to humans.'",
+    "The 1992 page does not use the words 'Group 1'; the classification of solar radiation as carcinogenic to humans corresponds to IARC's top category, but the wording here is as on the page."
+   ],
+   "limitations": [
+    "Superseded in part by the 2009 IARC re-evaluation (Volume 100D, published 2012); see IARC100D-2012.",
+    "Only the IARC publication landing page was read, not the monograph text."
+   ],
+   "regions": ["UVC", "UVB", "UVA"],
+   "priority_researchers": [],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Solar radiation carcinogenicity (IARC 1992)",
+     "regions": ["UVB", "UVA"],
+     "wavelength_nm": null,
+     "target": "skin",
+     "mechanism": null,
+     "response": "Classified as carcinogenic to humans",
+     "direction": "harmful",
+     "evidence": "established_clinical_or_guideline",
+     "uncertainties": ["Landing page only; cancer sites not read"]
+    }
+   ]
+  },
+  {
+   "key": "IARC100D-2012",
+   "title": "Radiation (IARC Monographs on the Evaluation of Carcinogenic Risks to Humans Volume 100D)",
+   "authors": [],
+   "year": 2012,
+   "journal": "IARC Monographs on the Evaluation of Carcinogenic Risks to Humans",
+   "volume": "100D",
+   "issue": null,
+   "pages": null,
+   "doi": null,
+   "pmid": null,
+   "url": "https://publications.iarc.who.int/121",
+   "verified_via": [
+    "https://publications.iarc.who.int/121",
+    "https://www.who.int/publications/m/item/iarc-monographs-on-the-evaluation-of-carcinogenic-risks-to-humans-volume-100d",
+    "https://www.iarc.who.int/news-events/sunbeds-and-uv-radiation"
+   ],
+   "read": "guideline page",
+   "kind": "standard",
+   "study_design": "standard_or_technical_report",
+   "evidence": "established_clinical_or_guideline",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "IARC/WHO pages state Volume 100D covers agents previously classified as 'carcinogenic to humans (Group 1)' and lists 'Solar and Ultraviolet Radiation' in its scope (WHO page dated 14 November 2012).",
+    "IARC news page dated 29 July 2009: 'An IARC Working Group has classified UV-emitting tanning devices as 'carcinogenic to humans' (Group 1).'",
+    "The chapter's own evaluation text (classification of the full 100-400 nm UV spectrum and the list of cancer sites) could not be read and is not reported here."
+   ],
+   "limitations": [
+    "Chapter PDF not readable from this environment (signed-URL redirect rejected; WHO PDF text extraction truncated before the chapter).",
+    "Classification of UVA/UVB/UVC individually as Group 1 is NOT verified here."
+   ],
+   "regions": ["UVC", "UVB", "UVA"],
+   "priority_researchers": [],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "UV-emitting tanning devices carcinogenic to humans (Group 1)",
+     "regions": ["UVA", "UVB"],
+     "wavelength_nm": null,
+     "target": "skin",
+     "mechanism": null,
+     "response": "Classified Group 1, carcinogenic to humans (IARC 2009 Working Group)",
+     "direction": "harmful",
+     "evidence": "established_clinical_or_guideline",
+     "uncertainties": ["Regions assigned from general knowledge that tanning devices emit UVA/UVB; the IARC news page read does not state the spectrum", "Cancer sites not read"]
+    }
+   ]
+  },
+  {
+   "key": "ICNIRP2004",
+   "title": "Guidelines on limits of exposure to ultraviolet radiation of wavelengths between 180 nm and 400 nm (incoherent optical radiation)",
+   "authors": [],
+   "year": 2004,
+   "journal": "Health Physics",
+   "volume": "87",
+   "issue": "2",
+   "pages": "171-186",
+   "doi": "10.1097/00004032-200408000-00006",
+   "pmid": null,
+   "url": "https://www.icnirp.org/cms/upload/publications/ICNIRPUV2004.pdf",
+   "verified_via": [
+    "https://www.icnirp.org/cms/upload/publications/ICNIRPUV2004.pdf",
+    "https://www.icnirp.org/en/publications/article/icnirp-publications-1992-2004.html",
+    "https://www.scilit.net/publications/236ce780a1e413fb1f4b8e46aec69088"
+   ],
+   "read": "full text",
+   "kind": "guideline",
+   "study_design": "standard_or_technical_report",
+   "evidence": "established_clinical_or_guideline",
+   "population": "Occupational and general exposure to incoherent UV, 180-400 nm",
+   "sample_size": null,
+   "findings": [
+    "Exposure limit: within an 8-h period, effective (S(lambda)-weighted) radiant exposure of the eye should not exceed 30 J m-2; the same value is a 'desirable goal' for the skin of the most sensitive phototypes.",
+    "UVA (315-400 nm): total unweighted radiant exposure of the unprotected eye should not exceed 10^4 J m-2 (PDF text extraction showed '104 J m2' with superscripts lost).",
+    "The relative spectral effectiveness S(lambda) peaks at 270 nm (S = 1.000 in Table 1); effective irradiance is normalised to a monochromatic 270 nm source.",
+    "Table 2 lists permissible effective irradiance by exposure duration; for 8 h it is 0.001 W m-2."
+   ],
+   "limitations": [
+    "Author list not shown on the pages fetched (ICNIRP commission document).",
+    "DOI taken from the scilit bibliographic record; PMID not confirmed.",
+    "Superscript minus signs and exponents were lost in PDF text extraction; values above were read in context (J m-2 = J/m2)."
+   ],
+   "regions": ["UVC", "UVB", "UVA"],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "ICNIRP exposure limit values for UV 180-400 nm (protective limit, not a treatment)",
+     "protocol_type": "clinical",
+     "objective": "prevention",
+     "condition": "prevention of acute UV injury to eye and skin (photokeratitis, erythema)",
+     "target": "cornea/conjunctiva, lens, skin",
+     "ocular": false,
+     "regions": ["UVC", "UVB", "UVA"],
+     "params": {
+      "wavelength_nm": {"value": 270, "unit": "nm", "where": "Table 1 / Exposure Limits section", "quote": "the peak of the spectral effectiveness curve (270 nm)", "status": "reported"},
+      "bandwidth_nm": null,
+      "spd_description": {"value": "180-400 nm, spectrally weighted by S(lambda)", "unit": "", "where": "Title", "quote": "GUIDELINES ON LIMITS OF EXPOSURE TO ULTRAVIOLET RADIATION OF WAVELENGTHS BETWEEN 180 NM AND 400 NM", "status": "reported"},
+      "irradiance": {"value": 0.001, "unit": "W/m2 (effective)", "where": "Table 2", "quote": "8 h corresponds to 0.001 W m-2 (Table 2 permissible effective irradiance)", "status": "reported"},
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {"value": 8, "unit": "h", "where": "Exposure Limits section", "quote": "within an 8-h period", "status": "reported"},
+      "energy_density": {"value": 30, "unit": "J/m2 (effective, S(lambda)-weighted)", "where": "Exposure Limits section", "quote": "should not exceed 30 J m2 effective spectrally weighted", "status": "reported"},
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": {"value": "eye; skin (desirable goal for most sensitive phototypes)", "unit": "", "where": "Exposure Limits section", "quote": "should not exceed 30 J m2 effective spectrally weighted", "status": "reported"},
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": null,
+      "population": null
+     },
+     "control": null,
+     "outcomes": ["Additional limit: unweighted UVA (315-400 nm) radiant exposure of the unprotected eye not to exceed 10^4 J m-2 (quote as extracted: 'should not exceed 104 J m2')"],
+     "effect_size": null,
+     "adverse_effects": ["not applicable"],
+     "contraindications": [],
+     "hardware": null
+    }
+   ],
+   "effects": [
+    {
+     "title": "Acute UV hazard spectral weighting peaking at 270 nm",
+     "regions": ["UVC", "UVB", "UVA"],
+     "wavelength_nm": {"value": 270, "where": "Table 1", "quote": "the peak of the spectral effectiveness curve (270 nm)"},
+     "target": "eye and skin",
+     "mechanism": "Spectral effectiveness S(lambda) for acute effects",
+     "response": "Exposure limits set on S(lambda)-weighted dose",
+     "direction": "harmful",
+     "evidence": "established_clinical_or_guideline",
+     "uncertainties": []
+    }
+   ]
+  },
+  {
+   "key": "ICNIRP2020UVC",
+   "title": "UVC LAMPS and SARS-COV-2",
+   "authors": [],
+   "year": 2020,
+   "journal": "ICNIRP news note (icnirp.org)",
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "doi": null,
+   "pmid": null,
+   "url": "https://www.icnirp.org/en/activities/news/news-article/sars-cov-2-and-uvc-lamps.html",
+   "verified_via": ["https://www.icnirp.org/en/activities/news/news-article/sars-cov-2-and-uvc-lamps.html"],
+   "read": "guideline page",
+   "kind": "guideline",
+   "study_design": "standard_or_technical_report",
+   "evidence": "established_clinical_or_guideline",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "ICNIRP note (May 2020; dated 15 May 2020) states UVC can injure skin (erythema) and eye (photokeratitis).",
+    "Describes the low-pressure mercury vapour germicidal lamp as emitting more than 90% of its radiation at 253.7 nm.",
+    "Reports that skin and eye burns have resulted from improper installation, and that consumer UVC lamps carry a high risk of overexposure with injuries reported."
+   ],
+   "limitations": ["Short statement; gives no numeric exposure limits itself (refers to ICNIRP UV guidelines)."],
+   "regions": ["UVC"],
+   "priority_researchers": [],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Germicidal 254 nm UVC: erythema and photokeratitis hazard",
+     "regions": ["UVC"],
+     "wavelength_nm": {"value": 253.7, "where": "Note text", "quote": "the low-pressure mercury vapor lamp which emits > 90% of its radiation at 253.7 nm"},
+     "target": "skin; cornea",
+     "mechanism": null,
+     "response": "Erythema (sunburn) and photokeratitis; burns reported from improper installation and consumer lamps",
+     "direction": "harmful",
+     "evidence": "established_clinical_or_guideline",
+     "uncertainties": []
+    }
+   ]
+  },
+  {
+   "key": "SENGILLO2021",
+   "title": "UV-Photokeratitis Associated with Germicidal Lamps Purchased during the COVID-19 Pandemic",
+   "authors": ["Sengillo JD", "Kunkler AL", "Medert C", "Fowler B", "Shoji M", "Pirakitikulr N", "Patel N", "Yannuzzi NA", "Verkade AJ", "Miller D", "Sliney DH", "Parel JM", "Amescua G"],
+   "year": 2021,
+   "journal": "Ocul Immunol Inflamm",
+   "volume": "29",
+   "issue": "1",
+   "pages": "76-80",
+   "doi": "10.1080/09273948.2020.1834587",
+   "pmid": "33215961",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33215961/",
+   "verified_via": ["https://pubmed.ncbi.nlm.nih.gov/33215961/"],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "case_series",
+   "evidence": "preliminary_or_observational_human",
+   "population": "Patients presenting with acute ocular surface pain after exposure to UV-emitting germicidal lamps",
+   "sample_size": {"value": 7, "where": "Abstract", "quote": "Seven patients presented with acute ocular surface pain after exposure to UV-emitting germicidal lamps."},
+   "findings": [
+    "All patients had conjunctival injection and diffusely distributed punctate epithelial erosions; visual acuity was 20/30 or better in 13 of 14 eyes (93%).",
+    "No intraocular inflammation; all fundus examinations normal.",
+    "Five of six patients with follow-up reported complete resolution of symptoms within 2-3 days (one lost to follow-up)."
+   ],
+   "limitations": ["Small case series without exposure measurements in the abstract", "Lamp wavelength not stated in the abstract (keywords list UV-C)", "Treatment varied by provider; mostly telehealth follow-up"],
+   "regions": ["UVC"],
+   "priority_researchers": [],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Photokeratitis from consumer germicidal lamps",
+     "regions": ["UVC"],
+     "wavelength_nm": null,
+     "target": "cornea and conjunctiva",
+     "mechanism": null,
+     "response": "Acute ocular pain, conjunctival injection, punctate epithelial erosions; resolved within 2-3 days in 5 of 6 followed",
+     "direction": "harmful",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": ["Dose and wavelength not reported in the abstract"]
+    }
+   ]
+  },
+  {
+   "key": "BUONANNO2020",
+   "title": "Far-UVC light (222 nm) efficiently and safely inactivates airborne human coronaviruses",
+   "authors": ["Buonanno M", "Welch D", "Shuryak I", "Brenner DJ"],
+   "year": 2020,
+   "journal": "Sci Rep",
+   "volume": "10",
+   "issue": "1",
+   "pages": "10285",
+   "doi": "10.1038/s41598-020-67211-2",
+   "pmid": "32581288",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750",
+   "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750", "https://pubmed.ncbi.nlm.nih.gov/32581288/"],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "in_vitro",
+   "evidence": "cellular_or_laboratory",
+   "population": "Aerosolised human coronaviruses HCoV-229E and HCoV-OC43 in a laboratory aerosol chamber",
+   "sample_size": null,
+   "findings": [
+    "Far-UVC at 222 nm doses of 1.7 and 1.2 mJ/cm2 inactivated 99.9% of aerosolised coronavirus 229E and OC43, respectively.",
+    "Authors estimate (from OC43 data) that continuous exposure at the then-current regulatory limit (about 3 mJ/cm2 per hour) would inactivate about 90% of airborne virus in about 8 minutes and 99.9% in about 25 minutes.",
+    "The abstract notes conventional 254 nm germicidal UV can be a health hazard to skin and eyes when used directly; the safety claim for 222 nm relies mainly on earlier studies."
+   ],
+   "limitations": [
+    "Laboratory chamber study of two endemic coronaviruses; extension to SARS-CoV-2 is an inference, not tested.",
+    "Real-room effectiveness not tested.",
+    "PMC page notes a 2021 Author Correction and an editor's note that the competing-interests statement was under dispute; the institution holds far-UVC patents/licensing.",
+    "Methods (lamp irradiance, exposure times) could not be extracted with the tools available; only abstract-level data reported."
+   ],
+   "regions": ["UVC"],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "222 nm far-UVC exposure of aerosolised coronaviruses",
+     "protocol_type": "experimental",
+     "objective": "prevention",
+     "condition": "airborne coronavirus transmission",
+     "target": "airborne virus (no human target)",
+     "ocular": false,
+     "regions": ["UVC"],
+     "params": {
+      "wavelength_nm": {"value": 222, "unit": "nm", "where": "Title", "quote": "Far-UVC light (222 nm) efficiently and safely inactivates airborne human coronaviruses", "status": "reported"},
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": {"value": [1.2, 1.7], "unit": "mJ/cm2", "where": "Abstract", "quote": "Low doses of 1.7 and 1.2 mJ/cm2 inactivated 99.9% of aerosolized coronavirus 229E and OC43, respectively.", "status": "reported"},
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": null,
+      "population": null
+     },
+     "control": null,
+     "outcomes": ["99.9% inactivation dose: 1.7 mJ/cm2 (229E), 1.2 mJ/cm2 (OC43)"],
+     "effect_size": "99.9% inactivation at stated doses",
+     "adverse_effects": ["not applicable (no human exposure in this study)"],
+     "contraindications": [],
+     "hardware": null
+    }
+   ],
+   "effects": [
+    {
+     "title": "Far-UVC (222 nm) inactivation of airborne coronaviruses",
+     "regions": ["UVC"],
+     "wavelength_nm": {"value": 222, "where": "Title", "quote": "Far-UVC light (222 nm)"},
+     "target": "airborne virus",
+     "mechanism": null,
+     "response": "99.9% inactivation at 1.2-1.7 mJ/cm2",
+     "direction": "beneficial",
+     "evidence": "cellular_or_laboratory",
+     "uncertainties": ["Two viruses only", "Chamber conditions", "Disputed competing-interests statement"]
+    }
+   ]
+  },
+  {
+   "key": "EADIE2021",
+   "title": "Extreme Exposure to Filtered Far-UVC: A Case Study",
+   "authors": ["Eadie E", "Barnard IMR", "Ibbotson SH", "Wood K"],
+   "year": 2021,
+   "journal": "Photochem Photobiol",
+   "volume": "97",
+   "issue": "3",
+   "pages": "527-531",
+   "doi": "10.1111/php.13385",
+   "pmid": "33471372",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+   "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665"],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "case_report",
+   "evidence": "preliminary_or_observational_human",
+   "population": "One Fitzpatrick skin type II individual (37-year-old male per Methods)",
+   "sample_size": {"value": 1, "where": "Abstract", "quote": "A Fitzpatrick Skin Type II individual"},
+   "findings": [
+    "No erythema was observed at any time point with filtered 222 nm exposures up to 18 000 mJ cm-2.",
+    "Yellow skin discoloration appeared at 6000 mJ cm-2 and above; no visible change at 1500 mJ cm-2.",
+    "Average irradiance over 200-400 nm was 6.1 mW cm-2."
+   ],
+   "limitations": ["Single subject (n = 1)", "Eye not investigated (Discussion)", "Skin only; long-term effects not assessed"],
+   "regions": ["UVC"],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "High-dose filtered KrCl 222 nm far-UVC skin exposure in one volunteer",
+     "protocol_type": "experimental",
+     "objective": "prevention",
+     "condition": null,
+     "target": "skin",
+     "ocular": false,
+     "regions": ["UVC"],
+     "params": {
+      "wavelength_nm": {"value": 222, "unit": "nm", "where": "Abstract", "quote": "filtered Krypton-Chloride (KrCl) far-UVC system (SafeZoneUVC, Ushio Inc., Tokyo, Japan) with peak emission at 222 nm", "status": "reported"},
+      "bandwidth_nm": null,
+      "spd_description": {"value": "filtered KrCl excimer, peak 222 nm", "unit": "", "where": "Abstract", "quote": "filtered Krypton-Chloride (KrCl) far-UVC system", "status": "reported"},
+      "irradiance": {"value": 6.1, "unit": "mW/cm2", "where": "Results", "quote": "6.1 mW cm-2", "status": "reported"},
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {"value": [250, 3000], "unit": "s", "where": "Methods", "quote": "exposure times of 250, 1000, 2000 and 3000 s", "status": "reported"},
+      "energy_density": {"value": [1500, 18000], "unit": "mJ/cm2", "where": "Abstract / Results", "quote": "No erythema was observed at any time point with exposures up to 18 000 mJ cm-2.", "status": "reported"},
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": null,
+      "population": {"value": "1 adult, Fitzpatrick skin type II", "unit": "", "where": "Abstract", "quote": "A Fitzpatrick Skin Type II individual", "status": "reported"}
+     },
+     "control": null,
+     "outcomes": ["No erythema up to 18 000 mJ cm-2 (doses 1500, 6000, 12 000, 18 000 mJ cm-2)", "Yellow discoloration at >= 6000 mJ cm-2"],
+     "effect_size": null,
+     "adverse_effects": ["Yellow skin discoloration at 6000 mJ cm-2 and above"],
+     "contraindications": [],
+     "hardware": "SafeZoneUVC filtered KrCl system (Ushio Inc.)"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Absence of erythema from very high filtered 222 nm doses",
+     "regions": ["UVC"],
+     "wavelength_nm": {"value": 222, "where": "Abstract", "quote": "with peak emission at 222 nm"},
+     "target": "skin",
+     "mechanism": null,
+     "response": "No erythema up to 18 000 mJ cm-2; yellow discoloration at >= 6000 mJ cm-2",
+     "direction": "context_dependent",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": ["n = 1", "Eye safety not studied"]
+    }
+   ]
+  },
+  {
+   "key": "FUKUI2020",
+   "title": "Exploratory clinical trial on the safety and bactericidal effect of 222-nm ultraviolet C irradiation in healthy humans",
+   "authors": ["Fukui T", "Niikura T", "Oda T", "Kumabe Y", "Ohashi H", "Sasaki M", "Igarashi T", "Kunisada M", "Yamano N", "Oe K", "Matsumoto T", "Matsushita T", "Hayashi S", "Nishigori C", "Kuroda R"],
+   "year": 2020,
+   "journal": "PLoS One",
+   "volume": "15",
+   "issue": "8",
+   "pages": "e0235948",
+   "doi": "10.1371/journal.pone.0235948",
+   "pmid": "32785216",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32785216/",
+   "verified_via": ["https://pubmed.ncbi.nlm.nih.gov/32785216/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062"],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "laboratory_human",
+   "evidence": "preliminary_or_observational_human",
+   "population": "Healthy volunteers",
+   "sample_size": {"value": 20, "where": "Abstract", "quote": "This trial was conducted on 20 healthy volunteers."},
+   "findings": [
+    "No erythema in any of 20 subjects at 222 nm doses of 50-500 mJ/cm2 on the back.",
+    "After 500 mJ/cm2, skin swab bacterial colony counts fell significantly (mean 7.21 pre, 0.05 at 5 min, 0.79 at 30 min after irradiation).",
+    "CPD (DNA damage marker) in irradiated skin was slightly but significantly higher than in non-irradiated skin."
+   ],
+   "limitations": [
+    "Small, single-arm phase I trial; within-subject non-irradiated region as comparator",
+    "Eye effects not reported in abstract",
+    "Three authors received salaries from USHIO Inc. (lamp maker)",
+    "Slight CPD increase shows some DNA damage signal at 500 mJ/cm2"
+   ],
+   "regions": ["UVC"],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "222 nm UVC skin irradiation for erythema threshold and skin bactericidal effect",
+     "protocol_type": "experimental",
+     "objective": "prevention",
+     "condition": "surgical site infection prevention (intended application)",
+     "target": "skin surface bacteria; skin",
+     "ocular": false,
+     "regions": ["UVC"],
+     "params": {
+      "wavelength_nm": {"value": 222, "unit": "nm", "where": "Figure 2 legend", "quote": "with the maximum output wavelength being 222 nm", "status": "reported"},
+      "bandwidth_nm": {"value": [200, 230], "unit": "nm", "where": "Figure 2 legend", "quote": "An optical filter which restricts spectra emitting light ranging from 200 to 230 nm", "status": "reported"},
+      "spd_description": {"value": "Kr-Cl excimer lamp with optical filter", "unit": "", "where": "Methods", "quote": "A krypton-chloride (Kr-Cl) excimer lamp and an optical filter", "status": "reported"},
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": {"value": [50, 500], "unit": "mJ/cm2", "where": "Abstract", "quote": "The back of the subject was irradiated with 222-nm UVC at 50-500 mJ/cm2", "status": "reported"},
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": {"value": "back, between T3 and T12 vertebrae", "unit": "", "where": "Methods", "quote": "between the third thoracic vertebra and the 12th thoracic vertebrae", "status": "reported"},
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": null,
+      "population": {"value": "20 healthy volunteers", "unit": "", "where": "Abstract", "quote": "This trial was conducted on 20 healthy volunteers.", "status": "reported"}
+     },
+     "control": "Non-irradiated skin region of the same subject (for CPD); pre-irradiation swab (for bacteria)",
+     "outcomes": ["No erythema at any dose", "Significant reduction in skin bacterial colonies", "Slight significant CPD increase"],
+     "effect_size": "Colony counts mean 7.21 (pre) vs 0.05 (5 min) and 0.79 (30 min)",
+     "adverse_effects": ["No erythema; slight increase in CPD in irradiated skin"],
+     "contraindications": [],
+     "hardware": "222-nm UVC irradiator with handy irradiation port (Kr-Cl excimer lamp, filtered)"
+    }
+   ],
+   "effects": [
+    {
+     "title": "222 nm UVC skin bactericidal effect without erythema",
+     "regions": ["UVC"],
+     "wavelength_nm": {"value": 222, "where": "Abstract", "quote": "222-nm UVC at 500 mJ/cm2 was a safe irradiation dose and possessed bactericidal effects"},
+     "target": "skin surface bacteria; skin",
+     "mechanism": "Authors state 222 nm reaches only the stratum corneum",
+     "response": "Bacterial reduction; no erythema; small CPD increase",
+     "direction": "context_dependent",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": ["Small n", "Industry-affiliated authors", "Eye not assessed in abstract"]
+    }
+   ]
+  },
+  {
+   "key": "LIU2014",
+   "title": "UVA irradiation of human skin vasodilates arterial vasculature and lowers blood pressure independently of nitric oxide synthase",
+   "authors": ["Liu D", "Fernandez BO", "Hamilton A", "Lang NN", "Gallagher JMC", "Newby DE", "Feelisch M", "Weller RB"],
+   "year": 2014,
+   "journal": "J Invest Dermatol",
+   "volume": "134",
+   "issue": "7",
+   "pages": "1839-1846",
+   "doi": "10.1038/jid.2014.27",
+   "pmid": "24445737",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24445737/",
+   "verified_via": [
+    "https://pubmed.ncbi.nlm.nih.gov/24445737/",
+    "https://eprints.soton.ac.uk/361502/",
+    "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "randomized_controlled_trial",
+   "evidence": "controlled_human",
+   "population": "Healthy volunteers",
+   "sample_size": {"value": 24, "where": "Abstract", "quote": "In 24 healthy volunteers, irradiation of the skin with two standard erythemal doses of UVA lowered blood pressure (BP)"},
+   "findings": [
+    "Two standard erythemal doses (SEDs) of UVA lowered blood pressure in 24 healthy volunteers, with falling circulating nitrate and rising nitrite.",
+    "Mean arterial pressure fell 3.50 +/- 0.73 mmHg (P = 0.0004) during and for 20 min after active irradiation; sham caused a 2.80 +/- 0.98 mmHg fall during irradiation only. Diastolic fell 4.90 +/- 0.70 mmHg; active vs sham p = 0.0071. Systolic did not change.",
+    "Acute dietary nitrate modulation did not alter the UV-induced haemodynamic changes.",
+    "UVA increased forearm blood flow independently of NO synthase activity, implicating preformed cutaneous NO stores, mostly in the upper epidermis (confocal DAF-2DA imaging)."
+   ],
+   "limitations": [
+    "Small sample; acute single-exposure haemodynamic effect in healthy young adults, not hypertensive patients.",
+    "Blinding of participants not stated; only biochemical analyses were blinded.",
+    "Full text inconsistent on irradiated area (one side of body vs 'whole-body' heading).",
+    "Lamp spectrum 320-410 nm extends slightly into violet.",
+    "The caller's working title ('lowers blood pressure via nitric oxide') is inaccurate: the paper reports the effect was independent of NO synthase."
+   ],
+   "regions": ["UVA", "violet_blue"],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Acute UVA (2 SED) skin irradiation with sham control, blood pressure and NO metabolites",
+     "protocol_type": "experimental",
+     "objective": "therapeutic",
+     "condition": null,
+     "target": "skin (epidermal nitric oxide stores) / systemic blood pressure",
+     "ocular": false,
+     "regions": ["UVA", "violet_blue"],
+     "params": {
+      "wavelength_nm": {"value": [320, 410], "unit": "nm", "where": "Methods", "quote": "8 F851 100W UVA bulbs (320-410 nm; maximum 351 nm)", "status": "reported"},
+      "bandwidth_nm": null,
+      "spd_description": {"value": "broadband UVA fluorescent bulbs, peak 351 nm", "unit": "", "where": "Methods", "quote": "8 F851 100W UVA bulbs (320-410 nm; maximum 351 nm)", "status": "reported"},
+      "irradiance": {"value": 15.2, "unit": "mW/cm2", "where": "Methods", "quote": "20 J/cm2 over 22 min", "status": "derived", "formula": "20000 mJ/cm2 / (22 min x 60 s) = 15.2 mW/cm2 (mean over exposure)"},
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {"value": 22, "unit": "min", "where": "Methods", "quote": "20 J/cm2 over 22 min", "status": "reported"},
+      "energy_density": {"value": 20, "unit": "J/cm2", "where": "Methods", "quote": "producing 20 J/cm2 at 20cm (two SEDs)", "status": "reported"},
+      "area": null,
+      "distance": {"value": 20, "unit": "cm", "where": "Methods", "quote": "producing 20 J/cm2 at 20cm (two SEDs)", "status": "reported"},
+      "orientation": null,
+      "anatomical_location": {"value": "one side of the body (BP study); forearm (blood-flow substudy)", "unit": "", "where": "Discussion", "quote": "UVA exposure with two standard erythemal doses (SEDs) to one side of the body", "status": "reported"},
+      "time_of_day": null,
+      "frequency": {"value": "single exposure", "unit": "", "where": "Methods", "quote": "20 J/cm2 over 22 min", "status": "reported"},
+      "study_period": null,
+      "population": {"value": "24 healthy volunteers (12 in forearm substudy)", "unit": "", "where": "Abstract", "quote": "In 24 healthy volunteers", "status": "reported"}
+     },
+     "control": "Sham irradiation with aluminium foil ('space blanket') blocking UVA but allowing heat; forearm study crossover with randomly allocated sequence; diet groups randomised (2 x 12)",
+     "outcomes": ["Mean arterial pressure fall 3.50 +/- 0.73 mmHg (P = 0.0004)", "Diastolic fall 4.90 +/- 0.70 mmHg (active vs sham p = 0.0071)", "No systolic change", "Increased forearm blood flow independent of NOS"],
+     "effect_size": "MAP -3.50 +/- 0.73 mmHg; DBP -4.90 +/- 0.70 mmHg",
+     "adverse_effects": ["none reported in the fetched summary"],
+     "contraindications": [],
+     "hardware": "Waldmann GH-8 ST unit with 8 F851 100W UVA bulbs"
+    }
+   ],
+   "effects": [
+    {
+     "title": "UVA-induced release of cutaneous NO lowering blood pressure",
+     "regions": ["UVA"],
+     "wavelength_nm": {"value": 351, "where": "Methods", "quote": "320-410 nm; maximum 351 nm"},
+     "target": "epidermal nitric oxide stores; arterial vasculature",
+     "mechanism": "UVA mobilises preformed NO-related species from skin independently of NO synthase",
+     "response": "Vasodilation and small acute fall in mean arterial and diastolic pressure",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": ["Acute effect only; long-term relevance unknown", "2 SED is an erythemal-scale dose; skin-cancer trade-off not assessed in this study"]
+    }
+   ]
+  },
+  {
+   "key": "ELMETS2019",
+   "title": "Joint American Academy of Dermatology-National Psoriasis Foundation guidelines of care for the management and treatment of psoriasis with phototherapy",
+   "authors": ["Elmets CA", "Lim HW", "Stoff B", "Connor C", "Cordoro KM", "Lebwohl M", "Armstrong AW", "Davis DMR", "Elewski BE", "Gelfand JM", "Gordon KB", "Gottlieb AB", "Kaplan DH", "Kavanaugh A", "Kiselica M", "et al."],
+   "year": 2019,
+   "journal": "J Am Acad Dermatol",
+   "volume": "81",
+   "issue": "3",
+   "pages": "775-804",
+   "doi": "10.1016/j.jaad.2019.04.042",
+   "pmid": "31351884",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31351884/",
+   "verified_via": ["https://pubmed.ncbi.nlm.nih.gov/31351884/", "https://scholars.uthscsa.edu/en/publications/joint-american-academy-of-dermatologynational-psoriasis-foundatio-2/"],
+   "read": "abstract",
+   "kind": "guideline",
+   "study_design": "clinical_guideline",
+   "evidence": "established_clinical_or_guideline",
+   "population": "Patients with psoriasis",
+   "sample_size": null,
+   "findings": [
+    "Guideline covers UV-based therapies for psoriasis: narrowband and broadband UVB, UVA with photosensitising agents (PUVA), targeted UVB (e.g. excimer laser), and newer modalities (pulsed dye laser, intense pulsed light, light-emitting electrodes), with evidence-based efficacy and safety recommendations.",
+    "Abstract states psoriasis affects approximately 3.2% of the world's population.",
+    "Erratum published: J Am Acad Dermatol 2020;82(3):780 (PMID 31948783)."
+   ],
+   "limitations": [
+    "Only the abstract was read; NB-UVB dosing schedules (starting dose, increments, frequency, maximum) could not be verified because the publisher site required a bot check. No dosing values are reported here.",
+    "Phototherapy described is a clinical protocol for use under medical supervision only."
+   ],
+   "regions": ["UVB", "UVA"],
+   "priority_researchers": [],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Clinical phototherapy for psoriasis (NB-UVB, BB-UVB, PUVA, excimer)",
+     "regions": ["UVB", "UVA"],
+     "wavelength_nm": null,
+     "target": "skin (psoriatic plaques)",
+     "mechanism": null,
+     "response": "Guideline-endorsed treatment modalities under medical supervision",
+     "direction": "beneficial",
+     "evidence": "established_clinical_or_guideline",
+     "uncertainties": ["Specific recommendation strengths and dosing not read"]
+    }
+   ]
+  },
+  {
+   "key": "FISHER2002",
+   "title": "Mechanisms of photoaging and chronological skin aging",
+   "authors": ["Fisher GJ", "Kang S", "Varani J", "Bata-Csorgo Z", "Wan Y", "Datta S", "Voorhees JJ"],
+   "year": 2002,
+   "journal": "Arch Dermatol",
+   "volume": "138",
+   "issue": "11",
+   "pages": "1462-70",
+   "doi": "10.1001/archderm.138.11.1462",
+   "pmid": "12437452",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12437452/",
+   "verified_via": ["https://pubmed.ncbi.nlm.nih.gov/12437452/"],
+   "read": "abstract",
+   "kind": "review",
+   "study_design": "narrative_review",
+   "evidence": "preliminary_or_observational_human",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "Sun UV irradiation is described as the primary environmental factor causing human skin aging (photoaging), a cumulative process.",
+    "Photoaging depends mainly on degree of sun exposure and skin pigment; outdoor lifestyle, sunny climate and light pigmentation give the greatest photoaging.",
+    "Chronological aging and photoaging share fundamental molecular pathways; the article reviews these and presents new data (not detailed in the abstract)."
+   ],
+   "limitations": ["Abstract only; does not separate UVA from UVB contributions", "Narrative review; new data not described in abstract"],
+   "regions": ["UVB", "UVA"],
+   "priority_researchers": [],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Solar UV-induced skin photoaging",
+     "regions": ["UVB", "UVA"],
+     "wavelength_nm": null,
+     "target": "dermis/epidermis (collagen, elastin per MeSH terms)",
+     "mechanism": "Molecular pathways shared with chronological aging (details not in abstract)",
+     "response": "Cumulative premature skin aging",
+     "direction": "harmful",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": ["Regions assigned as solar UVB+UVA; abstract says only 'UV irradiation from the sun'"]
+    }
+   ]
+  }
+ ],
+ "researchers": [
+  {
+   "name": "Michael F. Holick",
+   "affiliation": "Professor, Pharmacology, Physiology & Biophysics, Boston University Chobanian & Avedisian School of Medicine (Vitamin D, Skin and Bone Research Laboratory)",
+   "profile_url": "https://www.bumc.bu.edu/busm/profile/michael-holick/",
+   "role": "both",
+   "role_basis": "Co-author of original previtamin D3 photosynthesis research (MacLaughlin 1982); also author of widely cited reviews and, per his BU profile, 'established global recommendations advising sunlight exposure' for vitamin D.",
+   "specialization": ["vitamin D photobiology", "cutaneous previtamin D3 synthesis", "vitamin D deficiency"],
+   "regions": ["UVB"],
+   "key_publications": ["MACLAUGHLIN1982", "HOLICK2007"]
+  },
+  {
+   "name": "David J. Brenner",
+   "affiliation": "Higgins Professor of Radiation Biophysics; Director, Center for Radiological Research, Columbia University",
+   "profile_url": "https://www.publichealth.columbia.edu/people/our-faculty/djb3",
+   "role": "original researcher",
+   "role_basis": "Senior author of the 222 nm far-UVC airborne coronavirus inactivation study; profile describes lab work on 222 nm and 207 nm UV.",
+   "specialization": ["radiation biophysics", "far-UVC germicidal light"],
+   "regions": ["UVC"],
+   "key_publications": ["BUONANNO2020"]
+  },
+  {
+   "name": "Richard Weller",
+   "affiliation": "Centre for Inflammation Research, University of Edinburgh; Dermatology Lead, NHS Research Scotland",
+   "profile_url": "https://www.research.ed.ac.uk/en/persons/richard-weller/",
+   "role": "original researcher",
+   "role_basis": "Senior author of the UVA blood-pressure study (Liu 2014); profile credits first description of NO production on the skin surface.",
+   "specialization": ["dermatology", "UV-induced cutaneous nitric oxide", "sunlight and cardiovascular health"],
+   "regions": ["UVA"],
+   "key_publications": ["LIU2014"]
+  }
+ ],
+ "unresolved": [
+  "HOLICK2007: PubMed shows no abstract; nejm.org full text stopped at a site bot check (not worked). Only bibliographic data verified.",
+  "IARC Vol 100D chapter evaluation text (Group 1 classification of the whole 100-400 nm UV spectrum and cancer sites) could not be read: IARC chapter PDF redirects to a signed URL the fetch tool rejects, WHO full-volume PDF text cut off before the chapter, NCBI Bookshelf copy behind reCAPTCHA. Only the 2009 IARC statement on tanning devices (Group 1) and the 1992 Vol 55 statement are verified.",
+  "ELMETS2019: NB-UVB dosing (starting dose, increments, frequency, maximum) not verified; jaad.org showed a bot check (not worked). Phototherapy protocol therefore not recorded.",
+  "BUONANNO2020: Methods (lamp irradiance, exposure times) could not be extracted (fetch tool refused the methods prompt); abstract-level data only. Exact wording of the '~3 mJ/cm2/hour' limit statement not captured verbatim.",
+  "ICNIRP2004: author list and PMID not confirmed; DOI from scilit record. Exponents lost in PDF text extraction (30 J m-2; 10^4 J m-2 read in context).",
+  "Caller's description of Liu 2014 ('lowers blood pressure via nitric oxide') differs from the actual title: effect was independent of NO synthase (NO from preformed skin stores).",
+  "No 222 nm human EYE safety study verified; Eadie 2021 (n=1) did not study the eye, Fukui 2020 abstract reports skin outcomes only.",
+  "Krutmann photoaging review and a dedicated UVA-specific photoaging source not verified; FISHER2002 abstract does not separate UVA from UVB."
+ ]
+}

@@ -1,0 +1,1024 @@
+{
+ "worker": "redvision",
+ "publications": [
+  {
+   "key": "SHINHMAR2021",
+   "title": "Weeklong improved colour contrasts sensitivity after single 670 nm exposures associated with enhanced mitochondrial function",
+   "authors": ["Shinhmar H", "Hogg C", "Neveu M", "Jeffery G"],
+   "year": 2021,
+   "journal": "Scientific Reports",
+   "volume": "11",
+   "issue": "1",
+   "pages": "22872",
+   "doi": "10.1038/s41598-021-02311-1",
+   "pmid": "34819619",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+   "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/", "https://link.springer.com/10.1038/s41598-021-02311-1", "https://doaj.org/article/7d30c0af774e4c9e8eb7f47425565d9e"],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "non_randomized_controlled_trial",
+   "evidence": "preliminary_or_observational_human",
+   "population": "Adults aged 34-70 years (Methods); described as 37-70 in Abstract",
+   "sample_size": {"value": 20, "where": "Methods", "quote": "Morning exposures measured 3 h later comprised 20 subjects"},
+   "findings": [
+    "A single 3 min exposure of the dominant eye to 670 nm light at about 8 mW/cm2 in the morning (8-9 AM) improved cone colour contrast thresholds measured 3 h later: tritan by an average of 17% (P < 0.0001) and protan by 12% (P < 0.0001), n = 20.",
+    "In a subgroup (n = 10) the improvement was still present one week later: tritan threshold reductions 10% (P < 0.001 in text; figure caption gives p = 0.0001) and protan 8% (P < 0.0001).",
+    "Afternoon exposure (12-1 PM, n = 6) had no impact on either colour axis (tritan p = 0.3047, protan p = 0.2577).",
+    "Controls re-tested 3 h later without light (n = 10) showed no significant change (tritan p = 0.4648, protan p = 0.9658)."
+   ],
+   "limitations": [
+    "Small groups (n = 6 to 20); allocation to groups not described as randomized; no sham-light control, controls simply had no exposure.",
+    "Mitochondrial mechanism is inferred from earlier animal work, not measured in these subjects.",
+    "Single psychophysical test system (ChromaTest-based Cavity system); bandwidth and eye-to-source distance not reported.",
+    "Age ranges are stated inconsistently across sections (34-70, 37-70, 38-70)."
+   ],
+   "regions": ["red"],
+   "priority_researchers": ["Glen Jeffery"],
+   "protocols": [
+    {
+     "title": "Single 3 min morning 670 nm LED exposure to the dominant eye",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": "age-related decline in cone colour contrast sensitivity",
+     "target": "retina (cone photoreceptor mitochondria)",
+     "ocular": true,
+     "regions": ["red"],
+     "params": {
+      "wavelength_nm": {"value": 670, "unit": "nm", "where": "Methods", "quote": "nine 670 nm LEDs mounted behind a light diffuser", "status": "reported"},
+      "bandwidth_nm": null,
+      "spd_description": {"value": "LED, diffused, delivered down a white internally reflecting tube over the eye", "unit": "text", "where": "Methods", "quote": "delivered down a white internally reflecting tube that fitted over the eye with an internal diameter of 3.2 cm.", "status": "reported"},
+      "irradiance": {"value": 8, "unit": "mW/cm2", "where": "Methods", "quote": "so that energies at the cornea were approximately 8 mW/cm2", "status": "reported"},
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {"value": 3, "unit": "min", "where": "Methods", "quote": "All exposures to 670 nm were for 3 min to the subjects' dominant eye", "status": "reported"},
+      "energy_density": {"value": 1.44, "unit": "J/cm2", "where": "Methods", "quote": "energies at the cornea were approximately 8 mW/cm2 ... All exposures to 670 nm were for 3 min", "status": "derived", "formula": "8 mW/cm2 x 180 s = 1440 mJ/cm2 (irradiance stated as approximate)"},
+      "area": {"value": "3.2 cm internal tube diameter", "unit": "cm", "where": "Methods", "quote": "an internal diameter of 3.2 cm", "status": "reported"},
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": {"value": "dominant eye", "unit": "text", "where": "Methods", "quote": "for 3 min to the subjects' dominant eye", "status": "reported"},
+      "time_of_day": {"value": "08:00-09:00 (effective); 12:00-13:00 (no effect)", "unit": "text", "where": "Methods", "quote": "either in the morning between 8 and 9 AM or the afternoon between 12 and 1 PM", "status": "reported"},
+      "frequency": {"value": "single exposure", "unit": "text", "where": "Abstract", "quote": "single 3 min 670 nm exposures", "status": "reported"},
+      "study_period": {"value": "outcomes at 3 h and 1 week", "unit": "text", "where": "Methods", "quote": "Morning exposures measured 3 h later comprised 20 subjects", "status": "reported"},
+      "population": {"value": [34, 70], "unit": "years", "where": "Methods", "quote": "with an age range of 34–70 years", "status": "reported"}
+     },
+     "control": "No-light control group (n = 10) re-measured 3 h later; within-subject pre/post comparison",
+     "outcomes": ["Tritan and protan colour contrast thresholds (ChromaTest-based Cavity system)"],
+     "effect_size": "3 h: tritan -17% (P < 0.0001), protan -12% (P < 0.0001); 1 week: tritan -10% (P < 0.001), protan -8% (P < 0.0001); afternoon: no effect",
+     "adverse_effects": ["none reported"],
+     "contraindications": [],
+     "hardware": "Commercial DC torches with nine 670 nm LEDs behind a diffuser, light delivered through a white internally reflecting tube (3.2 cm internal diameter) fitted over the eye"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Morning-only improvement of cone colour contrast sensitivity after brief 670 nm ocular exposure",
+     "regions": ["red"],
+     "wavelength_nm": {"value": 670, "where": "Methods", "quote": "nine 670 nm LEDs mounted behind a light diffuser"},
+     "target": "retinal cone photoreceptors",
+     "mechanism": "Proposed: long-wavelength light improves mitochondrial function/ATP production in photoreceptors (inferred from earlier animal studies), with a morning window of spare mitochondrial capacity",
+     "response": "Lower tritan and protan thresholds 3 h and 1 week after a single morning exposure; no change after afternoon exposure",
+     "direction": "beneficial",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": ["Small samples", "No sham light", "Mechanism not measured in humans", "Clinical significance of threshold changes not established"]
+    }
+   ]
+  },
+  {
+   "key": "SHINHMAR2020",
+   "title": "Optically Improved Mitochondrial Function Redeems Aged Human Visual Decline",
+   "authors": ["Shinhmar H", "Grewal M", "Sivaprasad S", "Hogg C", "Chong V", "Neveu M", "Jeffery G"],
+   "year": 2020,
+   "journal": "The Journals of Gerontology: Series A",
+   "volume": "75",
+   "issue": "9",
+   "pages": "e49-e52",
+   "doi": "10.1093/gerona/glaa155",
+   "pmid": "32596723",
+   "url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+   "verified_via": ["https://academic.oup.com/biomedgerontology/article-abstract/75/9/e49/5863431?redirectedFrom=fulltext", "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/ (reference list gives PMID 32596723)"],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "non_randomized_controlled_trial",
+   "evidence": "preliminary_or_observational_human",
+   "population": "Adults aged 28-72 years (rod tests) and 28-68 years (colour tests)",
+   "sample_size": null,
+   "findings": [
+    "In people aged about 40 and over, 2 weeks of 670 nm exposure significantly improved tritan colour contrast sensitivity; protan improved but not significantly.",
+    "Rod thresholds also improved significantly in those over 40 years; there was no effect in younger participants.",
+    "Rod and cone performance declined after about age 40."
+   ],
+   "limitations": [
+    "Only the abstract and figure text were accessible; sample size, irradiance, session duration, frequency, device and statistics could not be verified.",
+    "No percentage changes or p values in the accessible text."
+   ],
+   "regions": ["red"],
+   "priority_researchers": ["Glen Jeffery"],
+   "protocols": [
+    {
+     "title": "Two weeks of 670 nm ocular exposure in ageing adults (details not accessible)",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": "age-related decline in rod and cone function",
+     "target": "retina (photoreceptor mitochondria)",
+     "ocular": true,
+     "regions": ["red"],
+     "params": {
+      "wavelength_nm": {"value": 670, "unit": "nm", "where": "Abstract", "quote": "670-nm light", "status": "reported"},
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": {"value": 2, "unit": "weeks", "where": "Figure 1 (alt text)", "quote": "after 2 weeks 670-nm exposure", "status": "reported"},
+      "population": {"value": [28, 72], "unit": "years", "where": "Abstract", "quote": "aged 28–72 years", "status": "reported"}
+     },
+     "control": null,
+     "outcomes": ["Tritan and protan colour contrast thresholds", "Scotopic (rod) thresholds"],
+     "effect_size": null,
+     "adverse_effects": ["not stated in accessible text"],
+     "contraindications": [],
+     "hardware": null
+    }
+   ],
+   "effects": [
+    {
+     "title": "670 nm exposure improves rod and tritan thresholds in adults over about 40",
+     "regions": ["red"],
+     "wavelength_nm": {"value": 670, "where": "Abstract", "quote": "670-nm light"},
+     "target": "retinal rods and cones",
+     "mechanism": "Proposed improvement of photoreceptor mitochondrial function",
+     "response": "Significant tritan and rod threshold improvement in older participants; no effect in younger",
+     "direction": "beneficial",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": ["Dosimetry and sample size not verified", "Design and controls not verified"]
+    }
+   ]
+  },
+  {
+   "key": "POWNER2024",
+   "title": "Light stimulation of mitochondria reduces blood glucose levels",
+   "authors": ["Powner MB", "Jeffery G"],
+   "year": 2024,
+   "journal": "Journal of Biophotonics",
+   "volume": "17",
+   "issue": "5",
+   "pages": "e202300521",
+   "doi": "10.1002/jbio.202300521",
+   "pmid": null,
+   "url": "https://openaccess.city.ac.uk/id/eprint/32337/",
+   "verified_via": ["https://openaccess.city.ac.uk/id/eprint/32337/", "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf"],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "non_randomized_controlled_trial",
+   "evidence": "preliminary_or_observational_human",
+   "population": "Healthy adults (not diabetic); PBM group mean age 41.1 +/- 13.1 years, placebo group mean age 38.3",
+   "sample_size": {"value": 30, "where": "Section 2.1", "quote": "Thirty healthy participants were recruited: 15 in the 670 nm PBM group"},
+   "findings": [
+    "A 15 min exposure of the upper back to 670 nm light 45 min before an oral glucose load reduced the post-glucose rise in blood glucose by 27.7% (p = 0.0002) compared with placebo (light not switched on).",
+    "Total circulating glucose (area under the curve) was reduced by 7.3% (p = 0.0061); peak glucose fell 12.1% between groups (10.8 to 9.5 mmol/L, p = 0.0102) and 7.5% within participants (10.3 to 9.5 mmol/L, p = 0.0054).",
+    "End-tidal CO2 rose in all tests; no significant between-group difference, a within-group difference in the 670 nm arm (MANOVA p = 0.03). Oxygen consumption was not measured."
+   ],
+   "limitations": [
+    "Healthy non-diabetic subjects only; the authors state a bridge to diabetic subjects has yet to be made.",
+    "Small sample (15 per group); allocation method not verified as randomized.",
+    "Adiposity could not be taken into account; sex not reported in the text."
+   ],
+   "regions": ["red"],
+   "priority_researchers": ["Michael Powner", "Glen Jeffery"],
+   "protocols": [
+    {
+     "title": "15 min 670 nm LED exposure of the upper back before an oral glucose tolerance test",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": "post-prandial blood glucose rise (healthy subjects)",
+     "target": "skin/body tissue of upper back (systemic mitochondrial effect proposed)",
+     "ocular": false,
+     "regions": ["red"],
+     "params": {
+      "wavelength_nm": {"value": 670, "unit": "nm", "where": "Section 2.5", "quote": "670 nm peak wavelength with a half power band of 10 nm", "status": "reported"},
+      "bandwidth_nm": {"value": 10, "unit": "nm", "where": "Section 2.5", "quote": "670 nm peak wavelength with a half power band of 10 nm", "status": "reported"},
+      "spd_description": {"value": "LED array", "unit": "text", "where": "Section 2.5", "quote": "Light was delivered via light emitting diodes (LED)", "status": "reported"},
+      "irradiance": {"value": 40, "unit": "mW/cm2", "where": "Section 2.5", "quote": "at an intensity of 40 mW cm2 (28 800 J)", "status": "reported"},
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {"value": 15, "unit": "min", "where": "Section 2.5", "quote": "participants exposed an 800 cm2 region of upper back to 670 nm light for 15 min", "status": "reported"},
+      "energy_density": {"value": 36, "unit": "J/cm2", "where": "Section 2.5", "quote": "at an intensity of 40 mW cm2 (28 800 J)", "status": "derived", "formula": "40 mW/cm2 x 900 s = 36 J/cm2 (paper states total 28 800 J over 800 cm2)"},
+      "area": {"value": 800, "unit": "cm2", "where": "Section 2.5", "quote": "participants exposed an 800 cm2 region of upper back", "status": "reported"},
+      "distance": {"value": 400, "unit": "mm", "where": "Section 2.5", "quote": "The LED array was positioned 400 mm from the participants back", "status": "reported"},
+      "orientation": null,
+      "anatomical_location": {"value": "upper back", "unit": "text", "where": "Section 2.5", "quote": "an 800 cm2 region of upper back", "status": "reported"},
+      "time_of_day": null,
+      "frequency": {"value": "single exposure, 45 min before glucose", "unit": "text", "where": "Section 2.2", "quote": "a 15 min 670 nm light exposure 45 min prior to consuming glucose", "status": "reported"},
+      "study_period": null,
+      "population": {"value": "healthy adults, mean age 41.1 +/- 13.1 (PBM group)", "unit": "text", "where": "Section 2.1", "quote": "15 in the 670 nm PBM group (mean age 41.1 ± 13.1 years)", "status": "reported"}
+     },
+     "control": "Placebo group positioned identically for 15 min with the 670 nm light not turned on (n = 15)",
+     "outcomes": ["Blood glucose during oral glucose tolerance test", "End-tidal CO2"],
+     "effect_size": "Post-glucose rise -27.7% (p = 0.0002); AUC -7.3% (p = 0.0061); peak -12.1% between groups (p = 0.0102)",
+     "adverse_effects": ["none reported"],
+     "contraindications": [],
+     "hardware": "670 nm LED array (LEDs supplied by Light Power Health, UK), 400 mm from the back"
+    }
+   ],
+   "effects": [
+    {
+     "title": "670 nm light on the back blunts post-glucose blood glucose rise",
+     "regions": ["red"],
+     "wavelength_nm": {"value": 670, "where": "Section 2.5", "quote": "670 nm peak wavelength with a half power band of 10 nm"},
+     "target": "systemic glucose metabolism (proposed mitochondrial glucose use)",
+     "mechanism": "Proposed: light-stimulated mitochondrial respiration increases glucose demand",
+     "response": "Lower post-load glucose rise, area under curve and peak",
+     "direction": "beneficial",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": ["Healthy subjects only", "Mechanism not directly measured (oxygen consumption not measured)", "Single exposure, short follow-up"]
+    }
+   ]
+  },
+  {
+   "key": "JEFFERY2025",
+   "title": "Longer wavelengths in sunlight pass through the human body and have a systemic impact which improves vision",
+   "authors": ["Jeffery G", "Fosbury R", "Hogg C", "Barrett E", "Rodriguez Carmona M", "Powner MB"],
+   "year": 2025,
+   "journal": "Scientific Reports",
+   "volume": "15",
+   "issue": null,
+   "pages": "24435",
+   "doi": "10.1038/s41598-025-09785-3",
+   "pmid": "40628952",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+   "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/"],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "non_randomized_controlled_trial",
+   "evidence": "preliminary_or_observational_human",
+   "population": "40 Caucasian adults of both sexes aged 25-63",
+   "sample_size": {"value": 40, "where": "Methods", "quote": "Experiments were undertaken on 40 Caucasian subjects of both sexes between the ages of 25 to 63"},
+   "findings": [
+    "Sunlight at infrared wavelengths was detected after passing through the human thorax, with transmitted light spanning about 600 nm to about 1000 nm and a peak around 800-870 nm.",
+    "15 min of 850 nm LED light (about 9 mW/cm2) to the bare back reduced colour contrast thresholds measured 24 h later: protan by 9% (p = 0.0053) and tritan by 16% (p = 0.0003) (n = 13).",
+    "With the head wrapped in aluminium foil (n = 5), tritan still improved by 7% (p = 0.0351) but protan did not (p = 0.1856), which the authors interpret as a systemic (non-ocular) effect.",
+    "Sham controls n = 7."
+   ],
+   "limitations": [
+    "Small subgroups (5 to 13); allocation method not stated as randomized.",
+    "Caucasian subjects only; single psychophysical test system.",
+    "Inconsistent reporting of exposure distance (50 cm in Methods vs 1.5 m in Discussion) and bandwidth (830-865 nm vs about 35 nm).",
+    "Field transmission measurements described by authors as noisy; 670 nm and 850 nm not tested under identical conditions."
+   ],
+   "regions": ["red", "NIR_IRA"],
+   "priority_researchers": ["Glen Jeffery", "Robert Fosbury", "Michael Powner"],
+   "protocols": [
+    {
+     "title": "15 min 850 nm LED panel exposure of the bare back, colour contrast tested 24 h later",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": null,
+     "target": "systemic (body, not eye; head shielded in a subgroup)",
+     "ocular": false,
+     "regions": ["NIR_IRA"],
+     "params": {
+      "wavelength_nm": {"value": 850, "unit": "nm", "where": "Methods", "quote": "a standard 60 cm X 60 cm ceiling panel containing an array of 3024 850 nm LEDs", "status": "reported"},
+      "bandwidth_nm": {"value": "830-865 (Methods) or about 35 (Results)", "unit": "nm", "where": "Methods", "quote": "850 nm LEDs had a half power band width of 830 nm and 865 nm", "status": "reported"},
+      "spd_description": {"value": "60 x 60 cm LED ceiling panel, 3024 LEDs", "unit": "text", "where": "Methods", "quote": "a standard 60 cm X 60 cm ceiling panel containing an array of 3024 850 nm LEDs", "status": "reported"},
+      "irradiance": {"value": 9.18, "unit": "mW/cm2", "where": "Methods", "quote": "giving an energy of 9.18mW/cm2 at 50 cm", "status": "reported"},
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {"value": 15, "unit": "min", "where": "Methods", "quote": "participants were exposed to the 850 nm light or a sham exposure (control) for 15 min", "status": "reported"},
+      "energy_density": {"value": 8.1, "unit": "J/cm2", "where": "Methods", "quote": "for 15 min at 9 mW/cm2", "status": "derived", "formula": "9 mW/cm2 x 900 s = 8.1 J/cm2"},
+      "area": {"value": "60 x 60 cm panel", "unit": "cm", "where": "Methods", "quote": "a standard 60 cm X 60 cm ceiling panel", "status": "reported"},
+      "distance": {"value": 50, "unit": "cm", "where": "Methods", "quote": "at 50 cm, which was the distance at which subjects were exposed", "status": "reported"},
+      "orientation": null,
+      "anatomical_location": {"value": "back, upper body unclothed", "unit": "text", "where": "Methods", "quote": "Exposure was to their back with no clothing on their upper body, in a dark room.", "status": "reported"},
+      "time_of_day": null,
+      "frequency": {"value": "single exposure", "unit": "text", "where": "Methods", "quote": "for 15 min", "status": "reported"},
+      "study_period": {"value": 24, "unit": "h", "where": "Methods", "quote": "24 h later the participants returned", "status": "reported"},
+      "population": {"value": [25, 63], "unit": "years", "where": "Methods", "quote": "40 Caucasian subjects of both sexes between the ages of 25 to 63", "status": "reported"}
+     },
+     "control": "Sham exposure (n = 7); head-shielded subgroup (n = 5) to exclude ocular route",
+     "outcomes": ["Protan and tritan colour contrast thresholds (Chroma test)"],
+     "effect_size": "Back exposure: protan -9% (p = 0.0053), tritan -16% (p = 0.0003); head shielded: tritan -7% (p = 0.0351), protan n.s. (p = 0.1856)",
+     "adverse_effects": ["none reported"],
+     "contraindications": [],
+     "hardware": "60 x 60 cm ceiling panel with 3024 850 nm LEDs"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Red/near-infrared sunlight transmits through the human thorax",
+     "regions": ["red", "NIR_IRA"],
+     "wavelength_nm": {"value": [600, 1000], "where": "Results (Fig. 2)", "quote": "spanning approximately 600 nm to approximately 1000 nm"},
+     "target": "whole-body optics (thorax)",
+     "mechanism": "Low absorption of long wavelengths by tissue allows deep penetration",
+     "response": "Measurable transmitted light behind the chest, peak about 800-870 nm",
+     "direction": "context_dependent",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": ["Noisy field measurements", "Few measurements; spectrum of LED transmission not reliably plotted"]
+    },
+    {
+     "title": "Body (non-ocular) 850 nm exposure improves colour contrast sensitivity",
+     "regions": ["NIR_IRA"],
+     "wavelength_nm": {"value": 850, "where": "Methods", "quote": "an array of 3024 850 nm LEDs"},
+     "target": "systemic signal affecting retina",
+     "mechanism": "Proposed: longer wavelengths improve mitochondrial membrane potential and ATP production, with a systemic effect",
+     "response": "Lower protan/tritan thresholds 24 h after back exposure; tritan effect persisted with head shielded",
+     "direction": "beneficial",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": ["Very small shielded subgroup (n = 5)", "Mechanism of systemic signal unknown", "Inconsistent distance reporting"]
+    }
+   ]
+  },
+  {
+   "key": "WEINRICH2019",
+   "title": "A day in the life of mitochondria reveals shifting workloads",
+   "authors": ["Weinrich TW", "Hoh Kam J", "Ferrara BT", "Thompson EP", "Mitrofanis J", "Jeffery G"],
+   "year": 2019,
+   "journal": "Scientific Reports",
+   "volume": "9",
+   "issue": null,
+   "pages": "13898",
+   "doi": "10.1038/s41598-019-48383-y",
+   "pmid": "31554906",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+   "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/"],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "animal_in_vivo",
+   "evidence": "animal",
+   "population": "Male Drosophila melanogaster (Dahomey)",
+   "sample_size": {"value": "6 replicates of 5 flies per group", "where": "Methods", "quote": "Six replicates containing 5 flies were used for each group.", "status": "reported"},
+   "findings": [
+    "ATP levels varied over the day: highest at ZT 0, about 40% lower by ZT 8 and more than 70% lower at ZT 16.",
+    "Mitochondrial complex activity and respiration peaked in the afternoon.",
+    "670 nm light (40 mW/cm2, 20 min daily for 7 days) increased respiration when given at ZT 0 (morning; p = 0.0022) but not at ZT 8.",
+    "The paper did not measure ATP after 670 nm treatment."
+   ],
+   "limitations": [
+    "Fly model only; whole-body readouts may mask organ-specific patterns (authors).",
+    "Replicate numbers stated inconsistently (6 vs 7) between sections."
+   ],
+   "regions": ["red"],
+   "priority_researchers": ["Glen Jeffery", "John Mitrofanis"],
+   "protocols": [
+    {
+     "title": "670 nm 20 min daily for 7 days at ZT0 vs ZT8 in flies",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": null,
+     "target": "whole-fly mitochondrial respiration",
+     "ocular": false,
+     "regions": ["red"],
+     "params": {
+      "wavelength_nm": {"value": 670, "unit": "nm", "where": "Methods (670 nm treatment)", "quote": "Flies were treated with 670 nm (40 mW cm2)", "status": "reported"},
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": {"value": 40, "unit": "mW/cm2", "where": "Methods (670 nm treatment)", "quote": "Flies were treated with 670 nm (40 mW cm2)", "status": "reported"},
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {"value": 20, "unit": "min", "where": "Methods (670 nm treatment)", "quote": "for 20 min daily for 7 days", "status": "reported"},
+      "energy_density": {"value": 48, "unit": "J/cm2", "where": "Methods (670 nm treatment)", "quote": "670 nm (40 mW cm2) for 20 min daily", "status": "derived", "formula": "40 mW/cm2 x 1200 s = 48 J/cm2 per session"},
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": {"value": "whole animal", "unit": "text", "where": "Methods", "quote": "Flies were treated with 670 nm (40 mW cm2)", "status": "reported"},
+      "time_of_day": {"value": "ZT0 (lights on) vs ZT8", "unit": "text", "where": "Methods (670 nm treatment)", "quote": "either at 0ZT or 8ZT", "status": "reported"},
+      "frequency": {"value": "daily", "unit": "text", "where": "Methods (670 nm treatment)", "quote": "for 20 min daily for 7 days", "status": "reported"},
+      "study_period": {"value": 7, "unit": "days", "where": "Methods (670 nm treatment)", "quote": "for 20 min daily for 7 days", "status": "reported"},
+      "population": null
+     },
+     "control": "Same treatment at ZT8 compared with ZT0; untreated flies",
+     "outcomes": ["Whole-fly respiration", "ATP and mitochondrial complex activity across the day (untreated)"],
+     "effect_size": "Respiration increased at ZT0 (p = 0.0022, one-way Mann-Whitney U); no increase at ZT8",
+     "adverse_effects": ["none reported"],
+     "contraindications": [],
+     "hardware": null
+    }
+   ],
+   "effects": [
+    {
+     "title": "Time-of-day window for 670 nm stimulation of mitochondria",
+     "regions": ["red"],
+     "wavelength_nm": {"value": 670, "where": "Methods", "quote": "Flies were treated with 670 nm (40 mW cm2)"},
+     "target": "mitochondrial respiratory chain",
+     "mechanism": "Authors propose spare complex capacity exists in the morning but not in the afternoon",
+     "response": "Respiration increased only with morning exposure",
+     "direction": "context_dependent",
+     "evidence": "animal",
+     "uncertainties": ["Insect model", "No ATP measure after light"]
+    }
+   ]
+  },
+  {
+   "key": "WEINRICH2017",
+   "title": "Improving mitochondrial function significantly reduces metabolic, visual, motor and cognitive decline in aged Drosophila melanogaster",
+   "authors": ["Weinrich TW", "Coyne A", "Salt TE", "Hogg C", "Jeffery G"],
+   "year": 2017,
+   "journal": "Neurobiology of Aging",
+   "volume": "60",
+   "issue": null,
+   "pages": "34-43",
+   "doi": "10.1016/j.neurobiolaging.2017.08.016",
+   "pmid": "28917665",
+   "url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+   "verified_via": ["https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/ (reference list gives PMID 28917665)"],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "animal_in_vivo",
+   "evidence": "animal",
+   "population": "Aged male Drosophila melanogaster (Dahomey)",
+   "sample_size": null,
+   "findings": [
+    "Daily 670 nm exposure for 1 week in old flies increased cytochrome c oxidase activity, ATP and mitochondrial DNA content and reduced reactive oxygen species.",
+    "Mobility improved by 60%; memory improved to levels found in 2-week-old flies; retinal function also improved."
+   ],
+   "limitations": [
+    "Insect model; only abstract read, so irradiance, session length and group sizes not verified."
+   ],
+   "regions": ["red"],
+   "priority_researchers": ["Glen Jeffery"],
+   "protocols": [
+    {
+     "title": "670 nm daily for 1 week in aged flies",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": "ageing",
+     "target": "whole-fly mitochondria, retina, nervous system",
+     "ocular": false,
+     "regions": ["red"],
+     "params": {
+      "wavelength_nm": {"value": 670, "unit": "nm", "where": "Abstract", "quote": "670 nm daily for 1 week", "status": "reported"},
+      "bandwidth_nm": null, "spd_description": null, "irradiance": null, "illuminance_lx": null, "luminance_cd_m2": null,
+      "duration": null, "energy_density": null, "area": null, "distance": null, "orientation": null, "anatomical_location": null, "time_of_day": null,
+      "frequency": {"value": "daily", "unit": "text", "where": "Abstract", "quote": "670 nm daily for 1 week", "status": "reported"},
+      "study_period": {"value": 1, "unit": "week", "where": "Abstract", "quote": "670 nm daily for 1 week", "status": "reported"},
+      "population": null
+     },
+     "control": null,
+     "outcomes": ["COX activity", "ATP", "mtDNA", "ROS", "retinal function", "memory", "mobility"],
+     "effect_size": "Mobility improved by 60% (Abstract)",
+     "adverse_effects": ["not stated in abstract"],
+     "contraindications": [],
+     "hardware": null
+    }
+   ],
+   "effects": [
+    {
+     "title": "670 nm raises ATP and reduces age-related functional decline in flies",
+     "regions": ["red"],
+     "wavelength_nm": {"value": 670, "where": "Abstract", "quote": "670 nm daily for 1 week"},
+     "target": "mitochondria (cytochrome c oxidase)",
+     "mechanism": "Increased COX activity and ATP supporting neuronal membrane potentials (authors' proposal)",
+     "response": "Higher ATP, lower ROS, improved mobility, memory and retinal function",
+     "direction": "beneficial",
+     "evidence": "animal",
+     "uncertainties": ["Insect model", "Dose not verified"]
+    }
+   ]
+  },
+  {
+   "key": "SIVAPATHASUNTHARAM2017",
+   "title": "Aging retinal function is improved by near infrared light (670 nm) that is associated with corrected mitochondrial decline",
+   "authors": ["Sivapathasuntharam C", "Sivaprasad S", "Hogg C", "Jeffery G"],
+   "year": 2017,
+   "journal": "Neurobiology of Aging",
+   "volume": "52",
+   "issue": null,
+   "pages": "66-70",
+   "doi": "10.1016/j.neurobiolaging.2017.01.001",
+   "pmid": "28129566",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+   "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/"],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "animal_in_vivo",
+   "evidence": "animal",
+   "population": "Female C57BL/6 mice aged 2, 7 and 12 months",
+   "sample_size": {"value": 35, "where": "Methods", "quote": "Thirty-five female C57BL/6 mice were used at 3 different ages", "status": "reported"},
+   "findings": [
+    "670 nm light for 15 minutes daily over 1 month improved ERG a- and b-wave amplitudes by approximately 25% in ageing mice, without reaching 2-month levels.",
+    "Cytochrome c oxidase immunostaining was higher in treated retinas (7 months p < 0.01; 12 months p < 0.05)."
+   ],
+   "limitations": [
+    "Mouse only, small groups (treated n = 8 and 7); ATP was not measured directly."
+   ],
+   "regions": ["red"],
+   "priority_researchers": ["Glen Jeffery"],
+   "protocols": [
+    {
+     "title": "670 nm 15 min daily for 1 month in ageing mice",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": "age-related retinal decline",
+     "target": "retina (photoreceptor mitochondria)",
+     "ocular": false,
+     "regions": ["red"],
+     "params": {
+      "wavelength_nm": {"value": 670, "unit": "nm", "where": "Abstract", "quote": "exposed to 670 nm for 15 minutes daily over 1 month", "status": "reported"},
+      "bandwidth_nm": null, "spd_description": null,
+      "irradiance": {"value": 40, "unit": "mW/cm2", "where": "Methods", "quote": "to 670 nm light (40 mW/cm2, 36 J in total)", "status": "reported"},
+      "illuminance_lx": null, "luminance_cd_m2": null,
+      "duration": {"value": 15, "unit": "min", "where": "Abstract", "quote": "exposed to 670 nm for 15 minutes daily over 1 month", "status": "reported"},
+      "energy_density": {"value": 36, "unit": "J", "where": "Methods", "quote": "to 670 nm light (40 mW/cm2, 36 J in total)", "status": "reported"},
+      "area": null, "distance": null, "orientation": null, "anatomical_location": null, "time_of_day": null,
+      "frequency": {"value": "daily", "unit": "text", "where": "Abstract", "quote": "15 minutes daily over 1 month", "status": "reported"},
+      "study_period": {"value": 1, "unit": "month", "where": "Abstract", "quote": "15 minutes daily over 1 month", "status": "reported"},
+      "population": null
+     },
+     "control": "Untreated age-matched mice (n = 10 at 7 months, 6 at 12 months)",
+     "outcomes": ["ERG a- and b-wave amplitudes", "COX immunostaining"],
+     "effect_size": "ERG amplitudes approximately +25%",
+     "adverse_effects": ["none reported"],
+     "contraindications": [],
+     "hardware": "LEDs"
+    }
+   ],
+   "effects": [
+    {
+     "title": "670 nm partly reverses age-related retinal function decline in mice",
+     "regions": ["red"],
+     "wavelength_nm": {"value": 670, "where": "Abstract", "quote": "exposed to 670 nm for 15 minutes daily over 1 month"},
+     "target": "retina, cytochrome c oxidase",
+     "mechanism": "Increased COX expression (proposed improved mitochondrial function)",
+     "response": "Higher ERG amplitudes and COX staining",
+     "direction": "beneficial",
+     "evidence": "animal",
+     "uncertainties": ["Mouse model", "Unit '36 J in total' ambiguous (likely per cm2, not stated)"]
+    }
+   ]
+  },
+  {
+   "key": "EELLS2003",
+   "title": "Therapeutic photobiomodulation for methanol-induced retinal toxicity",
+   "authors": ["Eells JT", "Henry MM", "Summerfelt P", "Wong-Riley MTT", "Buchmann EV", "Kane M", "Whelan NT", "Whelan HT"],
+   "year": 2003,
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "volume": "100",
+   "issue": "6",
+   "pages": "3439-3444",
+   "doi": "10.1073/pnas.0534746100",
+   "pmid": "12626762",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+   "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/"],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "animal_in_vivo",
+   "evidence": "animal",
+   "population": "Male Long-Evans rats (250-350 g)",
+   "sample_size": {"value": "6 rats per group (LED control 4)", "where": "Figure legends", "quote": "Shown are the mean values ± SEM from six rats in each experimental group.", "status": "reported"},
+   "findings": [
+    "Three 670 nm LED treatments (28 mW/cm2, 4 J/cm2) at 5, 25 and 50 h after methanol improved retinal function: maximal rod/M-cone ERG 72% of control vs about 28% in untreated intoxicated rats; UV-cone ERG 61% of control vs about 30%.",
+    "LED-treated intoxicated rats had retinal morphology indistinguishable from controls and normal photoreceptor mitochondria.",
+    "Blood formate did not differ between treated and untreated intoxicated groups, so the effect was not via lower toxin levels.",
+    "No evidence of damage to normal retina after 670 nm LED treatment."
+   ],
+   "limitations": [
+    "Rat toxicology model; small groups; no formal safety assessment."
+   ],
+   "regions": ["red"],
+   "priority_researchers": ["Janis Eells"],
+   "protocols": [
+    {
+     "title": "670 nm LED whole-body irradiation at 5, 25 and 50 h after methanol in rats",
+     "protocol_type": "experimental",
+     "objective": "therapeutic",
+     "condition": "methanol-induced retinal toxicity",
+     "target": "retina (photoreceptor mitochondria)",
+     "ocular": false,
+     "regions": ["red"],
+     "params": {
+      "wavelength_nm": {"value": 670, "unit": "nm", "where": "Methods (LED Treatment)", "quote": "GaAlAs LED arrays of 670-nm wavelength (LED bandwidth 25–30 nm at 50% power)", "status": "reported"},
+      "bandwidth_nm": {"value": [25, 30], "unit": "nm", "where": "Methods (LED Treatment)", "quote": "LED bandwidth 25–30 nm at 50% power", "status": "reported"},
+      "spd_description": {"value": "GaAlAs LED arrays", "unit": "text", "where": "Methods", "quote": "GaAlAs LED arrays of 670-nm wavelength", "status": "reported"},
+      "irradiance": {"value": 28, "unit": "mW/cm2", "where": "Methods (LED Treatment)", "quote": "resulting in a power intensity of 28 mW/cm2 and an energy density of 4 J/cm2", "status": "reported"},
+      "illuminance_lx": null, "luminance_cd_m2": null,
+      "duration": {"value": 144, "unit": "s", "where": "Methods (LED Treatment)", "quote": "Treatment consisted of irradiation at 670 nm for 2 min and 24 s", "status": "reported"},
+      "energy_density": {"value": 4, "unit": "J/cm2", "where": "Methods (LED Treatment)", "quote": "an energy density of 4 J/cm2", "status": "reported"},
+      "area": {"value": "8 x 10 cm array", "unit": "cm", "where": "Methods (Materials)", "quote": "LED arrays (8 × 10 cm) were obtained from Quantum Devices", "status": "reported"},
+      "distance": {"value": "1 inch", "unit": "inch", "where": "Methods (LED Treatment)", "quote": "positioned directly over the animal at a distance of 1 inch, exposing the entire body", "status": "reported"},
+      "orientation": {"value": "array directly over the animal", "unit": "text", "where": "Methods (LED Treatment)", "quote": "The LED array was positioned directly over the animal", "status": "reported"},
+      "anatomical_location": {"value": "entire body", "unit": "text", "where": "Methods (LED Treatment)", "quote": "exposing the entire body", "status": "reported"},
+      "time_of_day": null,
+      "frequency": {"value": "3 treatments at 5, 25 and 50 h post-methanol", "unit": "text", "where": "Methods (LED Treatment)", "quote": "at 5, 25, and 50 h after the initial dose of methanol", "status": "reported"},
+      "study_period": null,
+      "population": null
+     },
+     "control": "Randomized to untreated control, LED-only control, methanol-intoxicated, LED-treated methanol-intoxicated",
+     "outcomes": ["Rod/M-cone and UV-cone ERG", "Retinal histology and ultrastructure", "Blood formate"],
+     "effect_size": "Rod/M-cone ERG 72% vs ~28% of control; UV-cone 61% vs ~30%",
+     "adverse_effects": ["No evidence of damage to normal retina after 670 nm LED treatment"],
+     "contraindications": [],
+     "hardware": "GaAlAs 670 nm LED arrays, 8 x 10 cm, Quantum Devices (Barneveld, WI)"
+    }
+   ],
+   "effects": [
+    {
+     "title": "670 nm photobiomodulation protects retina from mitochondrial toxin (formate) injury",
+     "regions": ["red"],
+     "wavelength_nm": {"value": 670, "where": "Methods", "quote": "GaAlAs LED arrays of 670-nm wavelength"},
+     "target": "retinal photoreceptors, cytochrome c oxidase",
+     "mechanism": "Proposed stimulation of cytochrome c oxidase / mitochondrial function counteracting formate inhibition",
+     "response": "Preserved ERG function and retinal structure",
+     "direction": "beneficial",
+     "evidence": "animal",
+     "uncertainties": ["Rat model only", "Single toxicity paradigm"]
+    }
+   ]
+  },
+  {
+   "key": "KARU1999",
+   "title": "Primary and secondary mechanisms of action of visible to near-IR radiation on cells",
+   "authors": ["Karu T"],
+   "year": 1999,
+   "journal": "Journal of Photochemistry and Photobiology B: Biology",
+   "volume": "49",
+   "issue": "1",
+   "pages": "1-17",
+   "doi": "10.1016/S1011-1344(98)00219-X",
+   "pmid": null,
+   "url": "https://www.sciencedirect.com/science/article/abs/pii/S101113449800219X",
+   "verified_via": ["https://www.sciencedirect.com/science/article/abs/pii/S101113449800219X"],
+   "read": "abstract",
+   "kind": "review",
+   "study_design": "narrative_review",
+   "evidence": "cellular_or_laboratory",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "Invited review proposing cytochrome c oxidase as a possible photoacceptor for monochromatic red to near-infrared light in cells.",
+    "Describes four candidate primary mechanisms: altered redox state of respiratory chain components, singlet oxygen generation, localized transient heating of chromophores, and increased superoxide/hydrogen peroxide.",
+    "Describes secondary signalling cascades involving pH, calcium, cAMP, redox potential and ATP."
+   ],
+   "limitations": [
+    "Narrative review mainly of in vitro cell studies; mechanisms proposed rather than established in humans.",
+    "Abstract only read. The ScienceDirect page renders the author name as 'Tuna Karu'."
+   ],
+   "regions": ["red", "NIR_IRA"],
+   "priority_researchers": ["Tiina Karu"],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Cytochrome c oxidase as photoacceptor for red/NIR light",
+     "regions": ["red", "NIR_IRA"],
+     "wavelength_nm": null,
+     "target": "mitochondrial cytochrome c oxidase",
+     "mechanism": "Photon absorption alters respiratory chain redox state, triggering secondary signalling (pH, Ca2+, cAMP, ATP)",
+     "response": "Modulated cellular metabolism and signalling",
+     "direction": "context_dependent",
+     "evidence": "cellular_or_laboratory",
+     "uncertainties": ["Relative contribution of the four primary mechanisms unresolved", "Extrapolation from cells to tissue"]
+    }
+   ]
+  },
+  {
+   "key": "ZIMMERMAN2019",
+   "title": "Melatonin and the Optics of the Human Body",
+   "authors": ["Zimmerman S", "Reiter RJ"],
+   "year": 2019,
+   "journal": "Melatonin Research",
+   "volume": "2",
+   "issue": "1",
+   "pages": "138-160",
+   "doi": "10.32794/mr11250016",
+   "pmid": null,
+   "url": "https://melatonin-research.net/index.php/MR/article/view/19",
+   "verified_via": ["https://melatonin-research.net/index.php/MR/article/view/19", "https://melatonin-research.net/index.php/MR/article/download/19/213", "https://melatonin-research.net/index.php/MR/issue/view/2"],
+   "read": "full text",
+   "kind": "review",
+   "study_design": "narrative_review",
+   "evidence": "hypothesis_or_theoretical",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "Review and hypothesis that subcellular (mitochondrial) melatonin is produced in response to near-infrared photons from sunlight; proposes calling it a 'Hormone of Daylight'.",
+    "Builds three-dimensional bio-optical models of photon absorption in the body using non-sequential optical ray tracing and published optical coefficients and ESR data.",
+    "No new experimental data collected by the authors."
+   ],
+   "limitations": [
+    "Theoretical; the central hypothesis is untested in this paper.",
+    "Relies on published tissue optical coefficients; one anecdotal personal observation reported, not a controlled study."
+   ],
+   "regions": ["NIR_IRA"],
+   "priority_researchers": ["Scott Zimmerman", "Russel Reiter"],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Hypothesis: NIR in sunlight drives mitochondrial melatonin production",
+     "regions": ["NIR_IRA"],
+     "wavelength_nm": null,
+     "target": "mitochondria in deep tissues",
+     "mechanism": "Deep-penetrating NIR photons proposed to stimulate subcellular melatonin synthesis (antioxidant)",
+     "response": "Hypothesised increase in local melatonin",
+     "direction": "context_dependent",
+     "evidence": "hypothesis_or_theoretical",
+     "uncertainties": ["No direct experimental evidence in the paper", "Published in a small journal; modelling assumptions"]
+    }
+   ]
+  },
+  {
+   "key": "JIANG2022",
+   "title": "Effect of Repeated Low-Level Red-Light Therapy for Myopia Control in Children: A Multicenter Randomized Controlled Trial",
+   "authors": ["Jiang Y", "Zhu Z", "Tan X", "Kong X", "Zhong H", "Zhang J", "Xiong R", "Yuan Y", "Zeng J", "Morgan IG", "He M"],
+   "year": 2022,
+   "journal": "Ophthalmology",
+   "volume": "129",
+   "issue": "5",
+   "pages": "509-519",
+   "doi": "10.1016/j.ophtha.2021.11.023",
+   "pmid": "34863776",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+   "verified_via": ["https://pubmed.ncbi.nlm.nih.gov/34863776/"],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "randomized_controlled_trial",
+   "evidence": "controlled_human",
+   "population": "Children aged 8-13 with myopia (cycloplegic SER -1.00 to -5.00 D)",
+   "sample_size": {"value": 264, "where": "Abstract", "quote": "Two hundred sixty-four eligible children"},
+   "findings": [
+    "At 12 months, axial elongation was 0.13 mm (95% CI 0.09-0.17) with RLRL plus single-vision spectacles vs 0.38 mm (0.34-0.42) with spectacles alone; difference 0.26 mm (0.20-0.31).",
+    "SER progression -0.20 D (-0.29 to -0.11) vs -0.79 D (-0.88 to -0.69); difference -0.59 D (-0.72 to -0.46).",
+    "No severe adverse events (sudden vision loss of 2 or more lines or scotoma), functional visual loss or OCT structural damage reported; 246 (93.2%) analyzed."
+   ],
+   "limitations": [
+    "Single-blind; 12-month follow-up; safety assessed with limited measures.",
+    "Abstract only read; later case reports and device measurements raise retinal safety concerns (see LIU2023, OSTRIN2024)."
+   ],
+   "regions": ["red"],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Repeated low-level 650 nm red light, 3 min twice daily, 5 days/week, at home",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "childhood myopia progression",
+     "target": "retina/choroid (eye)",
+     "ocular": true,
+     "regions": ["red"],
+     "params": {
+      "wavelength_nm": {"value": 650, "unit": "nm", "where": "Abstract", "quote": "a desktop light therapy device that emits red light of 650-nm wavelength", "status": "reported"},
+      "bandwidth_nm": null,
+      "spd_description": {"value": "desktop device, red light", "unit": "text", "where": "Abstract", "quote": "a desktop light therapy device that emits red light of 650-nm wavelength", "status": "reported"},
+      "irradiance": {"value": 0.29, "unit": "mW", "where": "Abstract", "quote": "a power of 0.29 mW for a 4-mm pupil", "status": "reported"},
+      "illuminance_lx": null, "luminance_cd_m2": null,
+      "duration": {"value": 3, "unit": "min", "where": "Abstract", "quote": "3 minutes per session, twice daily with a minimum interval of 4 hours, 5 days per week", "status": "reported"},
+      "energy_density": null, "area": null, "distance": null, "orientation": null,
+      "anatomical_location": {"value": "eyes", "unit": "text", "where": "Abstract", "quote": "a power of 0.29 mW for a 4-mm pupil", "status": "reported"},
+      "time_of_day": null,
+      "frequency": {"value": "twice daily, >= 4 h apart, 5 days per week", "unit": "text", "where": "Abstract", "quote": "twice daily with a minimum interval of 4 hours, 5 days per week", "status": "reported"},
+      "study_period": {"value": 12, "unit": "months", "where": "Abstract", "quote": "0.13 mm (95% confidence interval [CI], 0.09-0.17mm)", "status": "reported"},
+      "population": {"value": [8, 13], "unit": "years", "where": "Abstract", "quote": "Two hundred sixty-four eligible children", "status": "reported"}
+     },
+     "control": "Single-vision spectacles alone",
+     "outcomes": ["Axial length change", "Cycloplegic spherical equivalent refraction", "Adverse events, OCT"],
+     "effect_size": "Axial difference 0.26 mm (95% CI 0.20-0.31); SER difference -0.59 D (95% CI -0.72 to -0.46) at 12 months",
+     "adverse_effects": ["No severe adverse events reported in the trial"],
+     "contraindications": [],
+     "hardware": "Desktop 650 nm light therapy device, 0.29 mW for a 4-mm pupil"
+    }
+   ],
+   "effects": [
+    {
+     "title": "RLRL slows axial elongation in myopic children",
+     "regions": ["red"],
+     "wavelength_nm": {"value": 650, "where": "Abstract", "quote": "red light of 650-nm wavelength"},
+     "target": "eye (axial growth, choroid/retina)",
+     "mechanism": null,
+     "response": "Reduced axial elongation and refractive progression at 12 months",
+     "direction": "context_dependent",
+     "evidence": "controlled_human",
+     "uncertainties": ["Mechanism unknown", "Long-term retinal safety uncertain; device outputs near/over MPE in other work"]
+    }
+   ]
+  },
+  {
+   "key": "LIU2023",
+   "title": "Retinal Damage After Repeated Low-level Red-Light Laser Exposure",
+   "authors": ["Liu H", "Yang Y", "Guo J", "Peng J", "Zhao P"],
+   "year": 2023,
+   "journal": "JAMA Ophthalmology",
+   "volume": "141",
+   "issue": "7",
+   "pages": "693-695",
+   "doi": "10.1001/jamaophthalmol.2023.1548",
+   "pmid": null,
+   "url": "https://jamanetwork.com/journals/jamaophthalmology/article-abstract/2805391",
+   "verified_via": ["https://jamanetwork.com/journals/jamaophthalmology/article-abstract/2805391"],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "case_report",
+   "evidence": "preliminary_or_observational_human",
+   "population": "One 12-year-old girl with bilateral moderate myopia",
+   "sample_size": {"value": 1, "where": "Abstract", "quote": "A 12-year-old female individual"},
+   "findings": [
+    "After 5 months of RLRL laser therapy (Eyerising device), best-corrected visual acuity fell from 20/20 to 20/30 in both eyes.",
+    "OCT showed bilateral foveal ellipsoid zone disruption and interdigitation zone discontinuity (normal before therapy); hypoautofluorescent plaque and reduced macular multifocal ERG responses.",
+    "After 3 months off therapy, outer retinal damage partially recovered and acuity improved to 20/25."
+   ],
+   "limitations": [
+    "Single case; causality not proven; device dose and usage not stated on the page read."
+   ],
+   "regions": ["red"],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Home RLRL laser therapy for myopia (case of harm)",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "childhood myopia",
+     "target": "retina (fovea)",
+     "ocular": true,
+     "regions": ["red"],
+     "params": {
+      "wavelength_nm": null, "bandwidth_nm": null, "spd_description": null, "irradiance": null, "illuminance_lx": null, "luminance_cd_m2": null,
+      "duration": null, "energy_density": null, "area": null, "distance": null, "orientation": null, "anatomical_location": null, "time_of_day": null, "frequency": null,
+      "study_period": {"value": 5, "unit": "months", "where": "Abstract", "quote": "after 5-month application of repeated low-level red-light (RLRL) laser exposure", "status": "reported"},
+      "population": {"value": 12, "unit": "years", "where": "Abstract", "quote": "A 12-year-old female individual", "status": "reported"}
+     },
+     "control": null,
+     "outcomes": ["Visual acuity", "OCT", "Fundus autofluorescence", "Multifocal ERG"],
+     "effect_size": null,
+     "adverse_effects": ["BCVA 20/20 to 20/30 OU", "Foveal ellipsoid zone disruption and interdigitation zone discontinuity", "Partial recovery after 3 months off therapy"],
+     "contraindications": [],
+     "hardware": "Eyerising [Suzhou Xuanjia Optoelectronics Technology]"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Foveal outer retinal damage after repeated low-level red laser exposure",
+     "regions": ["red"],
+     "wavelength_nm": null,
+     "target": "foveal photoreceptors / outer retina",
+     "mechanism": "Not established; possible photochemical or thermal retinal injury",
+     "response": "Reduced acuity and outer retinal disruption, partly reversible",
+     "direction": "harmful",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": ["Single case", "Exposure dose and compliance unknown"]
+    }
+   ]
+  },
+  {
+   "key": "OSTRIN2024",
+   "title": "Red Light Instruments for Myopia Exceed Safety Limits",
+   "authors": ["Ostrin LA", "Schill AW"],
+   "year": 2024,
+   "journal": "Ophthalmic and Physiological Optics",
+   "volume": "44",
+   "issue": "2",
+   "pages": "241-248",
+   "doi": "10.1111/opo.13272",
+   "pmid": "38180093",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922340/",
+   "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10922340/"],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "other",
+   "evidence": "cellular_or_laboratory",
+   "population": null,
+   "sample_size": {"value": 2, "where": "Abstract", "quote": "Both devices were confirmed to be Class 1 laser products.", "status": "reported"},
+   "findings": [
+    "Two RLRL myopia devices were measured: Sky-n1201a (654 nm point source; 0.2 mW through a 7 mm aperture at 10 cm; corneal irradiance 1.17 mW/cm2) and Future Vision (652 nm; 0.06 mW; 0.624 mW/cm2).",
+    "Both were Class 1 laser products, yet under ANSI Z136.1-2014 the maximum permissible exposure (MPE) for photochemical damage was 0.55-7.0 s (Sky-n1201a) and 50-625 s (Future Vision) for 2-7 mm pupils; thermal MPE for Sky-n1201a was 0.41-10 s for 4.25-7 mm pupils.",
+    "Three minutes of continuous viewing of either device surpasses the MPE; the authors advise caution with LLRL therapy in children until safety standards are confirmed."
+   ],
+   "limitations": [
+    "Bench measurement of two devices; calculations assume the child foveates the source, and fixational eye movements may reduce hazard (authors)."
+   ],
+   "regions": ["red"],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Measured output of commercial RLRL devices vs ANSI MPE (Sky-n1201a)",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "childhood myopia (device safety assessment)",
+     "target": "retina (fovea)",
+     "ocular": true,
+     "regions": ["red"],
+     "params": {
+      "wavelength_nm": {"value": [652, 654], "unit": "nm", "where": "Abstract (Results)", "quote": "delivered laser light as a point source with a 654 nm wavelength", "status": "reported"},
+      "bandwidth_nm": null,
+      "spd_description": {"value": "laser point source (Class 1)", "unit": "text", "where": "Abstract (Results)", "quote": "delivered laser light as a point source with a 654 nm wavelength", "status": "reported"},
+      "irradiance": {"value": 1.17, "unit": "mW/cm2", "where": "Abstract (Results)", "quote": "0.2 mW power (Ø 7 mm aperture, 10 cm distance), 1.17 mW/cm2 corneal irradiance", "status": "reported"},
+      "illuminance_lx": null, "luminance_cd_m2": null,
+      "duration": {"value": 3, "unit": "min", "where": "Discussion", "quote": "Three minutes of continuous viewing of either device surpasses the luminance dose MPE", "status": "reported"},
+      "energy_density": null, "area": null,
+      "distance": {"value": 10, "unit": "cm", "where": "Abstract (Results)", "quote": "0.2 mW power (Ø 7 mm aperture, 10 cm distance)", "status": "reported"},
+      "orientation": null,
+      "anatomical_location": {"value": "eye (cornea/retina)", "unit": "text", "where": "Abstract (Results)", "quote": "1.17 mW/cm2 corneal irradiance", "status": "reported"},
+      "time_of_day": null, "frequency": null, "study_period": null, "population": null
+     },
+     "control": "ANSI Z136.1-2014 MPE limits; IEC 60825-1 Class 1 classification",
+     "outcomes": ["Power, corneal irradiance, MPE durations for photochemical and thermal retinal damage"],
+     "effect_size": "Photochemical MPE 0.55-7.0 s (Sky-n1201a), 50-625 s (Future Vision) for 2-7 mm pupils; thermal MPE 0.41-10 s (Sky-n1201a, 4.25-7 mm pupils)",
+     "adverse_effects": ["Retina at risk of thermal damage with Sky-n1201a if pupil >= 4.25 mm (authors' calculation)"],
+     "contraindications": ["Authors: clinicians should be cautious using LLRL therapy for myopia in children until safety standards are confirmed"],
+     "hardware": "Sky-n1201a (654 nm) and Future Vision (652 nm) RLRL devices"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Commercial RLRL myopia devices can exceed retinal MPE within the prescribed 3 min session",
+     "regions": ["red"],
+     "wavelength_nm": {"value": [652, 654], "where": "Abstract (Results)", "quote": "a point source with a 654 nm wavelength"},
+     "target": "retina (fovea)",
+     "mechanism": "Photochemical and thermal retinal hazard from a focused point source",
+     "response": "Calculated exposure exceeds MPE in seconds to minutes depending on pupil size",
+     "direction": "harmful",
+     "evidence": "cellular_or_laboratory",
+     "uncertainties": ["Assumes steady foveation", "Two devices only", "Clinical injury rate unknown"]
+    }
+   ]
+  }
+ ],
+ "researchers": [
+  {
+   "name": "Glen Jeffery",
+   "affiliation": "Professor of Neuroscience, UCL Institute of Ophthalmology",
+   "profile_url": "https://www.ucl.ac.uk/research/domains/food-metabolism-society/experts/glen-jeffery",
+   "role": "original researcher",
+   "role_basis": "Senior author of human, mouse and fly 670/850 nm studies fetched here",
+   "specialization": ["retinal ageing", "mitochondria", "photobiomodulation", "age-related macular degeneration"],
+   "regions": ["red", "NIR_IRA"],
+   "key_publications": ["SHINHMAR2021", "SHINHMAR2020", "POWNER2024", "JEFFERY2025", "WEINRICH2019", "WEINRICH2017", "SIVAPATHASUNTHARAM2017"]
+  },
+  {
+   "name": "Michael Powner",
+   "affiliation": "Professor, Department of Optometry and Visual Science, School of Health & Medical Sciences, City St George's, University of London",
+   "profile_url": "https://www.citystgeorges.ac.uk/about/people/academics/michael-powner",
+   "role": "original researcher",
+   "role_basis": "First/last author of experimental human light studies (glucose, 850 nm)",
+   "specialization": ["photobiomodulation", "non-invasive interventions", "electromagnetic stimulation of biology"],
+   "regions": ["red", "NIR_IRA"],
+   "key_publications": ["POWNER2024", "JEFFERY2025"]
+  },
+  {
+   "name": "Robert Fosbury",
+   "affiliation": "Emeritus Astronomer, European Southern Observatory (Durham IAS page); Institute of Ophthalmology, UCL (as listed on JEFFERY2025)",
+   "profile_url": "https://dur.ac.uk/research/institutes-and-centres/advanced-study/about-us/fellows-and-research-visitors-/past-fellow/2013-14-fellows/dr-robert-fosbury/",
+   "role": "original researcher",
+   "role_basis": "Astrophysicist (ESO, Hubble project) and co-author of the 2025 sunlight NIR transmission study",
+   "specialization": ["astrophysics", "spectroscopy", "light and colour", "sunlight NIR optics"],
+   "regions": ["red", "NIR_IRA"],
+   "key_publications": ["JEFFERY2025"]
+  },
+  {
+   "name": "Scott Zimmerman",
+   "affiliation": "Silas Inc., Basking Ridge, New Jersey, USA (as listed on ZIMMERMAN2019)",
+   "profile_url": null,
+   "role": "original researcher",
+   "role_basis": "Author of an optical ray-tracing hypothesis paper; no institutional profile found, 'optical engineer' not verified on an authoritative page",
+   "specialization": ["optical modelling", "NIR and melatonin hypothesis"],
+   "regions": ["NIR_IRA"],
+   "key_publications": ["ZIMMERMAN2019"]
+  },
+  {
+   "name": "Tiina Karu",
+   "affiliation": "Institute on Laser and Information Technologies, Russian Academy of Sciences, Shatura (ScienceDirect author page); Laser Technology Research Center, RAS, Troitsk (on KARU1999)",
+   "profile_url": "https://www.sciencedirect.com/author/7006160257/tiina-i-karu",
+   "role": "original researcher",
+   "role_basis": "Cell photobiology researcher who proposed cytochrome c oxidase as the red/NIR photoacceptor",
+   "specialization": ["cellular photobiology", "cytochrome c oxidase", "low-level laser"],
+   "regions": ["red", "NIR_IRA"],
+   "key_publications": ["KARU1999"]
+  },
+  {
+   "name": "Janis Eells",
+   "affiliation": "Professor Emerita, School of Biomedical Sciences & Health Care Administration, University of Wisconsin-Milwaukee",
+   "profile_url": "https://uwm.edu/biomedical-sciences-healthcare-administration/directory/eells-janis/",
+   "role": "original researcher",
+   "role_basis": "First author of the 670 nm retinal protection study in rats; research on retinal degeneration and photobiomodulation",
+   "specialization": ["retinal degeneration", "mitochondrial dysfunction", "photobiomodulation"],
+   "regions": ["red"],
+   "key_publications": ["EELLS2003"]
+  },
+  {
+   "name": "Russel Reiter",
+   "affiliation": "Professor, Department of Cell Systems and Anatomy, The University of Texas Health Science Center at San Antonio",
+   "profile_url": "https://directory.uthscsa.edu/academics/profile/reiter",
+   "role": "original researcher",
+   "role_basis": "Long-standing melatonin and free-radical researcher; co-author of the NIR-melatonin hypothesis paper",
+   "specialization": ["melatonin", "free radicals", "ageing"],
+   "regions": ["NIR_IRA"],
+   "key_publications": ["ZIMMERMAN2019"]
+  }
+ ],
+ "unresolved": [
+  "SHINHMAR2020: full text paywalled; sample size, irradiance, session length, frequency, device and statistics could not be verified (only abstract/figure text).",
+  "POWNER2024: Wiley and PubMed pages failed to load; read via City St George's repository (publisher's version, CC BY 4.0). PMID not confirmed on a fetched page (set null).",
+  "LIU2023: PMID not confirmed on a fetched page; device wavelength/power/usage not on the abstract page.",
+  "KARU1999: PubMed record unreachable, PMID not confirmed; ScienceDirect shows author as 'Tuna Karu' (OCR-like rendering of Tiina Karu). Karu 2010 IUBMB Life review not fetched from an allowed source.",
+  "Karu has no institutional profile page found; ScienceDirect author page used.",
+  "Scott Zimmerman: described as optical engineer in the brief, but no authoritative/institutional page confirming this was found; only his affiliation (Silas Inc.) on the paper.",
+  "Fosbury: UCL honorary staff page failed to load; UCL affiliation taken from the 2025 paper.",
+  "JEFFERY2025: sunlight irradiance values through the thorax not recorded because units in the fetch summary were uncertain; exposure distance and bandwidth reported inconsistently in the paper.",
+  "SIVAPATHASUNTHARAM2017: '36 J in total' recorded with original unit J; time of day not quoted.",
+  "Gkotsi 2014 (Exp Eye Res, 670 nm ATP in old mice) not fetched; not included.",
+  "PubMed pages were mostly blocked by a browser check; PMC and publisher pages used instead."
+ ]
+}

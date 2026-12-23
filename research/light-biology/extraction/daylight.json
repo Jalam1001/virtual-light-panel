@@ -1,0 +1,881 @@
+{
+ "worker": "daylight",
+ "publications": [
+  {
+   "key": "GOLDEN2005",
+   "title": "The Efficacy of Light Therapy in the Treatment of Mood Disorders: A Review and Meta-Analysis of the Evidence",
+   "authors": ["Golden RN", "Gaynes BN", "Ekstrom RD", "Hamer RM", "Jacobsen FM", "Suppes T", "Wisner KL", "Nemeroff CB"],
+   "year": 2005,
+   "journal": "Am J Psychiatry",
+   "volume": "162",
+   "issue": null,
+   "pages": "656-662",
+   "doi": "10.1176/appi.ajp.162.4.656",
+   "pmid": "15800134",
+   "url": "https://ajp.psychiatryonline.org/doi/abs/10.1176/appi.ajp.162.4.656",
+   "verified_via": [
+    "https://ajp.psychiatryonline.org/doi/abs/10.1176/appi.ajp.162.4.656",
+    "https://psychiatryonline.org/doi/10.1176/appi.ajp.162.4.656",
+    "https://stanfordhealthcare.org/publications/408/40867.html",
+    "https://www.chronobiology.ch/wp-content/uploads/2013/04/Golden-AJP-April-2005.pdf"
+   ],
+   "read": "abstract",
+   "kind": "review",
+   "study_design": "meta_analysis",
+   "evidence": "systematic_review_human",
+   "population": "Adults with criterion-based mood disorder diagnoses in randomized, placebo-controlled trials of light therapy (PubMed search January 1975 to July 2003)",
+   "sample_size": {"value": "20 articles included in meta-analyses (23 met criteria of 173 reviewed)", "where": "Methods (psychiatryonline page)", "quote": "Only 13% of the studies met the inclusion criteria.", "status": "reported"},
+   "findings": [
+    "Bright light for seasonal affective disorder: effect size 0.84 (95% CI 0.60 to 1.08), eight studies.",
+    "Dawn simulation for seasonal affective disorder: effect size 0.73 (95% CI 0.37 to 1.08), five studies.",
+    "Bright light for nonseasonal depression: effect size 0.53 (95% CI 0.18 to 0.89), three studies.",
+    "Bright light as an adjunct to antidepressant medication in nonseasonal depression was not effective: effect size -0.01 (95% CI -0.36 to 0.34), five studies.",
+    "Authors conclude bright light and dawn simulation for SAD and bright light for nonseasonal depression are efficacious, with effect sizes equivalent to most antidepressant pharmacotherapy trials."
+   ],
+   "limitations": [
+    "Only 13% of identified studies met inclusion criteria; pooled analyses rest on few trials (3 to 8 per comparison).",
+    "Light parameters differ across included trials; no single dose is established by the meta-analysis itself.",
+    "Bibliographic issue number and author list taken from Stanford publication record and a lab-hosted PDF copy because the publisher abstract page did not show the byline."
+   ],
+   "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+   "priority_researchers": [],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Bright white light therapy reduces depressive symptoms in SAD and nonseasonal depression",
+     "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+     "wavelength_nm": null,
+     "target": "retina (ocular light exposure)",
+     "mechanism": "Not assessed in this meta-analysis.",
+     "response": "Antidepressant effect; pooled effect sizes 0.84 (SAD bright light), 0.73 (SAD dawn simulation), 0.53 (nonseasonal bright light); adjunct use not effective (-0.01).",
+     "direction": "beneficial",
+     "evidence": "systematic_review_human",
+     "uncertainties": ["Small number of qualifying trials", "Adjunctive benefit not shown in this analysis (later trials such as LAM2016 differ)"]
+    }
+   ]
+  },
+  {
+   "key": "LAM2016",
+   "title": "Efficacy of Bright Light Treatment, Fluoxetine, and the Combination in Patients With Nonseasonal Major Depressive Disorder: A Randomized Clinical Trial",
+   "authors": ["Lam RW", "Levitt AJ", "Levitan RD", "Michalak EE", "Cheung AH", "Morehouse R", "Ramasubbu R", "Yatham LN", "Tam EM"],
+   "year": 2016,
+   "journal": "JAMA Psychiatry",
+   "volume": "73",
+   "issue": "1",
+   "pages": "56-63",
+   "doi": "10.1001/jamapsychiatry.2015.2235",
+   "pmid": null,
+   "url": "https://jamanetwork.com/journals/jamapsychiatry/fullarticle/2470681",
+   "verified_via": ["https://jamanetwork.com/journals/jamapsychiatry/fullarticle/2470681"],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "randomized_controlled_trial",
+   "evidence": "controlled_human",
+   "population": "Adults aged 19 to 60 years with nonseasonal major depressive disorder of at least moderate severity (HAM-D 20 or higher)",
+   "sample_size": {"value": 122, "where": "Results, Sample", "quote": "122 patients were randomized to treatment", "status": "reported"},
+   "findings": [
+    "Four arms, double-dummy: light + placebo pill (n=32), fluoxetine + inactive ion generator (n=31), light + fluoxetine (n=29), inactive ion generator + placebo pill (n=30).",
+    "Effect sizes vs placebo on MADRS change: combination d = 1.11 (95% CI 0.54 to 1.64), light monotherapy d = 0.80, fluoxetine monotherapy d = 0.24.",
+    "Response at end point: placebo 33.3%, fluoxetine 29.0%, light 50.0%, combination 75.9%; remission: 30.0%, 19.4%, 43.8%, 58.6% respectively.",
+    "Combination therapy was superior to placebo in MADRS response; fluoxetine alone was not superior to placebo.",
+    "All treatments were generally well tolerated with few significant differences in adverse events."
+   ],
+   "limitations": [
+    "Authors: limited power to detect clinically significant differences between active conditions.",
+    "Authors: a sham control for bright light cannot be completely disguised.",
+    "Single 8-week acute phase; no long-term follow-up reported in what was read.",
+    "PMID not confirmed (PubMed blocked by a browser check)."
+   ],
+   "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Morning 10,000-lux fluorescent white light box, 30 min/day for 8 weeks, alone or with fluoxetine, nonseasonal MDD",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "nonseasonal major depressive disorder",
+     "target": "retina (ocular light exposure)",
+     "ocular": true,
+     "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {"value": "4000-K fluorescent white light with UV filter", "unit": "description", "where": "Methods, Device Treatments", "quote": "4000-K white light rated at 10 000 lux ... a UV filter", "status": "reported"},
+      "irradiance": null,
+      "illuminance_lx": {"value": 10000, "unit": "lx", "where": "Methods, Device Treatments", "quote": "rated at 10 000 lux at 35.56 cm from screen to cornea", "status": "reported"},
+      "luminance_cd_m2": null,
+      "duration": {"value": 30, "unit": "min", "where": "Methods, Device Treatments", "quote": "daily exposure to a fluorescent light box for 30 minutes", "status": "reported"},
+      "energy_density": null,
+      "area": null,
+      "distance": {"value": 35.56, "unit": "cm", "where": "Methods, Device Treatments", "quote": "rated at 10 000 lux at 35.56 cm from screen to cornea", "status": "reported"},
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {"value": "early morning, as soon as possible after awakening, preferably 07:00-08:00", "unit": "clock time", "where": "Methods, Device Treatments", "quote": "preferably between 7 and 8 am", "status": "reported"},
+      "frequency": {"value": "daily", "unit": "sessions", "where": "Abstract, Interventions", "quote": "active 10 000-lux fluorescent white light box for 30 min/d in the early morning", "status": "reported"},
+      "study_period": {"value": 8, "unit": "weeks", "where": "Abstract, Design", "quote": "Randomized, double-blind, placebo- and sham-controlled, 8-week trial", "status": "reported"},
+      "population": {"value": "adults 19-60 y, nonseasonal MDD, HAM-D >= 20", "unit": "description", "where": "Methods, Participants", "quote": "patients were aged 19 to 60 years", "status": "reported"}
+     },
+     "control": "Inactivated negative ion generator (sham device, audible hum, no ions) plus placebo pill",
+     "outcomes": ["Change in MADRS score baseline to week 8", "MADRS response and remission"],
+     "effect_size": "Cohen d vs placebo: light 0.80; combination 1.11 (95% CI 0.54 to 1.64); fluoxetine 0.24",
+     "adverse_effects": ["Treatment-emergent adverse event in at least one: placebo 53.3%, fluoxetine 80.6%, light 62.5%, combination 51.7% (no significant group differences); one serious adverse event (hospitalization for suicidal ideation) in the combination arm, judged more likely related to a stressor"],
+     "contraindications": [],
+     "hardware": "Carex Day-Light Classic fluorescent light box, 4000 K, UV filter"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Morning bright white light, alone or combined with fluoxetine, improves nonseasonal MDD",
+     "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+     "wavelength_nm": null,
+     "target": "retina (ocular light exposure)",
+     "mechanism": "Not tested in this trial.",
+     "response": "Greater MADRS improvement than sham/placebo for light (d 0.80) and combination (d 1.11).",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": ["Imperfect blinding of light vs sham", "Modest sample per arm"]
+    }
+   ]
+  },
+  {
+   "key": "TERMAN1998",
+   "title": "A Controlled Trial of Timed Bright Light and Negative Air Ionization for Treatment of Winter Depression",
+   "authors": ["Terman M", "Terman JS", "Ross DC"],
+   "year": 1998,
+   "journal": "Arch Gen Psychiatry",
+   "volume": "55",
+   "issue": "10",
+   "pages": "875-882",
+   "doi": "10.1001/archpsyc.55.10.875",
+   "pmid": null,
+   "url": "https://jamanetwork.com/journals/jamapsychiatry/fullarticle/204334",
+   "verified_via": ["https://jamanetwork.com/journals/jamapsychiatry/fullarticle/204334"],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "randomized_controlled_trial",
+   "evidence": "controlled_human",
+   "population": "Patients with winter depression (seasonal affective disorder), recruited November to March over 6 years",
+   "sample_size": {"value": 158, "where": "Results", "quote": "During 6 years, 158 subjects entered the study", "status": "reported"},
+   "findings": [
+    "Period 1 remission (SIGH-SAD criterion): morning light 54.3% (25/46), evening light 33.3% (13/39), high-density negative ions 20% (4/20), low-density ions (placebo) 10.5% (2/19).",
+    "Under stringent remission criteria morning light was superior to evening light regardless of sequence; 81.8% (18/22) of differential responders favoured morning light (P=.002), as summarised on the page.",
+    "High-density ion remission rose from 20.0% to 40.0% in period 2; high-density ions outperformed the low-density placebo.",
+    "Largest melatonin phase advances (subset) occurred after the evening-to-morning transition, which also had the highest remission (65.0%), consistent with a circadian phase-advance account (association, not proof)."
+   ],
+   "limitations": [
+    "Short treatment periods (10-14 days each) in a crossover sequence; sequence effects reduced evening response after morning light.",
+    "Data analysed for 124 subjects who relapsed or stayed depressed during withdrawal (subset of 158 entered).",
+    "Light vs placebo comparison relies on low-density ion generator as placebo.",
+    "PMID not confirmed (PubMed blocked by a browser check)."
+   ],
+   "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+   "priority_researchers": ["Michael Terman"],
+   "protocols": [
+    {
+     "title": "10,000-lux white fluorescent light, 30 min/day, morning (within 10 min of waking) vs evening, winter depression",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "seasonal affective disorder (winter depression)",
+     "target": "retina (ocular light exposure)",
+     "ocular": true,
+     "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {"value": "triphosphor fluorescent lamps behind a diffusing screen", "unit": "description", "where": "Methods", "quote": "used SPX-30 triphosphor fluorescent lamps encased in a metal box (27.9×58.5 cm)", "status": "reported"},
+      "irradiance": null,
+      "illuminance_lx": {"value": 10000, "unit": "lx", "where": "Methods", "quote": "(10000 lux, 30 min/d)", "status": "reported"},
+      "luminance_cd_m2": null,
+      "duration": {"value": 30, "unit": "min", "where": "Methods", "quote": "(10000 lux, 30 min/d)", "status": "reported"},
+      "energy_density": null,
+      "area": {"value": "27.9 x 58.5", "unit": "cm (box dimensions)", "where": "Methods", "quote": "encased in a metal box (27.9×58.5 cm)", "status": "reported"},
+      "distance": {"value": 32, "unit": "cm", "where": "Methods", "quote": "The center of the screen was positioned about 32 cm from the eyes", "status": "reported"},
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {"value": "morning within 10 min of awakening (avg ~07:00) vs evening 2-3 h before bedtime (avg ~21:00)", "unit": "relative to wake/bedtime", "where": "Methods", "quote": "in the morning (within 10 minutes of awakening; average, starting about 7 AM)", "status": "reported"},
+      "frequency": {"value": "daily", "unit": "sessions", "where": "Methods", "quote": "(10000 lux, 30 min/d)", "status": "reported"},
+      "study_period": {"value": [10, 14], "unit": "days per treatment period (two periods)", "where": "Methods (page summary)", "quote": "Two consecutive 10–14 day treatment periods", "status": "reported"},
+      "population": {"value": "patients with winter depression", "unit": "description", "where": "Title", "quote": "Treatment of Winter Depression", "status": "reported"}
+     },
+     "control": "Low-density negative air ions (1.0x10^4 ions/cm3) as placebo; high-density ions 2.7x10^6 ions/cm3 as a second active condition",
+     "outcomes": ["SIGH-SAD remission", "Melatonin phase (subset)"],
+     "effect_size": "Period 1 remission: morning light 54.3%, evening light 33.3%, high-density ions 20%, low-density ions 10.5%",
+     "adverse_effects": ["Light-specific side effects not reported in the text read; no emergent symptoms reported for ion conditions"],
+     "contraindications": [],
+     "hardware": "Light box with SPX-30 triphosphor fluorescent lamps, diffusing screen, tilted toward the eyes"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Morning bright light outperforms evening light and placebo for winter depression",
+     "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+     "wavelength_nm": null,
+     "target": "retina / circadian system",
+     "mechanism": "Authors propose circadian phase advance by morning light as a plausible explanation; supported by melatonin data in a subset, not directly proven.",
+     "response": "Higher remission with morning light (54.3%) than evening light (33.3%) and low-density ion placebo (10.5%).",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": ["Crossover sequence effects", "Phase-response link is associative"]
+    }
+   ]
+  },
+  {
+   "key": "TERMAN2001",
+   "title": "Circadian Time of Morning Light Administration and Therapeutic Response in Winter Depression",
+   "authors": ["Terman JS", "Terman M", "Lo ES", "Cooper TB"],
+   "year": 2001,
+   "journal": "Arch Gen Psychiatry",
+   "volume": "58",
+   "issue": "1",
+   "pages": "69-75",
+   "doi": "10.1001/archpsyc.58.1.69",
+   "pmid": null,
+   "url": "https://jamanetwork.com/journals/jamapsychiatry/fullarticle/481701",
+   "verified_via": ["https://jamanetwork.com/journals/jamapsychiatry/fullarticle/481701"],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "randomized_controlled_trial",
+   "evidence": "controlled_human",
+   "population": "Patients with seasonal affective disorder (melatonin sample 42; expanded analysis 80)",
+   "sample_size": {"value": 42, "where": "Abstract, Methods", "quote": "Plasma melatonin was sampled in 42 patients with seasonal affective disorder", "status": "reported"},
+   "findings": [
+    "Morning light given earlier in circadian time gave more remissions: 16 of 20 (80.0%) vs 8 of 21 (38.1%) when given later than about 9.5 h after DLMO (expanded sample).",
+    "Larger phase advances after morning light correlated with greater improvement (r = 0.44, n = 28, P = .02); no such correlation for evening light.",
+    "Main-sample remission did not differ significantly between morning (50%) and evening (40%) light; authors state phase advance is neither necessary nor sufficient for response.",
+    "Authors recommend scheduling light about 8.5 h after baseline DLMO, approximable as about 2.5 h after the sleep midpoint in stable sleepers."
+   ],
+   "limitations": [
+    "Timing groups formed by measured circadian phase post hoc, not by random assignment to circadian time.",
+    "Sleep-midpoint estimate of DLMO not applicable to shift workers (authors).",
+    "Viewing distance not reported on the page read; no side-effect statement found.",
+    "PMID not confirmed (PubMed blocked by a browser check)."
+   ],
+   "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+   "priority_researchers": ["Michael Terman"],
+   "protocols": [
+    {
+     "title": "10,000-lux 2700 K fluorescent light, 30 min, timed ~8.5 h after DLMO (about 2.5 h after sleep midpoint), winter depression",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "seasonal affective disorder (winter depression)",
+     "target": "retina / circadian system",
+     "ocular": true,
+     "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {"value": "2700 K fluorescent, diffusing screen", "unit": "description", "where": "Procedure", "quote": "2700°K fluorescent illumination through a 28 × 61-cm diffusing screen", "status": "reported"},
+      "irradiance": null,
+      "illuminance_lx": {"value": 10000, "unit": "lx", "where": "Abstract, Methods", "quote": "light therapy (10 000 lux for 30 minutes)", "status": "reported"},
+      "luminance_cd_m2": null,
+      "duration": {"value": 30, "unit": "min", "where": "Abstract, Methods", "quote": "light therapy (10 000 lux for 30 minutes)", "status": "reported"},
+      "energy_density": null,
+      "area": {"value": "28 x 61", "unit": "cm (screen)", "where": "Procedure", "quote": "through a 28 × 61-cm diffusing screen", "status": "reported"},
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {"value": "about 8.5 h after baseline DLMO; about 2.5 h after sleep midpoint", "unit": "circadian time", "where": "Comment; Abstract Conclusion", "quote": "about 8.5 hours after the baseline DLMO", "status": "reported"},
+      "frequency": {"value": "daily", "unit": "sessions", "where": "Methods (page summary)", "quote": "10,000 lux for 30 minutes daily, 10 to 14 days", "status": "reported"},
+      "study_period": {"value": [10, 14], "unit": "days", "where": "Methods (page summary)", "quote": "10,000 lux for 30 minutes daily, 10 to 14 days", "status": "reported"},
+      "population": {"value": "patients with SAD", "unit": "description", "where": "Abstract, Methods", "quote": "42 patients with seasonal affective disorder", "status": "reported"}
+     },
+     "control": "Evening light (comparison timing); morning light at later circadian times",
+     "outcomes": ["Remission", "Melatonin phase shift (DLMO)"],
+     "effect_size": "Remission 80.0% (early circadian morning) vs 38.1% (later); improvement vs phase advance r = 0.44",
+     "adverse_effects": ["none reported in the text read"],
+     "contraindications": [],
+     "hardware": "Fluorescent light box, 2700 K, 28 x 61 cm diffusing screen"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Circadian timing of morning light modulates antidepressant response in SAD",
+     "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+     "wavelength_nm": null,
+     "target": "retina / circadian pacemaker",
+     "mechanism": "Morning light phase-advances melatonin rhythm; larger advances correlated with improvement.",
+     "response": "Higher remission when light given early in circadian time (~7.5-9.5 h after DLMO).",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": ["Post hoc circadian grouping", "Correlation moderate (r = 0.44)"]
+    }
+   ]
+  },
+  {
+   "key": "TERMAN2005",
+   "title": "Light Therapy for Seasonal and Nonseasonal Depression: Efficacy, Protocol, Safety, and Side Effects",
+   "authors": ["Terman M", "Terman JS"],
+   "year": 2005,
+   "journal": "CNS Spectrums",
+   "volume": "10",
+   "issue": "8",
+   "pages": "647-663",
+   "doi": "10.1017/S1092852900019611",
+   "pmid": null,
+   "url": "https://www.cambridge.org/core/journals/cns-spectrums/article/light-therapy-for-seasonal-and-nonseasonal-depression-efficacy-protocol-safety-and-side-effects/4B8A682E41D528C82D38BE420B00D306",
+   "verified_via": ["https://www.cambridge.org/core/journals/cns-spectrums/article/light-therapy-for-seasonal-and-nonseasonal-depression-efficacy-protocol-safety-and-side-effects/4B8A682E41D528C82D38BE420B00D306"],
+   "read": "abstract",
+   "kind": "review",
+   "study_design": "narrative_review",
+   "evidence": "controlled_human",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "Narrative review on bright light therapy for seasonal and nonseasonal depression.",
+    "Side-effect profile described as favourable compared with medications, but clinicians must watch for emergent hypomania and autonomic hyperactivation.",
+    "Light therapy described as a compatible adjunct to antidepressant medication; optimum light dose and time of day require individual adjustment."
+   ],
+   "limitations": [
+    "Only the abstract was accessible; protocol values (lux, duration, distance, timing) in the full text were not read and are not reported here.",
+    "Narrative review, not a systematic synthesis."
+   ],
+   "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+   "priority_researchers": ["Michael Terman"],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Bright light therapy safety profile: hypomania and autonomic activation as cautions",
+     "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+     "wavelength_nm": null,
+     "target": "retina / mood regulation",
+     "mechanism": "Not specified in the abstract.",
+     "response": "Favourable side-effect profile vs medication; possible emergent hypomania and autonomic hyperactivation.",
+     "direction": "context_dependent",
+     "evidence": "controlled_human",
+     "uncertainties": ["Full text not read"]
+    }
+   ]
+  },
+  {
+   "key": "KEMPER2022",
+   "title": "Clinical Practice Guideline Revision: Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation",
+   "authors": ["Kemper AR", "Newman TB", "Slaughter JL", "Maisels MJ", "Watchko JF", "Downs SM", "Grout RW", "Bundy DG", "Stark AR", "Bogen DL", "Holmes AV", "Feldman-Winter LB", "Bhutani VK", "Brown SR", "Maradiaga Panayotti GM", "et al."],
+   "year": 2022,
+   "journal": "Pediatrics",
+   "volume": "150",
+   "issue": "3",
+   "pages": "e2022058859",
+   "doi": "10.1542/peds.2022-058859",
+   "pmid": null,
+   "url": "https://www.aap.org/en/patient-care/hyperbilirubinemia/",
+   "verified_via": [
+    "https://www.aap.org/en/patient-care/hyperbilirubinemia/",
+    "https://www.aap.org/en/patient-care/hyperbilirubinemia/frequently-asked-questions-about-the-2022-aap-guideline-on-the-management-of-hyperbilirubinemia/?form=donate",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9770821/",
+    "https://renaissance.stonybrookmedicine.edu/system/files/Clinical%20Practice%20Guideline%202022%20Management%20of%20Hyperbilirubinemia%20in%20the%20Newborn.pdf"
+   ],
+   "read": "guideline page",
+   "kind": "guideline",
+   "study_design": "clinical_guideline",
+   "evidence": "established_clinical_or_guideline",
+   "population": "Newborn infants 35 or more weeks of gestation",
+   "sample_size": null,
+   "findings": [
+    "Phototherapy initiation and escalation are guided by gestational age, hour-specific total serum bilirubin (TSB) and presence of hyperbilirubinemia neurotoxicity risk factors; the 2022 revision raised phototherapy thresholds by a narrow range the committee considered safe (aap.org).",
+    "Intensive phototherapy uses narrow-spectrum LED blue light around 475 nm; light outside 460-490 nm adds unnecessary heat and potentially harmful wavelengths.",
+    "Phototherapy should reach as much of the infant's surface area as possible.",
+    "Discontinuing phototherapy is an option once TSB has fallen at least 2 mg/dL below the hour-specific threshold at initiation (KAS 15).",
+    "Sunlight is not recommended as a reliable therapeutic tool, although filtered sunlight has been used safely in resource-constrained settings without phototherapy.",
+    "Home phototherapy criteria include gestational age 38 weeks or more, age 48 h or more, no neurotoxicity risk factors, no previous phototherapy, and TSB no more than 1 mg/dL above threshold."
+   ],
+   "limitations": [
+    "publications.aap.org and PubMed were blocked from this environment (bot checks); guideline text was read from a copy of the publisher PDF hosted on a Stony Brook Medicine site, cross-checked for title/DOI against aap.org.",
+    "Irradiance unit: the text layer of that copy reads 'mW/cm2 per nm'; the printed symbol may be µ (µW/cm2/nm) lost in extraction. Verify against the publisher PDF before use.",
+    "Per a peer commentary (Kair et al. 2022, PMC9770821), new thresholds rely largely on expert opinion and only 3 of 25 key action statements were graded strong.",
+    "Threshold values themselves are in figures not extracted here."
+   ],
+   "regions": ["violet_blue"],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Intensive LED blue-light phototherapy for neonatal hyperbilirubinemia",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "neonatal hyperbilirubinemia (infants >= 35 weeks gestation)",
+     "target": "skin and subcutaneous capillary bilirubin",
+     "ocular": false,
+     "regions": ["violet_blue"],
+     "params": {
+      "wavelength_nm": {"value": 475, "unit": "nm (approximate peak; range 460-490)", "where": "Guideline body text (phototherapy section)", "quote": "at a wavelength around 475 nm", "status": "reported"},
+      "bandwidth_nm": {"value": [460, 490], "unit": "nm (range)", "where": "Guideline body text (phototherapy section)", "quote": "Light outside the 460 to 490 nm range provides unnecessary heat and potentially harmful wavelengths.", "status": "reported"},
+      "spd_description": {"value": "narrow-spectrum LED blue light", "unit": "description", "where": "Guideline body text (phototherapy section)", "quote": "Intensive phototherapy requires a narrow-spectrum LED blue light", "status": "reported"},
+      "irradiance": {"value": 30, "unit": "mW/cm2 per nm as extracted from PDF text layer (minimum; print likely µW/cm2/nm, unverified)", "where": "Guideline body text (phototherapy section)", "quote": "with an irradiance of at least 30 mW/cm2 per nm", "status": "reported"},
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {"value": "until TSB has decreased at least 2 mg/dL below the hour-specific threshold at initiation (discontinuation option)", "unit": "criterion", "where": "KAS 15", "quote": "Discontinuing phototherapy is an option when the TSB has decreased by at least 2 mg/dL", "status": "reported"},
+      "energy_density": null,
+      "area": {"value": "as much of the infant's surface area as possible", "unit": "description", "where": "Guideline body text", "quote": "provide intensive phototherapy to as much of the infant's surface area as possible.", "status": "reported"},
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": {"value": "whole body skin surface", "unit": "description", "where": "Guideline body text", "quote": "as much of the infant's surface area as possible", "status": "reported"},
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": null,
+      "population": {"value": "newborn infants >= 35 weeks gestation", "unit": "description", "where": "Title", "quote": "Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation", "status": "reported"}
+     },
+     "control": null,
+     "outcomes": ["Reduction of total serum bilirubin", "Prevention of escalation of care / bilirubin neurotoxicity"],
+     "effect_size": null,
+     "adverse_effects": ["Light outside 460-490 nm adds unnecessary heat and potentially harmful wavelengths (stated)"],
+     "contraindications": ["Home phototherapy not recommended for infants with any hyperbilirubinemia neurotoxicity risk factor"],
+     "hardware": "LED-based phototherapy device"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Blue light (460-490 nm) lowers serum bilirubin in newborns",
+     "regions": ["violet_blue"],
+     "wavelength_nm": {"value": 475, "where": "Guideline body text", "quote": "at a wavelength around 475 nm"},
+     "target": "bilirubin in skin and superficial capillaries",
+     "mechanism": "Not detailed in the text extracted here.",
+     "response": "Reduction in total serum bilirubin; standard of care at guideline thresholds.",
+     "direction": "beneficial",
+     "evidence": "established_clinical_or_guideline",
+     "uncertainties": ["Irradiance unit in extracted text needs checking against publisher PDF", "Thresholds largely expert opinion"]
+    }
+   ]
+  },
+  {
+   "key": "HE2015",
+   "title": "Effect of Time Spent Outdoors at School on the Development of Myopia Among Children in China: A Randomized Clinical Trial",
+   "authors": ["He M", "Xiang F", "Zeng Y", "Mai J", "Chen Q", "Zhang J", "Smith W", "Rose K", "Morgan IG"],
+   "year": 2015,
+   "journal": "JAMA",
+   "volume": "314",
+   "issue": "11",
+   "pages": "1142-1148",
+   "doi": "10.1001/jama.2015.10803",
+   "pmid": null,
+   "url": "https://jamanetwork.com/journals/jama/fullarticle/2441261",
+   "verified_via": ["https://jamanetwork.com/journals/jama/fullarticle/2441261", "https://www.pubmed.gov/26372583/"],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "randomized_controlled_trial",
+   "evidence": "controlled_human",
+   "population": "Grade 1 children aged 6-7 years in 12 primary schools, Guangzhou, China (cluster randomized)",
+   "sample_size": {"value": 1903, "where": "Results", "quote": "Of 1903 children (952 in the intervention group and 951 in the control group)", "status": "reported"},
+   "findings": [
+    "Three-year cumulative myopia incidence: 30.4% (259/853) intervention vs 39.5% (287/726) control; difference -9.1% (95% CI -14.1% to -4.1%; P < .001).",
+    "Myopic shift in spherical equivalent was smaller with the intervention: -1.42 D vs -1.59 D, difference 0.17 D (95% CI 0.01 to 0.33; P = .04).",
+    "Axial elongation did not differ significantly: 0.95 mm vs 0.98 mm, difference -0.03 mm (P = .07).",
+    "Intervention: one additional 40-minute outdoor activity class each school day, plus encouragement of after-school outdoor activity."
+   ],
+   "limitations": [
+    "Sample size was planned for a 50% reduction in incident myopia, which was not observed (authors).",
+    "Cycloplegic refraction refusal was more frequent in controls, which could bias results (authors).",
+    "Examiners could not be masked (authors).",
+    "Light levels were not measured; outdoor time outside school was assessed by questionnaire, so the light dose is unknown.",
+    "The page gives trial dates as October 2010 to October 2013 in the Abstract but states the intervention started September 2009 in Methods; this discrepancy is as shown on the page.",
+    "PMID: pubmed.gov/26372583 was fetched but the page content returned only the abstract without the PMID field displayed; pmid left null."
+   ],
+   "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Additional 40-minute daily outdoor class at school for 3 years to prevent myopia onset",
+     "protocol_type": "clinical",
+     "objective": "prevention",
+     "condition": "myopia (incident)",
+     "target": "eye (refractive development); mechanism not tested",
+     "ocular": true,
+     "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {"value": "natural outdoor daylight (not measured)", "unit": "description", "where": "Abstract, Interventions", "quote": "1 additional 40-minute class of outdoor activities was added to each school day", "status": "reported"},
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {"value": 40, "unit": "min", "where": "Abstract, Interventions", "quote": "1 additional 40-minute class of outdoor activities was added to each school day", "status": "reported"},
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {"value": "school day", "unit": "description", "where": "Abstract, Interventions", "quote": "was added to each school day", "status": "reported"},
+      "frequency": {"value": "each school day", "unit": "sessions", "where": "Abstract, Interventions", "quote": "was added to each school day", "status": "reported"},
+      "study_period": {"value": 3, "unit": "years", "where": "Abstract, Results", "quote": "The cumulative incidence rate of myopia was 30.4% in the intervention group", "status": "reported"},
+      "population": {"value": "grade 1 children aged 6-7 years", "unit": "description", "where": "Abstract", "quote": "children in grade 1 (ages: 6-7 years)", "status": "reported"}
+     },
+     "control": "Six control schools continuing usual activity pattern",
+     "outcomes": ["3-year cumulative incidence of myopia", "Change in spherical equivalent refraction", "Axial length elongation"],
+     "effect_size": "Incidence difference -9.1% (95% CI -14.1% to -4.1%); SE difference 0.17 D (95% CI 0.01 to 0.33)",
+     "adverse_effects": ["none reported"],
+     "contraindications": [],
+     "hardware": null
+    }
+   ],
+   "effects": [
+    {
+     "title": "More outdoor time at school reduces myopia onset in children",
+     "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+     "wavelength_nm": null,
+     "target": "eye growth / refraction",
+     "mechanism": "Not tested in this trial; light was not measured, so the contribution of daylight intensity vs other outdoor factors is not established here.",
+     "response": "Lower 3-year myopia incidence (30.4% vs 39.5%) and slightly smaller myopic shift.",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": ["Axial length difference not significant", "Effect smaller than planned", "Single region (Guangzhou)"]
+    }
+   ]
+  },
+  {
+   "key": "WRIGHT2013",
+   "title": "Entrainment of the Human Circadian Clock to the Natural Light-Dark Cycle",
+   "authors": ["Wright KP Jr", "McHill AW", "Birks BR", "Griffin BR", "Rusterholz T", "Chinoy ED"],
+   "year": 2013,
+   "journal": "Curr Biol",
+   "volume": "23",
+   "issue": "16",
+   "pages": "1554-1558",
+   "doi": "10.1016/j.cub.2013.06.039",
+   "pmid": "23910656",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4020279",
+   "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC4020279"],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "other",
+   "evidence": "preliminary_or_observational_human",
+   "population": "Healthy adults (mean age 30.3 years), Rocky Mountains, Colorado, July",
+   "sample_size": {"value": 8, "where": "Results", "quote": "Eight participants (two females) aged 30.3±8.5 years", "status": "reported"},
+   "findings": [
+    "Within-subject comparison: one week of modern living (electric light) vs one week of outdoor camping with only natural light.",
+    "Average light exposure was 979±352 lux during waking hours in the modern week and increased more than fourfold (4487±552 lux) while camping.",
+    "After camping, all measured internal circadian markers were about 2 h earlier; melatonin onset occurred on average near sunset.",
+    "Authors conclude electric lighting and reduced sunlight exposure delay human circadian timing."
+   ],
+   "limitations": [
+    "Very small sample (n=8) of adults; midsummer only; single latitude (authors).",
+    "No randomization or separate control group; behaviour (sleep, activity) also changed with camping.",
+    "Study design classed 'other': within-subject field exposure study with laboratory melatonin assessment."
+   ],
+   "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "One week of natural light-dark cycle (outdoor camping, no electric light) vs modern environment",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": null,
+     "target": "circadian clock (melatonin rhythm) via retina",
+     "ocular": true,
+     "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {"value": "natural sunlight and darkness (no electric light) during camping", "unit": "description", "where": "Summary/Results", "quote": "one week of outdoor camping in tents", "status": "reported"},
+      "irradiance": null,
+      "illuminance_lx": {"value": 4487, "unit": "lx (mean ± 552 during camping; 979±352 lx waking-hours mean in modern week)", "where": "Results", "quote": "participants' average light exposure increased by more than fourfold (4487±552; p<0.0001, two tailed)", "status": "reported"},
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {"value": "natural solar day", "unit": "description", "where": "Results", "quote": "melatonin onset occurred on average near sunset", "status": "reported"},
+      "frequency": null,
+      "study_period": {"value": 1, "unit": "week", "where": "Summary", "quote": "one week of outdoor camping in tents", "status": "reported"},
+      "population": {"value": "8 healthy adults", "unit": "description", "where": "Results", "quote": "Eight participants (two females) aged 30.3±8.5 years", "status": "reported"}
+     },
+     "control": "Same participants' preceding week of modern living with electric light (within-subject)",
+     "outcomes": ["Melatonin onset and offset timing", "Sleep timing", "Light exposure (wrist-worn measurement)"],
+     "effect_size": "Circadian markers ~2 h earlier after camping",
+     "adverse_effects": ["none reported"],
+     "contraindications": [],
+     "hardware": null
+    }
+   ],
+   "effects": [
+    {
+     "title": "Natural daylight-dark cycle advances and aligns the human circadian clock to solar time",
+     "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+     "wavelength_nm": null,
+     "target": "circadian clock via retina",
+     "mechanism": "Brighter daytime light and absence of evening electric light shift internal circadian time earlier.",
+     "response": "Melatonin onset ~2 h earlier, near sunset; sleep timing earlier by less.",
+     "direction": "beneficial",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": ["n=8", "Summer only", "Concurrent behaviour changes"]
+    }
+   ]
+  },
+  {
+   "key": "LINDQVIST2014",
+   "title": "Avoidance of sun exposure is a risk factor for all-cause mortality: results from the Melanoma in Southern Sweden cohort",
+   "authors": ["Lindqvist PG", "Epstein E", "Landin-Olsson M", "Ingvar C", "Nielsen K", "Stenbeck M", "Olsson H"],
+   "year": 2014,
+   "journal": "J Intern Med",
+   "volume": "276",
+   "issue": "1",
+   "pages": "77-86",
+   "doi": "10.1111/joim.12251",
+   "pmid": "24697969",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24697969/",
+   "verified_via": ["https://pubmed.ncbi.nlm.nih.gov/24697969/"],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "cohort",
+   "evidence": "preliminary_or_observational_human",
+   "population": "Swedish women aged 25 to 64 at baseline (recruited 1990-1992), Melanoma in Southern Sweden cohort",
+   "sample_size": {"value": 29518, "where": "Abstract", "quote": "29 518 Swedish women in a prospective 20-year follow-up", "status": "reported"},
+   "findings": [
+    "2545 deaths occurred among 29 518 women over about 20 years of follow-up.",
+    "All-cause mortality among women avoiding sun exposure was approximately twofold higher than in the highest sun exposure group (exact ratio and CI not shown on the page read).",
+    "Authors interpret this as observational evidence that sun avoidance is a risk factor for all-cause mortality."
+   ],
+   "limitations": [
+    "Observational cohort: association only; residual confounding (health status, activity, socioeconomic factors) possible.",
+    "Sun exposure self-reported at baseline.",
+    "Women only, single high-latitude country.",
+    "Sunlight covers UV, visible and IR; the study cannot separate UV/vitamin D effects from visible-light or other effects."
+   ],
+   "regions": ["UVB", "UVA", "violet_blue", "green", "yellow_amber", "red", "NIR_IRA", "broadband"],
+   "priority_researchers": [],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Sun avoidance associated with higher all-cause mortality",
+     "regions": ["UVB", "UVA", "violet_blue", "green", "yellow_amber", "red", "NIR_IRA", "broadband"],
+     "wavelength_nm": null,
+     "target": "whole body (skin and eyes)",
+     "mechanism": "Not established; authors discuss vitamin D in background.",
+     "response": "About twofold higher all-cause mortality in sun avoiders vs highest exposure group.",
+     "direction": "context_dependent",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": ["Confounding", "Self-report", "Skin cancer risk of sun exposure is a known counterweight"]
+    }
+   ]
+  },
+  {
+   "key": "MACLEAN2009",
+   "title": "Inactivation of Bacterial Pathogens following Exposure to Light from a 405-Nanometer Light-Emitting Diode Array",
+   "authors": ["Maclean M", "MacGregor SJ", "Anderson JG", "Woolsey G"],
+   "year": 2009,
+   "journal": "Applied and Environmental Microbiology",
+   "volume": "75",
+   "issue": "7",
+   "pages": "1932-1937",
+   "doi": "10.1128/AEM.01892-08",
+   "pmid": "19201962",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+   "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198"],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "in_vitro",
+   "evidence": "cellular_or_laboratory",
+   "population": "Bacterial pathogens commonly associated with hospital-acquired infections (liquid suspensions)",
+   "sample_size": null,
+   "findings": [
+    "405 nm LED light inactivated all tested pathogens; gram-positive species were generally more susceptible than gram-negative.",
+    "S. aureus: 36 J/cm2 for 5-log reduction (10^3 and 10^7 CFU/ml), 41 J/cm2 at 10^9 CFU/ml; MRSA 45 J/cm2 (Table 2).",
+    "Least susceptible: E. faecalis (2.6-log reduction at 216 J/cm2, Table 2).",
+    "Proposed mechanism: photoexcitation of endogenous porphyrins producing reactive species (discussed, not tested)."
+   ],
+   "limitations": [
+    "In vitro only (liquid suspensions); no clinical outcomes.",
+    "Mechanism inferred, not directly measured.",
+    "Doses in tens to hundreds of J/cm2 require long exposures at the ~10 mW/cm2 used."
+   ],
+   "regions": ["violet_blue"],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "405 nm LED array exposure of bacterial suspensions",
+     "protocol_type": "experimental",
+     "objective": "prevention",
+     "condition": "bacterial contamination (hospital pathogens)",
+     "target": "bacteria (endogenous porphyrins)",
+     "ocular": false,
+     "regions": ["violet_blue"],
+     "params": {
+      "wavelength_nm": {"value": 405, "unit": "nm", "where": "Methods", "quote": "The center wavelength for maximum emission is close to 405 nm", "status": "reported"},
+      "bandwidth_nm": {"value": 10, "unit": "nm (FWHM, approximate)", "where": "Methods", "quote": "the bandwidth is ∼10 nm at full-width half-maximum.", "status": "reported"},
+      "spd_description": {"value": "narrow-band 405 nm LED array", "unit": "description", "where": "Methods", "quote": "The center wavelength for maximum emission is close to 405 nm", "status": "reported"},
+      "irradiance": {"value": 10, "unit": "mW/cm2 (approximate)", "where": "Methods", "quote": "an irradiance of around 10 mW/cm2 at the surface of the liquid was recorded.", "status": "reported"},
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": {"value": 36, "unit": "J/cm2 (S. aureus, 5-log reduction; other species up to 216 J/cm2 per Table 2)", "where": "Results", "quote": "36 J/cm2 for 103 and 107 CFU/ml and 41 J/cm2 for 109 CFU/ml", "status": "reported"},
+      "area": null,
+      "distance": {"value": 2, "unit": "cm (approximate)", "where": "Methods", "quote": "The distance between the sample and the LED array was approximately 2 cm", "status": "reported"},
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": null,
+      "population": {"value": "hospital-associated bacterial pathogens", "unit": "description", "where": "Abstract", "quote": "Selected bacterial pathogens, all commonly associated with hospital-acquired infections", "status": "reported"}
+     },
+     "control": "Non-exposed control samples (as described in Methods; not quoted)",
+     "outcomes": ["Log10 reduction in CFU/ml"],
+     "effect_size": "S. aureus 5-log reduction at 36 J/cm2",
+     "adverse_effects": ["not applicable (in vitro)"],
+     "contraindications": [],
+     "hardware": "405 nm LED array"
+    }
+   ],
+   "effects": [
+    {
+     "title": "405 nm violet-blue light inactivates bacterial pathogens",
+     "regions": ["violet_blue"],
+     "wavelength_nm": {"value": 405, "where": "Methods", "quote": "The center wavelength for maximum emission is close to 405 nm"},
+     "target": "bacterial endogenous porphyrins",
+     "mechanism": "Porphyrin photoexcitation producing reactive oxygen species (proposed).",
+     "response": "Dose-dependent bacterial inactivation; gram-positive more susceptible.",
+     "direction": "beneficial",
+     "evidence": "cellular_or_laboratory",
+     "uncertainties": ["Laboratory only", "Mechanism not directly tested"]
+    }
+   ]
+  },
+  {
+   "key": "MACLEAN2010",
+   "title": "Environmental decontamination of a hospital isolation room using high-intensity narrow-spectrum light",
+   "authors": ["Maclean M", "MacGregor SJ", "Anderson JG", "Woolsey GA", "Coia JE", "Hamilton K", "Taggart I", "Watson SB", "Thakker B", "Gettinby G"],
+   "year": 2010,
+   "journal": "Journal of Hospital Infection",
+   "volume": null,
+   "issue": "3",
+   "pages": "247-251",
+   "doi": null,
+   "pmid": null,
+   "url": "https://pureportal.strath.ac.uk/en/publications/environmental-decontamination-of-a-hospital-isolation-room-using-/",
+   "verified_via": ["https://pureportal.strath.ac.uk/en/publications/environmental-decontamination-of-a-hospital-isolation-room-using-/"],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "non_randomized_controlled_trial",
+   "evidence": "preliminary_or_observational_human",
+   "population": "Hospital isolation room (burns unit), unoccupied and occupied by MRSA-infected burns patient",
+   "sample_size": null,
+   "findings": [
+    "Ceiling-mounted HINS-light environmental decontamination system emitting 405 nm light reduced surface bacterial levels by about 90% when the room was unoccupied.",
+    "With an MRSA-infected burns patient in the room, reductions of 56% to 86% were achieved; highest (86%) after extended operation.",
+    "In another trial phase surface bacteria fell 62%, and returned to normal contamination two days after the system was switched off.",
+    "Authors describe the light as bactericidal yet harmless to patients and staff (claim; no safety outcomes reported in the abstract)."
+   ],
+   "limitations": [
+    "Single isolation room; environmental surface counts, not infection rates.",
+    "Before-after comparisons, no randomization.",
+    "Irradiance and exposure hours not given in the abstract read; volume and DOI not shown on the repository page (publisher page blocked).",
+    "Classed preliminary/observational: environmental field study in a clinical setting, not a patient-outcome trial."
+   ],
+   "regions": ["violet_blue"],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Continuous ceiling-mounted 405 nm HINS-light for environmental decontamination of an occupied isolation room",
+     "protocol_type": "clinical",
+     "objective": "prevention",
+     "condition": "environmental bacterial contamination (MRSA) in hospital isolation room",
+     "target": "bacteria on environmental surfaces",
+     "ocular": false,
+     "regions": ["violet_blue"],
+     "params": {
+      "wavelength_nm": {"value": 405, "unit": "nm", "where": "Abstract", "quote": "The ceiling-mounted HINS-light EDS emits high-intensity 405 nm light which, although bactericidal, is harmless to patients and staff.", "status": "reported"},
+      "bandwidth_nm": null,
+      "spd_description": {"value": "high-intensity narrow-spectrum 405 nm light", "unit": "description", "where": "Abstract", "quote": "emits high-intensity 405 nm light", "status": "reported"},
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": {"value": "ceiling-mounted", "unit": "description", "where": "Abstract", "quote": "The ceiling-mounted HINS-light EDS", "status": "reported"},
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": null,
+      "population": {"value": "isolation room occupied by MRSA-infected burns patient", "unit": "description", "where": "Abstract", "quote": "when the room was occupied by an MRSA-infected burns patient, reductions between 56% and 86% were achieved", "status": "reported"}
+     },
+     "control": "Surface counts without HINS-light operation (before/after)",
+     "outcomes": ["Surface bacterial counts"],
+     "effect_size": "~90% reduction unoccupied; 56-86% reduction occupied; 62% in a further phase",
+     "adverse_effects": ["none reported in abstract"],
+     "contraindications": [],
+     "hardware": "Ceiling-mounted HINS-light Environmental Decontamination System (EDS)"
+    }
+   ],
+   "effects": [
+    {
+     "title": "405 nm environmental light reduces surface bacteria in occupied hospital rooms",
+     "regions": ["violet_blue"],
+     "wavelength_nm": {"value": 405, "where": "Abstract", "quote": "emits high-intensity 405 nm light"},
+     "target": "environmental bacteria",
+     "mechanism": "Not tested here (see MACLEAN2009: porphyrin photoexcitation proposed).",
+     "response": "56-90% reduction in surface bacterial levels; effect lost two days after switch-off.",
+     "direction": "beneficial",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": ["Effect on infection rates not shown", "Single room"]
+    }
+   ]
+  },
+  {
+   "key": "MACLEAN2014",
+   "title": "405 nm light technology for the inactivation of pathogens and its potential role for environmental disinfection and infection control",
+   "authors": ["Maclean M", "McKenzie K", "Anderson JG", "Gettinby G", "MacGregor SJ"],
+   "year": 2014,
+   "journal": "Journal of Hospital Infection",
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "doi": "10.1016/j.jhin.2014.06.004",
+   "pmid": null,
+   "url": "https://strathprints.strath.ac.uk/id/eprint/48883",
+   "verified_via": ["https://strathprints.strath.ac.uk/id/eprint/48883"],
+   "read": "abstract",
+   "kind": "review",
+   "study_design": "narrative_review",
+   "evidence": "cellular_or_laboratory",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "405 nm light inactivates a wide range of prokaryotic and eukaryotic microbes, including bacterial and fungal spores, through a photodynamic process.",
+    "Germicidal efficacy is lower than UV but the light can be used in occupied spaces; HINS-light EDS hospital trials showed continuous disinfection of air and exposed surfaces supplementing standard cleaning.",
+    "Authors state the effect on healthcare-associated infection rates is not yet established."
+   ],
+   "limitations": [
+    "Narrative review based on literature searches; largely laboratory evidence plus small hospital environmental trials.",
+    "Volume/issue/pages not shown on the repository page; publisher page blocked."
+   ],
+   "regions": ["violet_blue"],
+   "priority_researchers": [],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Violet-blue (405 nm) antimicrobial light for environmental disinfection",
+     "regions": ["violet_blue"],
+     "wavelength_nm": {"value": 405, "where": "Abstract", "quote": "Violet–blue light, particularly 405 nm light, has significant antimicrobial properties"},
+     "target": "bacteria and fungi",
+     "mechanism": "Photodynamic inactivation (endogenous photosensitisers).",
+     "response": "Broad-spectrum microbial inactivation; weaker than UV.",
+     "direction": "beneficial",
+     "evidence": "cellular_or_laboratory",
+     "uncertainties": ["Clinical infection-rate benefit not established"]
+    }
+   ]
+  }
+ ],
+ "researchers": [
+  {
+   "name": "Michael Terman",
+   "affiliation": "Professor of Clinical Psychology in Psychiatry at the College of Physicians & Surgeons, Columbia University (columbiapsychiatry.org); described by Columbia news as director of the Winter Depression Program at the New York State Psychiatric Institute; president of the nonprofit Center for Environmental Therapeutics",
+   "profile_url": "https://www.columbiapsychiatry.org/node/447",
+   "role": "original researcher",
+   "role_basis": "Senior/co-author of controlled trials of timed bright light therapy for winter depression (TERMAN1998, TERMAN2001).",
+   "specialization": ["bright light therapy", "seasonal affective disorder", "chronotherapeutics", "circadian timing of light", "negative air ionization"],
+   "regions": ["violet_blue", "green", "yellow_amber", "red", "broadband"],
+   "key_publications": ["TERMAN1998", "TERMAN2001", "TERMAN2005"]
+  }
+ ],
+ "unresolved": [
+  "PubMed (pubmed.ncbi.nlm.nih.gov) served a reCAPTCHA page for most records and publications.aap.org a Cloudflare check; neither was worked around. PMIDs are therefore null for LAM2016, TERMAN1998, TERMAN2001, TERMAN2005, HE2015, KEMPER2022, MACLEAN2010, MACLEAN2014 (likely candidates seen only in search result URLs: Lam 26580307, Terman 1998 9783557, He 26372583, Kemper 35927462, MacLean 2014 25066049 - not confirmed on a fetched page).",
+  "KEMPER2022 irradiance unit: the guideline text was read from a third-party-hosted copy of the publisher PDF whose text layer reads '30 mW/cm2 per nm'; the printed unit may be µW/cm2/nm (symbol lost in extraction). Must be verified against the publisher PDF before use. Threshold values (figures) not extracted.",
+  "GOLDEN2005: issue number not shown on any fetched page (DOI suggests issue 4; left null). Byline taken from Stanford Health Care publication record and a chronobiology.ch-hosted PDF copy, as the publisher page did not show it.",
+  "MACLEAN2010: publisher (ScienceDirect) page blocked; volume and DOI not shown on the Strathclyde repository page; irradiance and exposure hours not read.",
+  "MACLEAN2014: volume, issue and pages not shown on the repository page.",
+  "TERMAN2005: full text paywalled; protocol values (lux, distance, timing) not read, so none reported.",
+  "HE2015: page shows trial dates October 2010-October 2013 in the Abstract while Methods says the intervention started September 2009; left as shown, flagged.",
+  "Lam 2016 adverse event percentages were taken from a model summary of the full text, not a verbatim quote; verbatim quote available only for 'generally well tolerated'."
+ ]
+}

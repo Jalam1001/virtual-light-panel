@@ -1,0 +1,1876 @@
+{
+ "worker": "circadian",
+ "publications": [
+  {
+   "key": "BROWN2022",
+   "title": "Recommendations for daytime, evening, and nighttime indoor light exposure to best support physiology, sleep, and wakefulness in healthy adults",
+   "authors": [
+    "Brown TM",
+    "Brainard GC",
+    "Cajochen C",
+    "Czeisler CA",
+    "Hanifin JP",
+    "Lockley SW",
+    "Lucas RJ",
+    "Münch M",
+    "O'Hagan JB",
+    "Peirson SN",
+    "Price LLA",
+    "Roenneberg T",
+    "Schlangen LJM",
+    "Skene DJ",
+    "Spitschan M",
+    "et al."
+   ],
+   "year": 2022,
+   "journal": "PLoS Biol",
+   "volume": "20",
+   "issue": "3",
+   "pages": "e3001571",
+   "doi": "10.1371/journal.pbio.3001571",
+   "pmid": "35298459",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8929548",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8929548"
+   ],
+   "read": "full text",
+   "kind": "guideline",
+   "study_design": "clinical_guideline",
+   "evidence": "established_clinical_or_guideline",
+   "population": "Healthy adults aged 18 to 55 with regular daytime schedules (as stated by the authors)",
+   "sample_size": null,
+   "findings": [
+    "Expert-consensus recommendations from the Second International Workshop on Circadian and Neurophysiological Photometry (2019), expressed as melanopic EDI defined in CIE S 026.",
+    "Daytime: recommended minimum melanopic EDI of 250 lux at the eye, vertical plane at about 1.2 m height; daylight should be used first where available.",
+    "Evening, starting at least 3 hours before bedtime: recommended maximum melanopic EDI of 10 lux at the eye, vertical plane at about 1.2 m.",
+    "Sleep environment: as dark as possible, recommended maximum ambient melanopic EDI of 1 lux at the eye; if vision is needed at night, maximum 10 lux melanopic EDI at the eye."
+   ],
+   "limitations": [
+    "Consensus of invited experts; authors note a workshop can rarely be exhaustive in expertise or stakeholder views.",
+    "Not intended for night shift workers, clinical light therapy or jet lag; children, older people and clinical populations may need different values.",
+    "Targets are group-based; evidence on individual differences in sensitivity is limited.",
+    "Do not supersede visual function and safety guidelines; visual requirements take precedence where they conflict."
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber",
+    "red",
+    "broadband"
+   ],
+   "priority_researchers": [
+    "Timothy Brown",
+    "George Brainard"
+   ],
+   "protocols": [
+    {
+     "title": "Daytime indoor light: minimum 250 lux melanopic EDI at the eye",
+     "protocol_type": "clinical",
+     "objective": "optimization",
+     "condition": null,
+     "target": "retina/ipRGC melanopsin",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red",
+      "broadband"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "daylight first; electric light enriched in shorter wavelengths, similar to daylight",
+       "unit": null,
+       "where": "Full text (Recommendations)",
+       "quote": "If available, daylight should be used in the first instance to meet these levels",
+       "status": "reported"
+      },
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": 250,
+       "unit": "lx (melanopic EDI, minimum)",
+       "where": "Full text (Recommendations)",
+       "quote": "the recommended minimum melanopic EDI is 250 lux at the eye measured in the vertical plane at approximately 1.2 m height",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": null,
+      "area": null,
+      "distance": {
+       "value": 1.2,
+       "unit": "m (measurement height above floor)",
+       "where": "Full text (Recommendations)",
+       "quote": "measured in the vertical plane at approximately 1.2 m height",
+       "status": "reported"
+      },
+      "orientation": {
+       "value": "vertical plane at the eye",
+       "unit": null,
+       "where": "Full text (Recommendations)",
+       "quote": "at the eye measured in the vertical plane",
+       "status": "reported"
+      },
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "throughout the daytime",
+       "unit": null,
+       "where": "Full text (Recommendations)",
+       "quote": "Throughout the daytime",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": null,
+      "population": {
+       "value": "healthy adults 18-55 with regular daytime schedules",
+       "unit": null,
+       "where": "Full text",
+       "quote": "healthy adults aged 18 to 55 with regular daytime schedules",
+       "status": "reported"
+      }
+     },
+     "control": null,
+     "outcomes": [
+      "support of circadian, neuroendocrine and alerting responses (recommendation, not a trial outcome)"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "none reported"
+     ],
+     "contraindications": [
+      "not intended for night shift workers; special considerations for children, older people, clinical populations"
+     ],
+     "hardware": null
+    },
+    {
+     "title": "Evening light: maximum 10 lux melanopic EDI from at least 3 h before bedtime",
+     "protocol_type": "clinical",
+     "objective": "prevention",
+     "condition": null,
+     "target": "retina/ipRGC melanopsin",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red",
+      "broadband"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": 10,
+       "unit": "lx (melanopic EDI, maximum)",
+       "where": "Full text (Recommendations)",
+       "quote": "During the evening, starting at least 3 hours before bedtime, the recommended maximum melanopic EDI is 10 lux",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": null,
+      "area": null,
+      "distance": {
+       "value": 1.2,
+       "unit": "m (measurement height above floor)",
+       "where": "Full text (Recommendations)",
+       "quote": "at the eye in the vertical plane approximately 1.2 m height",
+       "status": "reported"
+      },
+      "orientation": {
+       "value": "vertical plane at the eye",
+       "unit": null,
+       "where": "Full text (Recommendations)",
+       "quote": "at the eye in the vertical plane",
+       "status": "reported"
+      },
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "starting at least 3 hours before bedtime",
+       "unit": null,
+       "where": "Full text (Recommendations)",
+       "quote": "starting at least 3 hours before bedtime",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": null,
+      "population": {
+       "value": "healthy adults 18-55 with regular daytime schedules",
+       "unit": null,
+       "where": "Full text",
+       "quote": "healthy adults aged 18 to 55 with regular daytime schedules",
+       "status": "reported"
+      }
+     },
+     "control": null,
+     "outcomes": [
+      "limiting evening circadian/melatonin disruption (recommendation)"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "none reported"
+     ],
+     "contraindications": [
+      "not intended for night shift workers"
+     ],
+     "hardware": null
+    },
+    {
+     "title": "Sleep environment: maximum 1 lux ambient melanopic EDI (10 lux if vision needed)",
+     "protocol_type": "clinical",
+     "objective": "prevention",
+     "condition": null,
+     "target": "retina/ipRGC melanopsin",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red",
+      "broadband"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": 1,
+       "unit": "lx (ambient melanopic EDI, maximum)",
+       "where": "Full text (Recommendations)",
+       "quote": "The recommended maximum ambient melanopic EDI is 1 lux measured at the eye.",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": {
+       "value": "at the eye; 10 lux limit for night-time activities measured vertical plane ~1.2 m",
+       "unit": null,
+       "where": "Full text (Recommendations)",
+       "quote": "the recommended maximum melanopic EDI is 10 lux measured at the eye in the vertical plane at approximately 1.2 m height",
+       "status": "reported"
+      },
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "night-time sleep environment",
+       "unit": null,
+       "where": "Full text (Recommendations)",
+       "quote": "The sleep environment should be as dark as possible.",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": null,
+      "population": {
+       "value": "healthy adults 18-55 with regular daytime schedules",
+       "unit": null,
+       "where": "Full text",
+       "quote": "healthy adults aged 18 to 55 with regular daytime schedules",
+       "status": "reported"
+      }
+     },
+     "control": null,
+     "outcomes": [
+      "protecting sleep (recommendation)"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "none reported"
+     ],
+     "contraindications": [
+      "older adults may need brighter light for safe nighttime movement; visual requirements take precedence"
+     ],
+     "hardware": null
+    }
+   ],
+   "effects": [
+    {
+     "title": "Daytime melanopic light supports circadian entrainment and alertness",
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red",
+      "broadband"
+     ],
+     "wavelength_nm": null,
+     "target": "retina/ipRGC melanopsin",
+     "mechanism": "melanopsin-driven ipRGC input to circadian, neuroendocrine and alerting systems",
+     "response": "recommended daytime minimum 250 lux melanopic EDI",
+     "direction": "beneficial",
+     "evidence": "established_clinical_or_guideline",
+     "uncertainties": [
+      "consensus-based thresholds; group averages"
+     ]
+    },
+    {
+     "title": "Evening and night melanopic light disrupts sleep and circadian physiology",
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red",
+      "broadband"
+     ],
+     "wavelength_nm": null,
+     "target": "retina/ipRGC melanopsin",
+     "mechanism": "ipRGC-mediated melatonin suppression and circadian phase shifting",
+     "response": "recommended evening maximum 10 lux and sleep-environment maximum 1 lux melanopic EDI",
+     "direction": "harmful",
+     "evidence": "established_clinical_or_guideline",
+     "uncertainties": [
+      "individual sensitivity varies; not for shift workers"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "WOOD2013",
+   "title": "Light level and duration of exposure determine the impact of self-luminous tablets on melatonin suppression",
+   "authors": [
+    "Wood B",
+    "Rea MS",
+    "Plitnick B",
+    "Figueiro MG"
+   ],
+   "year": 2013,
+   "journal": "Applied Ergonomics",
+   "volume": "44",
+   "issue": "2",
+   "pages": "237–240",
+   "doi": "10.1016/j.apergo.2012.07.008",
+   "pmid": null,
+   "url": "https://www.sciencedirect.com/science/article/pii/S0003687012001159",
+   "verified_via": [
+    "https://www.sciencedirect.com/science/article/pii/S0003687012001159"
+   ],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "laboratory_human",
+   "evidence": "controlled_human",
+   "population": "Young participants (mean age 18.9 ± 5.2 years)",
+   "sample_size": {
+    "value": 13,
+    "where": "Abstract",
+    "quote": "Thirteen participants experienced three experimental conditions in a within-subjects design"
+   },
+   "findings": [
+    "Within-subjects study with three conditions: tablets alone at highest brightness, tablets plus goggles giving 40 lux of 470-nm light at the cornea, and tablets with orange-tinted glasses (dark control).",
+    "Melatonin suppression after 1 h and 2 h with the blue-light goggles was significantly greater than zero.",
+    "Tablets alone: suppression after 1 h was not statistically different from zero; after 2 h it was significant.",
+    "Authors suggest device spectral power could be tuned to increase or decrease circadian stimulation."
+   ],
+   "limitations": [
+    "Small sample (n=13).",
+    "Only abstract and snippets read; numeric suppression percentages, p values and timing of exposure not seen.",
+    "Tablet luminance varied widely between subjects' devices (1.4 to 184 cd/m2 as shown on the page)."
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber",
+    "red",
+    "broadband"
+   ],
+   "priority_researchers": [
+    "Mariana Figueiro"
+   ],
+   "protocols": [
+    {
+     "title": "Self-luminous tablets at maximum brightness, 1 h and 2 h",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": null,
+     "target": "retina/ipRGC melanopsin",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red",
+      "broadband"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "self-luminous tablet display at highest brightness",
+       "unit": null,
+       "where": "Abstract",
+       "quote": "tablets-only set to the highest brightness",
+       "status": "reported"
+      },
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": {
+       "value": [
+        1.4,
+        184
+       ],
+       "unit": "cd/m2",
+       "where": "Light measurements (page snippet)",
+       "quote": "Luminance values from the subjects' devices ranged from 1.4 to 184 cd/m2.",
+       "status": "reported"
+      },
+      "duration": {
+       "value": [
+        1,
+        2
+       ],
+       "unit": "h",
+       "where": "Abstract",
+       "quote": "Melatonin suppressions after 1-h and 2-h exposures",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": null,
+      "population": {
+       "value": "mean age 18.9 ± 5.2 y",
+       "unit": null,
+       "where": "Subjects (page snippet)",
+       "quote": "The mean ± standard deviation (SD) age of the subjects was 18.9 ± 5.2 years.",
+       "status": "reported"
+      }
+     },
+     "control": "orange-tinted glasses (optical radiation <525 nm ≈ 0) as dark control",
+     "outcomes": [
+      "melatonin suppression: not significant after 1 h, significant after 2 h"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "none reported in what was read"
+     ],
+     "contraindications": [],
+     "hardware": "self-luminous tablets (models not shown in what was read)"
+    },
+    {
+     "title": "Tablets viewed with blue-LED goggles giving 40 lux of 470 nm at the cornea",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": null,
+     "target": "retina/ipRGC melanopsin",
+     "ocular": true,
+     "regions": [
+      "violet_blue"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 470,
+       "unit": "nm",
+       "where": "Abstract",
+       "quote": "provided 40 lux of 470-nm light at the cornea",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": 40,
+       "unit": "lx (at the cornea)",
+       "where": "Abstract",
+       "quote": "clear-lens goggles equipped with blue light-emitting diodes that provided 40 lux of 470-nm light at the cornea",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": [
+        1,
+        2
+       ],
+       "unit": "h",
+       "where": "Abstract",
+       "quote": "Melatonin suppressions after 1-h and 2-h exposures to tablets viewed with the blue light",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": null,
+      "population": null
+     },
+     "control": "orange-tinted glasses (dark control)",
+     "outcomes": [
+      "melatonin suppression significantly greater than zero after 1 h and 2 h"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "none reported in what was read"
+     ],
+     "contraindications": [],
+     "hardware": "clear-lens goggles with blue LEDs"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Evening tablet light suppresses melatonin depending on light level and duration",
+     "regions": [
+      "violet_blue",
+      "broadband"
+     ],
+     "wavelength_nm": {
+      "value": 470,
+      "where": "Abstract",
+      "quote": "40 lux of 470-nm light at the cornea"
+     },
+     "target": "retina/ipRGC melanopsin",
+     "mechanism": "short-wavelength display emission stimulates the circadian system",
+     "response": "suppression significant after 2 h of tablet-only viewing, not after 1 h",
+     "direction": "harmful",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "n=13",
+      "effect magnitudes not read"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "BRAINARD2001",
+   "title": "Action Spectrum for Melatonin Regulation in Humans: Evidence for a Novel Circadian Photoreceptor",
+   "authors": [
+    "Brainard GC",
+    "Hanifin JP",
+    "Greeson JM",
+    "Byrne B",
+    "Glickman G",
+    "Gerner E",
+    "Rollag MD"
+   ],
+   "year": 2001,
+   "journal": "J Neurosci",
+   "volume": "21",
+   "issue": "16",
+   "pages": "6405–6412",
+   "doi": "10.1523/JNEUROSCI.21-16-06405.2001",
+   "pmid": "11487664",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6763155",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6763155"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "laboratory_human",
+   "evidence": "controlled_human",
+   "population": "Healthy adults with normal color vision (37 female, 35 male, mean age 24.5 ± 0.3 y)",
+   "sample_size": {
+    "value": 72,
+    "where": "Abstract",
+    "quote": "Subjects (37 females, 35 males, mean age of 24.5 ± 0.3 years) were healthy and had normal color vision."
+   },
+   "findings": [
+    "Night-time monochromatic light (440-600 nm) suppressed plasma melatonin in a wavelength- and irradiance-dependent way.",
+    "446–477 nm was the most potent region; fitted vitamin A1-retinaldehyde template gave a peak sensitivity of 464 nm.",
+    "At 460 nm, exposures of 3.1 μW/cm2 and higher produced significant melatonin suppression.",
+    "Authors conclude a novel opsin photopigment, distinct from the rod and cone visual photopigments, mediates circadian photoreception."
+   ],
+   "limitations": [
+    "Pupils pharmacologically dilated and full-field ganzfeld exposure, unlike everyday viewing.",
+    "Young healthy adults only; 8 subjects per wavelength.",
+    "Acute melatonin suppression at 2:00-3:30 AM, not long-term outcomes."
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber"
+   ],
+   "priority_researchers": [
+    "George Brainard"
+   ],
+   "protocols": [
+    {
+     "title": "Monochromatic light 440-600 nm, 90 min at night, ganzfeld, dilated pupils",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": null,
+     "target": "retina/ipRGC melanopsin",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": [
+        440,
+        600
+       ],
+       "unit": "nm",
+       "where": "Methods",
+       "quote": "Eight wavelengths were studied for this action spectrum (440, 460, 480, 505, 530, 555, 575, and 600 nm).",
+       "status": "reported"
+      },
+      "bandwidth_nm": {
+       "value": [
+        10,
+        14.5
+       ],
+       "unit": "nm (half-peak bandwidth)",
+       "where": "Methods",
+       "quote": "Monochromatic wavelengths (10–14.5 nm half-peak bandwidths) were produced by a grating monochromator",
+       "status": "reported"
+      },
+      "spd_description": {
+       "value": "monochromatic light from a grating monochromator",
+       "unit": null,
+       "where": "Methods",
+       "quote": "produced by a grating monochromator",
+       "status": "reported"
+      },
+      "irradiance": {
+       "value": "10^10 to 10^14 photons/cm2 (4 log unit range); significant suppression at 460 nm from 3.1 μW/cm2",
+       "unit": "photons/cm2",
+       "where": "Methods; Results",
+       "quote": "a 4 log unit photon density range of 10^10 to 10^14 photons/cm2",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 90,
+       "unit": "min",
+       "where": "Methods",
+       "quote": "During this 90 min exposure, subjects sat quietly, kept their eyes open",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": {
+       "value": "full visual field ganzfeld dome",
+       "unit": null,
+       "where": "Methods",
+       "quote": "a concave, patternless reflecting surface encompassing each subject's entire visual field",
+       "status": "reported"
+      },
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "2:00 to 3:30 AM",
+       "unit": null,
+       "where": "Methods",
+       "quote": "the subjects were exposed to the monochromatic light stimulus from 2:00 to 3:30 A.M.",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": null,
+      "population": {
+       "value": "72 healthy adults, 8 per wavelength",
+       "unit": null,
+       "where": "Methods (Study design)",
+       "quote": "For each wavelength studied, a set of eight volunteers was exposed to a minimum of eight different light irradiances",
+       "status": "reported"
+      }
+     },
+     "control": "complete darkness 2:00-3:30 AM on a control night",
+     "outcomes": [
+      "plasma melatonin suppression"
+     ],
+     "effect_size": "peak sensitivity 464 nm (fitted); 446–477 nm most potent",
+     "adverse_effects": [
+      "none reported in what was read"
+     ],
+     "contraindications": [],
+     "hardware": "ganzfeld dome with grating monochromator; pupils dilated with 0.5% cyclopentolate HCl"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Short-wavelength light is most potent for melatonin suppression",
+     "regions": [
+      "violet_blue"
+     ],
+     "wavelength_nm": {
+      "value": [
+       446,
+       477
+      ],
+      "where": "Abstract",
+      "quote": "446–477 nm as the most potent wavelength region"
+     },
+     "target": "retina/ipRGC melanopsin",
+     "mechanism": "novel opsin photopigment (later identified as melanopsin) in the eye",
+     "response": "acute nocturnal melatonin suppression",
+     "direction": "context_dependent",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "dilated pupils, ganzfeld",
+      "acute effect only"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "GOOLEY2011",
+   "title": "Exposure to Room Light before Bedtime Suppresses Melatonin Onset and Shortens Melatonin Duration in Humans",
+   "authors": [
+    "Gooley JJ",
+    "Chamberlain K",
+    "Smith KA",
+    "Khalsa SBS",
+    "Rajaratnam SMW",
+    "Van Reen E",
+    "Zeitzer JM",
+    "Czeisler CA",
+    "Lockley SW"
+   ],
+   "year": 2011,
+   "journal": "J Clin Endocrinol Metab",
+   "volume": "96",
+   "issue": "3",
+   "pages": "E463–E472",
+   "doi": "10.1210/jc.2010-2098",
+   "pmid": "21193540",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3047226",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3047226"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "laboratory_human",
+   "evidence": "controlled_human",
+   "population": "Healthy volunteers 18–30 y",
+   "sample_size": {
+    "value": 116,
+    "where": "Abstract",
+    "quote": "Healthy volunteers (n = 116, 18–30 yr)"
+   },
+   "findings": [
+    "Compared with dim light (<3 lux), room light (<200 lux) in the 8 h before bedtime suppressed melatonin and shortened melatonin duration by about 90 min.",
+    "Room light during usual sleep hours suppressed melatonin by more than 50% in most (85%) trials."
+   ],
+   "limitations": [
+    "Retrospective analysis of two inpatient studies.",
+    "Young healthy adults only.",
+    "Illuminance specified as maximum in the horizontal plane; at the angle of gaze it was less than 150 lux."
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber",
+    "red",
+    "broadband"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Room light (<200 lux, 4100K fluorescent) vs dim light (<3 lux) in the 8 h before bedtime",
+     "protocol_type": "experimental",
+     "objective": "prevention",
+     "condition": null,
+     "target": "retina/ipRGC melanopsin",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red",
+      "broadband"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "ceiling-mounted 4100K fluorescent lamps",
+       "unit": null,
+       "where": "Methods",
+       "quote": "ceiling-mounted 4100K fluorescent lamps",
+       "status": "reported"
+      },
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": "<200 (room light); <3 (dim light)",
+       "unit": "lx",
+       "where": "Abstract",
+       "quote": "living in room light (<200 lux)",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 8,
+       "unit": "h",
+       "where": "Abstract",
+       "quote": "exposed to room light or dim light in the 8 h preceding bedtime",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": {
+       "value": "maximum illuminance in horizontal plane, detector aimed at ceiling lamps; <150 lux at horizontal angle of gaze",
+       "unit": null,
+       "where": "Methods",
+       "quote": "the maximum illuminance measured in the horizontal plane",
+       "status": "reported"
+      },
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "8 h preceding bedtime",
+       "unit": null,
+       "where": "Abstract",
+       "quote": "in the 8 h preceding bedtime",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": {
+       "value": "inpatient, at least five consecutive days",
+       "unit": null,
+       "where": "Abstract",
+       "quote": "lived in a General Clinical Research Center for at least five consecutive days",
+       "status": "reported"
+      },
+      "population": {
+       "value": "healthy volunteers 18-30 y",
+       "unit": null,
+       "where": "Abstract",
+       "quote": "Healthy volunteers (n = 116, 18–30 yr)",
+       "status": "reported"
+      }
+     },
+     "control": "dim light (<3 lux)",
+     "outcomes": [
+      "melatonin onset and duration",
+      "melatonin suppression during usual sleep hours"
+     ],
+     "effect_size": "melatonin duration shortened by about 90 min; >50% suppression in 85% of trials during usual sleep hours",
+     "adverse_effects": [
+      "none reported in what was read"
+     ],
+     "contraindications": [],
+     "hardware": "ceiling-mounted 4100K fluorescent lamps"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Ordinary evening room light delays melatonin onset and shortens melatonin duration",
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red",
+      "broadband"
+     ],
+     "wavelength_nm": null,
+     "target": "retina/ipRGC melanopsin",
+     "mechanism": "light-induced suppression of pineal melatonin",
+     "response": "shortening melatonin duration by about 90 min",
+     "direction": "harmful",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "retrospective analysis",
+      "young adults only"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "CHANG2015",
+   "title": "Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness",
+   "authors": [
+    "Chang AM",
+    "Aeschbach D",
+    "Duffy JF",
+    "Czeisler CA"
+   ],
+   "year": 2015,
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "volume": "112",
+   "issue": "4",
+   "pages": "1232–1237",
+   "doi": "10.1073/pnas.1418490112",
+   "pmid": "25535358",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313820",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313820"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "crossover_trial",
+   "evidence": "controlled_human",
+   "population": "Healthy young adults (mean 24.92 ± 2.87 y; six women)",
+   "sample_size": {
+    "value": 12,
+    "where": "Abstract",
+    "quote": "Twelve healthy young adults (mean ± SD: 24.92 ± 2.87 y; six women)"
+   },
+   "findings": [
+    "Randomized crossover, 14-day inpatient protocol: reading an iPad eReader vs a printed book for about 4 h before bedtime on five consecutive evenings.",
+    "eReader: nearly 10 min longer sleep latency (25.65 vs 15.75 min; P = 0.009).",
+    "eReader suppressed evening melatonin by 55.12 ± 20.12% (P < 0.001); printed book showed no suppression.",
+    "Dim light melatonin onset more than 1.5 h later (22:31 vs 21:01; P < 0.001); less REM sleep (109.04 vs 120.86 min; P = 0.03); sleepier next morning (P < 0.001)."
+   ],
+   "limitations": [
+    "Small sample (n=12), young healthy adults.",
+    "Dim ambient room (~3 lx), device at maximum brightness; real-world use may differ.",
+    "Printed book condition was lit only by ambient room light."
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber",
+    "red",
+    "broadband"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "iPad eReader at maximum brightness, ~4 h before bedtime, 5 consecutive evenings",
+     "protocol_type": "experimental",
+     "objective": "prevention",
+     "condition": null,
+     "target": "retina/ipRGC melanopsin",
+     "ocular": true,
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red",
+      "broadband"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 452,
+       "unit": "nm (spectral peak)",
+       "where": "Results",
+       "quote": "peak at 452 nm in the blue light range",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "light-emitting eReader (iPad) at maximum brightness",
+       "unit": null,
+       "where": "Table 1 caption",
+       "quote": "The LE-eBook was set to the maximum brightness setting.",
+       "status": "reported"
+      },
+      "irradiance": null,
+      "illuminance_lx": {
+       "value": 31.73,
+       "unit": "lx (photopic, at the eye; Table 1)",
+       "where": "Table 1",
+       "quote": "Table 1 photopic illuminance LE-eBook 31.73 lux; printed book 0.91 lux",
+       "status": "reported"
+      },
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 4,
+       "unit": "h",
+       "where": "Abstract",
+       "quote": "for ∼4 h before bedtime for five consecutive evenings",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": {
+       "value": [
+        38,
+        40
+       ],
+       "unit": "cm",
+       "where": "Table 1",
+       "quote": "measured at 38–40 cm",
+       "status": "reported"
+      },
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "18:00 to 22:00, before 22:00 bedtime",
+       "unit": null,
+       "where": "Methods",
+       "quote": "Sessions ran from 6:00 to 10:00 PM",
+       "status": "reported"
+      },
+      "frequency": {
+       "value": "five consecutive evenings per condition",
+       "unit": null,
+       "where": "Abstract",
+       "quote": "for five consecutive evenings",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "14-day inpatient protocol",
+       "unit": null,
+       "where": "Abstract",
+       "quote": "completed a 14-d inpatient protocol",
+       "status": "reported"
+      },
+      "population": {
+       "value": "12 healthy young adults",
+       "unit": null,
+       "where": "Abstract",
+       "quote": "Twelve healthy young adults",
+       "status": "reported"
+      }
+     },
+     "control": "printed book under dim reflected room light (~0.91 lux)",
+     "outcomes": [
+      "sleep latency",
+      "evening melatonin",
+      "DLMO",
+      "REM sleep",
+      "next-morning alertness"
+     ],
+     "effect_size": "melatonin suppressed 55.12 ± 20.12%; DLMO >1.5 h later; sleep latency +~10 min",
+     "adverse_effects": [
+      "none reported in what was read"
+     ],
+     "contraindications": [],
+     "hardware": "iPad (Apple Inc.), model not stated"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Evening eReader light delays circadian timing and impairs sleep and next-morning alertness",
+     "regions": [
+      "violet_blue",
+      "green",
+      "yellow_amber",
+      "red",
+      "broadband"
+     ],
+     "wavelength_nm": {
+      "value": 452,
+      "where": "Results",
+      "quote": "peak at 452 nm in the blue light range"
+     },
+     "target": "retina/ipRGC melanopsin",
+     "mechanism": "short-wavelength-enriched display light suppresses melatonin and phase-delays the clock",
+     "response": "melatonin suppression, later DLMO, longer sleep latency, reduced REM",
+     "direction": "harmful",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "n=12",
+      "4 h/night at maximum brightness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "FIGUEIRO2020",
+   "title": "Long-Term, All-Day Exposure to Circadian-Effective Light Improves Sleep, Mood, and Behavior in Persons with Dementia",
+   "authors": [
+    "Figueiro MG",
+    "Sahin L",
+    "Kalsher M",
+    "Plitnick B",
+    "Rea MS"
+   ],
+   "year": 2020,
+   "journal": "Journal of Alzheimer's Disease Reports",
+   "volume": "4",
+   "issue": "1",
+   "pages": "297–312",
+   "doi": "10.3233/ADR-200212",
+   "pmid": "33024938",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7504981",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7504981"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "non_randomized_controlled_trial",
+   "evidence": "preliminary_or_observational_human",
+   "population": "Persons with dementia in 9 senior-care facilities (mean age 85.3 y as stated in Methods)",
+   "sample_size": {
+    "value": 51,
+    "where": "Methods (as summarised by fetch)",
+    "quote": "51 enrolled, 47 analyzed, across 9 senior-care facilities"
+   },
+   "findings": [
+    "25-week within-subjects field study of a daytime tailored lighting intervention (TLI) targeting circadian stimulus 0.4.",
+    "PSQI fell from 11.89 ± 0.53 at baseline to 5.36 ± 0.63 at week 25 (main effect of week p < 0.001).",
+    "Depression (CSDD) fell from 11.36 ± 0.74 to 4.18 ± 0.88 and agitation (CMAI) from 47.10 ± 1.98 to 35.33 ± 2.23 (both p < 0.001).",
+    "Authors report the TLI was well tolerated."
+   ],
+   "limitations": [
+    "Within-subjects design with no concurrent control group (stated by authors); comparison mainly against own baseline.",
+    "Measured CS did not reach the 0.4 target (Daysimeters often covered).",
+    "Lux, CCT and spectrum of devices not reported.",
+    "Some participants did not complete all 25 weeks."
+   ],
+   "regions": [],
+   "priority_researchers": [
+    "Mariana Figueiro"
+   ],
+   "protocols": [
+    {
+     "title": "All-day tailored lighting intervention (target CS 0.4), ~06:00-08:00 to 18:00, 25 weeks",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "dementia (sleep, depression, agitation)",
+     "target": "retina/ipRGC melanopsin",
+     "ocular": true,
+     "regions": [],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "circadian-effective light from floor lamps, light boxes and light tables; target CS 0.4; spectrum not reported",
+       "unit": null,
+       "where": "Methods",
+       "quote": "designed to deliver a targeted level (0.4) of circadian stimulus (CS)",
+       "status": "reported"
+      },
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "≈06:00–08:00 to 18:00, timed to habitual wake",
+       "unit": null,
+       "where": "Methods",
+       "quote": "Participants were exposed to a single daytime (≈06 : 00–08 : 00 to 18 : 00) TLI",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": {
+       "value": 25,
+       "unit": "weeks",
+       "where": "Methods",
+       "quote": "data collection in weeks 3, 9, 17, and 25",
+       "status": "reported"
+      },
+      "population": {
+       "value": "persons with dementia, mean age 85.3",
+       "unit": null,
+       "where": "Methods",
+       "quote": "mean [SD] = 85.3 years",
+       "status": "reported"
+      }
+     },
+     "control": "own baseline (within-subjects); prior placebo-controlled study cited as secondary check",
+     "outcomes": [
+      "PSQI",
+      "CSDD depression",
+      "CMAI agitation",
+      "sleep efficiency"
+     ],
+     "effect_size": "PSQI 11.89 to 5.36; CSDD 11.36 to 4.18; CMAI 47.10 to 35.33 (all p<0.001)",
+     "adverse_effects": [
+      "well tolerated; no specific adverse events described"
+     ],
+     "contraindications": [],
+     "hardware": "custom-built floor lamps, light boxes, and light tables"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Daytime circadian-effective light may improve sleep, mood and agitation in dementia",
+     "regions": [],
+     "wavelength_nm": null,
+     "target": "retina/ipRGC melanopsin",
+     "mechanism": "strengthening circadian entrainment via daytime ipRGC stimulation",
+     "response": "improved PSQI, CSDD and CMAI scores over 25 weeks",
+     "direction": "beneficial",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": [
+      "no concurrent control",
+      "spectrum and lux not reported",
+      "target CS not confirmed by wearable"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "MOOREEDE2023",
+   "title": "Lights should support circadian rhythms: evidence-based scientific consensus",
+   "authors": [
+    "Moore-Ede M",
+    "Blask DE",
+    "Cain SW",
+    "Heitmann A",
+    "Nelson RJ"
+   ],
+   "year": 2023,
+   "journal": "Frontiers in Photonics",
+   "volume": "4",
+   "issue": null,
+   "pages": "1272934",
+   "doi": "10.3389/fphot.2023.1272934",
+   "pmid": null,
+   "url": "https://www.frontiersin.org/articles/10.3389/fphot.2023.1272934",
+   "verified_via": [
+    "https://www.frontiersin.org/articles/10.3389/fphot.2023.1272934"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "cross_sectional",
+   "evidence": "hypothesis_or_theoretical",
+   "population": "Scientists with peer-reviewed publications on light and circadian clocks since 2008",
+   "sample_size": {
+    "value": 248,
+    "where": "Abstract",
+    "quote": "We report that 248 scientists, with a total of 2,697 peer-reviewed publications on light and circadian clocks since 2008"
+   },
+   "findings": [
+    "Survey (Brief Research Report): 248 scientists reached consensus on 25 statements about light, circadian rhythms and health.",
+    "92.7% supported that the most potent wavelengths for circadian entrainment are 460–495 nm blue light.",
+    "82.5% supported that evening light (3 h before bedtime) should have as little blue content as practically possible; 79.1% supported warning labels on LEDs with high 460–495 nm content."
+   ],
+   "limitations": [
+    "Opinion survey, not an exposure study; respondents not representative of all ~2,400 eligible authors (authors' statement).",
+    "Response rate not stated.",
+    "Conflicts of interest: Moore-Ede and Heitmann hold patents on circadian-optimised light sources; Moore-Ede received compensation from Korrus, which funded survey costs."
+   ],
+   "regions": [
+    "violet_blue"
+   ],
+   "priority_researchers": [
+    "Martin Moore-Ede"
+   ],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Expert consensus: 460–495 nm most potent for entrainment; minimise evening blue",
+     "regions": [
+      "violet_blue"
+     ],
+     "wavelength_nm": {
+      "value": [
+       460,
+       495
+      ],
+      "where": "Table 1",
+      "quote": "The most potent wavelengths for circadian entrainment are 460–495 nm blue light"
+     },
+     "target": "retina/ipRGC melanopsin",
+     "mechanism": "ipRGC/melanopsin short-wavelength sensitivity",
+     "response": "consensus statements, not measured outcomes",
+     "direction": "context_dependent",
+     "evidence": "hypothesis_or_theoretical",
+     "uncertainties": [
+      "survey opinion",
+      "industry funding and patents"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "MOOREEDE2024BOOK",
+   "title": "The Light Doctor",
+   "authors": [
+    "Moore-Ede M"
+   ],
+   "year": 2024,
+   "journal": null,
+   "volume": null,
+   "issue": null,
+   "pages": "284 pages",
+   "doi": null,
+   "pmid": null,
+   "url": "https://www.thenile.co.nz/books/martin-moore-ede/the-light-doctor/9798990686908",
+   "verified_via": [
+    "https://www.thenile.co.nz/books/martin-moore-ede/the-light-doctor/9798990686908"
+   ],
+   "read": "guideline page",
+   "kind": "secondary",
+   "study_design": "other",
+   "evidence": "hypothesis_or_theoretical",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "Popular book; bookseller page shows publisher Circadian Books, 1 July 2024, ISBN 9798990686908, paperback. Listed for reference only; no numbers taken from it."
+   ],
+   "limitations": [
+    "Secondary/popular source; not peer reviewed; not read."
+   ],
+   "regions": [],
+   "priority_researchers": [
+    "Martin Moore-Ede"
+   ],
+   "protocols": [],
+   "effects": []
+  },
+  {
+   "key": "BONMATI2014",
+   "title": "Protecting the Melatonin Rhythm through Circadian Healthy Light Exposure",
+   "authors": [
+    "Bonmati-Carrion MA",
+    "Arguelles-Prieto R",
+    "Martinez-Madrid MJ",
+    "Reiter R",
+    "Hardeland R",
+    "Rol MA",
+    "Madrid JA"
+   ],
+   "year": 2014,
+   "journal": "Int J Mol Sci",
+   "volume": "15",
+   "issue": "12",
+   "pages": "23448–23500",
+   "doi": "10.3390/ijms151223448",
+   "pmid": "25526564",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4284776",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4284776"
+   ],
+   "read": "full text",
+   "kind": "review",
+   "study_design": "narrative_review",
+   "evidence": "preliminary_or_observational_human",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "Review of light-circadian crosstalk: nights are over-lit and days under-lit, causing chronodisruption including perturbed melatonin rhythm.",
+    "States melatonin secretion is inhibited most efficiently by light at about 460–480 nm; blue light is beneficial by day but more disruptive at night.",
+    "Cites epidemiological associations of chronodisruption with diabetes, obesity, heart disease, cognitive and affective impairment, premature aging and some cancers.",
+    "Proposes reducing the blue component of nocturnal light to prevent circadian disruption."
+   ],
+   "limitations": [
+    "Narrative review; disease links are largely epidemiological associations.",
+    "Section 7 of the text was not fully read."
+   ],
+   "regions": [
+    "violet_blue"
+   ],
+   "priority_researchers": [
+    "Russel Reiter"
+   ],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Blue light at night is most chronodisrupting and suppresses melatonin most",
+     "regions": [
+      "violet_blue"
+     ],
+     "wavelength_nm": {
+      "value": [
+       460,
+       480
+      ],
+      "where": "Full text",
+      "quote": "inhibited most efficiently by light at ~460–480 nm"
+     },
+     "target": "retina/ipRGC melanopsin",
+     "mechanism": "melanopsin ipRGC input to the SCN and pineal",
+     "response": "nocturnal melatonin suppression; chronodisruption",
+     "direction": "context_dependent",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": [
+      "health outcome links mostly associative"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "SHECHTER2018",
+   "title": "Blocking nocturnal blue light for insomnia: A randomized controlled trial",
+   "authors": [
+    "Shechter A",
+    "Kim EW",
+    "St-Onge MP",
+    "Westwood AJ"
+   ],
+   "year": 2018,
+   "journal": "J Psychiatr Res",
+   "volume": "96",
+   "issue": null,
+   "pages": "196–202",
+   "doi": "10.1016/j.jpsychires.2017.10.015",
+   "pmid": "29101797",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5703049",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5703049"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "crossover_trial",
+   "evidence": "controlled_human",
+   "population": "Adults with insomnia symptoms (mean age 46.6 ± 11.5 y; 8 female)",
+   "sample_size": {
+    "value": 14,
+    "where": "Abstract",
+    "quote": "Fourteen individuals (n=8 females; age ± SD 46.6 ± 11.5 y) with insomnia symptoms"
+   },
+   "findings": [
+    "Randomized placebo-controlled crossover: amber lenses vs clear lenses for 2 h before bedtime, 7 nights each, 4-week washout.",
+    "PIRS total 72.64 vs 88.93 (amber vs clear), p=0.023.",
+    "Subjective total sleep time 399.33 vs 347.11 min (p<0.01, d=1.22); actigraphic TST 358.80 vs 330.33 min (p=0.035, d=0.65).",
+    "Sleep onset latency and other actigraphic measures not significantly different."
+   ],
+   "limitations": [
+    "Small sample (n=14 completers).",
+    "Short 1-week phases; blinding limited by visibly tinted lenses.",
+    "Melatonin not reported in what was read."
+   ],
+   "regions": [
+    "violet_blue"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Amber blue-blocking glasses worn 2 h before bedtime for 7 nights",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "insomnia symptoms",
+     "target": "retina/ipRGC melanopsin",
+     "ocular": true,
+     "regions": [
+      "violet_blue"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "amber lenses filtering blue light; 35% blue-light transmittance (Table 1)",
+       "unit": null,
+       "where": "Methods; Table 1",
+       "quote": "The amber lenses filter out blue-wavelength light.",
+       "status": "reported"
+      },
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 2,
+       "unit": "h",
+       "where": "Methods",
+       "quote": "worn for the 2 h immediately before bedtime",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "2 h before bedtime until lights-out",
+       "unit": null,
+       "where": "Methods",
+       "quote": "removed at lights-out",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": {
+       "value": "7 consecutive nights per phase, 4-week washout",
+       "unit": null,
+       "where": "Methods",
+       "quote": "7 consecutive nights per phase, with a 4-week washout",
+       "status": "reported"
+      },
+      "population": {
+       "value": "adults with insomnia symptoms",
+       "unit": null,
+       "where": "Abstract",
+       "quote": "with insomnia symptoms",
+       "status": "reported"
+      }
+     },
+     "control": "clear placebo lenses (VLT 92%) in identical frames",
+     "outcomes": [
+      "PIRS",
+      "subjective and actigraphic total sleep time",
+      "sleep quality"
+     ],
+     "effect_size": "PIRS 72.64 vs 88.93 (p=0.023); subjective TST d=1.22; actigraphic TST d=0.65",
+     "adverse_effects": [
+      "No harm or unintended side-effects were reported"
+     ],
+     "contraindications": [],
+     "hardware": "amber-tinted glasses (frames identical to placebo)"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Evening blue-light blocking may improve sleep in insomnia",
+     "regions": [
+      "violet_blue"
+     ],
+     "wavelength_nm": null,
+     "target": "retina/ipRGC melanopsin",
+     "mechanism": "reduced evening short-wavelength input to ipRGCs (proposed)",
+     "response": "longer total sleep time and better insomnia ratings",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "n=14",
+      "mechanism (melatonin) not measured in what was read"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "BURKHART2009",
+   "title": "AMBER LENSES TO BLOCK BLUE LIGHT AND IMPROVE SLEEP: A RANDOMIZED TRIAL",
+   "authors": null,
+   "year": 2009,
+   "journal": "Chronobiology International",
+   "volume": "26",
+   "issue": "8",
+   "pages": "1602-1612",
+   "doi": null,
+   "pmid": null,
+   "url": "https://informahealthcare.com/doi/abs/10.3109/07420520903523719",
+   "verified_via": [
+    "https://informahealthcare.com/doi/abs/10.3109/07420520903523719"
+   ],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "randomized_controlled_trial",
+   "evidence": "controlled_human",
+   "population": "Adult volunteers",
+   "sample_size": {
+    "value": 20,
+    "where": "Abstract",
+    "quote": "20 adult volunteers were randomized to wear either blue-blocking (amber) or yellow-tinted (blocking ultraviolet only) safety glasses"
+   },
+   "findings": [
+    "Amber vs yellow (UV-only) glasses for 3 h before sleep, 1-week baseline then 2 weeks of use.",
+    "Significant interaction of sleep quality over 3 weeks with condition (p < .001); amber group improved in sleep quality (p < .001) and positive affect (p = .005) vs control.",
+    "Baseline sleep quality was poorer in the amber group."
+   ],
+   "limitations": [
+    "Small (n=20), subjective outcomes only (sleep diaries).",
+    "Baseline imbalance between groups.",
+    "Authors call for replication with circadian baseline and objective measures.",
+    "Author names and DOI not shown on the fetched page."
+   ],
+   "regions": [
+    "violet_blue"
+   ],
+   "priority_researchers": [],
+   "protocols": [
+    {
+     "title": "Amber blue-blocking safety glasses for 3 h before sleep, 2 weeks",
+     "protocol_type": "clinical",
+     "objective": "optimization",
+     "condition": "sleep quality in adult volunteers",
+     "target": "retina/ipRGC melanopsin",
+     "ocular": true,
+     "regions": [
+      "violet_blue"
+     ],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "blue-blocking (amber) safety glasses",
+       "unit": null,
+       "where": "Abstract",
+       "quote": "blue-blocking (amber) or yellow-tinted (blocking ultraviolet only) safety glasses",
+       "status": "reported"
+      },
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 3,
+       "unit": "h",
+       "where": "Abstract",
+       "quote": "for 3 h prior to sleep",
+       "status": "reported"
+      },
+      "energy_density": null,
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": {
+       "value": "3 h before sleep",
+       "unit": null,
+       "where": "Abstract",
+       "quote": "for 3 h prior to sleep",
+       "status": "reported"
+      },
+      "frequency": null,
+      "study_period": {
+       "value": "1-week baseline plus 2 weeks of glasses",
+       "unit": null,
+       "where": "Abstract",
+       "quote": "one-week baseline assessment and two weeks' use of glasses",
+       "status": "reported"
+      },
+      "population": {
+       "value": "20 adult volunteers",
+       "unit": null,
+       "where": "Abstract",
+       "quote": "20 adult volunteers",
+       "status": "reported"
+      }
+     },
+     "control": "yellow-tinted glasses blocking ultraviolet only",
+     "outcomes": [
+      "subjective sleep quality",
+      "positive/negative affect"
+     ],
+     "effect_size": "sleep quality p < .001; positive affect p = .005",
+     "adverse_effects": [
+      "none reported in abstract"
+     ],
+     "contraindications": [],
+     "hardware": "amber safety glasses"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Evening amber lenses improved subjective sleep quality and mood",
+     "regions": [
+      "violet_blue"
+     ],
+     "wavelength_nm": null,
+     "target": "retina/ipRGC melanopsin",
+     "mechanism": "'physiologic darkness' by blocking blue light (authors' rationale)",
+     "response": "improved subjective sleep quality and positive affect",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "subjective outcomes only",
+      "baseline imbalance",
+      "n=20"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ICNIRP2013",
+   "title": "ICNIRP GUIDELINES ON LIMITS OF EXPOSURE TO INCOHERENT VISIBLE AND INFRARED RADIATION",
+   "authors": [
+    "International Commission on Non-Ionizing Radiation Protection"
+   ],
+   "year": 2013,
+   "journal": "Health Physics",
+   "volume": "105",
+   "issue": "1",
+   "pages": "74–96",
+   "doi": "10.1097/HP.0b013e318289a611",
+   "pmid": null,
+   "url": "https://www.icnirp.org/cms/upload/publications/ICNIRPVisible_Infrared2013.pdf",
+   "verified_via": [
+    "https://www.icnirp.org/cms/upload/publications/ICNIRPVisible_Infrared2013.pdf"
+   ],
+   "read": "guideline page",
+   "kind": "guideline",
+   "study_design": "clinical_guideline",
+   "evidence": "established_clinical_or_guideline",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "Blue-light photochemical retinal hazard limits protect against acute photochemically-induced photoretinopathy.",
+    "Effective radiance dose limit 1 × 10^6 J m-2 sr-1 for 0.25 s ≤ t ≤ 10,000 s (Eq. 13); radiance limit L_B 100 W m-2 sr-1 for t > 10,000 s (Eq. 14).",
+    "Small sources: radiant exposure H_B ≤ 100 J m-2 for 0.25-100 s (Eq. 16); irradiance E_B 1 W m-2 for 100 s to 30,000 s (Eq. 17).",
+    "B(λ) weighting function tabulated 300-700 nm, peaking (1.000) at 435–440 nm (Table 2)."
+   ],
+   "limitations": [
+    "Limits address acute photochemical retinal injury, not circadian effects or long-term low-level exposure.",
+    "Fetched PDF text had symbol extraction artifacts; values cross-checked between body text and summary.",
+    "An erratum changed the stated summation range for L_B (380-1,400 nm in body vs 300-700 nm in erratum)."
+   ],
+   "regions": [
+    "violet_blue"
+   ],
+   "priority_researchers": [],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Blue-light photochemical retinal hazard",
+     "regions": [
+      "violet_blue"
+     ],
+     "wavelength_nm": {
+      "value": [
+       435,
+       440
+      ],
+      "where": "Table 2",
+      "quote": "B(λ) reaches 1.000 at 435–440 nm"
+     },
+     "target": "retina (photoreceptors/RPE)",
+     "mechanism": "photochemical retinal injury weighted by B(λ)",
+     "response": "acute photoretinopathy above exposure limits",
+     "direction": "harmful",
+     "evidence": "established_clinical_or_guideline",
+     "uncertainties": [
+      "limits are for acute exposure; aphakic and infant eyes have higher short-wavelength transmission"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "CIES026-2018",
+   "title": "CIE System for Metrology of Optical Radiation for ipRGC-Influenced Responses to Light",
+   "authors": [
+    "CIE (International Commission on Illumination), Division 6"
+   ],
+   "year": 2018,
+   "journal": "CIE S 026/E:2018",
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "doi": "10.25039/S026.2018",
+   "pmid": null,
+   "url": "https://cie.co.at/publications/cie-system-metrology-optical-radiation-iprgc-influenced-responses-light-0",
+   "verified_via": [
+    "https://cie.co.at/publications/cie-system-metrology-optical-radiation-iprgc-influenced-responses-light-0",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8929548"
+   ],
+   "read": "guideline page",
+   "kind": "standard",
+   "study_design": "standard_or_technical_report",
+   "evidence": "established_clinical_or_guideline",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "Defines spectral sensitivity functions, quantities and metrics for the ability of optical radiation to stimulate each of five photoreceptor types contributing to ipRGC-influenced responses.",
+    "Applies to visible optical radiation from 380 nm to 780 nm.",
+    "Melanopic EDI, used by BROWN2022, is defined within this standard (per BROWN2022 abstract)."
+   ],
+   "limitations": [
+    "Only the publication page was read, not the standard text; status (reaffirmed/superseded) not stated on the page."
+   ],
+   "regions": [
+    "UVA",
+    "violet_blue",
+    "green",
+    "yellow_amber",
+    "red"
+   ],
+   "priority_researchers": [],
+   "protocols": [],
+   "effects": []
+  }
+ ],
+ "researchers": [
+  {
+   "name": "Timothy Brown",
+   "affiliation": "The University of Manchester (Professor; Centre for Biological Timing)",
+   "profile_url": "https://sites.manchester.ac.uk/bio-timing/?p=1633",
+   "role": "original researcher",
+   "role_basis": "Leads a lab studying non-image-forming visual pathways (electrophysiology, optogenetics); first author of the 2022 consensus recommendations",
+   "specialization": [
+    "non-image-forming vision",
+    "circadian photoreception",
+    "melanopic lighting recommendations"
+   ],
+   "regions": [
+    "violet_blue",
+    "broadband"
+   ],
+   "key_publications": [
+    "BROWN2022"
+   ]
+  },
+  {
+   "name": "George Brainard",
+   "affiliation": "Professor Emeritus, Department of Neurology, Sidney Kimmel Medical College, Thomas Jefferson University",
+   "profile_url": "https://www.jefferson.edu/academics/colleges-schools-institutes/skmc/departments/neurology/faculty/brainard.html",
+   "role": "original researcher",
+   "role_basis": "Has led Jefferson's Light Research Program since 1984; first author of the human melatonin action spectrum study",
+   "specialization": [
+    "melatonin regulation",
+    "action spectra",
+    "light therapy"
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber"
+   ],
+   "key_publications": [
+    "BRAINARD2001",
+    "BROWN2022"
+   ]
+  },
+  {
+   "name": "Mariana Figueiro",
+   "affiliation": "Professor of Population Health Science and Policy at Icahn Mount Sinai; Director, Mount Sinai Center for Light and Health Research (formerly headed the Lighting Research Center at RPI)",
+   "profile_url": "https://www.mountsinai.org/about/newsroom/2021/mount-sinai-health-system-launches-center-for-light-and-health-research",
+   "role": "original researcher",
+   "role_basis": "Author of controlled exposure and field intervention studies on light, melatonin and sleep",
+   "specialization": [
+    "circadian stimulus",
+    "lighting for older adults and dementia",
+    "display light and melatonin"
+   ],
+   "regions": [
+    "violet_blue",
+    "broadband"
+   ],
+   "key_publications": [
+    "WOOD2013",
+    "FIGUEIRO2020"
+   ]
+  },
+  {
+   "name": "Martin Moore-Ede",
+   "affiliation": "Circadian Light Research Center, Stoneham, MA, USA (as listed in MOOREEDE2023)",
+   "profile_url": "https://www.frontiersin.org/articles/10.3389/fphot.2023.1272934",
+   "role": "both",
+   "role_basis": "Corresponding author of a peer-reviewed consensus survey; also author of a popular book and former CEO of a circadian-lighting company (declared conflict of interest); university profile not verified",
+   "specialization": [
+    "circadian lighting",
+    "shift work"
+   ],
+   "regions": [
+    "violet_blue"
+   ],
+   "key_publications": [
+    "MOOREEDE2023",
+    "MOOREEDE2024BOOK"
+   ]
+  },
+  {
+   "name": "Russel Reiter",
+   "affiliation": "Professor, Department of Cell Systems and Anatomy, UT Health San Antonio",
+   "profile_url": "https://directory.uthscsa.edu/academics/profile/reiter",
+   "role": "original researcher",
+   "role_basis": "Faculty researcher whose profile describes laboratory work on melatonin as antioxidant and free-radical scavenger",
+   "specialization": [
+    "melatonin",
+    "pineal gland",
+    "oxidative stress",
+    "aging"
+   ],
+   "regions": [
+    "violet_blue"
+   ],
+   "key_publications": [
+    "BONMATI2014"
+   ]
+  },
+  {
+   "name": "Roger Seheult",
+   "affiliation": "Associate Clinical Professor, UC Riverside School of Medicine; Assistant Clinical Professor, Loma Linda University; co-founder and instructor, MedCram (as stated on MedCram's instructors page)",
+   "profile_url": "https://www.medcram.com/pages/instructors",
+   "role": "clinical or scientific communicator",
+   "role_basis": "Board-certified pulmonary, critical care and sleep physician whose described role is medical education (MedCram co-founder, lecturer, podcast guest); no original light research verified",
+   "specialization": [
+    "sleep medicine",
+    "pulmonary and critical care",
+    "medical education"
+   ],
+   "regions": [],
+   "key_publications": []
+  }
+ ],
+ "unresolved": [
+  "PubMed (pubmed.ncbi.nlm.nih.gov) returned a browser-check page for every fetch, so no PubMed record was read; PMIDs come from PMC pages only. WOOD2013, MOOREEDE2023 and ICNIRP2013 PMIDs left null.",
+  "BURKHART2009: the fetched publisher page (informahealthcare.com) showed no author names and no DOI; search results attribute it to Burkhart K and Phelps JR and the page URL contains 10.3109/07420520903523719, but neither was confirmed on a page, so authors and DOI are null. Europe PMC fetch was rate-limited twice.",
+  "BROWN2022: doi.org/PLOS page failed (server error); verified via PMC instead. Author list exceeds 15 (18 authors), truncated with et al.; remaining: Vetter C, Zee PC, Wright KP Jr.",
+  "WOOD2013: only abstract/snippets visible (paywall); suppression percentages, p values, time of day and corneal illuminance from tablets not seen.",
+  "FIGUEIRO2020 sample size quote is from the fetch summary, not a verbatim sentence; the 2019 4-week randomized crossover TLI trial (Figueiro et al.) was not fetched.",
+  "Moore-Ede: no university profile verified; whether MOOREEDE2023 is PubMed-indexed could not be checked. No older Moore-Ede original shift-work paper verified.",
+  "No Reiter-first-author review verified; BONMATI2014 (Reiter co-author) used instead. Reiter et al. 2007 'Light at night, chronodisruption, melatonin suppression, and cancer risk: a review' seen only as a search result (PubMed blocked).",
+  "CIE S 026: only the publication page read; quantities beyond scope sentence (five alpha-opic functions, D65 reference) not confirmed on that page.",
+  "Roger Seheult: no university-hosted profile fetched; affiliation from MedCram's own page."
+ ]
+}

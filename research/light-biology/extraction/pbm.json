@@ -1,0 +1,1985 @@
+{
+ "worker": "pbm",
+ "publications": [
+  {
+   "key": "ZADIK2019",
+   "title": "Systematic review of photobiomodulation for the management of oral mucositis in cancer patients and clinical practice guidelines",
+   "authors": [
+    "Zadik Y",
+    "Arany PR",
+    "Fregnani ER",
+    "Bossi P",
+    "Antunes HS",
+    "Bensadoun RJ",
+    "Gueiros LA",
+    "Majorana A",
+    "Nair RG",
+    "Ranna V",
+    "Tissing WJE",
+    "Vaddi A",
+    "Lubart R",
+    "Migliorati CA",
+    "Lalla RV",
+    "et al."
+   ],
+   "year": 2019,
+   "journal": "Supportive Care in Cancer",
+   "volume": "27",
+   "issue": "10",
+   "pages": "3969-3983",
+   "doi": "10.1007/s00520-019-04890-2",
+   "pmid": null,
+   "url": "https://link.springer.com/10.1007/s00520-019-04890-2",
+   "verified_via": [
+    "https://link.springer.com/10.1007/s00520-019-04890-2",
+    "https://iris.unibs.it/bitstream/11379/522893/1/Zadik_et_al-2019-Supportive_Care_in_Cancer.pdf",
+    "https://cris.huji.ac.il/en/publications/systematic-review-of-photobiomodulation-for-the-management-of-ora-2/"
+   ],
+   "read": "full text",
+   "kind": "guideline",
+   "study_design": "clinical_guideline",
+   "evidence": "established_clinical_or_guideline",
+   "population": "cancer patients: adults undergoing HSCT; head and neck cancer patients receiving radiotherapy with or without chemotherapy",
+   "sample_size": null,
+   "findings": [
+    "MASCC/ISOO recommend intra-oral PBM using low-level laser therapy for prevention of OM in HSCT (Recommendation, LoE I), H&N radiotherapy without chemotherapy (Recommendation, LoE II) and H&N radiotherapy-chemotherapy (Recommendation, LoE I).",
+    "For each setting 1-2 clinically effective protocols are recommended; the Discussion says once a protocol is selected all its parameters should be followed and parameters should not be interchanged or extrapolated.",
+    "No Guideline Possible for treatment of established OM, for chemotherapy-related OM, and for extra-oral PBM in HSCT (LoE II), owing to inadequate evidence."
+   ],
+   "limitations": [
+    "Guidance is prevention-only; recommended protocols are each based on single source trials (Barasch 1995, Schubert 2007, Gautam 2015, Antunes 2013, Oton-Leite 2015).",
+    "Three protocols are flagged in Table 1 for potential thermal effect (irradiance 417-1000 mW/cm2).",
+    "Full text was read from the publisher PDF hosted in the University of Brescia institutional repository (IRIS); PubMed record could not be fetched, so PMID left null.",
+    "Full author list: first 15 shown; remaining authors are Cheng KKF and Elad S, on behalf of the MASCC/ISOO Mucositis Study Group."
+   ],
+   "regions": [
+    "red"
+   ],
+   "priority_researchers": [
+    "Praveen Arany"
+   ],
+   "protocols": [
+    {
+     "title": "HSCT protocol #1 (Barasch et al. 1995): intra-oral 632.8 nm LLLT",
+     "protocol_type": "clinical",
+     "objective": "prevention",
+     "condition": "oral mucositis prevention, HSCT",
+     "target": "oral mucosa (intra-oral)",
+     "ocular": false,
+     "regions": [
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 632.8,
+       "unit": "nm",
+       "where": "Table 1",
+       "quote": "632.8 | 31.25 | 40 | 1.0 | 0.8 | 18 | <1 cm | Daily",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": {
+       "value": 31.25,
+       "unit": "mW/cm2",
+       "where": "Table 1",
+       "quote": "Power density (irradiance; mW/cm2): 31.25",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 40,
+       "unit": "s",
+       "where": "Table 1",
+       "quote": "Time per spot (sec): 40",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": 1.0,
+       "unit": "J/cm2",
+       "where": "Table 1",
+       "quote": "Energy density (fluence; J/cm2): 1.0",
+       "status": "reported"
+      },
+      "area": {
+       "value": 0.8,
+       "unit": "cm2",
+       "where": "Table 1",
+       "quote": "Spot size (cm2): 0.8",
+       "status": "reported"
+      },
+      "distance": {
+       "value": "<1 cm",
+       "unit": "as stated",
+       "where": "Table 1",
+       "quote": "Distance from the tissue: <1 cm",
+       "status": "reported"
+      },
+      "orientation": null,
+      "anatomical_location": {
+       "value": "intra-oral, 18 sites",
+       "unit": "sites",
+       "where": "Table 1 / Results",
+       "quote": "Number of sites: 18",
+       "status": "reported"
+      },
+      "time_of_day": null,
+      "frequency": {
+       "value": "Daily",
+       "unit": "as stated",
+       "where": "Table 1",
+       "quote": "Frequency: Daily",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "From day after cessation of conditioning for 5 days",
+       "unit": "as stated",
+       "where": "Table 1",
+       "quote": "Duration: From day after cessation of conditioning for 5 days",
+       "status": "reported"
+      },
+      "population": {
+       "value": "adults undergoing HSCT with high-dose conditioning",
+       "unit": "text",
+       "where": "Results",
+       "quote": null,
+       "status": "reported"
+      }
+     },
+     "control": null,
+     "outcomes": [
+      "prevention of oral mucositis (OM) and related pain; guideline level: Recommendation, LoE I; protocol based on Barasch et al., 1995"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "not stated in what I read"
+     ],
+     "contraindications": [
+      "not stated in what I read"
+     ],
+     "hardware": "low-level laser therapy (intra-oral); device not specified in Table 1"
+    },
+    {
+     "title": "HSCT protocol #2 (Schubert et al. 2007): intra-oral 650 nm LLLT",
+     "protocol_type": "clinical",
+     "objective": "prevention",
+     "condition": "oral mucositis prevention, HSCT",
+     "target": "oral mucosa (intra-oral)",
+     "ocular": false,
+     "regions": [
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 650,
+       "unit": "nm",
+       "where": "Table 1",
+       "quote": "650 | 1000* | 2 | 2.0 | 0.04 | 54–70 | In contact | Daily",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": {
+       "value": 1000,
+       "unit": "mW/cm2",
+       "where": "Table 1",
+       "quote": "Power density (irradiance; mW/cm2): 1000* (*Potential thermal effect)",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 2,
+       "unit": "s",
+       "where": "Table 1",
+       "quote": "Time per spot (sec): 2",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": 2.0,
+       "unit": "J/cm2",
+       "where": "Table 1",
+       "quote": "Energy density (fluence; J/cm2): 2.0",
+       "status": "reported"
+      },
+      "area": {
+       "value": 0.04,
+       "unit": "cm2",
+       "where": "Table 1",
+       "quote": "Spot size (cm2): 0.04",
+       "status": "reported"
+      },
+      "distance": {
+       "value": "In contact",
+       "unit": "as stated",
+       "where": "Table 1",
+       "quote": "Distance from the tissue: In contact",
+       "status": "reported"
+      },
+      "orientation": null,
+      "anatomical_location": {
+       "value": "intra-oral, 54–70 sites",
+       "unit": "sites",
+       "where": "Table 1 / Results",
+       "quote": "Number of sites: 54–70",
+       "status": "reported"
+      },
+      "time_of_day": null,
+      "frequency": {
+       "value": "Daily",
+       "unit": "as stated",
+       "where": "Table 1",
+       "quote": "Frequency: Daily",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "From 1st day of conditioning till day +2 post-HSCT (for 7–13 days)",
+       "unit": "as stated",
+       "where": "Table 1",
+       "quote": "Duration: From 1st day of conditioning till day +2 post-HSCT (for 7–13 days)",
+       "status": "reported"
+      },
+      "population": {
+       "value": "adults undergoing HSCT with high-dose conditioning",
+       "unit": "text",
+       "where": "Results",
+       "quote": null,
+       "status": "reported"
+      }
+     },
+     "control": null,
+     "outcomes": [
+      "prevention of oral mucositis (OM) and related pain; guideline level: Recommendation, LoE I; protocol based on Schubert et al., 2007"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "Table 1 footnote: potential thermal effect; clinician advised to pay attention to the combination of specific parameters"
+     ],
+     "contraindications": [
+      "not stated in what I read"
+     ],
+     "hardware": "low-level laser therapy (intra-oral); device not specified in Table 1"
+    },
+    {
+     "title": "H&N RT (no chemotherapy) protocol (Gautam et al. 2015): intra-oral 632.8 nm LLLT",
+     "protocol_type": "clinical",
+     "objective": "prevention",
+     "condition": "oral mucositis prevention, head and neck radiotherapy without chemotherapy",
+     "target": "oral mucosa (intra-oral)",
+     "ocular": false,
+     "regions": [
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 632.8,
+       "unit": "nm",
+       "where": "Table 1",
+       "quote": "632.8 | 24 | 125 | 3.0 | 1 | 12 | < 1 cm | 5 days/wk.",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": {
+       "value": 24,
+       "unit": "mW/cm2",
+       "where": "Table 1",
+       "quote": "Power density (irradiance; mW/cm2): 24",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 125,
+       "unit": "s",
+       "where": "Table 1",
+       "quote": "Time per spot (sec): 125",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": 3.0,
+       "unit": "J/cm2",
+       "where": "Table 1",
+       "quote": "Energy density (fluence; J/cm2): 3.0",
+       "status": "reported"
+      },
+      "area": {
+       "value": 1,
+       "unit": "cm2",
+       "where": "Table 1",
+       "quote": "Spot size (cm2): 1",
+       "status": "reported"
+      },
+      "distance": {
+       "value": "< 1 cm",
+       "unit": "as stated",
+       "where": "Table 1",
+       "quote": "Distance from the tissue: < 1 cm",
+       "status": "reported"
+      },
+      "orientation": null,
+      "anatomical_location": {
+       "value": "intra-oral, 12 sites",
+       "unit": "sites",
+       "where": "Table 1 / Results",
+       "quote": "Number of sites: 12",
+       "status": "reported"
+      },
+      "time_of_day": null,
+      "frequency": {
+       "value": "5 days/wk.",
+       "unit": "as stated",
+       "where": "Table 1",
+       "quote": "Frequency: 5 days/wk.",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "Entire RT course",
+       "unit": "as stated",
+       "where": "Table 1",
+       "quote": "Duration: Entire RT course",
+       "status": "reported"
+      },
+      "population": {
+       "value": "head and neck cancer patients treated with radiotherapy without chemotherapy",
+       "unit": "text",
+       "where": "Results",
+       "quote": null,
+       "status": "reported"
+      }
+     },
+     "control": null,
+     "outcomes": [
+      "prevention of oral mucositis (OM) and related pain; guideline level: Recommendation, LoE II; protocol based on Gautam et al., 2015"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "not stated in what I read"
+     ],
+     "contraindications": [
+      "not stated in what I read"
+     ],
+     "hardware": "low-level laser therapy (intra-oral); device not specified in Table 1"
+    },
+    {
+     "title": "H&N RT-CT protocol #1 (Antunes et al. 2013): intra-oral 660 nm LLLT",
+     "protocol_type": "clinical",
+     "objective": "prevention",
+     "condition": "oral mucositis prevention, head and neck radiotherapy with chemotherapy",
+     "target": "oral mucosa (intra-oral)",
+     "ocular": false,
+     "regions": [
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 660,
+       "unit": "nm",
+       "where": "Table 1",
+       "quote": "660 | 417* | 10 | 4.2 | 0.24 | 72 | In contact | 5 days/wk.",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": {
+       "value": 417,
+       "unit": "mW/cm2",
+       "where": "Table 1",
+       "quote": "Power density (irradiance; mW/cm2): 417* (*Potential thermal effect)",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 10,
+       "unit": "s",
+       "where": "Table 1",
+       "quote": "Time per spot (sec): 10",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": 4.2,
+       "unit": "J/cm2",
+       "where": "Table 1",
+       "quote": "Energy density (fluence; J/cm2): 4.2",
+       "status": "reported"
+      },
+      "area": {
+       "value": 0.24,
+       "unit": "cm2",
+       "where": "Table 1",
+       "quote": "Spot size (cm2): 0.24",
+       "status": "reported"
+      },
+      "distance": {
+       "value": "In contact",
+       "unit": "as stated",
+       "where": "Table 1",
+       "quote": "Distance from the tissue: In contact",
+       "status": "reported"
+      },
+      "orientation": null,
+      "anatomical_location": {
+       "value": "intra-oral, 72 sites",
+       "unit": "sites",
+       "where": "Table 1 / Results",
+       "quote": "Number of sites: 72",
+       "status": "reported"
+      },
+      "time_of_day": null,
+      "frequency": {
+       "value": "5 days/wk.",
+       "unit": "as stated",
+       "where": "Table 1",
+       "quote": "Frequency: 5 days/wk.",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "Entire RT course",
+       "unit": "as stated",
+       "where": "Table 1",
+       "quote": "Duration: Entire RT course",
+       "status": "reported"
+      },
+      "population": {
+       "value": "head and neck cancer patients treated with radiotherapy and chemotherapy",
+       "unit": "text",
+       "where": "Results",
+       "quote": null,
+       "status": "reported"
+      }
+     },
+     "control": null,
+     "outcomes": [
+      "prevention of oral mucositis (OM) and related pain; guideline level: Recommendation, LoE I; protocol based on Antunes et al., 2013"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "Table 1 footnote: potential thermal effect; clinician advised to pay attention to the combination of specific parameters"
+     ],
+     "contraindications": [
+      "not stated in what I read"
+     ],
+     "hardware": "low-level laser therapy (intra-oral); device not specified in Table 1"
+    },
+    {
+     "title": "H&N RT-CT protocol #2 (Oton-Leite et al. 2015): intra-oral 660 nm LLLT",
+     "protocol_type": "clinical",
+     "objective": "prevention",
+     "condition": "oral mucositis prevention, head and neck radiotherapy with chemotherapy",
+     "target": "oral mucosa (intra-oral)",
+     "ocular": false,
+     "regions": [
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 660,
+       "unit": "nm",
+       "where": "Table 1",
+       "quote": "660 | 625* | 10 | 6.2 | 0.04 | 69 | In contact | 3 days/wk. (alternate days)",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": {
+       "value": 625,
+       "unit": "mW/cm2",
+       "where": "Table 1",
+       "quote": "Power density (irradiance; mW/cm2): 625* (*Potential thermal effect)",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 10,
+       "unit": "s",
+       "where": "Table 1",
+       "quote": "Time per spot (sec): 10",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": 6.2,
+       "unit": "J/cm2",
+       "where": "Table 1",
+       "quote": "Energy density (fluence; J/cm2): 6.2",
+       "status": "reported"
+      },
+      "area": {
+       "value": 0.04,
+       "unit": "cm2",
+       "where": "Table 1",
+       "quote": "Spot size (cm2): 0.04",
+       "status": "reported"
+      },
+      "distance": {
+       "value": "In contact",
+       "unit": "as stated",
+       "where": "Table 1",
+       "quote": "Distance from the tissue: In contact",
+       "status": "reported"
+      },
+      "orientation": null,
+      "anatomical_location": {
+       "value": "intra-oral, 69 sites",
+       "unit": "sites",
+       "where": "Table 1 / Results",
+       "quote": "Number of sites: 69",
+       "status": "reported"
+      },
+      "time_of_day": null,
+      "frequency": {
+       "value": "3 days/wk. (alternate days)",
+       "unit": "as stated",
+       "where": "Table 1",
+       "quote": "Frequency: 3 days/wk. (alternate days)",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "Entire RT course",
+       "unit": "as stated",
+       "where": "Table 1",
+       "quote": "Duration: Entire RT course",
+       "status": "reported"
+      },
+      "population": {
+       "value": "head and neck cancer patients treated with radiotherapy and chemotherapy",
+       "unit": "text",
+       "where": "Results",
+       "quote": null,
+       "status": "reported"
+      }
+     },
+     "control": null,
+     "outcomes": [
+      "prevention of oral mucositis (OM) and related pain; guideline level: Recommendation, LoE I; protocol based on Oton-Leite et al., 2015"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "Table 1 footnote: potential thermal effect; clinician advised to pay attention to the combination of specific parameters"
+     ],
+     "contraindications": [
+      "not stated in what I read"
+     ],
+     "hardware": "low-level laser therapy (intra-oral); device not specified in Table 1"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Intra-oral red LLLT prevents cancer-therapy oral mucositis",
+     "regions": [
+      "red"
+     ],
+     "wavelength_nm": {
+      "value": [
+       632.8,
+       660
+      ],
+      "where": "Table 1",
+      "quote": "632.8 ... 650 ... 660 (Wavelength (nm) column)"
+     },
+     "target": "oral mucosa",
+     "mechanism": "not addressed in what I read",
+     "response": "reduced incidence/severity of OM and related pain (prevention)",
+     "direction": "beneficial",
+     "evidence": "established_clinical_or_guideline",
+     "uncertainties": [
+      "No guideline possible for treating established OM or chemotherapy-only OM",
+      "Protocol parameters must not be mixed between protocols"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ARANY2014",
+   "title": "Photoactivation of Endogenous Latent Transforming Growth Factor–β1 Directs Dental Stem Cell Differentiation for Regeneration",
+   "authors": [
+    "Arany PR",
+    "Cho A",
+    "Hunt TD",
+    "Sidhu G",
+    "Shin K",
+    "Hahm E",
+    "Huang GX",
+    "Weaver J",
+    "Chen AC",
+    "Padwa BL",
+    "Hamblin MR",
+    "Barcellos-Hoff MH",
+    "Kulkarni AB",
+    "Mooney DJ"
+   ],
+   "year": 2014,
+   "journal": "Science Translational Medicine",
+   "volume": "6",
+   "issue": "238",
+   "pages": "238ra69",
+   "doi": "10.1126/scitranslmed.3008234",
+   "pmid": "24871130",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+    "https://pubmed.ncbi.nlm.nih.gov/24871130/"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "animal_in_vivo",
+   "evidence": "animal",
+   "population": "human dental stem cells in vitro; rat pulp-capping model; DSPP-Cre TGF-betaRII fl/fl and wild-type mice",
+   "sample_size": {
+    "value": 7,
+    "where": "Fig. 1D legend",
+    "quote": "Data are individual animals represented by unique symbols (n = 7)"
+   },
+   "findings": [
+    "Low-power laser (LPL) generated reactive oxygen species that activated latent TGF-beta1 via a specific methionine residue (position 253 on LAP).",
+    "Activated TGF-beta1 differentiated human dental stem cells in vitro; in a rat pulp-capping model LPL increased dentin regeneration.",
+    "Effects were absent in mice lacking TGF-beta receptor II in odontoblast-lineage cells and in wild-type mice given a TGF-betaRI inhibitor."
+   ],
+   "limitations": [
+    "Animal and in vitro only; very small animal groups (rat n = 7 and n = 4 in figures; knockout mice n = 3, wild-type n = 2).",
+    "Single treatment; absolute laser power and in vivo spot size not stated."
+   ],
+   "regions": [
+    "NIR_IRA"
+   ],
+   "priority_researchers": [
+    "Praveen Arany",
+    "Michael Hamblin"
+   ],
+   "protocols": [
+    {
+     "title": "In vivo pulp capping: single 810 nm LPL dose to exposed pulp",
+     "protocol_type": "experimental",
+     "objective": "therapeutic",
+     "condition": "dental pulp exposure (pulp capping model)",
+     "target": "dental pulp / dental stem cells (latent TGF-beta1)",
+     "ocular": false,
+     "regions": [
+      "NIR_IRA"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 810,
+       "unit": "nm",
+       "where": "Methods, Laser treatments: In vitro assays (in vivo section states the same laser unit was used)",
+       "quote": "an 810-nm GaAlAs laser diode system",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "continuous wave",
+       "unit": "text",
+       "where": "Methods",
+       "quote": "used in continuous wave mode",
+       "status": "reported"
+      },
+      "irradiance": {
+       "value": 0.01,
+       "unit": "W/cm2",
+       "where": "Methods, Laser treatments: In vivo assays",
+       "quote": "used at 0.01 W/cm2 for 5 min in continuous mode for a total dose of 3 J/cm2",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 5,
+       "unit": "min",
+       "where": "Methods, Laser treatments: In vivo assays",
+       "quote": "used at 0.01 W/cm2 for 5 min in continuous mode",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": 3,
+       "unit": "J/cm2",
+       "where": "Methods, Laser treatments: In vivo assays",
+       "quote": "for a total dose of 3 J/cm2",
+       "status": "reported"
+      },
+      "area": null,
+      "distance": {
+       "value": "in contact",
+       "unit": "text",
+       "where": "Methods, Laser treatments: In vivo assays",
+       "quote": "the end piece was placed directly on the exposed pulpal tissue",
+       "status": "reported"
+      },
+      "orientation": null,
+      "anatomical_location": {
+       "value": "exposed pulpal tissue (rat molar pulp capping)",
+       "unit": "text",
+       "where": "Methods, Laser treatments: In vivo assays",
+       "quote": "the end piece was placed directly on the exposed pulpal tissue",
+       "status": "reported"
+      },
+      "time_of_day": null,
+      "frequency": {
+       "value": "once",
+       "unit": "text",
+       "where": "Methods, Laser treatments: In vivo assays",
+       "quote": "Animals were treated only once and followed for 8 weeks (mice) or 12 weeks (rats).",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "12 weeks (rats); 8 weeks (mice)",
+       "unit": "text",
+       "where": "Methods, Laser treatments: In vivo assays",
+       "quote": "followed for 8 weeks (mice) or 12 weeks (rats)",
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": "untreated pulp-capped teeth; TGF-betaRII conditional knockout mice and TGF-betaRI inhibitor as mechanistic controls",
+     "outcomes": [
+      "tertiary dentin regeneration"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "not stated in what I read"
+     ],
+     "contraindications": [
+      "not stated"
+     ],
+     "hardware": "810 nm GaAlAs laser diode (Newport), 400 um fiber optic delivery"
+    },
+    {
+     "title": "In vitro: 810 nm LPL on cells/latent TGF-beta1, 5 min",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": null,
+     "target": "human dental stem cells; latent TGF-beta1",
+     "ocular": false,
+     "regions": [
+      "NIR_IRA"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 810,
+       "unit": "nm",
+       "where": "Methods, Laser treatments: In vitro assays",
+       "quote": "an 810-nm GaAlAs laser diode system",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": {
+       "value": "varied",
+       "unit": "text",
+       "where": "Methods, Laser treatments: In vitro assays",
+       "quote": "Power density (irradiance, W/cm2) was varied to achieve various energy densities (fluence, J/cm2)",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 5,
+       "unit": "min",
+       "where": "Methods, Laser treatments: In vitro assays",
+       "quote": "treatment time (5 min) was kept constant in all experiments",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": 3,
+       "unit": "J/cm2",
+       "where": "Methods, LTGF-beta1-transfected MEFs",
+       "quote": "LPL treatment at 3 J/cm2 was performed",
+       "status": "reported"
+      },
+      "area": {
+       "value": "spot size of 20, 30, or 50 mm",
+       "unit": "mm (diameter as stated)",
+       "where": "Methods, Laser treatments: In vitro assays",
+       "quote": "a spot size of 20, 30, or 50 mm for four wells in a 96-well plate, one 35-mm dish, or one 60-mm dish",
+       "status": "reported"
+      },
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": null,
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": null,
+      "population": null
+     },
+     "control": "non-irradiated cells",
+     "outcomes": [
+      "latent TGF-beta1 activation",
+      "odontoblast differentiation"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "not applicable"
+     ],
+     "contraindications": [
+      "not stated"
+     ],
+     "hardware": "810 nm GaAlAs laser diode, 400 um fiber"
+    }
+   ],
+   "effects": [
+    {
+     "title": "NIR light activates latent TGF-beta1 via ROS",
+     "regions": [
+      "NIR_IRA"
+     ],
+     "wavelength_nm": {
+      "value": 810,
+      "where": "Methods",
+      "quote": "an 810-nm GaAlAs laser diode system"
+     },
+     "target": "latent TGF-beta1 (LAP methionine 253) in tissue/ECM",
+     "mechanism": "laser-generated ROS oxidise a methionine on LAP, releasing active TGF-beta1, which signals via TGF-betaRI/RII",
+     "response": "dental stem cell differentiation and dentin regeneration",
+     "direction": "beneficial",
+     "evidence": "animal",
+     "uncertainties": [
+      "not tested in humans",
+      "dose dependence of ROS-mediated activation"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "BARRETT2013",
+   "title": "Transcranial infrared laser stimulation produces beneficial cognitive and emotional effects in humans",
+   "authors": [
+    "Barrett DW",
+    "Gonzalez-Lima F"
+   ],
+   "year": 2013,
+   "journal": "Neuroscience",
+   "volume": "230",
+   "issue": null,
+   "pages": "13-23",
+   "doi": "10.1016/j.neuroscience.2012.11.016",
+   "pmid": "23200785",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23200785/",
+   "verified_via": [
+    "https://pubmed.ncbi.nlm.nih.gov/23200785/",
+    "https://www.sciencedirect.com/science/article/pii/S0306452212011268",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3953713"
+   ],
+   "read": "abstract",
+   "kind": "original",
+   "study_design": "randomized_controlled_trial",
+   "evidence": "controlled_human",
+   "population": "healthy volunteers",
+   "sample_size": {
+    "value": 40,
+    "where": "Abstract",
+    "quote": "treated (n=20) vs. placebo control (n=20) groups"
+   },
+   "findings": [
+    "Treated group showed faster reaction time on a sustained-attention (psychomotor vigilance) task, especially in high novelty-seeking subjects.",
+    "Delayed match-to-sample memory task showed a significant improvement in treated vs control groups.",
+    "Overall affect (PANAS-X) improved significantly in the treated group, sustained over two weeks per the abstract."
+   ],
+   "limitations": [
+    "Healthy young volunteers, single session; small sample (n=20 per group).",
+    "Methods full text not read; irradiance and fluence taken from the authors' 2014 Frontiers article describing this study (see GONZALEZLIMA2014)."
+   ],
+   "regions": [
+    "NIR_IRA"
+   ],
+   "priority_researchers": [
+    "Francisco Gonzalez-Lima"
+   ],
+   "protocols": [
+    {
+     "title": "Single-session transcranial 1064 nm laser to right forehead",
+     "protocol_type": "experimental",
+     "objective": "optimization",
+     "condition": null,
+     "target": "brain cortex (prefrontal)",
+     "ocular": false,
+     "regions": [
+      "NIR_IRA"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 1064,
+       "unit": "nm",
+       "where": "Introduction (ScienceDirect page)",
+       "quote": "we administered LLLT with a 1064-nm laser that maximizes tissue penetration",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": {
+       "value": 250,
+       "unit": "mW/cm2",
+       "where": "Gonzalez-Lima & Barrett 2014 Front Syst Neurosci (PMC3953713), describing this study",
+       "quote": "250 mW/cm2",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 240,
+       "unit": "s",
+       "where": "derived from values in PMC3953713",
+       "quote": null,
+       "status": "derived",
+       "formula": "duration = energy density / irradiance = 60 J/cm2 / 0.25 W/cm2"
+      },
+      "energy_density": {
+       "value": 60,
+       "unit": "J/cm2",
+       "where": "Gonzalez-Lima & Barrett 2014 Front Syst Neurosci (PMC3953713), describing this study",
+       "quote": "60 J/cm2",
+       "status": "reported"
+      },
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": {
+       "value": "right forehead",
+       "unit": "text",
+       "where": "Abstract; Figure 1 caption of PMC3953713",
+       "quote": "applied to the forehead of healthy volunteers",
+       "status": "reported"
+      },
+      "time_of_day": null,
+      "frequency": null,
+      "study_period": null,
+      "population": {
+       "value": "healthy volunteers",
+       "unit": "text",
+       "where": "Abstract",
+       "quote": "applied to the forehead of healthy volunteers",
+       "status": "reported"
+      }
+     },
+     "control": "placebo (sham) group, double-blind",
+     "outcomes": [
+      "psychomotor vigilance reaction time",
+      "delayed match-to-sample memory",
+      "PANAS-X affect"
+     ],
+     "effect_size": null,
+     "adverse_effects": [
+      "not stated in what I read"
+     ],
+     "contraindications": [
+      "not stated in what I read"
+     ],
+     "hardware": "laser diode CG-5000 (as named in abstract)"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Transcranial 1064 nm improves attention, working memory and mood in healthy adults",
+     "regions": [
+      "NIR_IRA"
+     ],
+     "wavelength_nm": {
+      "value": 1064,
+      "where": "Introduction",
+      "quote": "we administered LLLT with a 1064-nm laser"
+     },
+     "target": "prefrontal cortex",
+     "mechanism": "authors propose mitochondrial cytochrome c oxidase photostimulation (not measured in this study per what I read)",
+     "response": "faster reaction time, better delayed memory, improved affect",
+     "direction": "beneficial",
+     "evidence": "controlled_human",
+     "uncertainties": [
+      "single session, healthy subjects",
+      "durability and replication"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "GONZALEZLIMA2014",
+   "title": "Augmentation of cognitive brain functions with transcranial lasers",
+   "authors": [
+    "Gonzalez-Lima F",
+    "Barrett DW"
+   ],
+   "year": 2014,
+   "journal": "Frontiers in Systems Neuroscience",
+   "volume": "8",
+   "issue": null,
+   "pages": "36",
+   "doi": "10.3389/fnsys.2014.00036",
+   "pmid": null,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3953713",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3953713"
+   ],
+   "read": "full text",
+   "kind": "review",
+   "study_design": "narrative_review",
+   "evidence": "controlled_human",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "Opinion article summarising the authors' human transcranial laser work; states the 2013 study used a 1064 nm low-power laser diode to the right forehead at 250 mW/cm2 power density and 60 J/cm2 cumulative energy density."
+   ],
+   "limitations": [
+    "Opinion/editorial, not a systematic review; PMID not shown on the page read."
+   ],
+   "regions": [
+    "NIR_IRA"
+   ],
+   "priority_researchers": [
+    "Francisco Gonzalez-Lima"
+   ],
+   "protocols": [],
+   "effects": []
+  },
+  {
+   "key": "NAESER2014",
+   "title": "Significant Improvements in Cognitive Performance Post-Transcranial, Red/Near-Infrared Light-Emitting Diode Treatments in Chronic, Mild Traumatic Brain Injury: Open-Protocol Study",
+   "authors": [
+    "Naeser MA",
+    "Zafonte R",
+    "Krengel MH",
+    "Martin PI",
+    "Frazier J",
+    "Hamblin MR",
+    "Knight JA",
+    "Meehan WP 3rd",
+    "Baker EH"
+   ],
+   "year": 2014,
+   "journal": "J Neurotrauma",
+   "volume": "31",
+   "issue": "11",
+   "pages": "1008-1017",
+   "doi": "10.1089/neu.2013.3244",
+   "pmid": "24568233",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+    "https://pubmed.ncbi.nlm.nih.gov/24568233/"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "case_series",
+   "evidence": "preliminary_or_observational_human",
+   "population": "chronic mild traumatic brain injury (nonpenetrating)",
+   "sample_size": {
+    "value": 11,
+    "where": "Methods, Participants",
+    "quote": "Eleven, chronic, mTBI cases with nonpenetrating brain injury (6 males) participated."
+   },
+   "findings": [
+    "Significant linear trends with LED treatment over time on executive function and verbal memory: Stroop Trial 3 inhibition F=14.228, p=0.004; Stroop Trial 4 inhibition switching F=16.091, p=0.003; CVLT-II Total Trials 1-5 F=14.470, p=0.003; CVLT-II Long Delay Free Recall F=11.873, p=0.006.",
+    "Participants reported better sleep and fewer PTSD symptoms where present, and improved social, interpersonal and occupational function.",
+    "Results state there were no adverse events or negative side effects."
+   ],
+   "limitations": [
+    "Open-protocol pilot with no placebo/sham control; n=11.",
+    "Authors conclude placebo-controlled studies are warranted."
+   ],
+   "regions": [
+    "red",
+    "NIR_IRA"
+   ],
+   "priority_researchers": [
+    "Margaret Naeser",
+    "Michael Hamblin"
+   ],
+   "protocols": [
+    {
+     "title": "Transcranial red/NIR LED cluster heads, 18 sessions over 6 weeks",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "chronic mild traumatic brain injury",
+     "target": "brain cortex (via scalp)",
+     "ocular": false,
+     "regions": [
+      "red",
+      "NIR_IRA"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": [
+        633,
+        870
+       ],
+       "unit": "nm",
+       "where": "Methods, LED device and LED treatment method",
+       "quote": "9 red diodes, 633 nm, and 52 NIR diodes, 870 nm were embedded into each LED cluster head",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "LED cluster head, 9 red (633 nm) + 52 NIR (870 nm) diodes, continuous wave, 500 mW total",
+       "unit": "text",
+       "where": "Methods",
+       "quote": "500 mW total power; 22.2 mW/cm2 power density; continuous wave.",
+       "status": "reported"
+      },
+      "irradiance": {
+       "value": 22.2,
+       "unit": "mW/cm2",
+       "where": "Methods, LED device and LED treatment method",
+       "quote": "500 mW total power; 22.2 mW/cm2 power density; continuous wave.",
+       "status": "reported"
+      },
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 10,
+       "unit": "min",
+       "where": "Methods",
+       "quote": "Set A for 10 min, followed immediately by Set B for 10 min",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": 13,
+       "unit": "J/cm2",
+       "where": "Methods, LED device and LED treatment method",
+       "quote": "(energy density, 13 Joules/cm2 [J/cm2] per each LED cluster head placement)",
+       "status": "reported"
+      },
+      "area": {
+       "value": 22.5,
+       "unit": "cm2",
+       "where": "Methods (diameter reported)",
+       "quote": "Each LED cluster head had a 5.35 cm diameter",
+       "status": "derived",
+       "formula": "area = pi x (5.35 cm / 2)^2"
+      },
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": {
+       "value": "scalp placements incl. L & R temple areas, midline vertex, L & R posterior superior to each ear (Sets A and B)",
+       "unit": "text",
+       "where": "Table 2",
+       "quote": "L & R temple areas; Midline, vertex of the head; L & R posterior, superior to each ear",
+       "status": "reported"
+      },
+      "time_of_day": null,
+      "frequency": {
+       "value": "3 per week (Mon, Wed, Fri), min 48 h apart",
+       "unit": "text",
+       "where": "Methods",
+       "quote": "(Monday, Wednesday, and Friday, minimum of 48 h between treatments), for 6 weeks.",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "18 treatments over 6 weeks; testing pre-LED and 1 week, 1 and 2 months after 18th treatment",
+       "unit": "text",
+       "where": "Methods; Abstract",
+       "quote": "Each participant received 18 treatments",
+       "status": "reported"
+      },
+      "population": {
+       "value": "chronic mild TBI adults",
+       "unit": "text",
+       "where": "Methods",
+       "quote": "Eleven, chronic, mTBI cases with nonpenetrating brain injury (6 males) participated.",
+       "status": "reported"
+      }
+     },
+     "control": "none (open protocol; pre vs post)",
+     "outcomes": [
+      "Stroop executive function",
+      "CVLT-II verbal learning and memory",
+      "sleep",
+      "PTSD symptoms"
+     ],
+     "effect_size": "Stroop Trial 3 F=14.228, p=0.004; CVLT-II Total Trials 1-5 F=14.470, p=0.003",
+     "adverse_effects": [
+      "There were no adverse events or negative side effects."
+     ],
+     "contraindications": [
+      "not stated in what I read"
+     ],
+     "hardware": "MedX Health LED Console Unit Model 1100 (Toronto), cluster heads held with a soft nylon cap; total LED time per visit 20 min"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Transcranial red/NIR LED associated with improved cognition in chronic mTBI",
+     "regions": [
+      "red",
+      "NIR_IRA"
+     ],
+     "wavelength_nm": {
+      "value": [
+       633,
+       870
+      ],
+      "where": "Methods",
+      "quote": "9 red diodes, 633 nm, and 52 NIR diodes, 870 nm"
+     },
+     "target": "cortical brain regions under scalp placements",
+     "mechanism": "authors propose increased mitochondrial function/regional cerebral blood flow (not measured here per what I read)",
+     "response": "improved executive function and verbal memory over 2 months",
+     "direction": "beneficial",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": [
+      "no sham control; practice effects possible"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "LIEBERT2021",
+   "title": "Improvements in clinical signs of Parkinson's disease using photobiomodulation: a prospective proof-of-concept study",
+   "authors": [
+    "Liebert A",
+    "Bicknell B",
+    "Laakso EL",
+    "Heller G",
+    "Jalilitabaei P",
+    "Tilley S",
+    "Mitrofanis J",
+    "Kiat H"
+   ],
+   "year": 2021,
+   "journal": "BMC Neurol",
+   "volume": "21",
+   "issue": "1",
+   "pages": "256",
+   "doi": "10.1186/s12883-021-02248-y",
+   "pmid": "34215216",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8249215",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8249215",
+    "https://pubmed.ncbi.nlm.nih.gov/34215216/",
+    "https://bmcneurol.biomedcentral.com/articles/10.1186/s12883-021-02248-y"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "non_randomized_controlled_trial",
+   "evidence": "preliminary_or_observational_human",
+   "population": "people with idiopathic Parkinson's disease",
+   "sample_size": {
+    "value": 12,
+    "where": "Methods, Participants",
+    "quote": "The first 12 applicants were interviewed and examined by a neurologist"
+   },
+   "findings": [
+    "Statistically significant improvement (Wilcoxon signed ranks) in the primary outcome Timed Up-and-Go over the 12-week clinic period, with further improvement during home treatment.",
+    "Walking speed, stride length, TUG cognitive, step test, tandem stance, MoCA and spiral test also improved significantly over the clinic period; median walk speed rose from 1.12 to 1.70 m/s at 12 weeks (Table 3).",
+    "Group B improved in 64 of 90 outcome measures during the waitlist period; 10 of 12 completed home treatment; no adverse side effects reported."
+   ],
+   "limitations": [
+    "n=12, no placebo/sham arm; waitlist group served as own controls; allocation method not checked in what I read.",
+    "Wavelengths, power and session times are only in Supplementary Table 1, which I did not read."
+   ],
+   "regions": [],
+   "priority_researchers": [
+    "John Mitrofanis"
+   ],
+   "protocols": [
+    {
+     "title": "Combined transcranial, intranasal, neck and abdominal PBM, 12 weeks clinic then home",
+     "protocol_type": "clinical",
+     "objective": "therapeutic",
+     "condition": "Parkinson's disease",
+     "target": "brain (transcranial/intranasal), C1/C2 neck region, abdomen (gut)",
+     "ocular": false,
+     "regions": [],
+     "params": {
+      "wavelength_nm": null,
+      "bandwidth_nm": null,
+      "spd_description": {
+       "value": "LEDs (VieLight Neuro Gamma, 4 LEDs; VieLight Gamma nasal, 1 LED) and Class 1 lasers (Irradia MID 2.5, 4 diodes; or MIDCARE, 2 diodes)",
+       "unit": "text",
+       "where": "Methods, PBM treatment protocol",
+       "quote": "The treatment protocol used LEDs and Class 1 lasers with no need for safety glasses.",
+       "status": "reported"
+      },
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": null,
+      "energy_density": {
+       "value": "transcranial 240 J; intranasal 15 J; neck/abdomen laser 39.6 J",
+       "unit": "J",
+       "where": "Methods, PBM treatment protocol",
+       "quote": "VieLight Neuro Gamma device (4 LEDs, 240 joules)",
+       "status": "reported"
+      },
+      "area": null,
+      "distance": null,
+      "orientation": null,
+      "anatomical_location": {
+       "value": "transcranial, intranasal, transdermal C1/C2 neck, abdomen",
+       "unit": "text",
+       "where": "Methods, PBM treatment protocol",
+       "quote": "transdermally to the C1/C2 region of the neck",
+       "status": "reported"
+      },
+      "time_of_day": null,
+      "frequency": {
+       "value": "3x/week weeks 1-4; 2x/week weeks 5-8; 1x/week weeks 9-12; home 3x/week",
+       "unit": "text",
+       "where": "Methods, PBM treatment protocol",
+       "quote": "3 times per week for weeks 1 to 4, reduced to twice per week for weeks 5 to 8",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "52 weeks (Group A), 37 weeks (Group B)",
+       "unit": "text",
+       "where": "Outcome measures",
+       "quote": "52 weeks for Group A and 37 weeks for Group B",
+       "status": "reported"
+      },
+      "population": {
+       "value": "12 participants with Parkinson's disease",
+       "unit": "text",
+       "where": "Methods",
+       "quote": "The first 12 applicants were interviewed and examined by a neurologist",
+       "status": "reported"
+      }
+     },
+     "control": "waitlist (Group B acted as their own controls)",
+     "outcomes": [
+      "Timed Up-and-Go",
+      "walking speed",
+      "stride length",
+      "step test",
+      "tandem stance",
+      "MoCA",
+      "spiral test"
+     ],
+     "effect_size": "median walk speed 1.12 to 1.70 m/s after 12 weeks (Table 3)",
+     "adverse_effects": [
+      "No adverse side effects or safety concerns were reported"
+     ],
+     "contraindications": [
+      "not stated in what I read"
+     ],
+     "hardware": "VieLight Neuro Gamma; VieLight Gamma nasal; Irradia MID 2.5 or MIDCARE laser"
+    }
+   ],
+   "effects": [
+    {
+     "title": "Multi-site PBM associated with improved mobility and cognition in Parkinson's disease",
+     "regions": [],
+     "wavelength_nm": null,
+     "target": "brain and gut-brain axis (proposed)",
+     "mechanism": "not established; authors' rationale includes remote/gut effects",
+     "response": "improved TUG, gait, balance, MoCA",
+     "direction": "beneficial",
+     "evidence": "preliminary_or_observational_human",
+     "uncertainties": [
+      "no sham control",
+      "wavelengths not verified here"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "MORO2013",
+   "title": "Photobiomodulation preserves behaviour and midbrain dopaminergic cells from MPTP toxicity: evidence from two mouse strains",
+   "authors": [
+    "Moro C",
+    "Torres N",
+    "El Massri N",
+    "Ratel D",
+    "Johnstone DM",
+    "Stone J",
+    "Mitrofanis J",
+    "Benabid AL"
+   ],
+   "year": 2013,
+   "journal": "BMC Neuroscience",
+   "volume": "14",
+   "issue": null,
+   "pages": "40",
+   "doi": "10.1186/1471-2202-14-40",
+   "pmid": null,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839",
+    "https://bmcneurosci.biomedcentral.com/track/pdf/10.1186/1471-2202-14-40"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "animal_in_vivo",
+   "evidence": "animal",
+   "population": "male BALB/c and C57BL/6 mice, MPTP model of parkinsonism",
+   "sample_size": {
+    "value": 80,
+    "where": "Subjects",
+    "quote": "Male BALB/c (albino; n=40) and C57BL/6 mice (pigmented; n=40)"
+   },
+   "findings": [
+    "MPTP-NIr groups had more TH+ midbrain dopaminergic cells than MPTP-only groups, about 30% in BALB/c and 20% in C57BL/6, significant only in BALB/c.",
+    "Locomotor activity was preserved after the second MPTP injection in BALB/c mice; behavioural preservation was less evident in C57BL/6."
+   ],
+   "limitations": [
+    "Acute toxin mouse model; strain-dependent effect; short (6-day) survival.",
+    "LED irradiance not reported; ~0.5 J/cm2 is the authors' estimate of energy reaching the brain."
+   ],
+   "regions": [
+    "red"
+   ],
+   "priority_researchers": [
+    "John Mitrofanis"
+   ],
+   "protocols": [
+    {
+     "title": "670 nm LED, 90 s, held 1-2 cm above head, 4 treatments with MPTP",
+     "protocol_type": "experimental",
+     "objective": "prevention",
+     "condition": "MPTP-induced parkinsonism (mouse)",
+     "target": "midbrain dopaminergic cells (substantia nigra pars compacta) via transcranial light",
+     "ocular": false,
+     "regions": [
+      "red"
+     ],
+     "params": {
+      "wavelength_nm": {
+       "value": 670,
+       "unit": "nm",
+       "where": "Methods, Experimental design",
+       "quote": "treated to one cycle of NIr (670 nm) of 90 seconds from a light-emitting device (LED; Quantum Devices WARP 10)",
+       "status": "reported"
+      },
+      "bandwidth_nm": null,
+      "spd_description": null,
+      "irradiance": null,
+      "illuminance_lx": null,
+      "luminance_cd_m2": null,
+      "duration": {
+       "value": 90,
+       "unit": "s",
+       "where": "Methods, Experimental design",
+       "quote": "one cycle of NIr (670 nm) of 90 seconds",
+       "status": "reported"
+      },
+      "energy_density": {
+       "value": 0.5,
+       "unit": "J/cm2",
+       "where": "Methods, Experimental design",
+       "quote": "This treatment equated to ~0.5 Joule/cm2 to the brain",
+       "status": "reported"
+      },
+      "area": null,
+      "distance": {
+       "value": [
+        1,
+        2
+       ],
+       "unit": "cm",
+       "where": "Methods, Experimental design",
+       "quote": "the LED was held 1–2 cm above the head",
+       "status": "reported"
+      },
+      "orientation": null,
+      "anatomical_location": {
+       "value": "head (transcranial)",
+       "unit": "text",
+       "where": "Methods",
+       "quote": "the LED was held 1–2 cm above the head",
+       "status": "reported"
+      },
+      "time_of_day": null,
+      "frequency": {
+       "value": "after each of two MPTP injections and again ~6 h later (4 treatments total)",
+       "unit": "text",
+       "where": "Methods",
+       "quote": "each mouse in these groups received four NIr treatments, equalling ~2 joules/cm2 reaching the brain",
+       "status": "reported"
+      },
+      "study_period": {
+       "value": "6 days survival after treatments",
+       "unit": "text",
+       "where": "Methods (as summarised)",
+       "quote": null,
+       "status": "reported"
+      },
+      "population": null
+     },
+     "control": "MPTP without NIr; saline groups",
+     "outcomes": [
+      "TH+ cell counts",
+      "locomotor activity"
+     ],
+     "effect_size": "~30% (BALB/c) and ~20% (C57BL/6) more TH+ cells vs MPTP",
+     "adverse_effects": [
+      "not stated in what I read"
+     ],
+     "contraindications": [
+      "not stated"
+     ],
+     "hardware": "LED, Quantum Devices WARP 10"
+    }
+   ],
+   "effects": [
+    {
+     "title": "670 nm light protects dopaminergic neurons in MPTP mice",
+     "regions": [
+      "red"
+     ],
+     "wavelength_nm": {
+      "value": 670,
+      "where": "Methods",
+      "quote": "NIr (670 nm)"
+     },
+     "target": "midbrain dopaminergic neurons",
+     "mechanism": "not established in this study",
+     "response": "higher TH+ cell survival, preserved locomotion (strain-dependent)",
+     "direction": "beneficial",
+     "evidence": "animal",
+     "uncertainties": [
+      "strain dependence",
+      "translation to humans"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "HAMBLIN2017",
+   "title": "Mechanisms and applications of the anti-inflammatory effects of photobiomodulation",
+   "authors": [
+    "Hamblin MR"
+   ],
+   "year": 2017,
+   "journal": "AIMS Biophysics",
+   "volume": "4",
+   "issue": "3",
+   "pages": "337-361",
+   "doi": "10.3934/biophy.2017.3.337",
+   "pmid": "28748217",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5523874/",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5523874/"
+   ],
+   "read": "full text",
+   "kind": "review",
+   "study_design": "narrative_review",
+   "evidence": "cellular_or_laboratory",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "Primary chromophore identified as mitochondrial cytochrome c oxidase; proposed photodissociation of inhibitory nitric oxide increases respiration.",
+    "Red (600-700 nm) and NIR (770-1200 nm) regions have shown positive results; 700-770 nm results likely disappointing.",
+    "PBM produces a brief modest ROS increase in normal cells but reduces ROS in oxidatively stressed cells; activates NF-kB in quiescent cells yet lowers inflammatory markers in activated cells; reduces M1 macrophage markers.",
+    "Blue or green light (not red or 810 nm) increased intracellular calcium in adipose-derived stem cells, blocked by ion channel inhibitors; water proposed (hypothesis) as a chromophore at 980 nm and >1200 nm.",
+    "Pronounced biphasic dose response noted; in cortical neurons at 810 nm maxima at 3 and 30 J/cm2 (Section 3.1)."
+   ],
+   "limitations": [
+    "Narrative single-author review; mechanisms largely from cell and animal data."
+   ],
+   "regions": [
+    "red",
+    "NIR_IRA",
+    "violet_blue",
+    "green"
+   ],
+   "priority_researchers": [
+    "Michael Hamblin"
+   ],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Cytochrome c oxidase photon absorption / NO photodissociation",
+     "regions": [
+      "red",
+      "NIR_IRA"
+     ],
+     "wavelength_nm": {
+      "value": [
+       600,
+       1200
+      ],
+      "where": "Section 1",
+      "quote": "red (600–700 nm) and near-infrared (NIR, 770–1200 nm) spectral regions have shown positive results"
+     },
+     "target": "mitochondria (cytochrome c oxidase)",
+     "mechanism": "light absorption by CCO, NO release, increased respiration/ATP, brief ROS signalling, downstream NF-kB, cAMP, calcium",
+     "response": "anti-inflammatory signalling (reduced M1 markers, lower cytokines in activated cells)",
+     "direction": "context_dependent",
+     "evidence": "cellular_or_laboratory",
+     "uncertainties": [
+      "water and light-gated ion channels as alternate chromophores are hypotheses",
+      "dose and cell-state dependence"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "HUANG2009",
+   "title": "Biphasic Dose Response in Low Level Light Therapy",
+   "authors": [
+    "Huang YY",
+    "Chen AC",
+    "Carroll JD",
+    "Hamblin MR"
+   ],
+   "year": 2009,
+   "journal": "Dose-Response",
+   "volume": "7",
+   "issue": "4",
+   "pages": "358-383",
+   "doi": "10.2203/dose-response.09-027.Hamblin",
+   "pmid": "20011653",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2790317/",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2790317/"
+   ],
+   "read": "full text",
+   "kind": "review",
+   "study_design": "narrative_review",
+   "evidence": "cellular_or_laboratory",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "LLLT follows a biphasic (Arndt-Schulz) dose response: low doses stimulate and repair, excessive doses cause bioinhibition.",
+    "Proposed mechanisms of high-dose inhibition: excessive ROS, excessive nitric oxide, activation of cytotoxic pathways.",
+    "Bunsen-Roscoe reciprocity often fails: in a cited mouse study 3 J/cm2 at 5 mW/cm2 (10 min) was effective but 3 J/cm2 at 50 mW/cm2 (1 min) was not (Section 4.3).",
+    "Authors' in vitro data: NF-kB activation and ROS peaked at 0.3 J/cm2 and declined at 3 and 30 J/cm2; wound healing benefit peaked at 2 J/cm2 while 50 J/cm2 worsened healing (Sections 4.1-4.2)."
+   ],
+   "limitations": [
+    "Narrative review; numeric examples drawn from heterogeneous cell and animal studies."
+   ],
+   "regions": [
+    "red",
+    "NIR_IRA"
+   ],
+   "priority_researchers": [
+    "Michael Hamblin"
+   ],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Biphasic dose response to red/NIR light",
+     "regions": [
+      "red",
+      "NIR_IRA"
+     ],
+     "wavelength_nm": null,
+     "target": "cells and tissues generally",
+     "mechanism": "low-dose ROS/NO signalling vs high-dose oxidative/cytotoxic inhibition",
+     "response": "stimulation at low fluence, inhibition at high fluence or irradiance",
+     "direction": "context_dependent",
+     "evidence": "cellular_or_laboratory",
+     "uncertainties": [
+      "thresholds vary by cell type, wavelength, irradiance and time"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ANDERS2015",
+   "title": "Low-level light/laser therapy versus photobiomodulation therapy",
+   "authors": [
+    "Anders JJ",
+    "Lanzafame RJ",
+    "Arany PR"
+   ],
+   "year": 2015,
+   "journal": "Photomed Laser Surg",
+   "volume": "33",
+   "issue": "4",
+   "pages": "183-4",
+   "doi": "10.1089/pho.2015.9848",
+   "pmid": "25844681",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4390214",
+   "verified_via": [
+    "https://www.pubmed.gov/25844681/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4390214"
+   ],
+   "read": "full text",
+   "kind": "review",
+   "study_design": "other",
+   "evidence": "hypothesis_or_theoretical",
+   "population": null,
+   "sample_size": null,
+   "findings": [
+    "Editorial arguing that 'low-level laser therapy' is vague and laser-specific and proposing 'photobiomodulation therapy' as the consensus term, being added to MeSH as an entry term.",
+    "Proposed definition: light therapy using non-ionizing sources (lasers, LEDs, broadband light) in the visible and infrared spectrum; a nonthermal process involving endogenous chromophores."
+   ],
+   "limitations": [
+    "Nomenclature editorial; no data."
+   ],
+   "regions": [
+    "violet_blue",
+    "green",
+    "yellow_amber",
+    "red",
+    "NIR_IRA"
+   ],
+   "priority_researchers": [
+    "Juanita Anders",
+    "Praveen Arany"
+   ],
+   "protocols": [],
+   "effects": []
+  },
+  {
+   "key": "BUZZA2024",
+   "title": "Photobiomodulation for pain relief: Model-based estimates of effective doses of light at the neural target",
+   "authors": [
+    "Buzza A",
+    "Tapas K",
+    "Anders J",
+    "Jenkins M",
+    "Moffitt M"
+   ],
+   "year": 2024,
+   "journal": "J Photochem Photobiol B",
+   "volume": "256",
+   "issue": null,
+   "pages": "112929",
+   "doi": "10.1016/j.jphotobiol.2024.112929",
+   "pmid": "38759478",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11482420",
+   "verified_via": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11482420"
+   ],
+   "read": "full text",
+   "kind": "original",
+   "study_design": "computational_or_theoretical",
+   "evidence": "hypothesis_or_theoretical",
+   "population": "published animal nerve-block PBM experiments (re-analysed); excised rat tissue",
+   "sample_size": {
+    "value": 4,
+    "where": "Methods (ex vivo validation)",
+    "quote": "n = 4"
+   },
+   "findings": [
+    "Estimating irradiance at the target nerve rather than at the emitter gave a clear separation of PBM doses that achieved small-fiber nerve block.",
+    "Effective-dose threshold was nonlinear with duration: shorter exposures needed higher at-nerve irradiance, longer exposures less.",
+    "633 nm may need lower at-nerve irradiance than 808-830 nm, but authors say data are too sparse to confirm.",
+    "Ex vivo 808 nm, 1 W, 1 mm fiber through rat skin gave about 0.001207 W/cm2, falling to ~0.000383 W/cm2 with three muscle layers."
+   ],
+   "limitations": [
+    "Model-based re-analysis of sparse, heterogeneous animal studies; small ex vivo validation (n=4)."
+   ],
+   "regions": [
+    "red",
+    "NIR_IRA"
+   ],
+   "priority_researchers": [
+    "Juanita Anders"
+   ],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "Red/NIR light can block small-fiber nerve conduction (analgesia mechanism)",
+     "regions": [
+      "red",
+      "NIR_IRA"
+     ],
+     "wavelength_nm": {
+      "value": [
+       633,
+       830
+      ],
+      "where": "Tables 1-2",
+      "quote": "633 nm ... 808–830 nm, analyzed separately"
+     },
+     "target": "peripheral nerves (small-diameter nociceptive fibers)",
+     "mechanism": "light-induced conduction block in small fibers, dependent on irradiance at the nerve and exposure duration",
+     "response": "reduced nociceptive signalling",
+     "direction": "beneficial",
+     "evidence": "animal",
+     "uncertainties": [
+      "thresholds are model estimates",
+      "tissue optics vary between individuals and sites"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "CHOW2009",
+   "title": "Efficacy of low-level laser therapy in the management of neck pain: a systematic review and meta-analysis of randomised placebo or active-treatment controlled trials",
+   "authors": [
+    "Chow RT",
+    "Johnson MI",
+    "Lopes-Martins RA",
+    "Bjordal JM"
+   ],
+   "year": 2009,
+   "journal": "Lancet",
+   "volume": "374",
+   "issue": "9705",
+   "pages": "1897-1908",
+   "doi": "10.1016/S0140-6736(09)61522-1",
+   "pmid": "19913903",
+   "url": "https://search.pedro.org.au/search-results/record-detail/24285",
+   "verified_via": [
+    "https://search.pedro.org.au/search-results/record-detail/24285",
+    "https://read.qxmd.com/read/19913903/efficacy-of-low-level-laser-therapy-in-the-management-of-neck-pain-a-systematic-review-and-meta-analysis-of-randomised-placebo-or-active-treatment-controlled-trials"
+   ],
+   "read": "abstract",
+   "kind": "review",
+   "study_design": "meta_analysis",
+   "evidence": "systematic_review_human",
+   "population": "patients with acute or chronic neck pain",
+   "sample_size": {
+    "value": 820,
+    "where": "Abstract",
+    "quote": "We identified 16 randomised controlled trials including a total of 820 patients."
+   },
+   "findings": [
+    "Acute neck pain: two trials, RR 1.69 (95% CI 1.22-2.33) for pain improvement vs placebo.",
+    "Chronic neck pain: five trials with categorical data, RR 4.05 (2.74-5.98); 11 trials reduced pain by 19.86 mm (10.04-29.68) on 100 mm VAS.",
+    "Seven trials followed 1-22 weeks after treatment: 22.07 mm (17.42-26.72) reduction.",
+    "Side-effects were mild and not different from placebo."
+   ],
+   "limitations": [
+    "Only the abstract was read; wavelength-specific dose recommendations, if any, not extracted.",
+    "PubMed and Lancet pages could not be read by my fetch tool; citation fields verified via the PEDro record and the abstract via a PubMed mirror (QxMD)."
+   ],
+   "regions": [],
+   "priority_researchers": [],
+   "protocols": [],
+   "effects": [
+    {
+     "title": "LLLT reduces acute and chronic neck pain",
+     "regions": [],
+     "wavelength_nm": null,
+     "target": "cervical musculoskeletal tissues",
+     "mechanism": "not addressed in the abstract",
+     "response": "pain reduction immediately after treatment (acute) and up to 22 weeks after treatment (chronic)",
+     "direction": "beneficial",
+     "evidence": "systematic_review_human",
+     "uncertainties": [
+      "heterogeneous wavelengths/doses across trials",
+      "abstract-only extraction"
+     ]
+    }
+   ]
+  }
+ ],
+ "researchers": [
+  {
+   "name": "Michael R Hamblin",
+   "affiliation": "Distinguished Visiting Professor, Laser Research Centre, University of Johannesburg (formerly Principal Investigator, Wellman Center for Photomedicine at Massachusetts General Hospital; Associate Professor of Dermatology, Harvard Medical School)",
+   "profile_url": "https://www.uj.ac.za/members/prof-michael-r-hamblin/",
+   "role": "both",
+   "role_basis": "Laboratory PI on original PBM/PDT research (co-author of ARANY2014, NAESER2014) and author of widely cited mechanism reviews (HAMBLIN2017, HUANG2009).",
+   "specialization": [
+    "photobiomodulation mechanisms",
+    "photodynamic therapy",
+    "wound healing",
+    "traumatic brain injury",
+    "hair regrowth"
+   ],
+   "regions": [
+    "red",
+    "NIR_IRA"
+   ],
+   "key_publications": [
+    "HAMBLIN2017",
+    "HUANG2009",
+    "ARANY2014",
+    "NAESER2014"
+   ]
+  },
+  {
+   "name": "Juanita J Anders",
+   "affiliation": "Professor of Anatomy, Physiology and Genetics, School of Medicine, Uniformed Services University of the Health Sciences",
+   "profile_url": "https://medschool.usuhs.edu/profile/juanita-anders-ms-phd",
+   "role": "original researcher",
+   "role_basis": "Profile lists research on light interaction with cells and tissues, nerve regeneration and neuropathic pain therapeutics; co-author of original modelling study BUZZA2024.",
+   "specialization": [
+    "photobiomodulation",
+    "CNS and PNS nerve regeneration",
+    "neuropathic pain",
+    "PBM nomenclature"
+   ],
+   "regions": [
+    "red",
+    "NIR_IRA"
+   ],
+   "key_publications": [
+    "ANDERS2015",
+    "BUZZA2024"
+   ]
+  },
+  {
+   "name": "Praveen R Arany",
+   "affiliation": "DDS, PhD, Department of Oral Biology, University at Buffalo (Buffalo, NY)",
+   "profile_url": "https://dental.buffalo.edu/departments/oral-biology/research/research-areas/clinical-and-translational-research/arany.html",
+   "role": "original researcher",
+   "role_basis": "First author of original mechanistic study ARANY2014; profile lists therapeutic use of low dose biophotonics devices and PBM therapy.",
+   "specialization": [
+    "photobiomodulation therapy",
+    "TGF-beta1 photoactivation",
+    "tissue engineering",
+    "oral mucositis guidelines"
+   ],
+   "regions": [
+    "red",
+    "NIR_IRA"
+   ],
+   "key_publications": [
+    "ARANY2014",
+    "ZADIK2019",
+    "ANDERS2015"
+   ]
+  },
+  {
+   "name": "Francisco Gonzalez-Lima",
+   "affiliation": "George I. Sanchez Centennial Professorship, The University of Texas at Austin (psychology faculty page, College of Liberal Arts)",
+   "profile_url": "https://liberalarts.utexas.edu/psychology/faculty/fg",
+   "role": "original researcher",
+   "role_basis": "Senior author of the controlled human transcranial laser trial BARRETT2013; profile lists brain stimulation and neurocognitive enhancement.",
+   "specialization": [
+    "behavioral neuroscience",
+    "learning and memory",
+    "functional neuroimaging",
+    "transcranial infrared laser stimulation"
+   ],
+   "regions": [
+    "NIR_IRA"
+   ],
+   "key_publications": [
+    "BARRETT2013",
+    "GONZALEZLIMA2014"
+   ]
+  },
+  {
+   "name": "Margaret A Naeser",
+   "affiliation": "Research Professor, Neurology, Boston University Chobanian & Avedisian School of Medicine; VA Boston Healthcare System",
+   "profile_url": "https://profiles.bu.edu/Margaret.Naeser",
+   "role": "original researcher",
+   "role_basis": "First author of clinical transcranial LED study NAESER2014; profile lists transcranial photobiomodulation for TBI, PTSD, dementia and Gulf War Illness.",
+   "specialization": [
+    "transcranial photobiomodulation",
+    "traumatic brain injury",
+    "stroke/aphasia",
+    "Gulf War Illness"
+   ],
+   "regions": [
+    "red",
+    "NIR_IRA"
+   ],
+   "key_publications": [
+    "NAESER2014"
+   ]
+  },
+  {
+   "name": "John Mitrofanis",
+   "affiliation": "Department of Anatomy, University of Sydney, Camperdown, Australia (as shown on PubMed record 34215216)",
+   "profile_url": null,
+   "role": "original researcher",
+   "role_basis": "Co-author of animal (MORO2013) and human (LIEBERT2021) PBM Parkinson's studies; no institutional profile page verified.",
+   "specialization": [
+    "photobiomodulation in Parkinson's disease",
+    "neuroprotection of dopaminergic cells"
+   ],
+   "regions": [
+    "red",
+    "NIR_IRA"
+   ],
+   "key_publications": [
+    "MORO2013",
+    "LIEBERT2021"
+   ]
+  }
+ ],
+ "unresolved": [
+  "ZADIK2019 PMID (search result suggested 31286228) not confirmed: PubMed page failed to load; left null. Table 2 per-protocol power values (e.g. 25, 40, 24 mW) seen only in a tool summary, not verbatim, so omitted.",
+  "LIEBERT2021 wavelengths, power, irradiance and session duration are in Supplementary Table 1, not read; the Discussion mentions a 904 nm laser protocol but I did not confirm which device it refers to, so regions left empty.",
+  "BARRETT2013 Methods not readable (Elsevier); irradiance 250 mW/cm2 and fluence 60 J/cm2 come from the authors' own 2014 Frontiers article; beam area and exact duration not verified (duration given as derived 240 s).",
+  "CHOW2009: PubMed and Lancet pages unreadable by fetch tool; citation confirmed via PEDro, abstract via QxMD mirror of PubMed; no per-wavelength dose recommendations extracted.",
+  "de Freitas & Hamblin 2016 IEEE JSTQE not fetched (Hamblin 2017 AIMS used instead).",
+  "Anders 2014 Lasers Surg Med (in vitro/in vivo optimisation of infrared laser for injured peripheral nerves): Wiley page failed to load; not included.",
+  "No institutional profile page verified for John Mitrofanis (Michael J. Fox Foundation page says Professor of Anatomy at University of Sydney; not an institution page). MORO2013 PMID not shown on pages read."
+ ]
+}

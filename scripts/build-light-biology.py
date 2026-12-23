@@ -1,0 +1,912 @@
+#!/usr/bin/env python3
+"""Builds data/knowledge/datasets/light-biology.json from the extraction files.
+
+Inputs: research/light-biology/extraction/*.json (one file per research worker,
+format in research/light-biology/extraction/BRIEF.md) and the curation tables
+below (targets, mechanisms, conditions, hardware, recommendations and the
+mapping of each extracted protocol and effect to them).
+
+Rules applied here, so that nothing is invented:
+- A value is "reported" only when the number appears in the quoted source
+  text; otherwise it is "derived" and the provenance note quotes the text it
+  was worked out from (or the formula the extractor gave).
+- A value in a unit the format does not accept, or given only as words, is
+  stored as unavailable and the source's own wording is kept in the record's
+  notes ("Reported as ...").
+- Missing parameters are unavailable (value null), never zero.
+
+Run: python3 scripts/build-light-biology.py   (writes the dataset and a log)
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
+EXT = os.path.join(ROOT, 'research', 'light-biology', 'extraction')
+OUT = os.path.join(ROOT, 'data', 'knowledge', 'datasets', 'light-biology.json')
+LOG = os.path.join(ROOT, 'research', 'light-biology', 'conversion-log.md')
+
+DATASET_VERSION = '1.0.0'
+TODAY = '2026-12-23'
+VIS = ['violet_blue', 'green', 'yellow_amber', 'red']
+REGIONS = ['UVC', 'UVB', 'UVA', 'violet_blue', 'green', 'yellow_amber', 'red', 'NIR_IRA', 'longwave_IR']
+
+VER_SOURCE = {'status': 'source_verified', 'reviewed_by': 'Literature extraction by Claude (AI assistant); not a scientific review',
+              'reviewed_at': TODAY}
+VER_CURATED = {'status': 'unreviewed', 'note': 'Classification record written for this dataset from the cited sources; awaiting scientific review.'}
+PROV = {'prepared_by': 'Claude (AI assistant) for Virtual Light Panel v0.5.0', 'source': 'research/light-biology/extraction', 'method': 'Fetched source pages; values copied only where stated'}
+
+log = []
+
+
+def L(msg):
+    log.append(msg)
+
+
+# ---------------------------------------------------------------- curation
+
+TARGETS = {
+    'TGT-IPRGC-MELANOPSIN': ('Intrinsically photosensitive retinal ganglion cells (melanopsin)', 'circadian_neuroendocrine', 'Retinal ganglion cells containing melanopsin; their input drives circadian entrainment, melatonin suppression and alerting responses. The CIE S 026 melanopic quantities weight light by this receptor.', ['violet_blue', 'green']),
+    'TGT-CIRCADIAN-CLOCK': ('Central circadian clock (suprachiasmatic nucleus) and melatonin rhythm', 'circadian_neuroendocrine', 'The circadian timing system, measured in the cited studies through melatonin onset and rhythm.', VIS),
+    'TGT-RETINA-MOOD': ('Light at the eye acting on mood (pathway not established)', 'nervous', 'Bright light therapy is delivered through the eyes; the cited trials measure mood, not the pathway.', VIS),
+    'TGT-RETINA-CONES': ('Retinal cone photoreceptors and cone-driven pathways', 'visual', 'Cone photoreceptors and the retinal and thalamic pathways they drive (colour contrast, photophobia).', VIS),
+    'TGT-RETINA-PHOTORECEPTOR-MITO': ('Photoreceptor mitochondria', 'visual', 'Mitochondria of retinal photoreceptors, proposed by the cited studies as the site of 670 nm effects.', ['red', 'NIR_IRA']),
+    'TGT-RETINA-HAZARD': ('Retina (photoreceptors and retinal pigment epithelium) as a site of light injury', 'visual', 'Site of photochemical (blue-light) and thermal retinal injury addressed by exposure limits and case reports.', ['violet_blue', 'red', 'NIR_IRA']),
+    'TGT-EYE-GROWTH': ('Eye growth and refraction (axial length, choroid)', 'visual', 'Axial elongation of the eye and refractive development in children (myopia).', VIS),
+    'TGT-CORNEA': ('Cornea and conjunctiva', 'visual', 'Anterior eye tissues that absorb ultraviolet and far infrared radiation (photokeratitis, thermal injury).', ['UVC', 'UVB', 'UVA', 'longwave_IR']),
+    'TGT-LENS': ('Crystalline lens', 'visual', 'Lens of the eye; chronic high infrared exposure is associated with cataract.', ['UVA', 'NIR_IRA', 'longwave_IR']),
+    'TGT-PAIN-VISUAL': ('Visual-pathway-dependent pain modulation', 'nervous', 'Pain modulation that depends on light reaching the eyes (green light studies); the human pathway is not established.', ['green']),
+    'TGT-SKIN-EPIDERMIS': ('Skin epidermis', 'skin', 'Outer skin layer: previtamin D3 synthesis, erythema, ultraviolet damage and phototherapy.', ['UVC', 'UVB', 'UVA']),
+    'TGT-SKIN-DERMIS': ('Skin dermis (fibroblasts, collagen)', 'skin', 'Dermal fibroblasts and connective tissue: photoaging, infrared A responses.', ['UVA', 'NIR_IRA']),
+    'TGT-SKIN-NO-VASCULAR': ('Skin nitric oxide stores and blood pressure', 'cardiovascular', 'Nitric oxide related species stored in skin that UVA can mobilise into the circulation.', ['UVA']),
+    'TGT-NEONATAL-BILIRUBIN': ('Bilirubin in the skin and superficial capillaries of newborns', 'metabolic', 'Target of neonatal phototherapy.', ['violet_blue']),
+    'TGT-ORAL-MUCOSA': ('Oral mucosa', 'other', 'Lining of the mouth; site of oral mucositis during cancer therapy.', ['red', 'NIR_IRA']),
+    'TGT-DENTAL-PULP': ('Dental pulp and dental stem cells (latent TGF-beta1)', 'cellular', 'Dental pulp tissue and stem cells; latent TGF-beta1 in the extracellular matrix.', ['NIR_IRA']),
+    'TGT-CORTEX': ('Cerebral cortex reached through the scalp', 'nervous', 'Cortical regions under transcranial light placements (prefrontal and other regions).', ['red', 'NIR_IRA']),
+    'TGT-DOPAMINERGIC': ('Midbrain dopaminergic neurons', 'nervous', 'Neurons lost in Parkinson\'s disease; studied in MPTP mice and in human pilot studies.', ['red', 'NIR_IRA']),
+    'TGT-MITOCHONDRIA-CCO': ('Mitochondria (cytochrome c oxidase)', 'cellular', 'Mitochondrial respiratory chain; cytochrome c oxidase is the proposed photoacceptor for red and near-infrared light.', ['red', 'NIR_IRA']),
+    'TGT-SYSTEMIC-GLUCOSE': ('Blood glucose regulation', 'metabolic', 'Whole-body glucose handling, measured after an oral glucose load.', ['red']),
+    'TGT-BODY-OPTICS': ('Light transmission through body tissues', 'other', 'Penetration of long-wavelength light through skin, bone and organs.', ['red', 'NIR_IRA']),
+    'TGT-PERIPHERAL-NERVE': ('Peripheral nerves (small-diameter fibres)', 'nervous', 'Small nociceptive nerve fibres.', ['red', 'NIR_IRA']),
+    'TGT-NECK-MSK': ('Neck musculoskeletal tissues', 'musculoskeletal', 'Muscles, joints and soft tissues of the neck.', ['red', 'NIR_IRA']),
+    'TGT-CARDIO-THERMAL': ('Cardiovascular system under whole-body heat', 'cardiovascular', 'Cardiovascular responses to sauna and far-infrared heat; the exposure is thermal, not a defined waveband.', ['longwave_IR']),
+    'TGT-MICROBES': ('Bacteria, fungi and viruses (environment, air, skin surface)', 'other', 'Microorganisms inactivated by 405 nm and far-UVC light; not a human tissue.', ['UVC', 'violet_blue']),
+    'TGT-WHOLE-BODY-SUN': ('Whole body under habitual sun exposure', 'other', 'Population exposure to sunlight (skin and eyes), studied observationally.', ['UVB', 'UVA'] + VIS + ['NIR_IRA']),
+}
+
+MECHS = {
+    'MEC-MELANOPSIN-NONVISUAL': ('Melanopsin phototransduction driving non-visual responses', 'ipRGC melanopsin absorbs mainly short-wavelength (blue) light and signals to the circadian clock and other brain areas; responses scale with melanopic irradiance (CIE S 026).', ['TGT-IPRGC-MELANOPSIN', 'TGT-CIRCADIAN-CLOCK'], ['BRAINARD2001', 'BROWN2022', 'CIES026-2018', 'SCHOLLHORN2023']),
+    'MEC-MELATONIN-SUPPRESSION': ('Light-induced suppression and delay of pineal melatonin', 'Evening and night light at the eye suppresses melatonin and delays its onset, with larger effects at higher melanopic light levels and longer exposures.', ['TGT-IPRGC-MELANOPSIN', 'TGT-CIRCADIAN-CLOCK'], ['GOOLEY2011', 'WOOD2013', 'CHANG2015', 'SCHOLLHORN2023']),
+    'MEC-CIRCADIAN-PHASE': ('Circadian phase shifting by timed light', 'Morning light advances and evening light delays circadian timing; the cited trials time light to the melatonin rhythm.', ['TGT-CIRCADIAN-CLOCK'], ['TERMAN2001', 'WRIGHT2013']),
+    'MEC-CCO-PHOTOACCEPTOR': ('Cytochrome c oxidase photoacceptor (mitochondrial respiration)', 'Red and near-infrared photons are absorbed by cytochrome c oxidase, changing the redox state of the respiratory chain; proposed outcomes include nitric oxide release, more respiration and ATP. Largely from cellular and animal work.', ['TGT-MITOCHONDRIA-CCO'], ['KARU1999', 'HAMBLIN2017']),
+    'MEC-BIPHASIC-DOSE': ('Biphasic dose response in photobiomodulation', 'Low doses of red/NIR light can stimulate while higher doses have no effect or inhibit; more is not better.', ['TGT-MITOCHONDRIA-CCO'], ['HUANG2009']),
+    'MEC-TGFB-ACTIVATION': ('Light-generated ROS activating latent TGF-beta1', 'Near-infrared laser light generates reactive oxygen species that oxidise latent TGF-beta1 and release the active growth factor (animal and laboratory work).', ['TGT-DENTAL-PULP'], ['ARANY2014']),
+    'MEC-NERVE-BLOCK': ('Conduction block in small nerve fibres', 'Red/NIR light can slow or block conduction in small-diameter fibres, proposed as an analgesic mechanism.', ['TGT-PERIPHERAL-NERVE'], ['BUZZA2024']),
+    'MEC-PHOTOCHEMICAL-RETINAL': ('Photochemical (blue-light) retinal injury', 'Short-wavelength light can injure the retina photochemically; ICNIRP limits weight exposure by the blue-light hazard function B(lambda), which peaks at 435-440 nm.', ['TGT-RETINA-HAZARD'], ['ICNIRP2013']),
+    'MEC-THERMAL-INJURY': ('Thermal injury from absorbed radiation', 'Absorbed infrared and intense visible radiation heats tissue (skin burns, corneal and lens injury, cataract with chronic exposure).', ['TGT-LENS', 'TGT-CORNEA', 'TGT-RETINA-HAZARD'], ['ICNIRP2013']),
+    'MEC-PREVITAMIN-D3': ('UVB photolysis of 7-dehydrocholesterol to previtamin D3', 'UVB in the skin converts 7-dehydrocholesterol to previtamin D3; the spectral character of the light changes the yield.', ['TGT-SKIN-EPIDERMIS'], ['MACLAUGHLIN1982']),
+    'MEC-UV-PHOTODAMAGE': ('Ultraviolet photodamage of skin and eye', 'Acute ultraviolet effects (erythema, photokeratitis) and chronic effects (photoaging, skin cancer); ICNIRP weights acute hazard with S(lambda), peaking at 270 nm.', ['TGT-SKIN-EPIDERMIS', 'TGT-SKIN-DERMIS', 'TGT-CORNEA'], ['ICNIRP2004', 'FISHER2002', 'IARC55-1992']),
+    'MEC-CUTANEOUS-NO': ('Mobilisation of skin nitric oxide stores by UVA', 'UVA releases nitric oxide related species stored in skin, independently of nitric oxide synthase in the cited study, lowering blood pressure.', ['TGT-SKIN-NO-VASCULAR'], ['LIU2014']),
+    'MEC-PORPHYRIN-PDI': ('Photoexcitation of microbial porphyrins (405 nm)', 'Violet-blue light at about 405 nm excites endogenous porphyrins in bacteria, producing reactive oxygen species that kill them.', ['TGT-MICROBES'], ['MACLEAN2009', 'MACLEAN2014']),
+    'MEC-FAR-UVC': ('Far-UVC (222 nm) microbial inactivation with limited skin penetration', '222 nm light inactivates microbes; the cited authors state it is absorbed in the outer dead skin layer, so skin effects are small at the doses tested.', ['TGT-MICROBES', 'TGT-SKIN-EPIDERMIS'], ['BUONANNO2020', 'FUKUI2020', 'EADIE2021']),
+    'MEC-CONE-PHOTOPHOBIA': ('Cone-driven signals in migraine photophobia', 'In migraine, green light produced the smallest cone-driven retinal and cortical responses and the least headache intensification of the colours tested.', ['TGT-RETINA-CONES', 'TGT-PAIN-VISUAL'], ['NOSEDA2016']),
+    'MEC-OPIOID-ANTINOCICEPTION': ('Visually mediated endogenous opioid antinociception (rats)', 'In rats, green light reduced pain behaviour; the effect was blocked by opaque contact lenses and by naloxone, pointing to a visual input and endogenous opioids.', ['TGT-PAIN-VISUAL'], ['IBRAHIM2017']),
+    'MEC-IRA-MITO-RETROGRADE': ('Infrared A induction of MMP-1 through mitochondrial signalling', 'Infrared A raised matrix metalloproteinase-1 in human skin through mitochondrial reactive oxygen species; topical antioxidants reduced it.', ['TGT-SKIN-DERMIS'], ['SCHROEDER2008']),
+    'MEC-THERMAL-CARDIO': ('Cardiovascular responses to whole-body heat (proposed)', 'Repeated heat exposure is proposed to act through vasodilation and neurohumoral changes; not established by the cited studies.', ['TGT-CARDIO-THERMAL'], ['TEI2016WAON', 'LAUKKANEN2015']),
+    'MEC-NIR-PENETRATION': ('Deep tissue penetration of red and near-infrared light', 'Long wavelengths are weakly absorbed by tissue and can pass through the body; sunlight near-infrared was measured after passing through the human thorax.', ['TGT-BODY-OPTICS'], ['JEFFERY2025']),
+    'MEC-MITO-MELATONIN-HYPOTHESIS': ('Hypothesis: near-infrared drives mitochondrial melatonin production', 'Proposed, not tested: deep-penetrating near-infrared in sunlight stimulates melatonin synthesis in mitochondria.', ['TGT-MITOCHONDRIA-CCO'], ['ZIMMERMAN2019']),
+}
+
+CONDS = {
+    'CON-CIRCADIAN-DISRUPTION': ('Circadian disruption and evening light exposure', 'OBJ-PREVENTION'),
+    'CON-SLEEP-QUALITY': ('Sleep quality and sleep timing', 'OBJ-OPTIMIZATION'),
+    'CON-INSOMNIA': ('Insomnia symptoms', 'OBJ-THERAPEUTIC'),
+    'CON-DEMENTIA': ('Dementia (sleep, mood and agitation)', 'OBJ-THERAPEUTIC'),
+    'CON-SAD': ('Seasonal affective disorder (winter depression)', 'OBJ-THERAPEUTIC'),
+    'CON-MDD': ('Nonseasonal major depressive disorder', 'OBJ-THERAPEUTIC'),
+    'CON-NEONATAL-JAUNDICE': ('Neonatal hyperbilirubinemia (infants 35 weeks or more)', 'OBJ-THERAPEUTIC'),
+    'CON-MYOPIA': ('Myopia in children', 'OBJ-PREVENTION'),
+    'CON-HOSPITAL-INFECTION': ('Environmental and airborne microbial contamination', 'OBJ-PREVENTION'),
+    'CON-MIGRAINE': ('Migraine and migraine photophobia', 'OBJ-THERAPEUTIC'),
+    'CON-FIBROMYALGIA': ('Fibromyalgia', 'OBJ-THERAPEUTIC'),
+    'CON-PAIN': ('Acute and chronic pain', 'OBJ-THERAPEUTIC'),
+    'CON-CARDIOVASCULAR': ('Cardiovascular disease and mortality', 'OBJ-PREVENTION'),
+    'CON-HEART-FAILURE': ('Advanced chronic heart failure', 'OBJ-THERAPEUTIC'),
+    'CON-PHOTOAGING': ('Skin photoaging', 'OBJ-PREVENTION'),
+    'CON-ORAL-MUCOSITIS': ('Oral mucositis from cancer therapy', 'OBJ-THERAPEUTIC'),
+    'CON-TBI': ('Chronic mild traumatic brain injury', 'OBJ-THERAPEUTIC'),
+    'CON-PARKINSONS': ('Parkinson\'s disease', 'OBJ-THERAPEUTIC'),
+    'CON-NECK-PAIN': ('Neck pain', 'OBJ-THERAPEUTIC'),
+    'CON-AGEING-VISION': ('Age-related decline in retinal function', 'OBJ-OPTIMIZATION'),
+    'CON-RETINAL-TOXICITY': ('Toxic retinal injury (methanol, animal model)', 'OBJ-THERAPEUTIC'),
+    'CON-RETINAL-INJURY': ('Retinal light injury', 'OBJ-PREVENTION'),
+    'CON-CATARACT': ('Cataract and anterior eye thermal injury', 'OBJ-PREVENTION'),
+    'CON-PHOTOKERATITIS': ('Photokeratitis and ultraviolet eye injury', 'OBJ-PREVENTION'),
+    'CON-SKIN-CANCER': ('Skin cancer', 'OBJ-PREVENTION'),
+    'CON-VITAMIN-D': ('Vitamin D status', 'OBJ-OPTIMIZATION'),
+    'CON-PSORIASIS': ('Psoriasis', 'OBJ-THERAPEUTIC'),
+    'CON-BLOOD-PRESSURE': ('Blood pressure', 'OBJ-OPTIMIZATION'),
+    'CON-GLUCOSE': ('Blood glucose after a meal', 'OBJ-OPTIMIZATION'),
+    'CON-DENTAL-PULP': ('Exposed dental pulp (repair)', 'OBJ-THERAPEUTIC'),
+    'CON-COGNITION': ('Attention, working memory and mood in healthy adults', 'OBJ-OPTIMIZATION'),
+    'CON-MORTALITY': ('All-cause mortality', 'OBJ-PREVENTION'),
+}
+
+HW = {
+    'HW-DAYLIGHT': ('Natural daylight (outdoors and through windows)', 'daylight', ['UVB', 'UVA'] + VIS + ['NIR_IRA', 'longwave_IR'], 'Broadband sunlight and skylight. Brown et al. 2022 say daylight should be used first to meet daytime melanopic levels. Outdoors it also carries ultraviolet and infrared, so skin and eye protection limits (ICNIRP) apply. Not reproducible by a display.', None),
+    'HW-ROOM-LIGHTING': ('Indoor electric room lighting', 'lamp', VIS, 'Ceiling and room lamps as used in the cited studies (for example 4100 K fluorescent). Melanopic EDI at the eye depends on spectrum, level and geometry and has to be measured.', None),
+    'HW-TABLET-STUDY': ('Self-luminous tablets and e-readers (as used in the studies)', 'consumer_display', VIS, 'Tablets and e-readers at full brightness in evening studies (Wood 2013, Chang 2015). Displays emit only visible light (about 400-750 nm). Light levels at the eye from the studies apply only to the devices and settings used there.', None),
+    'HW-DISPLAY-TAB-A9-PLUS': ('Samsung Galaxy Tab A9+ (SM-X210)', 'consumer_display', VIS, 'Javed\'s tablet. Uses the app\'s device profile; every optical value is unavailable until it is calibrated, so feasibility shows insufficient data.', 'samsung-galaxy-tab-a9-plus'),
+    'HW-DISPLAY-ONEPLUS-8-PRO': ('OnePlus 8 Pro', 'consumer_display', VIS, 'Javed\'s phone. Uses the app\'s device profile; optical values are unavailable until it is calibrated.', 'oneplus-8-pro'),
+    'HW-DISPLAY-GALAXY-S26': ('Samsung Galaxy S26', 'consumer_display', VIS, 'Uses the app\'s device profile; optical values are unavailable until it is calibrated.', 'samsung-galaxy-s26'),
+    'HW-DISPLAY-MONITOR': ('Computer monitor (generic profile)', 'consumer_display', VIS, 'Generic monitor profile. A monitor emits only visible light; its irradiance and melanopic EDI at the eye depend on model, brightness and distance and are unavailable until measured.', 'generic-monitor'),
+    'HW-LIGHT-BOX': ('Bright light therapy box (about 10,000 lux at the eye)', 'lamp', VIS, 'Fluorescent or LED white light boxes with a diffusing screen and UV filter, as used in bright light therapy trials (Lam 2016, Terman 1998, 2001). The illuminance is only reached at the distance the device specifies.', None),
+    'HW-BLUE-BLOCKING-GLASSES': ('Amber blue-blocking glasses', 'other', ['violet_blue'], 'Amber-tinted lenses worn in the evening to block short-wavelength light (Burkhart 2009, Shechter 2018). Filtering hardware, not a light source.', None),
+    'HW-GANZFELD': ('Ganzfeld and monochromator stimulators (laboratory)', 'optical_instrument', VIS, 'Laboratory full-field stimulators used for action spectra and migraine photophobia studies.', None),
+    'HW-GREEN-LED-STRIP': ('Green LED strip (about 525 nm)', 'led_panel', ['green'], 'Low-level green LED strips used at home in the Arizona migraine and fibromyalgia studies, with illuminance between 4 and 100 lux at the eye.', None),
+    'HW-RED-LED': ('Red LED devices (630-670 nm)', 'led_panel', ['red'], 'LED torches, arrays and panels at 630-670 nm used in the 670 nm vision, glucose and animal studies. Irradiance at the target depends on distance and must be measured.', None),
+    'HW-NIR-LED': ('Near-infrared LED panels (about 850 nm)', 'infrared_source', ['NIR_IRA'], 'Near-infrared LED panels such as the 850 nm ceiling panel in Jeffery et al. 2025. Not emitted by any display.', None),
+    'HW-TRANSCRANIAL-LED': ('Transcranial red/near-infrared LED cluster heads and headsets', 'led_panel', ['red', 'NIR_IRA'], 'Medical LED cluster heads (Naeser 2014) and commercial headsets (Liebert 2021) applied to the scalp.', None),
+    'HW-PBM-LASER': ('Photobiomodulation lasers (low-level lasers)', 'laser', ['red', 'NIR_IRA'], 'Clinical and research lasers (632.8-660 nm intra-oral, 810 nm, 1064 nm transcranial). Laser safety rules apply; use is clinician-directed in the cited protocols.', None),
+    'HW-RLRL-DEVICE': ('Repeated low-level red light (RLRL) eye devices for myopia', 'laser', ['red'], 'Desktop devices that shine 650 nm light into the eyes. Outputs measured in Ostrin 2024 can exceed retinal exposure limits, and a case of retinal damage is reported (Liu 2023). The app never runs eye-directed protocols.', None),
+    'HW-NEONATAL-PHOTOTHERAPY': ('Neonatal phototherapy units (narrow-band blue LED)', 'led_panel', ['violet_blue'], 'Medical phototherapy devices for newborn jaundice, used under clinical care (AAP 2022).', None),
+    'HW-405-DECONTAMINATION': ('405 nm environmental decontamination lighting', 'led_panel', ['violet_blue'], 'Ceiling-mounted 405 nm systems (HINS-light) studied for hospital surface decontamination.', None),
+    'HW-UVA-SOURCE': ('Broadband UVA lamps (research)', 'ultraviolet_source', ['UVA'], 'UVA fluorescent irradiation units used in laboratory studies (Liu 2014). Ultraviolet sources are outside what the app supports.', None),
+    'HW-PHOTOTHERAPY-UV': ('Clinical ultraviolet phototherapy (NB-UVB, PUVA)', 'ultraviolet_source', ['UVB', 'UVA'], 'Dermatology phototherapy under medical supervision (Elmets 2019). Not a self-treatment device; the app has no ultraviolet functions.', None),
+    'HW-FAR-UVC-222': ('Filtered krypton-chloride far-UVC lamps (222 nm)', 'ultraviolet_source', ['UVC'], 'Excimer lamps with filters studied for air and surface disinfection.', None),
+    'HW-GERMICIDAL-254': ('Germicidal low-pressure mercury lamps (254 nm)', 'ultraviolet_source', ['UVC'], 'Conventional germicidal lamps. Direct exposure causes photokeratitis and erythema (ICNIRP 2020, Sengillo 2021).', None),
+    'HW-FIR-SAUNA': ('Far-infrared dry sauna (Waon therapy)', 'infrared_source', ['longwave_IR'], 'Far-infrared heated dry sauna at 60 C used in Waon therapy trials (Tei 2016).', None),
+    'HW-SAUNA': ('Traditional Finnish sauna', 'other', ['longwave_IR'], 'Hot-air sauna; heat exposure rather than a defined light source (Laukkanen 2015).', None),
+}
+
+# mapping of each extracted protocol (P) and effect (E): key:index -> target, mechanism, conditions, hardware, modes
+M = {
+    'SCHOLLHORN2023:P0': ('TGT-IPRGC-MELANOPSIN', None, ['CON-CIRCADIAN-DISRUPTION', 'CON-SLEEP-QUALITY'], ['HW-TABLET-STUDY'], ['L.04']),
+    'SCHOLLHORN2023:E0': ('TGT-IPRGC-MELANOPSIN', 'MEC-MELATONIN-SUPPRESSION', ['CON-CIRCADIAN-DISRUPTION', 'CON-SLEEP-QUALITY'], None, ['L.04']),
+    'WOOD2013:P0': ('TGT-IPRGC-MELANOPSIN', None, ['CON-CIRCADIAN-DISRUPTION'], ['HW-TABLET-STUDY'], ['L.02', 'L.04']),
+    'WOOD2013:P1': ('TGT-IPRGC-MELANOPSIN', None, ['CON-CIRCADIAN-DISRUPTION'], ['HW-TABLET-STUDY'], ['L.02']),
+    'WOOD2013:E0': ('TGT-IPRGC-MELANOPSIN', 'MEC-MELATONIN-SUPPRESSION', ['CON-CIRCADIAN-DISRUPTION'], None, ['L.02', 'L.04']),
+    'BRAINARD2001:P0': ('TGT-IPRGC-MELANOPSIN', None, [], ['HW-GANZFELD'], []),
+    'BRAINARD2001:E0': ('TGT-IPRGC-MELANOPSIN', 'MEC-MELANOPSIN-NONVISUAL', [], None, ['L.02']),
+    'GOOLEY2011:P0': ('TGT-CIRCADIAN-CLOCK', None, ['CON-CIRCADIAN-DISRUPTION'], ['HW-ROOM-LIGHTING'], ['L.04']),
+    'GOOLEY2011:E0': ('TGT-CIRCADIAN-CLOCK', 'MEC-MELATONIN-SUPPRESSION', ['CON-CIRCADIAN-DISRUPTION'], None, ['L.04']),
+    'CHANG2015:P0': ('TGT-CIRCADIAN-CLOCK', None, ['CON-CIRCADIAN-DISRUPTION', 'CON-SLEEP-QUALITY'], ['HW-TABLET-STUDY'], ['L.04']),
+    'CHANG2015:E0': ('TGT-CIRCADIAN-CLOCK', 'MEC-MELATONIN-SUPPRESSION', ['CON-CIRCADIAN-DISRUPTION', 'CON-SLEEP-QUALITY'], None, ['L.04']),
+    'FIGUEIRO2020:P0': ('TGT-CIRCADIAN-CLOCK', None, ['CON-DEMENTIA'], ['HW-ROOM-LIGHTING'], ['L.01']),
+    'FIGUEIRO2020:E0': ('TGT-CIRCADIAN-CLOCK', 'MEC-MELANOPSIN-NONVISUAL', ['CON-DEMENTIA'], None, ['L.01']),
+    'MOOREEDE2023:E0': ('TGT-IPRGC-MELANOPSIN', 'MEC-MELANOPSIN-NONVISUAL', ['CON-CIRCADIAN-DISRUPTION'], None, ['L.02', 'L.04']),
+    'BONMATI2014:E0': ('TGT-IPRGC-MELANOPSIN', 'MEC-MELATONIN-SUPPRESSION', ['CON-CIRCADIAN-DISRUPTION'], None, ['L.04']),
+    'SHECHTER2018:P0': ('TGT-IPRGC-MELANOPSIN', None, ['CON-INSOMNIA'], ['HW-BLUE-BLOCKING-GLASSES'], ['L.04']),
+    'SHECHTER2018:E0': ('TGT-IPRGC-MELANOPSIN', 'MEC-MELATONIN-SUPPRESSION', ['CON-INSOMNIA'], None, ['L.04']),
+    'BURKHART2009:P0': ('TGT-IPRGC-MELANOPSIN', None, ['CON-SLEEP-QUALITY'], ['HW-BLUE-BLOCKING-GLASSES'], ['L.04']),
+    'BURKHART2009:E0': ('TGT-IPRGC-MELANOPSIN', 'MEC-MELATONIN-SUPPRESSION', ['CON-SLEEP-QUALITY'], None, ['L.04']),
+    'ICNIRP2013:E0': ('TGT-RETINA-HAZARD', 'MEC-PHOTOCHEMICAL-RETINAL', ['CON-RETINAL-INJURY'], None, ['L.02']),
+    'BROWN2022:E0': ('TGT-IPRGC-MELANOPSIN', 'MEC-MELANOPSIN-NONVISUAL', ['CON-SLEEP-QUALITY'], None, ['L.01', 'L.02']),
+    'BROWN2022:E1': ('TGT-IPRGC-MELANOPSIN', 'MEC-MELATONIN-SUPPRESSION', ['CON-CIRCADIAN-DISRUPTION'], None, ['L.04']),
+    'GOLDEN2005:E0': ('TGT-RETINA-MOOD', None, ['CON-SAD', 'CON-MDD'], None, ['L.01']),
+    'LAM2016:P0': ('TGT-RETINA-MOOD', None, ['CON-MDD'], ['HW-LIGHT-BOX'], ['L.01']),
+    'LAM2016:E0': ('TGT-RETINA-MOOD', None, ['CON-MDD'], None, ['L.01']),
+    'TERMAN1998:P0': ('TGT-RETINA-MOOD', None, ['CON-SAD'], ['HW-LIGHT-BOX'], ['L.01']),
+    'TERMAN1998:E0': ('TGT-RETINA-MOOD', 'MEC-CIRCADIAN-PHASE', ['CON-SAD'], None, ['L.01']),
+    'TERMAN2001:P0': ('TGT-CIRCADIAN-CLOCK', None, ['CON-SAD'], ['HW-LIGHT-BOX'], ['L.01']),
+    'TERMAN2001:E0': ('TGT-CIRCADIAN-CLOCK', 'MEC-CIRCADIAN-PHASE', ['CON-SAD'], None, ['L.01']),
+    'TERMAN2005:E0': ('TGT-RETINA-MOOD', None, ['CON-SAD', 'CON-MDD'], None, ['L.01']),
+    'KEMPER2022:P0': ('TGT-NEONATAL-BILIRUBIN', None, ['CON-NEONATAL-JAUNDICE'], ['HW-NEONATAL-PHOTOTHERAPY'], []),
+    'KEMPER2022:E0': ('TGT-NEONATAL-BILIRUBIN', None, ['CON-NEONATAL-JAUNDICE'], None, []),
+    'HE2015:P0': ('TGT-EYE-GROWTH', None, ['CON-MYOPIA'], ['HW-DAYLIGHT'], ['L.01']),
+    'HE2015:E0': ('TGT-EYE-GROWTH', None, ['CON-MYOPIA'], None, ['L.01']),
+    'WRIGHT2013:P0': ('TGT-CIRCADIAN-CLOCK', None, ['CON-CIRCADIAN-DISRUPTION'], ['HW-DAYLIGHT'], ['L.01']),
+    'WRIGHT2013:E0': ('TGT-CIRCADIAN-CLOCK', 'MEC-CIRCADIAN-PHASE', ['CON-CIRCADIAN-DISRUPTION'], None, ['L.01']),
+    'LINDQVIST2014:E0': ('TGT-WHOLE-BODY-SUN', None, ['CON-MORTALITY'], None, []),
+    'MACLEAN2009:P0': ('TGT-MICROBES', None, ['CON-HOSPITAL-INFECTION'], ['HW-405-DECONTAMINATION'], []),
+    'MACLEAN2009:E0': ('TGT-MICROBES', 'MEC-PORPHYRIN-PDI', ['CON-HOSPITAL-INFECTION'], None, []),
+    'MACLEAN2010:P0': ('TGT-MICROBES', None, ['CON-HOSPITAL-INFECTION'], ['HW-405-DECONTAMINATION'], []),
+    'MACLEAN2010:E0': ('TGT-MICROBES', 'MEC-PORPHYRIN-PDI', ['CON-HOSPITAL-INFECTION'], None, []),
+    'MACLEAN2014:E0': ('TGT-MICROBES', 'MEC-PORPHYRIN-PDI', ['CON-HOSPITAL-INFECTION'], None, []),
+    'MARTIN2021CEPH:P0': ('TGT-PAIN-VISUAL', None, ['CON-MIGRAINE'], ['HW-GREEN-LED-STRIP'], ['L.05']),
+    'MARTIN2021CEPH:E0': ('TGT-PAIN-VISUAL', None, ['CON-MIGRAINE'], None, ['L.05']),
+    'NOSEDA2016:P0': ('TGT-RETINA-CONES', None, ['CON-MIGRAINE'], ['HW-GANZFELD'], ['L.05']),
+    'NOSEDA2016:E0': ('TGT-RETINA-CONES', 'MEC-CONE-PHOTOPHOBIA', ['CON-MIGRAINE'], None, ['L.05']),
+    'IBRAHIM2017:P0': ('TGT-PAIN-VISUAL', None, ['CON-PAIN'], ['HW-GREEN-LED-STRIP'], ['L.05']),
+    'IBRAHIM2017:E0': ('TGT-PAIN-VISUAL', 'MEC-OPIOID-ANTINOCICEPTION', ['CON-PAIN'], None, ['L.05']),
+    'MARTIN2021PM:P0': ('TGT-PAIN-VISUAL', None, ['CON-FIBROMYALGIA'], ['HW-GREEN-LED-STRIP'], ['L.05']),
+    'MARTIN2021PM:E0': ('TGT-PAIN-VISUAL', None, ['CON-FIBROMYALGIA'], None, ['L.05']),
+    'LAUKKANEN2015:E0': ('TGT-CARDIO-THERMAL', 'MEC-THERMAL-CARDIO', ['CON-CARDIOVASCULAR', 'CON-MORTALITY'], None, []),
+    'SCHROEDER2008:P0': ('TGT-SKIN-DERMIS', None, ['CON-PHOTOAGING'], [], []),
+    'SCHROEDER2008:E0': ('TGT-SKIN-DERMIS', 'MEC-IRA-MITO-RETROGRADE', ['CON-PHOTOAGING'], None, []),
+    'ICNIRP2013VISIR:E0': ('TGT-LENS', 'MEC-THERMAL-INJURY', ['CON-CATARACT'], None, []),
+    'TEI2016WAON:P0': ('TGT-CARDIO-THERMAL', None, ['CON-HEART-FAILURE'], ['HW-FIR-SAUNA'], []),
+    'TEI2016WAON:E0': ('TGT-CARDIO-THERMAL', 'MEC-THERMAL-CARDIO', ['CON-HEART-FAILURE'], None, []),
+    'ZADIK2019:P0': ('TGT-ORAL-MUCOSA', None, ['CON-ORAL-MUCOSITIS'], ['HW-PBM-LASER'], []),
+    'ZADIK2019:P1': ('TGT-ORAL-MUCOSA', None, ['CON-ORAL-MUCOSITIS'], ['HW-PBM-LASER'], []),
+    'ZADIK2019:P2': ('TGT-ORAL-MUCOSA', None, ['CON-ORAL-MUCOSITIS'], ['HW-PBM-LASER'], []),
+    'ZADIK2019:P3': ('TGT-ORAL-MUCOSA', None, ['CON-ORAL-MUCOSITIS'], ['HW-PBM-LASER'], []),
+    'ZADIK2019:P4': ('TGT-ORAL-MUCOSA', None, ['CON-ORAL-MUCOSITIS'], ['HW-PBM-LASER'], []),
+    'ZADIK2019:E0': ('TGT-ORAL-MUCOSA', None, ['CON-ORAL-MUCOSITIS'], None, ['L.06']),
+    'ARANY2014:P0': ('TGT-DENTAL-PULP', None, ['CON-DENTAL-PULP'], ['HW-PBM-LASER'], []),
+    'ARANY2014:P1': ('TGT-DENTAL-PULP', None, [], ['HW-PBM-LASER'], []),
+    'ARANY2014:E0': ('TGT-DENTAL-PULP', 'MEC-TGFB-ACTIVATION', ['CON-DENTAL-PULP'], None, []),
+    'BARRETT2013:P0': ('TGT-CORTEX', None, ['CON-COGNITION'], ['HW-PBM-LASER'], []),
+    'BARRETT2013:E0': ('TGT-CORTEX', 'MEC-CCO-PHOTOACCEPTOR', ['CON-COGNITION'], None, []),
+    'NAESER2014:P0': ('TGT-CORTEX', None, ['CON-TBI'], ['HW-TRANSCRANIAL-LED'], []),
+    'NAESER2014:E0': ('TGT-CORTEX', 'MEC-CCO-PHOTOACCEPTOR', ['CON-TBI'], None, []),
+    'LIEBERT2021:P0': ('TGT-DOPAMINERGIC', None, ['CON-PARKINSONS'], ['HW-TRANSCRANIAL-LED', 'HW-PBM-LASER'], []),
+    'LIEBERT2021:E0': ('TGT-DOPAMINERGIC', None, ['CON-PARKINSONS'], None, []),
+    'MORO2013:P0': ('TGT-DOPAMINERGIC', None, ['CON-PARKINSONS'], ['HW-RED-LED'], []),
+    'MORO2013:E0': ('TGT-DOPAMINERGIC', 'MEC-CCO-PHOTOACCEPTOR', ['CON-PARKINSONS'], None, ['L.06']),
+    'HAMBLIN2017:E0': ('TGT-MITOCHONDRIA-CCO', 'MEC-CCO-PHOTOACCEPTOR', [], None, ['L.06']),
+    'HUANG2009:E0': ('TGT-MITOCHONDRIA-CCO', 'MEC-BIPHASIC-DOSE', [], None, ['L.06']),
+    'BUZZA2024:E0': ('TGT-PERIPHERAL-NERVE', 'MEC-NERVE-BLOCK', ['CON-PAIN'], None, []),
+    'CHOW2009:E0': ('TGT-NECK-MSK', None, ['CON-NECK-PAIN'], None, []),
+    'SHINHMAR2021:P0': ('TGT-RETINA-CONES', None, ['CON-AGEING-VISION'], ['HW-RED-LED'], ['L.06']),
+    'SHINHMAR2021:E0': ('TGT-RETINA-CONES', 'MEC-CCO-PHOTOACCEPTOR', ['CON-AGEING-VISION'], None, ['L.06']),
+    'SHINHMAR2020:P0': ('TGT-RETINA-PHOTORECEPTOR-MITO', None, ['CON-AGEING-VISION'], ['HW-RED-LED'], ['L.06']),
+    'SHINHMAR2020:E0': ('TGT-RETINA-PHOTORECEPTOR-MITO', 'MEC-CCO-PHOTOACCEPTOR', ['CON-AGEING-VISION'], None, ['L.06']),
+    'POWNER2024:P0': ('TGT-SYSTEMIC-GLUCOSE', None, ['CON-GLUCOSE'], ['HW-RED-LED'], ['L.06']),
+    'POWNER2024:E0': ('TGT-SYSTEMIC-GLUCOSE', 'MEC-CCO-PHOTOACCEPTOR', ['CON-GLUCOSE'], None, ['L.06']),
+    'JEFFERY2025:P0': ('TGT-RETINA-CONES', None, ['CON-AGEING-VISION'], ['HW-NIR-LED'], []),
+    'JEFFERY2025:E0': ('TGT-BODY-OPTICS', 'MEC-NIR-PENETRATION', [], None, []),
+    'JEFFERY2025:E1': ('TGT-RETINA-CONES', None, ['CON-AGEING-VISION'], None, []),
+    'WEINRICH2019:P0': ('TGT-MITOCHONDRIA-CCO', None, [], ['HW-RED-LED'], []),
+    'WEINRICH2019:E0': ('TGT-MITOCHONDRIA-CCO', 'MEC-CCO-PHOTOACCEPTOR', [], None, ['L.06']),
+    'WEINRICH2017:P0': ('TGT-MITOCHONDRIA-CCO', None, [], ['HW-RED-LED'], []),
+    'WEINRICH2017:E0': ('TGT-MITOCHONDRIA-CCO', 'MEC-CCO-PHOTOACCEPTOR', [], None, ['L.06']),
+    'SIVAPATHASUNTHARAM2017:P0': ('TGT-RETINA-PHOTORECEPTOR-MITO', None, ['CON-AGEING-VISION'], ['HW-RED-LED'], []),
+    'SIVAPATHASUNTHARAM2017:E0': ('TGT-RETINA-PHOTORECEPTOR-MITO', 'MEC-CCO-PHOTOACCEPTOR', ['CON-AGEING-VISION'], None, []),
+    'EELLS2003:P0': ('TGT-RETINA-PHOTORECEPTOR-MITO', None, ['CON-RETINAL-TOXICITY'], ['HW-RED-LED'], []),
+    'EELLS2003:E0': ('TGT-RETINA-PHOTORECEPTOR-MITO', 'MEC-CCO-PHOTOACCEPTOR', ['CON-RETINAL-TOXICITY'], None, []),
+    'KARU1999:E0': ('TGT-MITOCHONDRIA-CCO', 'MEC-CCO-PHOTOACCEPTOR', [], None, ['L.06']),
+    'ZIMMERMAN2019:E0': ('TGT-MITOCHONDRIA-CCO', 'MEC-MITO-MELATONIN-HYPOTHESIS', [], None, []),
+    'JIANG2022:P0': ('TGT-EYE-GROWTH', None, ['CON-MYOPIA'], ['HW-RLRL-DEVICE'], []),
+    'JIANG2022:E0': ('TGT-EYE-GROWTH', None, ['CON-MYOPIA'], None, []),
+    'LIU2023:E0': ('TGT-RETINA-HAZARD', 'MEC-PHOTOCHEMICAL-RETINAL', ['CON-RETINAL-INJURY', 'CON-MYOPIA'], None, []),
+    'OSTRIN2024:E0': ('TGT-RETINA-HAZARD', None, ['CON-RETINAL-INJURY', 'CON-MYOPIA'], None, []),
+    'MACLAUGHLIN1982:P0': ('TGT-SKIN-EPIDERMIS', None, ['CON-VITAMIN-D'], [], []),
+    'MACLAUGHLIN1982:E0': ('TGT-SKIN-EPIDERMIS', 'MEC-PREVITAMIN-D3', ['CON-VITAMIN-D'], None, []),
+    'IARC55-1992:E0': ('TGT-SKIN-EPIDERMIS', 'MEC-UV-PHOTODAMAGE', ['CON-SKIN-CANCER'], None, []),
+    'IARC100D-2012:E0': ('TGT-SKIN-EPIDERMIS', 'MEC-UV-PHOTODAMAGE', ['CON-SKIN-CANCER'], None, []),
+    'ICNIRP2004:E0': ('TGT-CORNEA', 'MEC-UV-PHOTODAMAGE', ['CON-PHOTOKERATITIS'], None, []),
+    'ICNIRP2020UVC:E0': ('TGT-CORNEA', 'MEC-UV-PHOTODAMAGE', ['CON-PHOTOKERATITIS'], None, []),
+    'SENGILLO2021:E0': ('TGT-CORNEA', 'MEC-UV-PHOTODAMAGE', ['CON-PHOTOKERATITIS'], None, []),
+    'BUONANNO2020:P0': ('TGT-MICROBES', None, ['CON-HOSPITAL-INFECTION'], ['HW-FAR-UVC-222'], []),
+    'BUONANNO2020:E0': ('TGT-MICROBES', 'MEC-FAR-UVC', ['CON-HOSPITAL-INFECTION'], None, []),
+    'EADIE2021:P0': ('TGT-SKIN-EPIDERMIS', None, [], ['HW-FAR-UVC-222'], []),
+    'EADIE2021:E0': ('TGT-SKIN-EPIDERMIS', 'MEC-FAR-UVC', [], None, []),
+    'FUKUI2020:P0': ('TGT-MICROBES', None, ['CON-HOSPITAL-INFECTION'], ['HW-FAR-UVC-222'], []),
+    'FUKUI2020:E0': ('TGT-MICROBES', 'MEC-FAR-UVC', ['CON-HOSPITAL-INFECTION'], None, []),
+    'LIU2014:P0': ('TGT-SKIN-NO-VASCULAR', None, ['CON-BLOOD-PRESSURE'], ['HW-UVA-SOURCE'], []),
+    'LIU2014:E0': ('TGT-SKIN-NO-VASCULAR', 'MEC-CUTANEOUS-NO', ['CON-BLOOD-PRESSURE'], None, []),
+    'ELMETS2019:E0': ('TGT-SKIN-EPIDERMIS', None, ['CON-PSORIASIS'], None, []),
+    'FISHER2002:E0': ('TGT-SKIN-DERMIS', 'MEC-UV-PHOTODAMAGE', ['CON-PHOTOAGING'], None, []),
+}
+
+# extracted protocols that are not exposure protocols: guidance (moved to recommendations) or observations/measurements
+SKIP_PROTOCOLS = {
+    'BROWN2022:P0': 'recommendation (REC-MEL-DAYTIME)', 'BROWN2022:P1': 'recommendation (REC-MEL-EVENING)', 'BROWN2022:P2': 'recommendation (REC-MEL-SLEEP)',
+    'ICNIRP2013VISIR:P0': 'exposure limit (REC-ICNIRP-IR-EYE)', 'ICNIRP2013VISIR:P1': 'exposure limit (REC-ICNIRP-SKIN-THERMAL)',
+    'ICNIRP2004:P0': 'exposure limit (REC-ICNIRP-UV)',
+    'LAUKKANEN2015:P0': 'observational exposure categories, not a protocol (kept as an effect)',
+    'LIU2023:P0': 'case report of harm, not a protocol (kept as an effect)',
+    'OSTRIN2024:P0': 'device output measurement, not an exposure protocol (kept as an effect)',
+}
+# sources whose extraction gives no spectral region: navigation region, with the reason recorded on the record
+REGION_FALLBACK = {
+    'FIGUEIRO2020': (VIS, 'The lighting spectrum was not captured in the extraction; listed under visible light (white light intervention) for navigation only.'),
+    'LIEBERT2021': (['red', 'NIR_IRA'], 'Device wavelengths are in the paper\'s Supplementary Table 1, which was not read; listed under red and near-infrared as photobiomodulation devices for navigation only.'),
+    'CHOW2009': (['red', 'NIR_IRA'], 'The meta-analysis pools red and infrared low-level laser trials; per-wavelength results were not extracted.'),
+}
+# "ocular" means a device aimed at or worn over the eyes (goggles, a tube over the eye, a ganzfeld, eye-directed lasers).
+# Ordinary viewing of rooms, daylight, light boxes and screens reaches the eyes too but is not eye-targeted delivery;
+# those records keep ocular false and say "through the eyes (ordinary viewing)" in their notes.
+OCULAR_DIRECT = {'WOOD2013:P1', 'BRAINARD2001:P0', 'NOSEDA2016:P0', 'SHINHMAR2021:P0', 'SHINHMAR2020:P0', 'JIANG2022:P0'}
+OCULAR_RECS = {'REC-ICNIRP-BLUE', 'REC-ICNIRP-IR-EYE', 'REC-ICNIRP-UV', 'REC-RLRL-CAUTION'}
+MERGE_PUBS = {'ICNIRP2013VISIR': 'ICNIRP2013'}  # same guideline found by two workers
+
+EXTRA_PUBS = [
+    {
+        'key': 'SCHOLLHORN2023', 'title': 'Melanopic irradiance defines the impact of evening display light on sleep latency, melatonin and alertness',
+        'authors': ['Schöllhorn I', 'Stefani O', 'Lucas RJ', 'Spitschan M', 'Slawik HC', 'Cajochen C'], 'year': 2023, 'journal': 'Communications Biology', 'volume': '6', 'pages': '228',
+        'doi': '10.1038/s42003-023-04598-4', 'pmid': None, 'url': 'https://www.nature.com/articles/s42003-023-04598-4',
+        'verified_via': ['https://www.nature.com/articles/s42003-023-04598-4', 'research/REFERENCES.md (bibliographic details checked 2026-12-22)'], 'read': 'full text', 'kind': 'original',
+        'study_design': 'laboratory_human', 'evidence': 'controlled_human', 'population': 'Healthy young men', 'sample_size': {'value': 72, 'where': 'Methods', 'quote': 'Seventy-two healthy male participants'},
+        'findings': ['Displays with low versus high melanopic output, at matched colour and luminance, were viewed for 3.5 h starting 4 h before habitual bedtime at 60 cm.',
+                     'Lower melanopic light gave shorter sleep latency (largest group p = 0.024), less melatonin suppression, about 0.5 h earlier melatonin onset and lower alertness.',
+                     'Across groups, log melanopic EDI predicted sleep latency (adjusted R2 = 0.77) and melatonin AUC (adjusted R2 = 0.89); alertness showed no dose-response.'],
+        'limitations': ['Men only, healthy and young.', 'Custom five-primary display; consumer displays cannot hold colour constant while changing melanopic output in the same way.', 'Lowest melanopic EDI values are stated inconsistently between sections (about 4 or 5 lx).'],
+        'regions': VIS, 'priority_researchers': [],
+        'protocols': [{
+            'title': 'Evening display light with low or high melanopic output at constant colour, 3.5 h before bedtime',
+            'protocol_type': 'experimental', 'objective': 'prevention', 'target': 'ipRGC', 'ocular': True, 'regions': VIS,
+            'params': {
+                'luminance_cd_m2': {'value': [27, 284], 'unit': 'cd/m2', 'where': 'Methods', 'quote': 'Groups 1 to 3 spanned 27 to 134 cd/m2, and group 4 was 284 cd/m2', 'status': 'reported'},
+                'melanopic_edi': {'value': [5, 150], 'unit': 'lx', 'where': 'Results', 'quote': 'about 5 lx mEDI (LM, intensity 1) to about 150 lx mEDI (HM, intensity 4)', 'status': 'reported'},
+                'duration': {'value': 3.5, 'unit': 'h', 'where': 'Methods', 'quote': 'exposed to LM or HM, respectively, for 3.5 h', 'status': 'reported'},
+                'distance': {'value': 60, 'unit': 'cm', 'where': 'Methods', 'quote': 'at a distance of 60 cm in front of the screen', 'status': 'reported'},
+                'time_of_day': {'value': 'starting 4 h before habitual bedtime', 'where': 'Methods', 'quote': 'starting 4 h before habitual bedtime', 'status': 'reported'},
+                'population': {'value': '72 healthy men in four light intensity groups of 18', 'where': 'Methods', 'quote': 'Seventy-two healthy male participants', 'status': 'reported'},
+            },
+            'control': 'Within-subject: low versus high melanopic condition', 'outcomes': ['Sleep latency', 'Melatonin suppression and onset', 'Subjective alertness (KSS)'],
+            'effect_size': 'See findings', 'adverse_effects': ['none reported in what was read'], 'contraindications': [], 'hardware': 'Custom five-primary display'}],
+        'effects': [{'title': 'Melanopic content of evening display light, not colour or brightness alone, drives sleep and melatonin effects', 'regions': VIS, 'wavelength_nm': None,
+                     'target': 'ipRGC', 'mechanism': 'melanopsin', 'response': 'Lower melanopic output shortened sleep latency, reduced melatonin suppression and advanced melatonin onset, with dose-response across melanopic EDI.',
+                     'direction': 'context_dependent', 'evidence': 'controlled_human', 'uncertainties': ['Young men only', 'Laboratory display, not a consumer device']}],
+    },
+    {
+        'key': 'OH2015', 'title': 'Analysis of circadian properties and healthy levels of blue light from smartphones at night',
+        'authors': ['Oh JH', 'Yoo H', 'Park HK', 'Do YR'], 'year': 2015, 'journal': 'Scientific Reports', 'volume': '5', 'pages': '11325',
+        'doi': '10.1038/srep11325', 'pmid': None, 'url': 'https://www.nature.com/articles/srep11325',
+        'verified_via': ['research/REFERENCES.md (checked against the publisher page 2026-12-22; the 2026-12-23 fetch failed)'], 'read': 'bibliographic and summary', 'kind': 'original',
+        'study_design': 'computational_or_theoretical', 'evidence': 'cellular_or_laboratory', 'population': None, 'sample_size': None,
+        'findings': ['Spectra of three phone displays (two LCD, one AMOLED) were measured with a spectroradiometer at 20 cm at full brightness; all show a narrow blue peak.', 'Circadian illuminance and melatonin suppression were estimated from the spectra (models, not measurements in people).'],
+        'limitations': ['Device measurements and model estimates only; no human outcomes.', 'Phones from 2014; current displays differ.', 'Values not re-read in this release; summary from the project reference list.'],
+        'regions': VIS, 'priority_researchers': [], 'protocols': [], 'effects': [],
+    },
+]
+
+RECS = [
+    # id, title, objective, conditions, population, pubs, effects, summary, regions, params, precautions, ocular, hardware, modes
+    ('REC-MEL-DAYTIME', 'Daytime indoor light: at least 250 lux melanopic EDI at the eye', 'OBJ-OPTIMIZATION', ['CON-SLEEP-QUALITY'],
+     'Healthy adults aged 18 to 55 with regular daytime schedules (as stated by the source).', ['BROWN2022', 'CIES026-2018'], ['BROWN2022:E0'],
+     'Expert consensus (Brown et al. 2022): throughout the day, a minimum melanopic EDI of 250 lux at the eye, measured in the vertical plane at about 1.2 m height; daylight first where available.',
+     VIS, {'melanopic_edi': (250, 'the recommended minimum melanopic EDI is 250 lux at the eye measured in the vertical plane'), 'distance': None,
+           'time_of_day': 'Throughout the daytime'},
+     ['Not intended for night shift workers; the source notes special considerations for children, older people and clinical populations.', 'Melanopic EDI is not photopic illuminance: a display or lamp has to be measured to know its melanopic EDI.', 'A longer time under dimmer light is not stated by the source to make up for a lower level.'],
+     True, ['HW-DAYLIGHT', 'HW-ROOM-LIGHTING', 'HW-DISPLAY-TAB-A9-PLUS', 'HW-DISPLAY-ONEPLUS-8-PRO', 'HW-DISPLAY-MONITOR'], ['L.01', 'L.02']),
+    ('REC-MEL-EVENING', 'Evening light: at most 10 lux melanopic EDI from at least 3 hours before bedtime', 'OBJ-PREVENTION', ['CON-CIRCADIAN-DISRUPTION', 'CON-SLEEP-QUALITY'],
+     'Healthy adults aged 18 to 55 with regular daytime schedules (as stated by the source).', ['BROWN2022', 'GOOLEY2011', 'CHANG2015', 'SCHOLLHORN2023'], ['BROWN2022:E1', 'CHANG2015:E0', 'GOOLEY2011:E0'],
+     'Expert consensus (Brown et al. 2022): starting at least 3 hours before bedtime, a maximum melanopic EDI of 10 lux at the eye, vertical plane at about 1.2 m. Controlled studies show evening room light and tablet light suppress or delay melatonin.',
+     VIS, {'melanopic_edi': (10, 'the recommended maximum melanopic EDI is 10 lux measured at the eye'), 'time_of_day': 'starting at least 3 hours before bedtime'},
+     ['Not intended for night shift workers.', 'Display brightness settings do not tell the melanopic EDI at the eye; measure it (Calibration).'],
+     True, ['HW-ROOM-LIGHTING', 'HW-DISPLAY-TAB-A9-PLUS', 'HW-DISPLAY-ONEPLUS-8-PRO', 'HW-DISPLAY-MONITOR', 'HW-BLUE-BLOCKING-GLASSES'], ['L.04']),
+    ('REC-MEL-SLEEP', 'Sleep environment: at most 1 lux melanopic EDI (10 lux if vision is needed)', 'OBJ-PREVENTION', ['CON-CIRCADIAN-DISRUPTION', 'CON-SLEEP-QUALITY'],
+     'Healthy adults aged 18 to 55 with regular daytime schedules (as stated by the source).', ['BROWN2022'], ['BROWN2022:E1'],
+     'Expert consensus (Brown et al. 2022): the sleep environment should be as dark as possible, with a maximum ambient melanopic EDI of 1 lux at the eye; where activities need vision at night, a maximum of 10 lux melanopic EDI at the eye.',
+     VIS, {'melanopic_edi': (1, 'The recommended maximum ambient melanopic EDI is 1 lux measured at the eye.'), 'time_of_day': 'night-time sleep environment'},
+     ['Visual safety comes first: older adults may need more light for safe movement at night (as stated by the source).'],
+     True, ['HW-ROOM-LIGHTING'], ['L.04']),
+    ('REC-ICNIRP-BLUE', 'Keep retinal blue-light exposure within ICNIRP limits', 'OBJ-PREVENTION', ['CON-RETINAL-INJURY'],
+     'Everyone; occupational and general exposure (ICNIRP guideline).', ['ICNIRP2013'], ['ICNIRP2013:E0'],
+     'ICNIRP 2013 limits blue-light-weighted radiance dose to 1 x 10^6 J m-2 sr-1 for 0.25 s to 10,000 s and radiance to 100 W m-2 sr-1 beyond 10,000 s (B(lambda) weighted, peak 435-440 nm). Values were read from a text extraction of the guideline and should be checked against the typeset PDF.',
+     ['violet_blue'], {}, ['Do not stare at intense sources (bright LEDs, the sun, lasers).', 'Limits are for healthy adults and are not treatment doses.'],
+     True, [], ['L.02']),
+    ('REC-ICNIRP-IR-EYE', 'Keep infrared exposure of the eye within ICNIRP limits (780 nm to 3 um)', 'OBJ-PREVENTION', ['CON-CATARACT'],
+     'Everyone; occupational and general exposure (ICNIRP guideline).', ['ICNIRP2013'], ['ICNIRP2013VISIR:E0'],
+     'ICNIRP 2013: infrared irradiance of the cornea and lens (780-3000 nm, 780-1000 nm weighted 0.3) of at most 100 W/m2 for exposures of 1000 s or longer; for shorter exposures 18 x t^-0.75 x 10^3 W/m2. Chronic high infrared exposure is linked to cataract. Read from a text extraction; check against the typeset PDF.',
+     ['NIR_IRA', 'longwave_IR'], {'irradiance': (100, 'EEL IR ¼ 100 W mj2 for t Q 1000 s', 'W/m2', 'Guideline, Eq. 21 (text extraction)')},
+     ['Near-infrared is invisible: no glare or blink reflex warns of overexposure.', 'Do not look into infrared LED panels or lamps.'],
+     True, ['HW-NIR-LED'], []),
+    ('REC-ICNIRP-SKIN-THERMAL', 'Avoid skin burns from intense visible and infrared sources (ICNIRP limit for exposures up to 10 s)', 'OBJ-PREVENTION', [],
+     'Everyone (ICNIRP guideline).', ['ICNIRP2013'], [],
+     'ICNIRP 2013: skin thermal limit of 2.0 x 10^4 x t^0.25 J/m2 for exposures up to 10 s; for longer exposures heat-stress guidance applies instead. Read from a text extraction; check against the typeset PDF.',
+     VIS + ['NIR_IRA', 'longwave_IR'], {}, ['Stop if the skin feels hot.', 'Heat from high-power red and near-infrared panels is not covered by display safety limits.'],
+     False, ['HW-RED-LED', 'HW-NIR-LED', 'HW-PBM-LASER'], []),
+    ('REC-ICNIRP-UV', 'Keep ultraviolet exposure within ICNIRP limits (180-400 nm)', 'OBJ-PREVENTION', ['CON-PHOTOKERATITIS', 'CON-SKIN-CANCER'],
+     'Everyone; the skin limit is a desirable goal for the most sensitive skin types (ICNIRP guideline).', ['ICNIRP2004', 'ICNIRP2020UVC', 'IARC55-1992'], ['ICNIRP2004:E0', 'ICNIRP2020UVC:E0', 'IARC55-1992:E0'],
+     'ICNIRP 2004: within 8 hours, effective (S(lambda)-weighted, peak 270 nm) radiant exposure of the eye at most 30 J/m2, also a desirable goal for sensitive skin; UVA (315-400 nm) unweighted exposure of the eye at most 10^4 J/m2. IARC classifies solar radiation as carcinogenic to humans.',
+     ['UVC', 'UVB', 'UVA'], {'energy_density': (30, 'should not exceed 30 J m2 effective spectrally weighted', 'J/m2', 'Exposure Limits section'), 'duration': (8, 'within an 8-h period', 'h', 'Exposure Limits section')},
+     ['Ultraviolet functionality is not part of this app.', 'Germicidal UVC lamps must never shine on people.', 'No ultraviolet self-treatment is recommended here.'],
+     True, ['HW-GERMICIDAL-254', 'HW-FAR-UVC-222', 'HW-DAYLIGHT'], []),
+    ('REC-RLRL-CAUTION', 'Eye-directed red light devices: caution, clinician supervision only', 'OBJ-PREVENTION', ['CON-MYOPIA', 'CON-RETINAL-INJURY'],
+     'Children and adults considering repeated low-level red light for myopia.', ['JIANG2022', 'LIU2023', 'OSTRIN2024'], ['JIANG2022:E0', 'LIU2023:E0', 'OSTRIN2024:E0'],
+     'A randomized trial reports slower axial elongation with repeated 650 nm light, but measured outputs of commercial devices can exceed retinal maximum permissible exposure and a case of foveal damage is reported. The app never runs eye-directed protocols.',
+     ['red'], {}, ['Never look into red or near-infrared LEDs or lasers.', 'Eye-directed light only under an eye specialist\'s care.'],
+     True, ['HW-RLRL-DEVICE'], ['L.06']),
+]
+
+CONTRA = [
+    ('CI-NO-OCULAR-PBM', 'No direct eye-directed photobiomodulation from this app', 'Protocols that shine red or near-infrared light into the eyes (670 nm vision studies, myopia devices) are recorded as published research only. Device outputs can exceed retinal exposure limits (Ostrin 2024) and retinal damage is reported (Liu 2023).', ['CON-RETINAL-INJURY'], ['red', 'NIR_IRA'], ['OSTRIN2024', 'LIU2023']),
+    ('CI-NO-UV-SELF-TREATMENT', 'No ultraviolet self-treatment', 'Ultraviolet exposure causes erythema, photokeratitis, photoaging and skin cancer; clinical ultraviolet phototherapy is given under medical supervision. This app has no ultraviolet functions.', ['CON-SKIN-CANCER', 'CON-PHOTOKERATITIS'], ['UVC', 'UVB', 'UVA'], ['ICNIRP2004', 'IARC55-1992', 'ELMETS2019', 'SENGILLO2021']),
+    ('CI-GERMICIDAL-UVC', 'Germicidal 254 nm lamps must not expose people', 'Direct exposure to conventional germicidal lamps causes photokeratitis and skin erythema (case series and ICNIRP statement).', ['CON-PHOTOKERATITIS'], ['UVC'], ['ICNIRP2020UVC', 'SENGILLO2021']),
+    ('CI-BRIGHT-LIGHT-THERAPY', 'Bright light therapy: hypomania and other side effects', 'Reviewed side effects of bright light therapy include hypomania (relevant in bipolar disorder) and autonomic activation; trials were run with clinical screening.', ['CON-SAD', 'CON-MDD'], VIS, ['TERMAN2005', 'LAM2016']),
+    ('CI-NIGHT-SHIFT', 'Melanopic light recommendations do not apply to night shift workers', 'The consensus recommendations were written for healthy adults with regular daytime schedules; the source excludes night shift work and notes special considerations for children, older people and clinical populations.', ['CON-CIRCADIAN-DISRUPTION'], VIS, ['BROWN2022']),
+    ('CI-PBM-THERMAL', 'High power density photobiomodulation can heat tissue', 'The MASCC/ISOO guideline marks several intra-oral protocols (417-1000 mW/cm2) as having a potential thermal effect and says parameters must not be interchanged or extrapolated.', ['CON-ORAL-MUCOSITIS'], ['red', 'NIR_IRA'], ['ZADIK2019']),
+    ('CI-IR-EYE', 'Infrared and intense light: protect the eyes', 'Chronic high infrared exposure of the lens is linked to cataract; near-infrared gives no visual warning.', ['CON-CATARACT'], ['NIR_IRA', 'longwave_IR'], ['ICNIRP2013']),
+]
+
+# ---------------------------------------------------------------- helpers
+
+UNIT_OK = {
+    'wavelength': {'nm'}, 'bandwidth': {'nm'}, 'irradiance': {'mW/cm2', 'W/m2', 'uW/cm2'}, 'illuminance': {'lx'}, 'luminance': {'cd/m2'},
+    'duration': {'s', 'min', 'h'}, 'energy_density': {'J/cm2', 'mJ/cm2', 'J/m2'}, 'area': {'cm2', 'mm2', 'm2'}, 'distance': {'cm', 'mm', 'm'},
+    'melanopic_edi': {'lx'}, 'count': {'count'},
+}
+ALIASES = {'lux': 'lx', 'mw/cm2': 'mW/cm2', 'mw/cm²': 'mW/cm2', 'µw/cm2': 'uW/cm2', 'µw/cm²': 'uW/cm2', 'w/m2': 'W/m2', 'w/m²': 'W/m2',
+           'j/cm2': 'J/cm2', 'j/cm²': 'J/cm2', 'mj/cm2': 'mJ/cm2', 'j/m2': 'J/m2', 'sec': 's', 'seconds': 's', 'minutes': 'min', 'mins': 'min',
+           'hours': 'h', 'hr': 'h', 'hrs': 'h', 'cm²': 'cm2', 'mm²': 'mm2'}
+FIELD = {'wavelength_nm': 'wavelength', 'bandwidth_nm': 'bandwidth', 'irradiance': 'irradiance', 'illuminance_lx': 'illuminance', 'luminance_cd_m2': 'luminance',
+         'duration': 'duration', 'energy_density': 'energy_density', 'area': 'area', 'distance': 'distance', 'melanopic_edi': 'melanopic_edi'}
+TEXTF = {'orientation': 'orientation', 'anatomical_location': 'anatomical_location', 'time_of_day': 'time_of_day', 'frequency': 'frequency', 'study_period': 'period', 'population': 'population'}
+
+
+def norm_unit(u):
+    if not u:
+        return None, ''
+    u = str(u).strip()
+    head = re.split(r'[\s(]', u, maxsplit=1)[0]
+    rest = u[len(head):].strip()
+    h = ALIASES.get(head.lower(), head)
+    return h, rest
+
+
+def num_forms(x):
+    out = set()
+    if isinstance(x, (int, float)):
+        out.add(('%g' % x))
+        if float(x).is_integer():
+            i = int(x)
+            out |= {str(i), f'{i:,}', f'{i:,}'.replace(',', ' '), f'{i:,}'.replace(',', '\u2009'), f'{i:,}'.replace(',', '\u202f')}
+        else:
+            out.add(str(x))
+            out.add(('%g' % x).replace('.', '·'))
+    return out
+
+
+def in_quote(v, quote):
+    q = (quote or '').replace('\u00a0', ' ')
+    vals = v if isinstance(v, list) else [v]
+    for x in vals:
+        if not any(re.search(r'(?<![\d.])' + re.escape(f) + r'(?![\d])', q) for f in num_forms(x)):
+            return False
+    return True
+
+
+def prov(pub, p, note=None):
+    out = {'publication': pub}
+    loc = p.get('where')
+    if loc:
+        out['location'] = str(loc)[:300]
+    n = note
+    if p.get('quote'):
+        qn = f'Source text: "{p["quote"]}"'
+        n = f'{n}. {qn}' if n else qn
+    if n:
+        out['note'] = n[:1000]
+    return out
+
+
+def unavailable(field):
+    if field in TEXTF.values():
+        return {'status': 'unavailable', 'value': None}
+    canon = {'wavelength': 'nm', 'bandwidth': 'nm', 'irradiance': 'mW/cm2', 'illuminance': 'lx', 'luminance': 'cd/m2', 'duration': 's',
+             'energy_density': 'J/cm2', 'area': 'cm2', 'distance': 'cm', 'melanopic_edi': 'lx'}[field]
+    return {'status': 'unavailable', 'value': None, 'unit': canon}
+
+
+def parse_num(v):
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return v
+    if isinstance(v, list) and len(v) == 2 and all(isinstance(a, (int, float)) and not isinstance(a, bool) for a in v):
+        return [v[0], v[1]] if v[0] <= v[1] else [v[1], v[0]]
+    return None
+
+
+def quantity(field, p, pub, ctx, notes):
+    """Extracted parameter -> quantity object; anything not storable becomes unavailable plus a note."""
+    if not p:
+        return unavailable(field)
+    v = parse_num(p.get('value'))
+    unit, qual = norm_unit(p.get('unit'))
+    conv = None
+    if unit == 'W/cm2' and field == 'irradiance' and v is not None:
+        f = 1000
+        v = [a * f for a in v] if isinstance(v, list) else v * f
+        unit, conv = 'mW/cm2', 'converted from W/cm2 (x1000)'
+    if unit == 'kJ/m2' and field == 'energy_density' and v is not None:
+        v = [a * 1000 for a in v] if isinstance(v, list) else v * 1000
+        unit, conv = 'J/m2', 'converted from kJ/m2 (x1000)'
+    if v is None and field == 'distance' and str(p.get('unit')).strip() == 'inch':
+        m_ = re.match(r'^\s*([0-9.]+)\s*inch', str(p.get('value')))
+        if m_:
+            v, unit, conv = round(float(m_.group(1)) * 2.54, 2), 'cm', f'converted from {m_.group(1)} inch (x2.54)'
+    if 'per nm' in str(p.get('unit')) or 'unverified' in str(p.get('unit')):
+        v = None  # spectral irradiance or an unit the extractor could not confirm: kept as a note only
+    if v is None or unit not in UNIT_OK[field] or (isinstance(v, (int, float)) and v == 0):
+        notes.append(f'{field.replace("_", " ")}: reported as "{p.get("value")}{" " + str(p.get("unit")) if p.get("unit") else ""}" ({p.get("where") or "source"}); not stored as a value because it is not a single figure in an accepted unit.')
+        L(f'- {ctx} {field}: kept as note (value {p.get("value")!r}, unit {p.get("unit")!r})')
+        return unavailable(field)
+    st = p.get('status') or 'reported'
+    note_bits = []
+    if qual:
+        note_bits.append(f'Unit as written: {p.get("unit")}')
+    if conv:
+        note_bits.append(conv)
+        st = 'derived'
+    if st == 'reported' and not in_quote(v, p.get('quote')):
+        st = 'derived'
+        note_bits.append('The figure is not written in the quoted sentence itself; it was computed from, or read next to, that text by the extractor')
+        L(f'- {ctx} {field}: {v} {unit} marked derived (not literally in quote)')
+    if st == 'derived':
+        if p.get('formula'):
+            note_bits.append(f'Derived: {p["formula"]}')
+        if not note_bits:
+            note_bits.append('Derived by the extractor')
+    return {'status': st, 'value': v, 'unit': unit, 'provenance': prov(pub, p, '; '.join(note_bits) or None)}
+
+
+def tquantity(p, pub):
+    if not p or p.get('value') in (None, '', []):
+        return {'status': 'unavailable', 'value': None}
+    v = p['value']
+    if isinstance(v, list):
+        v = '–'.join(str(a) for a in v) + (f' {p["unit"]}' if p.get('unit') and p['unit'] not in ('text', 'description', 'as stated') else '')
+    elif not isinstance(v, str):
+        v = str(v) + (f' {p["unit"]}' if p.get('unit') and p['unit'] not in ('text', 'description', 'as stated') else '')
+    return {'status': 'reported', 'value': str(v)[:500], 'provenance': prov(pub, p)}
+
+
+def spd(p, pub):
+    if not p or not p.get('value'):
+        return {'status': 'unavailable', 'value': None}
+    return {'status': 'reported', 'description': str(p['value'])[:500], 'provenance': prov(pub, p)}
+
+
+def regions_of(rs):
+    out = [r for r in (rs or []) if r in REGIONS]
+    return out
+
+
+def tags_of(rs):
+    return ['broadband'] if 'broadband' in (rs or []) else []
+
+
+def clip(s, n):
+    s = str(s)
+    return s if len(s) <= n else s[:n - 1] + '…'
+
+
+# ---------------------------------------------------------------- build
+
+def main():
+    pubs = {}
+    workers = {}
+    researchers = {}
+    for f in sorted(glob.glob(os.path.join(EXT, '*.json'))):
+        d = json.load(open(f, encoding='utf-8'))
+        w = d['worker']
+        for p in d['publications']:
+            p['_worker'] = w
+            if p['key'] in MERGE_PUBS:
+                tgt = MERGE_PUBS[p['key']]
+                workers.setdefault('merge', []).append(p)
+                continue
+            pubs[p['key']] = p
+        for r in d.get('researchers', []):
+            k = r['name'].split()[-1].upper().replace('-', '')
+            if k in researchers:
+                researchers[k]['key_publications'] = sorted(set(researchers[k]['key_publications']) | set(r.get('key_publications', [])))
+                researchers[k]['regions'] = sorted(set(researchers[k].get('regions', [])) | set(r.get('regions', [])))
+            else:
+                researchers[k] = dict(r)
+    for p in EXTRA_PUBS:
+        p['_worker'] = 'integrator'
+        pubs[p['key']] = p
+    # merged publications contribute protocols/effects under the surviving key
+    for p in workers.get('merge', []):
+        tgt = pubs[MERGE_PUBS[p['key']]]
+        tgt.setdefault('_merged', []).append(p)
+        tgt['findings'] = tgt.get('findings', []) + [x for x in p.get('findings', []) if x not in tgt.get('findings', [])]
+        tgt['regions'] = [r for r in REGIONS if r in set(tgt.get('regions') or []) | set(p.get('regions') or [])]
+        L(f'- merged {p["key"]} into {MERGE_PUBS[p["key"]]} (same DOI)')
+
+    pid = lambda k: 'PUB-' + re.sub(r'[^A-Z0-9-]', '', k.upper())
+    rid = {}
+    for k, r in researchers.items():
+        rid[r['name']] = 'RES-' + re.sub(r'[^A-Z0-9]', '', k)
+
+    out = {k: [] for k in ['publications', 'researchers', 'targets', 'mechanisms', 'objectives', 'conditions', 'effects', 'protocols', 'recommendations', 'contraindications', 'hardware']}
+    eff_ids = {}
+    used_t, used_m, used_c, used_h = set(), set(), set(), set()
+
+    def pub_researchers(p):
+        ids = []
+        for n in p.get('priority_researchers', []) or []:
+            for name, i in rid.items():
+                if name.split()[-1].lower() == n.split()[-1].lower() and i not in ids:
+                    ids.append(i)
+        for name, i in rid.items():
+            r = researchers[i[4:]] if i[4:] in researchers else None
+        return ids
+
+    # pass 1: publications
+    for key, p in pubs.items():
+        pub_id = pid(key)
+        rec = {'id': pub_id, 'verification': dict(VER_SOURCE, note=clip(f'Checked by fetching: {", ".join(p.get("verified_via") or [])}. Read: {p.get("read")}.', 1000)),
+               'provenance': {'source': 'research/light-biology/extraction/' + p['_worker'] + '.json', 'prepared_by': PROV['prepared_by'], 'note': f'Kind: {p.get("kind")}'},
+               'title': clip(p['title'], 600), 'authors': p['authors'] or ['(authors not shown on the source page)'],
+               'study_design': p['study_design'], 'evidence': p['evidence'], 'certainty': 'not_assessed'}
+        if p.get('year'):
+            rec['year'] = int(p['year'])
+        j = p.get('journal')
+        if j:
+            vol = ', '.join(x for x in [f'vol {p["volume"]}' if p.get('volume') else '', f'issue {p["issue"]}' if p.get('issue') else '', f'pp {p["pages"]}' if p.get('pages') else ''] if x)
+            rec['journal'] = clip(j + (f' ({vol})' if vol else ''), 300)
+        if p.get('doi'):
+            rec['doi'] = p['doi']
+        if p.get('pmid'):
+            rec['pmid'] = str(p['pmid'])
+        if p.get('url') and str(p['url']).startswith('https://'):
+            rec['url'] = p['url']
+        if p.get('population'):
+            rec['population'] = clip(p['population'], 1000)
+        ss = p.get('sample_size')
+        if ss and isinstance(ss.get('value'), int) and ss['value'] > 0:
+            st = 'reported' if in_quote(ss['value'], ss.get('quote')) else 'derived'
+            q = {'status': st, 'value': ss['value'], 'unit': 'count', 'provenance': prov(pub_id, ss, None if st == 'reported' else 'Counted from the quoted text')}
+            rec['sample_size'] = q
+        else:
+            rec['sample_size'] = {'status': 'unavailable', 'value': None, 'unit': 'count'}
+        rec['findings'] = [clip(x, 2000) for x in p.get('findings', []) if x]
+        rec['limitations'] = [clip(x, 2000) for x in p.get('limitations', []) if x]
+        rs = regions_of(p.get('regions'))
+        if rs:
+            rec['regions'] = rs
+        t = tags_of(p.get('regions')) + ([p['kind']] if p.get('kind') else [])
+        if t:
+            rec['tags'] = t
+        rr = pub_researchers(p)
+        if rr:
+            rec['researchers'] = rr
+        out['publications'].append(rec)
+
+    def eff_record(key, i, e, pub_id):
+        mk = f'{key}:E{i}'
+        m = M.get(mk)
+        if not m:
+            print('missing effect mapping', mk)
+            sys.exit(1)
+        target, mech, conds, _, modes = m
+        rs = regions_of(e.get('regions')) or (['longwave_IR'] if target == 'TGT-CARDIO-THERMAL' else None)
+        fb_note = None
+        if not rs:
+            # region not stated by the extractor: use the publication's, else the recorded fallback
+            rs = regions_of(pubs[key].get('regions'))
+        if not rs and key in REGION_FALLBACK:
+            rs, fb_note = REGION_FALLBACK[key]
+        if not rs:
+            print('no region', mk)
+            sys.exit(1)
+        eid = f'EFF-{re.sub(r"[^A-Z0-9-]", "", key.upper())}-{i + 1}'
+        eff_ids[mk] = eid
+        rec = {'id': eid, 'verification': dict(VER_SOURCE, note='Effect summarised from the cited publication.'), 'title': clip(e['title'], 300), 'regions': rs,
+               'target': target, 'response': clip(e.get('response') or e['title'], 3000), 'direction': e['direction'], 'objectives': [],
+               'publications': [pub_id], 'evidence': e['evidence'], 'certainty': 'not_assessed'}
+        if target == 'TGT-CARDIO-THERMAL' and not regions_of(e.get('regions')):
+            rec['uncertainties'] = ['The exposure is whole-body heat, not a defined optical waveband; listed under longer-wave infrared for navigation only.']
+        if fb_note:
+            rec['uncertainties'] = rec.get('uncertainties', []) + [fb_note]
+        wl = e.get('wavelength_nm')
+        if wl:
+            notes = []
+            wl = dict(wl, unit=wl.get('unit') or 'nm')
+            q = quantity('wavelength', wl, pub_id, mk, notes)
+            if q['status'] != 'unavailable':
+                rec['wavelength'] = q
+        if mech:
+            rec['mechanism'] = mech
+            used_m.add(mech)
+        if conds:
+            rec['conditions'] = conds
+            used_c.update(conds)
+            rec['objectives'] = sorted({CONDS[c][1] for c in conds})
+        if not rec['objectives']:
+            rec['objectives'] = ['OBJ-PREVENTION'] if e['direction'] == 'harmful' else ['OBJ-OPTIMIZATION']
+        u = [x for x in (e.get('uncertainties') or []) if x]
+        if u:
+            rec['uncertainties'] = rec.get('uncertainties', []) + [clip(x, 1000) for x in u]
+        if e.get('mechanism') and not str(e['mechanism']).lower().startswith(('not ', 'n/a')):
+            rec['notes'] = clip('Mechanism as described by the source: ' + e['mechanism'], 2000)
+        if modes:
+            rec['related_modes'] = modes
+        if tags_of(e.get('regions')):
+            rec['tags'] = ['broadband']
+        used_t.add(target)
+        return rec
+
+    # pass 2: effects and protocols
+    for key, p in pubs.items():
+        pub_id = pid(key)
+        srcs = [(key, p)] + [(key, q) for q in p.get('_merged', [])]
+        ei = 0
+        for _, src in srcs:
+            for e in src.get('effects') or []:
+                mk_src = f'{src["key"]}:E{(src.get("effects") or []).index(e)}'
+                rec = eff_record(src['key'], (src.get('effects') or []).index(e), e, pub_id)
+                out['effects'].append(rec)
+        pi = 0
+        for _, src in srcs:
+            for i, pr in enumerate(src.get('protocols') or []):
+                mk = f'{src["key"]}:P{i}'
+                if mk in SKIP_PROTOCOLS:
+                    L(f'- {mk} not stored as a protocol: {SKIP_PROTOCOLS[mk]}')
+                    continue
+                m = M.get(mk)
+                if not m:
+                    print('missing protocol mapping', mk)
+                    sys.exit(1)
+                target, _, conds, hw, modes = m
+                pi += 1
+                prid = f'PRO-{re.sub(r"[^A-Z0-9-]", "", key.upper())}-{pi}'
+                notes = []
+                params = pr.get('params') or {}
+                rs = regions_of(pr.get('regions')) or regions_of(p.get('regions'))
+                if not rs and key in REGION_FALLBACK:
+                    rs = REGION_FALLBACK[key][0]
+                    notes.append(REGION_FALLBACK[key][1])
+                if not rs:
+                    print('protocol without region', mk)
+                    sys.exit(1)
+                objective = {'prevention': 'OBJ-PREVENTION', 'optimization': 'OBJ-OPTIMIZATION', 'therapeutic': 'OBJ-THERAPEUTIC'}[pr['objective']]
+                rec = {'id': prid, 'verification': dict(VER_SOURCE, note='Parameters copied from the cited publication where stated; missing ones are unavailable.'),
+                       'title': clip(pr['title'], 300), 'protocol_type': pr['protocol_type'], 'objective': objective, 'conditions': conds, 'target': target,
+                       'publications': [pub_id], 'regions': rs}
+                for k in ['wavelength_nm', 'bandwidth_nm']:
+                    rec[FIELD[k]] = quantity(FIELD[k], params.get(k), pub_id, mk, notes)
+                rec['spd'] = spd(params.get('spd_description'), pub_id)
+                for k in ['irradiance', 'illuminance_lx', 'luminance_cd_m2', 'duration', 'energy_density', 'area', 'distance']:
+                    rec[FIELD[k]] = quantity(FIELD[k], params.get(k), pub_id, mk, notes)
+                if params.get('melanopic_edi'):
+                    rec['melanopic_edi'] = quantity('melanopic_edi', params.get('melanopic_edi'), pub_id, mk, notes)
+                for k, f in TEXTF.items():
+                    rec[f] = tquantity(params.get(k), pub_id)
+                rec['ocular'] = mk in OCULAR_DIRECT
+                if pr.get('ocular') and not rec['ocular']:
+                    notes.append('Route: light reaches the eyes through ordinary viewing (room, daylight, light box or screen); not eye-targeted delivery.')
+                oc = [clip(x, 1000) for x in (pr.get('outcomes') or []) if x]
+                if pr.get('effect_size'):
+                    oc.append(clip('Effect size: ' + pr['effect_size'], 1000))
+                if pr.get('control'):
+                    oc.append(clip('Control: ' + pr['control'], 1000))
+                rec['outcomes'] = oc
+                rec['adverse_effects'] = [clip(x, 1000) for x in (pr.get('adverse_effects') or []) if x] or ['Not reported in what was read']
+                if hw:
+                    rec['equipment'] = hw
+                    used_h.update(hw)
+                if pr.get('hardware'):
+                    rec['equipment_note'] = clip('As described by the source: ' + pr['hardware'], 2000)
+                rec['evidence'] = src['evidence'] if src['evidence'] != 'established_clinical_or_guideline' or pr['protocol_type'] == 'clinical' else src['evidence']
+                rec['certainty'] = 'not_assessed'
+                rec['consumer_display_feasibility'] = 'unknown'
+                if modes:
+                    rec['related_modes'] = modes
+                cis = []
+                if rec['ocular'] and any(r in ('red', 'NIR_IRA') for r in rs):
+                    cis.append('CI-NO-OCULAR-PBM')
+                if any(r in ('UVC', 'UVB', 'UVA') for r in rs):
+                    cis.append('CI-NO-UV-SELF-TREATMENT')
+                if key == 'ZADIK2019':
+                    cis.append('CI-PBM-THERMAL')
+                if key in ('LAM2016', 'TERMAN1998', 'TERMAN2001'):
+                    cis.append('CI-BRIGHT-LIGHT-THERAPY')
+                if cis:
+                    rec['contraindications'] = cis
+                stated_ci = [x for x in (pr.get('contraindications') or []) if x and 'not stated' not in x.lower()]
+                if stated_ci:
+                    notes.append('Contraindications or exclusions stated by the source: ' + '; '.join(stated_ci))
+                tg = tags_of(pr.get('regions'))
+                if pr.get('condition'):
+                    notes.append(f'Condition as stated: {pr["condition"]}')
+                if notes:
+                    rec['notes'] = clip(' '.join(notes), 4000)
+                if tg:
+                    rec['tags'] = tg
+                used_t.add(target)
+                used_c.update(conds)
+                out['protocols'].append(rec)
+
+    # recommendations
+    for (rid_, title, obj, conds, popn, rpubs, reffs, summary, rs, params, prec, ocular, hw, modes) in RECS:
+        rec = {'id': rid_, 'verification': dict(VER_SOURCE, note='Wording and values checked against the cited guideline or consensus; not yet reviewed by a scientist, so not approved as guidance.'),
+               'title': title, 'objective': obj, 'conditions': conds, 'population': popn, 'supporting_publications': [pid(k) for k in rpubs],
+               'supporting_protocols': [], 'supporting_effects': [eff_ids[e] for e in reffs], 'evidence_summary': summary, 'regions': rs}
+        for f in ['wavelength', 'irradiance', 'illuminance', 'duration', 'energy_density', 'distance']:
+            rec[f] = unavailable(f)
+        main_pub = pid(rpubs[0])
+        for f, val in params.items():
+            if val is None:
+                continue
+            if f == 'time_of_day':
+                continue
+            if f == 'melanopic_edi':
+                v, q = val
+                rec['melanopic_edi'] = {'status': 'reported', 'value': v, 'unit': 'lx', 'provenance': {'publication': main_pub, 'location': 'Recommendations', 'note': f'Source text: "{q}"'}}
+            else:
+                v, q, unit, loc = val
+                rec[f] = {'status': 'reported', 'value': v, 'unit': unit, 'provenance': {'publication': main_pub, 'location': loc, 'note': f'Source text: "{q}". Exposure limit, not a dose to aim for.'}}
+        tod = params.get('time_of_day')
+        rec['time_of_day'] = {'status': 'reported', 'value': tod, 'provenance': {'publication': main_pub, 'location': 'Recommendations'}} if tod else {'status': 'unavailable', 'value': None}
+        rec['frequency'] = {'status': 'unavailable', 'value': None}
+        if hw:
+            rec['hardware'] = hw
+            used_h.update(hw)
+        rec['precautions'] = prec
+        rec['ocular'] = rid_ in OCULAR_RECS
+        rec['status'] = 'proposed'
+        if modes:
+            rec['related_modes'] = modes
+        rec['contraindications'] = {'REC-MEL-DAYTIME': ['CI-NIGHT-SHIFT'], 'REC-MEL-EVENING': ['CI-NIGHT-SHIFT'], 'REC-MEL-SLEEP': ['CI-NIGHT-SHIFT'], 'REC-ICNIRP-UV': ['CI-NO-UV-SELF-TREATMENT', 'CI-GERMICIDAL-UVC'],
+                                    'REC-RLRL-CAUTION': ['CI-NO-OCULAR-PBM'], 'REC-ICNIRP-IR-EYE': ['CI-IR-EYE']}.get(rid_, [])
+        used_c.update(conds)
+        out['recommendations'].append(rec)
+
+    for (cid, title, desc, conds, rs, cpubs) in CONTRA:
+        out['contraindications'].append({'id': cid, 'verification': dict(VER_SOURCE, note='Summarises the cited sources.'), 'title': title, 'description': desc,
+                                         'conditions': conds, 'regions': rs, 'publications': [pid(k) for k in cpubs]})
+        used_c.update(conds)
+
+    for tid, (name, system, desc, rs) in TARGETS.items():
+        if tid in used_t:
+            out['targets'].append({'id': tid, 'verification': VER_CURATED, 'name': name, 'system': system, 'description': desc, 'regions': rs})
+    for mid, (name, desc, tg, mpubs) in MECHS.items():
+        if mid in used_m:
+            out['mechanisms'].append({'id': mid, 'verification': dict(VER_SOURCE, note='Description summarises the cited publications.'), 'name': name, 'description': desc,
+                                      'targets': [t for t in tg if t in used_t], 'publications': [pid(k) for k in mpubs]})
+    for cid, (name, obj) in CONDS.items():
+        if cid in used_c:
+            out['conditions'].append({'id': cid, 'verification': VER_CURATED, 'name': name, 'objectives': [obj]})
+    for hid, (name, kind, rs, desc, dev) in HW.items():
+        if hid in used_h or dev:
+            h = {'id': hid, 'verification': VER_CURATED, 'name': name, 'kind': kind, 'regions': rs, 'description': desc}
+            if dev:
+                h['device_profile'] = dev
+            out['hardware'].append(h)
+
+    # researchers
+    pubkeys = set(pubs)
+    for k, r in sorted(researchers.items()):
+        rec = {'id': rid[r['name']], 'verification': dict(VER_SOURCE, note=clip(f'Role: {r.get("role")} ({r.get("role_basis")}).', 1000)), 'name': r['name']}
+        if r.get('affiliation'):
+            rec['affiliation'] = clip(r['affiliation'], 300)
+        if r.get('specialization'):
+            rec['specialization'] = r['specialization']
+        if r.get('profile_url') and str(r['profile_url']).startswith('https://'):
+            rec['profile_url'] = r['profile_url']
+        kp = [pid(x) for x in r.get('key_publications', []) if x in pubkeys]
+        if kp:
+            rec['publications'] = kp
+        rs = regions_of(r.get('regions'))
+        if rs:
+            rec['regions'] = rs
+        role = r.get('role') or ''
+        if k == 'ZIMMERMAN':
+            rec['verification']['note'] = 'Role: author of a hypothesis paper (optical engineering, company affiliation); no experimental study by him was verified here, and no institutional profile was found.'
+            rec['tags'] = ['hypothesis author']
+            out['researchers'].append(rec)
+            continue
+        rec['tags'] = ['communicator'] if 'communicator' in role and 'both' not in role else (['researcher', 'communicator'] if role == 'both' else ['researcher'])
+        out['researchers'].append(rec)
+    # publication -> researcher links also from researcher records
+    by_pub = {}
+    for r in out['researchers']:
+        for pp in r.get('publications', []):
+            by_pub.setdefault(pp, set()).add(r['id'])
+    for p in out['publications']:
+        ids = list(dict.fromkeys((p.get('researchers') or []) + sorted(by_pub.get(p['id'], []))))
+        if ids:
+            p['researchers'] = ids
+
+    ds = {'schema': 'vlp-knowledge/1',
+          'dataset': {'id': 'light-biology', 'title': 'Light and human biology: verified publications, effects and exposure protocols', 'version': DATASET_VERSION, 'kind': 'full', 'synthetic': False,
+                      'created_at': TODAY, 'license': 'CC BY 4.0 (dataset compilation; cited works keep their own copyright)',
+                      'provenance': {'prepared_by': PROV['prepared_by'], 'source': 'Publications fetched from PubMed, PubMed Central, publishers, guideline bodies and institutional repositories; extraction files in research/light-biology/extraction',
+                                     'method': 'Values copied only where the source states them, with location and quoted text; missing values unavailable; derived values marked; no scientific review yet', 'note': 'Reviewed practical recommendations: none yet. Recommendations are proposed, pending scientific review.'},
+                      'description': 'Representative coverage of ultraviolet, visible, near-infrared and longer-wave infrared effects on human biology for prevention, optimization and therapy. Published protocols and recommendations are separate; feasibility is not efficacy.'},
+          }
+    for k, v in out.items():
+        ds[k] = v
+    with open(OUT, 'w', encoding='utf-8') as fh:
+        json.dump(ds, fh, ensure_ascii=False, indent=1)
+        fh.write('\n')
+    counts = {k: len(v) for k, v in out.items()}
+    with open(LOG, 'w', encoding='utf-8') as fh:
+        fh.write('# Conversion log (generated by scripts/build-light-biology.py)\n\n')
+        fh.write('Counts: ' + ', '.join(f'{k} {v}' for k, v in counts.items()) + '\n\n')
+        fh.write('\n'.join(log) + '\n')
+    print(json.dumps(counts))
+
+
+if __name__ == '__main__':
+    main()
