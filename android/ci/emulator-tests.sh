@@ -47,7 +47,7 @@ adb exec-out run-as io.github.jalam1001.vlp.debug tar cf - files/screens > "$EVI
 (cd "$EVIDENCE" && tar xf screens.tar 2>/dev/null && mv files/screens screens && rm -rf files screens.tar) || true
 adb logcat -d > "$EVIDENCE/logcat-instrumented.txt" || true
 
-# Upgrade from v0.2.0: install the published v0.2.0 APK, run it once, then
+# Upgrade from the previous release (v0.3.0): install the published v0.3.0 APK, run it once, then
 # install this build over it (same signing key, no uninstall).
 V020_APK="${V020_APK:-}"
 if [ -n "$V020_APK" ] && [ -f "$V020_APK" ]; then
@@ -58,16 +58,16 @@ if [ -n "$V020_APK" ] && [ -f "$V020_APK" ]; then
     adb shell am force-stop io.github.jalam1001.vlp
     before=$(adb shell dumpsys package io.github.jalam1001.vlp | grep -E "firstInstallTime" | head -1 | tr -d '\r ')
     v_before=$(adb shell dumpsys package io.github.jalam1001.vlp | grep -E "versionName" | head -1 | tr -d '\r ')
-    echo "v0.2.0 installed: $v_before $before" | tee -a "$EVIDENCE/upgrade.txt"
+    echo "v0.3.0 installed: $v_before $before" | tee -a "$EVIDENCE/upgrade.txt"
     UPGRADE_BEFORE="$before"
   else
-    echo "v0.2.0 APK did not install" | tee -a "$EVIDENCE/upgrade.txt"; fail=1
+    echo "v0.3.0 APK did not install" | tee -a "$EVIDENCE/upgrade.txt"; fail=1
   fi
 else
-  echo "upgrade test NOT RUN: no v0.2.0 APK" | tee "$EVIDENCE/upgrade.txt"
+  echo "upgrade test NOT RUN: no v0.3.0 APK" | tee "$EVIDENCE/upgrade.txt"
 fi
 
-# Release APK: install (over v0.2.0 when present), launch, and confirm it keeps running.
+# Release APK: install (over v0.3.0 when present), launch, and confirm it keeps running.
 adb logcat -c || true
 if adb install -r "$APKS/app-release.apk" | tee "$EVIDENCE/install-release.txt" | grep -q Success; then
   adb shell am start -W -n io.github.jalam1001.vlp/.ui.MainActivity | tee "$EVIDENCE/release-launch.txt"
@@ -86,7 +86,7 @@ if adb install -r "$APKS/app-release.apk" | tee "$EVIDENCE/install-release.txt" 
     v_after=$(adb shell dumpsys package io.github.jalam1001.vlp | grep -E "versionName" | head -1 | tr -d '\r ')
     echo "after upgrade: $v_after $after" | tee -a "$EVIDENCE/upgrade.txt"
     if [ "$after" = "$UPGRADE_BEFORE" ] && [ "$v_after" = "versionName=0.3.0" ]; then
-      echo "upgrade=PASS (installed over v0.2.0 without uninstalling; same first install time, so app data was kept)" | tee -a "$EVIDENCE/upgrade.txt"
+      echo "upgrade=PASS (installed over v0.3.0 without uninstalling; same first install time, so app data was kept)" | tee -a "$EVIDENCE/upgrade.txt"
     else
       echo "upgrade=FAIL" | tee -a "$EVIDENCE/upgrade.txt"; fail=1
     fi
