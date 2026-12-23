@@ -127,7 +127,7 @@ mod tests {
         assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_calcStatus(E, C, 5, 0), 4);
         assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_bufPush(E, C, -1, 1.0), 0);
         assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_asGain(E, C, 4), 8.0);
-        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_cieTables(E, C), 0);
+        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_cieTables(E, C), 1);
         assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_feasParam(E, C, 4, 1, 5.0, 5.0, 1, 0.0, 6.0), 0);
         assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_feasEmitted(E, C, 300.0, 310.0), 0);
         assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_feasRole(E, C, 9), 2);

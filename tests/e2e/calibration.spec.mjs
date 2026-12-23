@@ -201,7 +201,7 @@ test('synthetic fixtures: labelled everywhere, plots and reference calculations'
   await expect(page.locator('#x-detail tr[data-calc="1"]')).toContainText('from SYNTHETIC input');
   await page.locator('#x-items li[data-measurement="fx-absolute-spectrum"] button').click();
   await expect(page.locator('#x-detail tr[data-calc="4"]')).toContainText('0.011 mW/cm²');
-  await expect(page.locator('#x-detail tr[data-calc="5"]')).toContainText('CIE weighting tables are not built into this version');
+  await expect(page.locator('#x-detail tr[data-calc="5"]')).toContainText('132.22 lx (from SYNTHETIC input)');
   await page.locator('#x-items li[data-measurement="fx-uncalibrated-irradiance"] button').click();
   await expect(page.locator('#x-detail tr[data-calc="1"]')).toContainText('no calibration on record');
   await shot(page, 'detail-synthetic');

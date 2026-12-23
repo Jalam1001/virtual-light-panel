@@ -20,7 +20,7 @@
     "6": "The spectrum is relative; this needs an absolute, calibrated spectrum.",
     "7": "The band lies outside the measured wavelength range; nothing is extrapolated.",
     "8": "The spectrum must cover 380 to 780 nm at 5 nm or finer (CIE S 026).",
-    "9": "The official CIE weighting tables are not built into this version yet.",
+    "9": "The CIE weighting tables are not available in this build.",
     "10": "A relative spectrum also needs an illuminance reading from a calibrated lux meter at the same position.",
     "11": "Needs at least two repeated readings.",
     "12": "The measurements were not taken under equivalent conditions.",

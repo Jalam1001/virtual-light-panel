@@ -59,3 +59,12 @@ test('device profile schema v2; the four test devices stay pending with nothing 
     for (const v of [...Object.values(d.display), ...Object.values(d.optical), d.brightness_control]) assert.equal(v.provenance, 'unavailable', f);
   }
 });
+
+test('CIE tables in the core are current and the data files match their checksums', async () => {
+  const { execFileSync } = await import('node:child_process');
+  execFileSync(process.execPath, [new URL('../../scripts/build-cie-tables.mjs', import.meta.url).pathname, '--check']);
+  for (const f of ['CIE_a-opic_action_spectra.csv', 'CIE_sle_photopic.csv', 'CIE_std_illum_D65.csv']) {
+    const m = j(`data/reference/cie/${f.replace('D65.csv', 'D65.csv_metadata_v2').replace(/\.csv$/, '.csv_metadata')}.json`);
+    assert.equal(m.rightsList[0].rightsIdentifier, 'CC BY-SA 4.0', f);
+  }
+});

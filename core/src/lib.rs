@@ -18,7 +18,8 @@
 //! - [`safety`]: thermal and brightness rules shared by every platform.
 //! - [`spectral`]: band integration, spectral fractions, 440 to 495 nm blue
 //!   irradiance and CIE S 026 melanopic quantities from a measured SPD.
-//! - [`cie`]: the CIE weighting tables (empty until the official files are in).
+//! - [`cie`]: the CIE S 026 melanopic and V(λ) weighting tables (CIE data,
+//!   CC BY-SA 4.0), generated from `data/reference/cie/`.
 //! - [`stats`]: repeatability statistics and Student's t.
 //! - [`compare`]: device comparison with uncertainty propagation.
 //! - [`as7341`]: AS7341 raw-count handling (relative units only).
@@ -32,6 +33,7 @@ pub mod as7341;
 pub mod calc;
 pub mod calibration;
 pub mod cie;
+mod cie_tables;
 pub mod color;
 pub mod compare;
 pub mod dose;

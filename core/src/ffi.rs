@@ -499,8 +499,11 @@ mod tests {
         assert_eq!(vlp_spd_covers_cie(), 1);
         assert!((vlp_spd_blue() - 55.0).abs() < 1e-12);
         assert!((vlp_w_m2_to_mw_cm2(vlp_spd_blue()) - 5.5).abs() < 1e-12);
-        assert_eq!(vlp_cie_tables(), 0);
-        assert!(vlp_spd_mel_edi().is_nan(), "no CIE tables: no mEDI");
+        assert_eq!(vlp_cie_tables(), 1);
+        // Flat 1 W m-2 nm-1: E_mel = sum of s_mel over 380-780 nm; DER is relative, so finite.
+        let edi = vlp_spd_mel_edi();
+        assert!(edi.is_finite() && edi > 0.0, "mEDI {edi}");
+        assert!(vlp_spd_mel_der().is_finite());
         vlp_buf_push(1, 2.0);
         assert_eq!(vlp_spd_validate(), 1);
         assert!(vlp_spd_blue().is_nan());

@@ -376,7 +376,7 @@ class AppFlowTest {
         assertTrue(onMain { ma.mstate.measurements.all { it.synthetic } })
         assertTrue(onMain { ma.mstate.profile("synthetic-test-device")!!.isSynthetic })
 
-        // Measurement detail: energy density is available from the calibrated radiometer; melanopic EDI is not.
+        // Measurement detail: energy density is available from the calibrated radiometer; melanopic EDI needs a spectrum.
         onMain { ma.section = Section.EXPERIMENTS; ma.expSub = "measurements" }
         compose.waitForIdle()
         compose.onNodeWithTag("x-item-fx-radiometer").performScrollTo().performClick()

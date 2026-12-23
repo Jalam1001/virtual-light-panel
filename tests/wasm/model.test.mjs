@@ -53,10 +53,19 @@ test('absolute calibrated flat spectrum: band, blue and fraction reference value
   near(calc(m, M.CALC.bandIrradiance).value, 0.011, 1e-12);
   near(calc(m, M.CALC.spectralFraction).value, 13.75, 1e-12);
   near(calc(m, M.CALC.energyDensity).value, 0.024, 1e-12);
-  // No CIE tables in this build: melanopic quantities stay unavailable.
-  assert.equal(core.cieTables(), false);
-  assert.equal(calc(m, M.CALC.melanopicEdi).status, 9);
-  assert.equal(calc(m, M.CALC.melanopicDer).status, 9);
+  // v0.4.0: CIE S 026 tables bundled. Reference worked out from CIE's own
+  // files: mEDI = 0.002 × Σ s_mel(λ)·1 nm / K_mel,v^D65 (1.3262e-3 W/lm), and
+  // DER = (Σ s_mel / (683.002 × Σ V)) / K_mel,v^D65, both over 380 to 780 nm.
+  assert.equal(core.cieTables(), true);
+  const col = (f, c) => read(`data/reference/cie/${f}`).trim().split(/\r?\n/).map((l) => l.split(',')).filter((r) => Number(r[0]) >= 380 && Number(r[0]) <= 780).reduce((a, r) => a + Number(r[c]), 0);
+  const sMel = col('CIE_a-opic_action_spectra.csv', 5);
+  const sV = col('CIE_sle_photopic.csv', 1);
+  const edi = calc(m, M.CALC.melanopicEdi);
+  assert.equal(edi.status, 0);
+  near(edi.value, (0.002 * sMel) / 1.3262e-3, 1e-9);
+  const der = calc(m, M.CALC.melanopicDer);
+  assert.equal(der.status, 0);
+  near(der.value, (sMel / (683.002 * sV)) / 1.3262e-3, 1e-9);
 });
 
 test('relative spectrum from an uncalibrated spectrometer: nothing spectral, no mEDI from lux', () => {
