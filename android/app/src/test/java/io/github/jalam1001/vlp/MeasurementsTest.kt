@@ -95,7 +95,12 @@ class MeasurementsTest {
         near(0.0303, Calc.calculations(byId["fx-radiometer"]!!).first { it.calc == 1 }.value, "energy density")
         // Flat 0.002 W m⁻² nm⁻¹: 440 to 495 nm = 0.011 mW/cm².
         near(0.011, Calc.calculations(byId["fx-absolute-spectrum"]!!).first { it.calc == 4 }.value, "blue")
-        assertEquals(9, Calc.calculations(byId["fx-absolute-spectrum"]!!).first { it.calc == 5 }.status)
+        // v0.4.0, CIE S 026 tables on: mEDI = 0.002 × Σ s_mel / 1.3262e-3, summed from CIE's own file (380 to 780 nm, 1 nm).
+        val root = dir.parentFile.parentFile.parentFile
+        val sMel = File(root, "data/reference/cie/CIE_a-opic_action_spectra.csv").readLines().map { it.split(",") }.filter { it[0].trim().toDouble() in 380.0..780.0 }.sumOf { it[5].trim().toDouble() }
+        val edi = Calc.calculations(byId["fx-absolute-spectrum"]!!).first { it.calc == 5 }
+        assertEquals(0, edi.status)
+        near(0.002 * sMel / 1.3262e-3, edi.value, "melanopic EDI")
         assertEquals(2, Calc.calculations(byId["fx-uncalibrated-irradiance"]!!).first { it.calc == 1 }.status)
         // RGB and lux alone never enable a spectral or irradiance result.
         assertTrue(Calc.calculations(byId["fx-white-5cm"]!!).none { it.status == 0 })

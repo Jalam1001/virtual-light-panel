@@ -76,6 +76,24 @@ object VlpCore {
     @JvmStatic external fun asDarkCorrected(raw: Double, dark: Double): Double
     @JvmStatic external fun asBasicCounts(corrected: Double, again: Int, atime: Int, astep: Int): Double
 
+    // v0.4.0: protocol feasibility (core/src/feasibility.rs).
+    @JvmStatic external fun feasWavelength(req: Int, lo: Double, hi: Double, dev: Int): Int
+    @JvmStatic external fun feasParam(kind: Int, req: Int, lo: Double, hi: Double, dev: Int, dlo: Double, dhi: Double): Int
+    @JvmStatic external fun feasEnergy(req: Int, irr: Int, dur: Int): Int
+    @JvmStatic external fun feasOverall(): Int
+    @JvmStatic external fun feasEmitted(lo: Double, hi: Double): Int
+    @JvmStatic external fun feasRole(kind: Int): Int
+
+    /** The core as the knowledge model's feasibility check uses it. */
+    val feas = object : io.github.jalam1001.vlp.data.Kb.FeasCore {
+        override fun fill(id: Int, values: List<Double>) = VlpCore.fill(id, values)
+        override fun feasWavelength(req: Int, lo: Double, hi: Double, dev: Int) = VlpCore.feasWavelength(req, lo, hi, dev)
+        override fun feasParam(kind: Int, req: Int, lo: Double, hi: Double, dev: Int, dlo: Double, dhi: Double) = VlpCore.feasParam(kind, req, lo, hi, dev, dlo, dhi)
+        override fun feasEnergy(req: Int, irr: Int, dur: Int) = VlpCore.feasEnergy(req, irr, dur)
+        override fun feasOverall() = VlpCore.feasOverall()
+        override fun feasEmitted(lo: Double, hi: Double) = VlpCore.feasEmitted(lo, hi)
+    }
+
     /** Replaces buffer [id] with [values]. The core is single-threaded per call; callers synchronise on [VlpCore]. */
     fun fill(id: Int, values: List<Double>) {
         bufClear(id)

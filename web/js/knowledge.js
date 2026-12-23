@@ -269,7 +269,7 @@ function checkStructure(spec, obj, devices) {
   const kind = checkHeader(obj.dataset, errors);
   const synthetic = isObj(obj.dataset) && obj.dataset.synthetic === true;
   const allowed = new Set(['schema', 'dataset', 'delete', ...spec.order]);
-  for (const k of Object.keys(obj)) if (!allowed.has(k)) issue(warnings, 'W_UNKNOWN_FIELD', k, null);
+  for (const k of Object.keys(obj).sort()) if (!allowed.has(k)) issue(warnings, 'W_UNKNOWN_FIELD', k, null);
   if (obj.delete !== undefined) {
     if (kind !== 'patch') issue(errors, 'E_PATCH', 'delete', null);
     else if (!Array.isArray(obj.delete) || !obj.delete.every(isStr)) issue(errors, 'E_FIELD_TYPE', 'delete', null, 'list of ids');
@@ -291,7 +291,7 @@ function checkStructure(spec, obj, devices) {
       else if (seen.has(id)) issue(errors, 'E_DUP_ID', `${path}.id`, id, seen.get(id));
       else seen.set(id, path);
       for (const f of fields) checkField(spec, f, rec[f.name], `${path}.${f.name}`, id, errors, warnings, refs, devices);
-      for (const k of Object.keys(rec)) {
+      for (const k of Object.keys(rec).sort()) {
         if (names.has(k)) continue;
         if (type === 'protocols' && k === 'recommended') issue(errors, 'E_PROTOCOL_RECOMMENDED', `${path}.recommended`, id);
         else issue(warnings, 'W_UNKNOWN_FIELD', `${path}.${k}`, id);

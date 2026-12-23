@@ -68,6 +68,12 @@ class CoreGoldenTest {
             "spdMelEdi" -> VlpCore.spdMelEdi()
             "stats" -> VlpCore.stats(i(0))
             "logLogFit" -> VlpCore.logLogFit(i(0))
+            "feasWavelength" -> VlpCore.feasWavelength(i(0), a[1], a[2], i(3)).toDouble()
+            "feasParam" -> VlpCore.feasParam(i(0), i(1), a[2], a[3], i(4), a[5], a[6]).toDouble()
+            "feasEnergy" -> VlpCore.feasEnergy(i(0), i(1), i(2)).toDouble()
+            "feasOverall" -> VlpCore.feasOverall().toDouble()
+            "feasEmitted" -> VlpCore.feasEmitted(a[0], a[1]).toDouble()
+            "feasRole" -> VlpCore.feasRole(i(0)).toDouble()
             else -> throw IllegalArgumentException(f)
         }
     }
