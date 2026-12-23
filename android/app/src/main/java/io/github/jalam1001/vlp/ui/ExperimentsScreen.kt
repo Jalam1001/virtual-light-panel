@@ -83,8 +83,14 @@ fun ExperimentsScreen(act: MainActivity, st: MainState) {
     }
 }
 
-private fun chartSeries(s: List<Series>): List<ChartSeries> = s.mapIndexed { i, x ->
-    ChartSeries(x.name, TARGET_COLORS[x.target]?.takeIf { s.count { y -> y.target == x.target } == 1 } ?: SLOTS[i % SLOTS.size], x.synthetic, x.points.map { ChartPoint(it.x, it.y, it.err, it.n) })
+/** The longest series of each light keeps the light's own colour; any other series of that light takes the categorical slots in order. */
+private fun chartSeries(s: List<Series>): List<ChartSeries> {
+    val main = s.indices.groupBy { s[it].target }.mapValues { (_, ix) -> ix.maxBy { s[it].points.size } }
+    var k = 0
+    return s.mapIndexed { i, x ->
+        val c = if (main[x.target] == i) TARGET_COLORS[x.target] else null
+        ChartSeries(x.name, c ?: SLOTS[k++ % SLOTS.size], x.synthetic, x.points.map { ChartPoint(it.x, it.y, it.err, it.n) })
+    }
 }
 
 @Composable

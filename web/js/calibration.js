@@ -696,8 +696,13 @@ function renderDashboard() {
   fillKeep('#d-bright-distance', distances.map((d) => [String(d), `at ${d} cm`]));
   const levels = [...new Set(mine.map((m) => m.stimulus.hardware_brightness).filter((v) => v !== null))].sort((a, b) => a - b);
   fillKeep('#d-dist-level', [['any', 'each brightness setting separately'], ...levels.map((v) => [String(v), `brightness ${Math.round(v * 100)} %`])]);
-  // A light's own colour when it is the only series of that light; otherwise the categorical slots in order.
-  const colorAll = (list) => list.map((s, i) => ({ ...s, color: (list.filter((x) => x.target === s.target).length === 1 && TARGET_COLORS[s.target]) || SLOTS[i % SLOTS.length] }));
+  // The longest series of each light keeps the light's own colour; any other series of that light takes the categorical slots in order.
+  const colorAll = (list) => {
+    const main = new Map();
+    list.forEach((s, i) => { const j = main.get(s.target); if (j === undefined || s.points.length > list[j].points.length) main.set(s.target, i); });
+    let k = 0;
+    return list.map((s, i) => ({ ...s, color: (main.get(s.target) === i && TARGET_COLORS[s.target]) || SLOTS[k++ % SLOTS.length] }));
+  };
   const bd = Number($('#d-bright-distance').value);
   const bSeries = distances.length ? colorAll(M.responseSeries(core, mine, { quantity, x: 'brightness', fixed: { distance_cm: bd } })) : [];
   lineChart($('#d-bright'), { series: bSeries, xLabel: 'Hardware brightness setting', xUnit: '%', yLabel: M.QUANTITIES[quantity].name, yUnit: unit, empty: 'No measurements with a recorded brightness setting yet.', note: 'Points are means of the repeated readings; bars are ±1 SD. Lines join measured points only.' });
