@@ -18,7 +18,7 @@
       <span class="logo" aria-hidden="true"></span>
       <div>
         <h1>Virtual Light Panel</h1>
-        <p class="sub">Software-defined optical instrument · <span id="version">v0.2.0</span> · <span id="net-state">online</span></p>
+        <p class="sub">Software-defined optical instrument · <span id="version">v0.3.0</span> · <span id="net-state">online</span></p>
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Sections">
@@ -99,27 +99,284 @@
       </div>
     </section>
 
-    <!-- CALIBRATION (placeholder) -->
+    <!-- CALIBRATION (v0.3.0) -->
     <section id="tab-calibration" class="tab" data-section="calibration" hidden>
-      <div class="placeholder">In development: the calibration database and measurement profiles arrive in v0.3.0.</div>
-      <div class="card">
-        <h2>What this browser reports</h2>
-        <p class="hint">Read from the browser now. These are not optical measurements.</p>
-        <dl id="device-info" class="readout"></dl>
+      <nav class="subtabs" role="tablist" aria-label="Calibration">
+        <button role="tab" data-sub="measure" aria-selected="true">Measure</button>
+        <button role="tab" data-sub="run">Distance and brightness run</button>
+        <button role="tab" data-sub="profiles">Device profiles</button>
+        <button role="tab" data-sub="sensor">Sensor</button>
+      </nav>
+      <div id="cal-loading" class="note">Loading…</div>
+
+      <div class="subsec" data-subsection="measure">
+        <div class="warn browser-limit" id="browser-limit"><strong>Browser limits.</strong> A web page cannot read or set your screen's hardware brightness, turn off adaptive brightness, or stop the system from dimming the screen. Set the brightness yourself, turn adaptive (auto) brightness off, and type the setting below so it is recorded. The <a class="apk-link" href="https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk">Android app</a> sets hardware brightness itself.</div>
+        <div class="grid">
+          <div class="card">
+            <h2>Light to measure</h2>
+            <label class="row" for="m-profile"><span class="lbl">Device showing the light</span></label>
+            <select id="m-profile" aria-label="Device profile"></select>
+            <div class="row"><span class="lbl">Colour</span></div>
+            <div id="m-targets" class="chips targets" role="radiogroup" aria-label="Measurement colour"></div>
+            <div id="m-custom" hidden>
+              <div class="rgb-in">
+                <label>R <input id="m-r" type="number" min="0" max="255" step="1" inputmode="numeric"></label>
+                <label>G <input id="m-g" type="number" min="0" max="255" step="1" inputmode="numeric"></label>
+                <label>B <input id="m-b" type="number" min="0" max="255" step="1" inputmode="numeric"></label>
+              </div>
+            </div>
+            <label class="row" for="m-intensity"><span class="lbl">Software intensity</span><output id="m-intensity-out" class="val"></output></label>
+            <input id="m-intensity" type="range" min="0" max="100" step="1">
+            <label class="row" for="m-hw"><span class="lbl">Device brightness setting (you set it)</span><span class="val"><input id="m-hw" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="not recorded"> %</span></label>
+            <p class="hint">Recorded as typed by you. Leave empty if you don't know it.</p>
+            <label class="row" for="m-duration"><span class="lbl">Light duration</span><span class="val"><input id="m-duration" type="number" min="5" max="3600" step="1" inputmode="numeric"> s</span></label>
+            <div class="chips" id="m-duration-chips"><button data-s="10">10 s</button><button data-s="30">30 s</button><button data-s="60">1 min</button><button data-s="120">2 min</button><button data-s="300">5 min</button></div>
+            <div class="swatch small" id="m-swatch" aria-label="Colour preview"></div>
+            <p class="hint" id="m-swatch-note"></p>
+          </div>
+          <div class="card">
+            <h2>Instrument and position</h2>
+            <label class="row" for="m-distance"><span class="lbl">Measurement distance</span><span class="val"><input id="m-distance" type="number" min="0" max="1000" step="0.1" inputmode="decimal"> cm</span></label>
+            <div class="chips" id="m-distance-chips"><button data-cm="5">5</button><button data-cm="10">10</button><button data-cm="20">20</button><button data-cm="30">30</button><button data-cm="50">50</button></div>
+            <p class="hint">Instrument distance from the screen surface. These are measurement distances, not recommended viewing or exposure distances.</p>
+            <label class="row" for="m-orientation"><span class="lbl">Orientation</span></label>
+            <input id="m-orientation" type="text" maxlength="200">
+            <label class="row" for="m-angle"><span class="lbl">Angle from the screen normal</span><span class="val"><input id="m-angle" type="number" min="-90" max="90" step="1" inputmode="numeric"> °</span></label>
+            <label class="row" for="i-type"><span class="lbl">Instrument</span></label>
+            <select id="i-type"></select>
+            <div class="two">
+              <input id="i-make" type="text" maxlength="80" placeholder="Make" aria-label="Instrument make">
+              <input id="i-model" type="text" maxlength="80" placeholder="Model" aria-label="Instrument model">
+            </div>
+            <input id="i-serial" type="text" maxlength="80" placeholder="Serial number (optional)" aria-label="Instrument serial number">
+            <label class="row" for="i-cal"><span class="lbl">Instrument calibration</span></label>
+            <select id="i-cal">
+              <option value="unknown">Unknown</option>
+              <option value="uncalibrated">Uncalibrated</option>
+              <option value="factory">Factory calibrated (stated accuracy)</option>
+              <option value="traceable">Traceable certificate</option>
+            </select>
+            <div class="two">
+              <input id="i-cal-date" type="text" maxlength="40" placeholder="Calibration date" aria-label="Calibration date">
+              <input id="i-cal-ref" type="text" maxlength="200" placeholder="Certificate or specification" aria-label="Calibration reference">
+            </div>
+            <button id="m-start" class="primary big" disabled>Show light full screen</button>
+            <button id="m-entry" class="quiet">Enter readings without showing the light</button>
+            <p class="hint">The light fades in over 3 seconds, then stays steady. Read your instrument while it is on; the reading form opens when it ends. Esc, a double tap or Stop ends it at once.</p>
+          </div>
+        </div>
+        <div class="card" id="m-form" hidden>
+          <h2>Readings</h2>
+          <p id="mf-summary" class="desc"></p>
+          <p id="mf-plan" class="note" hidden></p>
+          <div id="mf-rows"></div>
+          <button id="mf-add" class="quiet" type="button">Add another quantity</button>
+          <div class="grid grid-tight">
+            <label>Room and lighting <input id="mf-room" type="text" maxlength="200" placeholder="for example dark room, door closed"></label>
+            <label>Background reading, display off (lx) <input id="mf-ambient" type="number" step="any" inputmode="decimal"></label>
+            <label>Temperature (°C) <input id="mf-temp" type="number" step="any" inputmode="decimal"></label>
+            <label>Humidity (%) <input id="mf-hum" type="number" step="any" inputmode="decimal"></label>
+          </div>
+          <details id="mf-spectrum-box">
+            <summary>Attach a measured spectrum (CSV: wavelength in nm, value)</summary>
+            <input id="mf-spectrum" type="file" accept=".csv,.txt,text/csv">
+            <div class="two">
+              <select id="mf-spectrum-kind" aria-label="Spectrum kind"><option value="relative">Relative (arbitrary units)</option><option value="absolute">Absolute, W/(m² nm)</option></select>
+              <label class="check"><input id="mf-spectrum-cal" type="checkbox"> Spectrometer has a valid spectral calibration</label>
+            </div>
+            <p id="mf-spectrum-msg" class="hint"></p>
+          </details>
+          <div id="mf-as7341" class="note" hidden></div>
+          <label>Experimental notes <textarea id="mf-notes" rows="3" maxlength="4000"></textarea></label>
+          <div class="actions">
+            <button id="mf-save" class="primary">Save measurement</button>
+            <button id="mf-cancel" class="quiet">Discard</button>
+          </div>
+          <p id="mf-msg" class="hint" role="status"></p>
+        </div>
       </div>
-      <div class="card">
-        <h2>Test devices</h2>
-        <p class="hint">Every optical value is recorded as Unavailable until it is measured or taken from a named manufacturer source. No value here is estimated or invented.</p>
-        <ul class="list" id="test-devices"></ul>
+
+      <div class="subsec" data-subsection="run" hidden>
+        <div class="card">
+          <h2>Plan a distance and brightness run</h2>
+          <p class="hint">Measures every chosen colour at every intensity and distance, one step at a time, with the device, instrument and orientation set under Measure. In this browser the levels are software intensity; record the device brightness setting under Measure.</p>
+          <div class="row"><span class="lbl">Colours</span></div>
+          <div id="r-targets" class="chips"></div>
+          <label class="row" for="r-levels"><span class="lbl">Software intensity levels (%)</span></label>
+          <input id="r-levels" type="text" value="25, 50, 75, 100" inputmode="decimal">
+          <div class="row"><span class="lbl">Distances (cm)</span></div>
+          <div id="r-distances" class="chips"></div>
+          <form id="r-add-form" class="inline"><input id="r-add-distance" type="number" min="0.5" max="1000" step="0.5" placeholder="Add a distance" inputmode="decimal" aria-label="Add a distance in cm"><button type="submit">Add</button></form>
+          <div class="grid grid-tight">
+            <label>Repeated readings per step <input id="r-repeats" type="number" min="1" max="20" value="3" inputmode="numeric"></label>
+            <label>Light duration per step (s) <input id="r-duration" type="number" min="5" max="3600" value="30" inputmode="numeric"></label>
+            <label>Quantity <select id="r-quantity"></select></label>
+            <label>Unit <select id="r-unit"></select></label>
+          </div>
+          <button id="r-create" class="primary">Create the run</button>
+          <p class="hint">Distances start at the PRD set of 5, 10, 20, 30 and 50 cm. A display is an extended source, so no inverse-square law is assumed anywhere.</p>
+        </div>
+        <div class="card" id="r-run" hidden>
+          <h2>Run</h2>
+          <p id="r-progress" class="desc"></p>
+          <button id="r-next" class="primary big">Measure the next step</button>
+          <ol id="r-steps" class="steps"></ol>
+          <button id="r-discard" class="quiet">Discard this run</button>
+        </div>
+      </div>
+
+      <div class="subsec" data-subsection="profiles" hidden>
+        <div class="grid">
+          <div class="card">
+            <h2>Device profiles</h2>
+            <p class="hint">Calibration stays pending until real measurements are collected and validated. Synthetic test fixtures never count. No optical value of a device is estimated or invented.</p>
+            <ul id="p-list" class="list"></ul>
+            <form id="p-add" class="stack">
+              <h3>Add a device</h3>
+              <div class="two">
+                <input id="p-add-make" type="text" maxlength="80" placeholder="Manufacturer" aria-label="Manufacturer" required>
+                <input id="p-add-model" type="text" maxlength="80" placeholder="Model" aria-label="Model" required>
+              </div>
+              <select id="p-add-kind" aria-label="Kind"><option value="phone">Phone</option><option value="tablet">Tablet</option><option value="monitor">Monitor</option><option value="lighting">Lighting device</option><option value="other">Other</option></select>
+              <button type="submit">Add device</button>
+            </form>
+          </div>
+          <div class="card" id="p-editor" hidden>
+            <h2 id="p-editor-title">Profile</h2>
+            <div id="p-status"></div>
+            <h3>Display and brightness control</h3>
+            <p class="hint">Each value needs its provenance. A manufacturer value needs the document or page and the date read; a measured value needs the instrument and method.</p>
+            <div id="p-fields"></div>
+            <h3>Calibration status</h3>
+            <select id="p-cal-status" aria-label="Calibration status"><option value="pending">Pending</option><option value="collected">Measurements collected, not validated</option><option value="validated">Validated against a reference</option></select>
+            <div class="two">
+              <input id="p-cal-by" type="text" maxlength="80" placeholder="Validated by" aria-label="Validated by">
+              <input id="p-cal-at" type="text" maxlength="40" placeholder="Date" aria-label="Validation date">
+            </div>
+            <input id="p-cal-method" type="text" maxlength="300" placeholder="Method and reference instrument" aria-label="Validation method">
+            <p class="hint">Validated can only be recorded with who validated it, when and how, and only when the device has genuine measurements.</p>
+            <label>Notes <textarea id="p-notes" rows="2" maxlength="2000"></textarea></label>
+            <div class="actions"><button id="p-save" class="primary">Save profile</button><button id="p-delete" class="quiet danger-text">Delete this device</button></div>
+            <p id="p-msg" class="hint" role="status"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsec" data-subsection="sensor" hidden>
+        <div class="grid">
+          <div class="card">
+            <h2>Optional ESP32 + AS7341 sensor</h2>
+            <p>The AS7341 is a low-cost multispectral sensor, not a calibrated spectrometer. Its channel counts are recorded as raw and dark-corrected relative values only. Absolute spectral irradiance needs a calibration against a reference instrument.</p>
+            <dl class="readout" id="s-support"></dl>
+            <div class="actions">
+              <button id="s-serial">Connect over USB</button>
+              <button id="s-ble">Connect over Bluetooth</button>
+              <label class="file-btn">Import a sensor log <input id="s-file" type="file" accept=".jsonl,.json,.txt"></label>
+            </div>
+            <p class="hint">Firmware, wiring and the packet format are in the repository under firmware/. Physical sensor testing is pending until the hardware arrives.</p>
+          </div>
+          <div class="card">
+            <h2>Readings from the sensor</h2>
+            <div class="grid grid-tight">
+              <label>Gain <select id="s-gain"></select></label>
+              <label>ATIME <input id="s-atime" type="number" min="0" max="255" value="29" inputmode="numeric"></label>
+              <label>ASTEP <input id="s-astep" type="number" min="0" max="65534" value="599" inputmode="numeric"></label>
+            </div>
+            <p id="s-tint" class="hint"></p>
+            <div class="actions"><button id="s-apply" disabled>Send settings</button><button id="s-dark" disabled>Take a dark reading</button><button id="s-clear" class="quiet">Clear</button></div>
+            <p id="s-status" class="desc" role="status">Not connected.</p>
+            <div id="s-chart"></div>
+            <button id="s-use" class="primary" disabled>Use these readings for a measurement</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- EXPERIMENTS (placeholder) -->
+    <!-- EXPERIMENTS: calibration dashboard (v0.3.0) -->
     <section id="tab-experiments" class="tab" data-section="experiments" hidden>
-      <div class="placeholder">In development: measurement recording, exposure calculations and device comparison arrive in v0.3.0.</div>
-      <div class="card">
-        <h2>Planned exposure arithmetic</h2>
-        <p>Energy density D (J/cm²) = irradiance I (mW/cm²) × time t (s) ÷ 1000. The core already implements and tests this formula, but the app will only use it with irradiance that was actually measured. It never derives irradiance from pixel values or lux alone, and equal energy delivered at different irradiances need not have equal biological effects.</p>
+      <nav class="subtabs" role="tablist" aria-label="Experiments">
+        <button role="tab" data-sub="dashboard" aria-selected="true">Calibration dashboard</button>
+        <button role="tab" data-sub="measurements">Measurements</button>
+        <button role="tab" data-sub="compare">Compare devices</button>
+        <button role="tab" data-sub="files">Import and export</button>
+      </nav>
+      <div class="subsec" data-subsection="dashboard">
+        <div class="card">
+          <label class="row" for="d-profile"><span class="lbl">Device</span></label>
+          <select id="d-profile" aria-label="Device for the dashboard"></select>
+          <div id="d-status"></div>
+        </div>
+        <div class="grid two-col">
+          <div class="card">
+            <h2>Brightness response</h2>
+            <div class="two">
+              <select id="d-quantity" aria-label="Quantity"></select>
+              <select id="d-bright-distance" aria-label="Distance"></select>
+            </div>
+            <div id="d-bright"></div>
+          </div>
+          <div class="card">
+            <h2>Distance response</h2>
+            <select id="d-dist-level" aria-label="Brightness level"></select>
+            <div id="d-dist"></div>
+            <p id="d-fit" class="hint"></p>
+          </div>
+          <div class="card">
+            <h2>Spectral channels</h2>
+            <select id="d-spec-m" aria-label="Measurement with spectral data"></select>
+            <div id="d-spec"></div>
+          </div>
+          <div class="card">
+            <h2>Repeatability</h2>
+            <div id="d-rep"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Calibration parameters and provenance</h2>
+          <div id="d-params"></div>
+        </div>
+      </div>
+      <div class="subsec" data-subsection="measurements" hidden>
+        <div class="card">
+          <div class="two"><select id="x-profile" aria-label="Filter by device"></select><select id="x-kind" aria-label="Filter"><option value="all">All measurements</option><option value="genuine">Genuine only</option><option value="synthetic">Synthetic fixtures only</option></select></div>
+          <p id="x-count" class="hint"></p>
+          <ul id="x-items" class="list"></ul>
+        </div>
+        <div class="card" id="x-detail" hidden></div>
+        <div class="card">
+          <h2>Exposure arithmetic</h2>
+          <p>Energy density (J/cm²) = irradiance (mW/cm²) × duration (s) ÷ 1000. It is calculated only from an irradiance measured with a calibrated radiometer, or integrated from an absolute spectrum from a calibrated spectroradiometer. It is never derived from pixel values, brightness settings or lux, and equal energy delivered at different irradiances need not have equal biological effects. These are measurements of a light source, not exposure recommendations.</p>
+        </div>
+      </div>
+      <div class="subsec" data-subsection="compare" hidden>
+        <div class="card">
+          <h2>Compare devices under equivalent conditions</h2>
+          <div class="two"><select id="c-a" aria-label="First device"></select><select id="c-b" aria-label="Second device"></select></div>
+          <select id="c-q" aria-label="Quantity"></select>
+          <p class="hint">Only measurements with the same colour, intensity, brightness setting, distance, orientation and angle are compared. Uncertainties combine as uncorrelated; an unknown uncertainty stays unknown.</p>
+          <div id="c-table"></div>
+          <div id="c-chart"></div>
+        </div>
+      </div>
+      <div class="subsec" data-subsection="files" hidden>
+        <div class="grid">
+          <div class="card">
+            <h2>Import</h2>
+            <p class="hint">Measurements JSON or CSV exported by either app, a device profile, a sensor log (.jsonl) or a spectrum CSV (attach it under Measure).</p>
+            <label class="file-btn">Choose a file <input id="f-import" type="file" accept=".json,.csv,.jsonl,.txt"></label>
+            <p id="f-msg" class="desc" role="status"></p>
+          </div>
+          <div class="card">
+            <h2>Export</h2>
+            <p class="hint">JSON holds everything, including spectra and sensor counts. CSV holds one row per reading.</p>
+            <div class="actions"><button id="f-json">Download JSON</button><button id="f-csv">Download CSV</button></div>
+          </div>
+          <div class="card">
+            <h2>Synthetic test fixtures</h2>
+            <p>Loads made-up test data on a fictional "Synthetic test device" so you can try the workflow, plots and calculations. Every fixture is labelled SYNTHETIC wherever it appears, never counts towards a device's calibration and never belongs to one of your devices.</p>
+            <div class="actions"><button id="f-fixtures">Load synthetic fixtures</button><button id="f-clear-fixtures" class="quiet">Remove synthetic fixtures</button></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -171,13 +428,13 @@
       </div>
       <div class="card" id="android-card">
         <h2>Android app</h2>
-        <p>The native Android app (v0.2.0, Android 13 and later) runs the same light engine and adds what a browser can't: hardware screen brightness, immersive full screen, screen-awake control, device, battery, thermal and ambient light sensor readings, a measurement mode, and session and measurement records you can export as JSON or CSV. It works offline and needs no account.</p>
+        <p>The native Android app (v0.3.0, Android 13 and later) runs the same light and calculation engine and adds what a browser can't: hardware screen brightness (including brightness levels in a measurement run), immersive full screen, screen-awake control, device, battery, thermal and ambient light sensor readings, and a Bluetooth link to the optional sensor. Measurements, device profiles and the calibration dashboard work the same in both, and the files move between them. It works offline and needs no account.</p>
         <p><a id="apk-link" class="primary-link" href="https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk">Download the APK</a> · <a href="https://github.com/Jalam1001/virtual-light-panel/releases/latest" rel="noopener" target="_blank">Release notes and checksums</a></p>
         <p class="hint">Android asks you to allow installs from your browser the first time. Later versions install over this one.</p>
       </div>
       <div class="card">
         <h2>About</h2>
-        <p>Virtual Light Panel <span id="about-version">v0.2.0</span>. Core <span id="core-version">—</span> (Rust, WebAssembly). MIT License.</p>
+        <p>Virtual Light Panel <span id="about-version">v0.3.0</span>. Core <span id="core-version">—</span> (Rust, WebAssembly). MIT License.</p>
         <p>This is a research instrument, not a medical device. It makes no therapeutic claim and does not replace prescribed treatment.</p>
         <p><a href="https://github.com/Jalam1001/virtual-light-panel" rel="noopener" target="_blank">Source code</a></p>
       </div>
@@ -200,6 +457,14 @@
         <button id="hud-pause">Pause</button>
         <button id="hud-stop" class="stop">STOP</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Full-screen measurement light -->
+  <div id="mlight" class="light" hidden tabindex="-1" aria-label="Measurement light. Double-tap or Esc to stop.">
+    <div id="mhud" class="hud">
+      <div class="hud-top"><span id="mhud-what"></span><span id="mhud-time" class="hud-time"></span></div>
+      <div class="hud-buttons"><button id="mhud-stop" class="stop">STOP</button></div>
     </div>
   </div>
 

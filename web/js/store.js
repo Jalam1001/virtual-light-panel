@@ -1,7 +1,11 @@
 // Local persistence: presets, session history and settings live in this
 // browser's localStorage only. Nothing leaves the device.
 
-const KEYS = { presets: 'vlp.presets.v1', history: 'vlp.history.v1', settings: 'vlp.settings.v1', last: 'vlp.last.v1' };
+const KEYS = {
+  presets: 'vlp.presets.v1', history: 'vlp.history.v1', settings: 'vlp.settings.v1', last: 'vlp.last.v1',
+  // v0.3.0 calibration data
+  profiles: 'vlp.profiles.v1', measurements: 'vlp.measurements.v1', plan: 'vlp.plan.v1', measure: 'vlp.measure.v1',
+};
 const HISTORY_LIMIT = 50;
 
 function read(key, fallback) {
@@ -60,6 +64,34 @@ export const store = {
   },
   saveLast(config) {
     return write(KEYS.last, config);
+  },
+  // v0.3.0: device profiles the user added or edited, measurements, the
+  // current characterisation plan and the measurement-mode settings.
+  profiles() {
+    const p = read(KEYS.profiles, []);
+    return Array.isArray(p) ? p : [];
+  },
+  saveProfiles(list) {
+    return write(KEYS.profiles, list);
+  },
+  measurements() {
+    const m = read(KEYS.measurements, []);
+    return Array.isArray(m) ? m : [];
+  },
+  saveMeasurements(list) {
+    return write(KEYS.measurements, list);
+  },
+  plan() {
+    return read(KEYS.plan, null);
+  },
+  savePlan(p) {
+    return p ? write(KEYS.plan, p) : (localStorage.removeItem(KEYS.plan), true);
+  },
+  measureConfig() {
+    return read(KEYS.measure, null);
+  },
+  saveMeasureConfig(c) {
+    return write(KEYS.measure, c);
   },
   clearAll() {
     Object.values(KEYS).forEach((k) => localStorage.removeItem(k));

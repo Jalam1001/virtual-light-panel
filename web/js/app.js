@@ -1,5 +1,6 @@
 import { loadCore, MODES, PROFILES, hex, unpack } from './core.js';
 import { store } from './store.js';
+import { initCalibration, __test as calTest } from './calibration.js';
 
 export const APP_VERSION = '0.3.0';
 
@@ -431,24 +432,10 @@ function wireTabs() {
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
     document.querySelectorAll('.tab').forEach((t) => { t.hidden = t.dataset.section !== b.dataset.tab; });
-    if (b.dataset.tab === 'calibration') renderDeviceInfo();
     b.scrollIntoView({ block: 'nearest', inline: 'center' });
   }));
   const sel = document.querySelector('.tabs button[aria-selected="true"]');
   if (sel) sel.parentElement.scrollLeft = sel.offsetLeft - (sel.parentElement.clientWidth - sel.offsetWidth) / 2;
-}
-
-function renderDeviceInfo() {
-  const rows = [
-    ['Screen (CSS pixels)', `${screen.width} × ${screen.height}`],
-    ['Device pixel ratio', String(window.devicePixelRatio)],
-    ['Screen (device pixels, from the two above)', `${Math.round(screen.width * devicePixelRatio)} × ${Math.round(screen.height * devicePixelRatio)}`],
-    ['Colour gamut reported', matchMedia('(color-gamut: rec2020)').matches ? 'rec2020' : matchMedia('(color-gamut: p3)').matches ? 'p3' : matchMedia('(color-gamut: srgb)').matches ? 'srgb' : 'not reported'],
-    ['High dynamic range reported', matchMedia('(dynamic-range: high)').matches ? 'yes' : 'no'],
-    ['Browser', navigator.userAgent],
-  ];
-  const dl = $('#device-info');
-  dl.replaceChildren(...rows.map(([k, v]) => el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v }))));
 }
 
 async function renderDataCounts() {
@@ -459,17 +446,6 @@ async function renderDataCounts() {
     } catch {
       $(id).textContent = '';
     }
-  }
-}
-
-async function renderTestDevices() {
-  try {
-    const list = await (await fetch('data/devices.json')).json();
-    $('#test-devices').replaceChildren(...list.map((d) => el('li', {}, el('div', { className: 'grow' },
-      el('div', { className: 't', textContent: `${d.manufacturer} ${d.model}` }),
-      el('div', { className: 'm', textContent: `${d.role} · optical values: ${d.summary}` })))));
-  } catch {
-    $('#test-devices').replaceChildren(el('li', { textContent: 'Device list not available offline yet.' }));
   }
 }
 
@@ -484,6 +460,7 @@ function wireSettings() {
     sanitize();
     persist();
     renderAll();
+    window.dispatchEvent(new Event('vlp:settings'));
   });
   const wl = $('#wakelock');
   wl.checked = !!settings.wakeLock;
@@ -578,7 +555,7 @@ async function boot() {
   wirePanel();
   wireLight();
   renderAll();
-  renderTestDevices();
+  initCalibration({ core, store, appVersion: APP_VERSION, limit }).catch((e) => { console.error(e); const n = $('#cal-loading'); if (n) n.textContent = `Calibration could not start: ${e.message}`; });
   renderDataCounts();
   $('#loading').hidden = true;
   $('#start').disabled = false;
@@ -587,6 +564,6 @@ async function boot() {
 }
 
 // Exposed for automated tests only.
-window.__vlp = { cfg, get core() { return core; }, get live() { return live; }, endSession, togglePause, nudge };
+window.__vlp = { cfg, get core() { return core; }, get live() { return live; }, endSession, togglePause, nudge, cal: calTest };
 
 boot();

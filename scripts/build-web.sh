@@ -10,3 +10,6 @@ echo "web/ ready: $(wc -c < "$ROOT/web/core/vlp_core.wasm") byte core"
 # Shared scientific data (schemas and indexes), identical for web and Android.
 rm -rf "$ROOT/web/data/sci" && mkdir -p "$ROOT/web/data/sci"
 cp -r "$ROOT/data/schemas" "$ROOT/data/knowledge" "$ROOT/data/protocols" "$ROOT/web/data/sci/"
+# Synthetic test fixtures (labelled; loaded only when the user asks).
+rm -rf "$ROOT/web/data/fixtures" && mkdir -p "$ROOT/web/data/fixtures"
+cp "$ROOT/tests/fixtures/synthetic/measurements.synthetic.json" "$ROOT/web/data/fixtures/"

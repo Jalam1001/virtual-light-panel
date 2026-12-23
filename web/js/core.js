@@ -64,6 +64,7 @@ export function wrap(x) {
     mix: (a, b, t) => x.vlp_mix(a, b, t) >>> 0,
     scale: (c, k) => x.vlp_scale(c, k) >>> 0,
     luminance: (c) => x.vlp_relative_luminance(c),
+    measureColor: (target, rgb, intensity) => x.vlp_measure_color(target, rgb[0], rgb[1], rgb[2], intensity) >>> 0,
     energyDensity: (irr, s) => nan(x.vlp_energy_density(irr, s)),
     secondsForEnergyDensity: (irr, d) => nan(x.vlp_seconds_for_energy_density(irr, d)),
     // v0.3.0: arrays go through the core's numbered buffers (see core/src/ffi.rs).

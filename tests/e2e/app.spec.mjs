@@ -20,8 +20,8 @@ const rgbStr = (packed) => `rgb(${(packed >> 16) & 255}, ${(packed >> 8) & 255},
 test('loads the WASM core and shows six modes', async ({ page }) => {
   await open(page, { clock: false });
   await expect(page.locator('#modes .mode')).toHaveCount(6);
-  await expect(page.locator('#core-version')).toHaveText('v0.2.0');
-  await expect(page.locator('#version')).toHaveText('v0.2.0');
+  await expect(page.locator('#core-version')).toHaveText('v0.3.0');
+  await expect(page.locator('#version')).toHaveText('v0.3.0');
   await expect(page.locator('#intensity-out')).toHaveText('30 %');
   await shot(page, 'panel');
 });
@@ -210,7 +210,7 @@ test('full screen is requested when a session starts', async ({ page }) => {
 
 test('placeholder sections are labelled and references are listed', async ({ page }) => {
   await open(page, { clock: false });
-  for (const tab of ['knowledge', 'protocols', 'calibration', 'experiments']) {
+  for (const tab of ['knowledge', 'protocols']) {
     await page.locator(`[data-tab="${tab}"]`).click();
     await expect(page.locator(`#tab-${tab} .placeholder`)).toContainText('In development');
     await shot(page, `tab-${tab}`);
@@ -219,9 +219,11 @@ test('placeholder sections are labelled and references are listed', async ({ pag
   await expect(page.locator('#kb-count')).toHaveText('Loaded 0 knowledge entries from the shared data files.');
   await expect(page.locator('#proto-count')).toHaveText('Loaded 0 protocol records from the shared data files.');
   await expect(page.locator('.tabs button')).toHaveText(['Knowledge Base', 'Protocols', 'Light Panel', 'Calibration', 'Experiments', 'Settings']);
-  await expect(page.locator('#test-devices li')).toHaveCount(4);
-  await page.locator('[data-tab="calibration"]').click();
-  await expect(page.locator('#test-devices li').first()).toContainText('SM-X210');
+  // v0.3.0: Calibration and Experiments are no longer placeholders.
+  for (const tab of ['calibration', 'experiments']) {
+    await page.locator(`[data-tab="${tab}"]`).click();
+    await expect(page.locator(`#tab-${tab} .placeholder`)).toHaveCount(0);
+  }
 });
 
 test('settings links the Android APK from the latest release', async ({ page }) => {

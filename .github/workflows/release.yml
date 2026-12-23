@@ -40,7 +40,7 @@ jobs:
         run: |
           cargo test --manifest-path core/Cargo.toml
           bash scripts/build-web.sh
-          node --test tests/wasm/core.test.mjs tests/wasm/data.test.mjs tests/wasm/golden.test.mjs
+          node --test tests/wasm/core.test.mjs tests/wasm/data.test.mjs tests/wasm/golden.test.mjs tests/wasm/model.test.mjs
       - name: Build the Android APK
         run: |
           cargo install cargo-ndk --locked
