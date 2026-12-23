@@ -85,7 +85,8 @@ if adb install -r "$APKS/app-release.apk" | tee "$EVIDENCE/install-release.txt" 
     after=$(adb shell dumpsys package io.github.jalam1001.vlp | grep -E "firstInstallTime" | head -1 | tr -d '\r ')
     v_after=$(adb shell dumpsys package io.github.jalam1001.vlp | grep -E "versionName" | head -1 | tr -d '\r ')
     echo "after upgrade: $v_after $after" | tee -a "$EVIDENCE/upgrade.txt"
-    if [ "$after" = "$UPGRADE_BEFORE" ] && [ "$v_after" = "versionName=0.3.0" ]; then
+    expected_v="versionName=$(grep -oE 'val vlpVersion = "[^"]+"' android/app/build.gradle.kts | head -1 | cut -d'"' -f2)"
+    if [ "$after" = "$UPGRADE_BEFORE" ] && [ "$v_after" = "$expected_v" ]; then
       echo "upgrade=PASS (installed over v0.3.0 without uninstalling; same first install time, so app data was kept)" | tee -a "$EVIDENCE/upgrade.txt"
     else
       echo "upgrade=FAIL" | tee -a "$EVIDENCE/upgrade.txt"; fail=1

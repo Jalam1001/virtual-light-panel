@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.jalam1001.vlp.device.Availability
@@ -58,6 +59,7 @@ fun Note(text: String, color: Color = Accent, modifier: Modifier = Modifier) {
             .fillMaxWidth()
             .background(color.copy(alpha = 0.10f), RoundedCornerShape(12.dp))
             .border(1.dp, color.copy(alpha = 0.45f), RoundedCornerShape(12.dp))
+            .semantics(mergeDescendants = true) {}
             .padding(14.dp),
     ) { Text(text, style = MaterialTheme.typography.bodyMedium) }
 }
