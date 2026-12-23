@@ -101,7 +101,7 @@ class CoreGoldenTest {
             checked++
         }
         assertEquals(cases.length(), checked)
-        assertEquals("0.4.0", VlpCore.versionName)
+        assertEquals("0.5.0", VlpCore.versionName)
         assertEquals(BuildConfig.VERSION_NAME.removeSuffix("-debug"), VlpCore.versionName)
     }
 
