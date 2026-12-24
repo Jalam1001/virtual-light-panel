@@ -31,7 +31,7 @@ const EVI_LABEL = {
   controlled_human: 'Controlled human study', preliminary_or_observational_human: 'Preliminary or observational human study', animal: 'Animal study',
   cellular_or_laboratory: 'Cellular or laboratory study', hypothesis_or_theoretical: 'Hypothesis or theoretical proposal',
 };
-const CAT_LABEL = { clinical: 'Established clinical protocol', experimental: 'Published experimental conditions', unverified: 'Unverified or incomplete', reviewed: 'Reviewed practical recommendation', not_approved: 'Not approved as guidance' };
+const CAT_LABEL = { clinical: 'Established clinical protocol', experimental: 'Published experimental conditions', unverified: 'Unverified or incomplete', summary: 'Study-level summary (not a protocol)', reviewed: 'Reviewed practical recommendation', not_approved: 'Not approved as guidance' };
 const OVERALL_LABEL = { achievable: 'Physically achievable based on validated measurements', partial: 'Partially achievable', not_achievable: 'Not achievable with the selected device', insufficient: 'Insufficient measurement data' };
 const OUTCOME_LABEL = ['Met', 'Not met', 'Not possible with a display', 'No device measurement', 'Measured but not validated', 'Not reported by the protocol', 'Protocol incomplete', 'Needs expert spectral comparison'];
 
@@ -60,7 +60,7 @@ export async function initKnowledge(ctx) {
   renderTemplates();
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
-  window.addEventListener('vlp:profiles', () => renderFeasibility());
+  window.addEventListener('vlp:profiles', () => { renderFeasibility(); refreshDetail(); });
 }
 
 function rebuild() {
@@ -224,11 +224,104 @@ function renderBrowse() {
   $('#kb-items').replaceChildren(...ids.slice(0, 200).map((id) => item(id)));
 }
 
+/** Where a value comes from, as text (publication, place, note, derivation). */
+function provText(v) {
+  const p = v && v.provenance;
+  if (!p || typeof p !== 'object') return '';
+  return [p.publication ? label(p.publication) : null, p.location, p.derivation ? `derived: ${p.derivation}` : null, p.note].filter(Boolean).join(', ');
+}
+
+/** v0.5.1: a quantity cell with its state (Reported, Derived, Not reported, Source inaccessible, Not applicable, Conflicting), value, notation, reason and source. */
+function quantityCell(v) {
+  const st = K.fieldState(v);
+  const td = el('td');
+  td.dataset.state = st;
+  td.append(el('span', { className: `badge state state-${st}`, textContent: K.FIELD_STATE_LABEL[st] }), ' ');
+  const text = K.describeQuantity(v);
+  const shown = text.startsWith(K.FIELD_STATE_LABEL[st]) ? text.slice(K.FIELD_STATE_LABEL[st].length).replace(/^ \((.*)\)$/, '$1') : text;
+  if (shown) td.append(el('span', { className: 'qv', textContent: shown }));
+  const pt = provText(v);
+  if (pt) td.append(el('div', { className: 'm prov', textContent: pt }));
+  const url = v && v.provenance && v.provenance.source_url;
+  if (url) td.append(el('div', { className: 'm' }, el('a', { href: url, rel: 'noopener', target: '_blank', textContent: 'Source page' })));
+  return td;
+}
+
+/** A short state-aware text for tables (comparison). */
+function cellText(q) {
+  const st = K.fieldState(q);
+  if (st === 'reported' || st === 'derived') return K.formatQuantity(q);
+  if (st === 'conflicting' && q && (q.status === 'reported' || q.status === 'derived')) return `${K.formatQuantity(q)} · ${K.FIELD_STATE_LABEL.conflicting}`;
+  return K.FIELD_STATE_LABEL[st];
+}
+
+function structList(f, items) {
+  const st = spec.structs[f.struct];
+  return el('ul', { className: 'struct' }, ...items.filter((x) => x && typeof x === 'object').map((it) => {
+    const li = el('li', {});
+    li.append(el('div', { className: 't', textContent: K.structText(index, f.struct, it) }));
+    for (const sf of st.fields) {
+      if (sf.type === 'quantity' && it[sf.name] && typeof it[sf.name] === 'object') {
+        const pt = provText(it[sf.name]);
+        if (pt) li.append(el('div', { className: 'm prov', textContent: `${human(sf.name)}: ${pt}` }));
+      } else if (sf.type === 'ref' && typeof it[sf.name] === 'string' && index.records.has(it[sf.name])) {
+        li.append(el('div', { className: 'm' }, `${human(sf.name)}: `, el('a', { href: `#kb/${encodeURIComponent(it[sf.name])}`, textContent: label(it[sf.name]) })));
+      }
+    }
+    return li;
+  }));
+}
+
+/** v0.5.1: completeness of a protocol for its kind of study, with the missing fields and why. */
+function completenessPanel(rec) {
+  const c = K.recordCompleteness(rec);
+  const box = el('div', { className: 'completeness' });
+  box.dataset.kind = c.kind;
+  box.append(el('h3', { textContent: 'Completeness for this kind of study' }));
+  if (c.kind === 'legacy') { box.append(el('p', { className: 'hint', textContent: `No study profile recorded; judged by the earlier rule (wavelength or region, an amount and a duration): ${c.complete ? 'complete' : 'incomplete'}.` })); return box; }
+  box.append(el('p', {}, el('strong', { textContent: K.PROFILE_LABEL[c.profile] }), ': ', c.kind === 'summary' ? 'study-level summary, not a reproducible protocol.' : c.complete ? 'complete for this kind of study.' : `${c.missing.length} requirement${c.missing.length === 1 ? '' : 's'} missing.`));
+  if (c.kind === 'summary') return box;
+  box.append(el('ul', { className: 'struct' }, ...c.groups.map((g) => {
+    const li = el('li', {}, el('div', { className: 't' }, el('span', { className: `badge ${g.satisfied ? (g.not_applicable ? 'state-not_applicable' : 'validated') : 'unavailable'}`, textContent: g.satisfied ? (g.not_applicable ? 'Not applicable' : 'Present') : 'Missing' }), ` ${g.label}`),
+      el('div', { className: 'm', textContent: g.states.map((x) => `${human(x.field)}: ${K.FIELD_STATE_LABEL[x.state]}${rec[x.field] && rec[x.field].reason_note ? ` (${rec[x.field].reason_note})` : ''}`).join(' · ') }));
+    li.dataset.group = g.key; li.dataset.satisfied = String(g.satisfied);
+    return li;
+  })));
+  return box;
+}
+
+/** v0.5.1: the study-specific hardware assessment of a recommendation (application). */
+function hardwarePanel(rec) {
+  const devs = devicesForFeasibility();
+  const meas = [...(cal.measurements || []), ...extraDevices.measurements];
+  const judge = (pid, r) => { const p = devs.find((x) => x.id === pid); return p ? K.feasibility(core.feas, spec, r, K.deviceCapabilities(p, meas), index).overall : null; };
+  const groups = K.hardwareAssessment(index, rec, judge);
+  if (!groups.length) return null;
+  const box = el('div', { className: 'hw-assessment' }, el('h3', { textContent: K.HW_HEADING }),
+    el('p', { className: 'hint', textContent: 'Compatibility here is about optics only. It is not efficacy, safety or clinical equivalence. A display counts as physically compatible only when validated measurements meet the published requirements.' }));
+  for (const g of groups) {
+    const sec = el('div', { className: 'hw-group' }, el('h4', { textContent: g.label }));
+    sec.dataset.class = g.class;
+    sec.append(el('ul', { className: 'struct' }, ...g.items.map((it) => {
+      const li = el('li', {}, el('div', { className: 't' }, el('a', { href: `#kb/${encodeURIComponent(it.hardware)}`, textContent: it.name })),
+        ...(it.protocols.length ? [el('div', { className: 'm' }, 'Study conditions: ', ...it.protocols.flatMap((p, i) => [...(i ? ['; '] : []), el('a', { href: `#kb/${encodeURIComponent(p.id)}`, textContent: p.title })]))] : []),
+        el('div', { className: 'm', textContent: it.reason }),
+        ...(it.measurement ? [el('div', { className: 'm', textContent: `Measurement: ${it.measurement}` })] : []),
+        ...(it.note ? [el('div', { className: 'warn small', textContent: it.note })] : []));
+      li.dataset.hardware = it.hardware;
+      return li;
+    })));
+    box.append(sec);
+  }
+  return box;
+}
+
 function fieldValue(f, v) {
   if (v === undefined || v === null) return null;
-  if (['quantity', 'tquantity', 'spd'].includes(f.type)) return K.formatQuantity(v) + (v && v.provenance && v.status !== 'unavailable' ? ` — ${[v.provenance.publication ? label(v.provenance.publication) : null, v.provenance.location, v.provenance.note].filter(Boolean).join(', ')}` : '');
+  if (['quantity', 'tquantity', 'spd'].includes(f.type)) return K.describeQuantity(v);
   if (f.type === 'ref') return v;
   if (f.type === 'enum') return f.enum === 'evidence' ? EVI_LABEL[v] : human(v);
+  if (f.type === 'objects') return null;
   if (Array.isArray(v)) return v.length ? v.map((x) => (f.enum === 'region' ? (spec.regionByCode[x] || {}).name || x : x)).join('; ') : null;
   if (typeof v === 'object') return null;
   return String(v);
@@ -242,17 +335,25 @@ export function openRecord(id) {
   d.hidden = false;
   const t = spec.types[r.type];
   const rows = [];
+  const structs = [];
   for (const f of t.fields) {
     if (f.name === t.title_field) continue;
     const raw = r.rec[f.name];
+    if (f.type === 'objects') {
+      if (Array.isArray(raw) && raw.length && !(r.type === 'recommendations' && f.name === 'hardware_assessment')) { const sec = el('div', { className: 'struct-field' }, el('h3', { textContent: human(f.name) }), structList(f, raw)); sec.dataset.field = f.name; structs.push(sec); }
+      continue;
+    }
     let val = fieldValue(f, raw);
     if (val === null) continue;
-    const td = el('td');
+    let td = el('td');
     if (f.type === 'ref' || f.type === 'refs') {
       const ids = Array.isArray(raw) ? raw : [raw];
       ids.forEach((x, i) => { const a = el('a', { href: `#kb/${encodeURIComponent(x)}`, textContent: label(x) }); td.append(...(i ? ['; ', a] : [a])); });
-    } else td.textContent = val;
-    rows.push(el('tr', {}, el('th', { textContent: human(f.name) }), td));
+    } else if (['quantity', 'tquantity', 'spd'].includes(f.type)) td = quantityCell(raw);
+    else td.textContent = val;
+    const tr = el('tr', {}, el('th', { textContent: human(f.name) }), td);
+    tr.dataset.field = f.name;
+    rows.push(tr);
   }
   const v = r.rec.verification || {};
   rows.push(el('tr', {}, el('th', { textContent: 'verification' }), el('td', { textContent: `${VER_LABEL[v.status] || v.status}${v.reviewed_by ? ` by ${v.reviewed_by}` : ''}${v.reviewed_at ? `, ${v.reviewed_at}` : ''}${v.note ? `. ${v.note}` : ''}` })));
@@ -283,7 +384,10 @@ export function openRecord(id) {
     el('h2', { textContent: r.title }), el('p', { className: 'm' }, `${id} · dataset ${r.dataset} · `, ...badges(r).flatMap((x) => [x, ' '])),
     ...(links.length ? [el('p', {}, ...links.flatMap((l, i) => [...(i ? [' · '] : []), el('a', { href: l.url, rel: 'noopener', target: '_blank', textContent: l.label })]))] : []),
     ...(r.type === 'protocols' ? [el('p', { className: 'hint', textContent: 'A record of published conditions, not a recommendation. It is not started from here.' })] : []),
+    ...(r.type === 'protocols' ? [completenessPanel(r.rec)] : []),
     el('div', { className: 'table-wrap' }, el('table', { className: 'kv' }, el('tbody', {}, ...rows))),
+    ...structs,
+    ...(r.type === 'recommendations' ? [hardwarePanel(r.rec)].filter(Boolean) : []),
     actions, msg,
     el('h3', { textContent: `Related records (${rel.length})` }), relList,
   );
@@ -496,7 +600,8 @@ function renderProtocols() {
     const box = el('label', { className: 'check' }, el('input', { type: 'checkbox', checked: compareIds.includes(id), 'aria-label': 'Compare' }), ' Compare');
     box.querySelector('input').addEventListener('change', (e) => { compareIds = e.target.checked ? [...new Set([...compareIds, id])] : compareIds.filter((x) => x !== id); renderCompare(); });
     const li = item(id, box);
-    li.querySelector('.grow').append(el('div', { className: 'm', textContent: `${K.formatQuantity(r.wavelength)} · ${K.formatQuantity(r.irradiance)} · ${K.formatQuantity(r.duration)} · ${K.formatQuantity(r.energy_density)}` }));
+    const wl = Array.isArray(r.channels) && r.channels.length ? r.channels.map((c) => `${c.label} ${K.formatQuantity(c.wavelength)}`).join(' + ') : cellText(r.wavelength);
+    li.querySelector('.grow').append(el('div', { className: 'm', textContent: `${wl} · ${cellText(r.irradiance)} · ${cellText(r.duration)} · ${cellText(r.energy_density)}` }));
     return li;
   }));
 }
@@ -525,7 +630,8 @@ function renderCompare() {
     if (key === 'evidence') return EVI_LABEL[r.evidence] || '';
     if (key === 'equipment') return (r.equipment || []).map(label).join('; ');
     if (key === 'category') return CAT_LABEL[K.protocolCategory(r)];
-    return K.formatQuantity(r[key]);
+    if (key === 'wavelength' && Array.isArray(r.channels) && r.channels.length) return r.channels.map((c) => `${c.label} ${K.formatQuantity(c.wavelength)}`).join(' + ');
+    return cellText(r[key]);
   };
   const num = (id, key) => { const c = COMPARE_COLS.find((x) => x[0] === key); const g = c && c[2] ? c[2](index.records.get(id).rec) : null; return g ? g.lo : null; };
   const rows = [...ids];
@@ -538,7 +644,7 @@ function renderCompare() {
   }
   const head = el('tr', {}, el('th', { textContent: 'Protocol' }), ...COMPARE_COLS.map(([k, name]) => { const th = el('th', {}, el('button', { type: 'button', className: 'linklike', textContent: `${name}${compareSort === k ? ' ▲' : ''}` })); th.querySelector('button').addEventListener('click', () => { compareSort = k; renderCompare(); }); return th; }));
   const body = rows.map((id) => el('tr', {}, el('td', {}, el('a', { href: `#kb/${encodeURIComponent(id)}`, textContent: index.records.get(id).title }), ...(index.records.get(id).synthetic ? [' ', el('span', { className: 'badge synthetic', textContent: 'SYNTHETIC' })] : [])), ...COMPARE_COLS.map(([k]) => el('td', { textContent: val(id, k) }))));
-  $('#pc-table').replaceChildren(el('table', { className: 'data' }, el('thead', {}, head), el('tbody', {}, ...body)), el('p', { className: 'hint', textContent: 'Values as reported, with units; "Unavailable" means the source did not report it. Sorting uses each value converted to one unit.' }));
+  $('#pc-table').replaceChildren(el('table', { className: 'data' }, el('thead', {}, head), el('tbody', {}, ...body)), el('p', { className: 'hint', textContent: 'Values as reported, with units. A missing value shows why: not reported, source inaccessible, not applicable, or conflicting. Sorting uses each value converted to one unit.' }));
 }
 
 // ---------- feasibility ----------
@@ -570,9 +676,12 @@ function renderFeasibility() {
   const f = K.feasibility(core.feas, spec, rec, cap, index);
   const tone = { achievable: 'validated', partial: 'collected', not_achievable: 'unavailable', insufficient: 'pending' }[f.overall];
   const fmt = (x) => (x === null || x === undefined ? '' : String(Math.round(x * 1000) / 1000));
+  const HEAD = ['Parameter', 'Protocol requires', 'Device measured', 'Result', 'Difference'];
+  const cell = (i, text) => { const td = el('td', { textContent: text }); td.dataset.label = HEAD[i]; return td; };
   const rows = f.rows.map((r) => {
-    const tr = el('tr', {}, el('td', { textContent: r.label }), el('td', { textContent: r.required + (r.tolerance ? ` (compared at ±${r.tolerance} nm: a comparison setting, not a published value)` : '') }), el('td', { textContent: r.device }),
-      el('td', { textContent: OUTCOME_LABEL[r.outcome] }), el('td', { textContent: r.difference !== undefined && r.difference !== null ? `${r.difference >= 0 ? '+' : ''}${fmt(r.difference)} (×${fmt(r.ratio)})` : '' }));
+    const tr = el('tr', {}, cell(0, r.label), cell(1, r.required + (r.tolerance ? ` (compared at ±${r.tolerance} nm: a comparison setting, not a published value)` : '')), cell(2, r.device),
+      cell(3, OUTCOME_LABEL[r.outcome]), cell(4, r.difference !== undefined && r.difference !== null ? `${r.difference >= 0 ? '+' : ''}${fmt(r.difference)} (×${fmt(r.ratio)})` : ''));
+    if (r.channel) tr.dataset.channel = r.channel;
     tr.dataset.kind = r.kind; tr.dataset.outcome = r.outcome;
     tr.className = r.outcome === 0 ? 'ok' : r.outcome === 5 ? '' : 'na';
     return tr;
@@ -581,7 +690,8 @@ function renderFeasibility() {
   out.replaceChildren(
     ...(f.synthetic ? [el('div', { className: 'warn small', textContent: 'SYNTHETIC: this comparison uses invented test data (protocol or device). It says nothing about any real device or study.' })] : []),
     el('p', {}, el('span', { className: `badge ${tone}`, textContent: OVERALL_LABEL[f.overall] })),
-    el('div', { className: 'table-wrap' }, el('table', { className: 'data' }, el('thead', {}, el('tr', {}, ...['Parameter', 'Protocol requires', 'Device measured', 'Result', 'Difference'].map((t) => el('th', { textContent: t })))), el('tbody', {}, ...rows))),
+    el('div', { className: 'table-wrap' }, el('table', { className: 'data stack' }, el('thead', {}, el('tr', {}, ...HEAD.map((t) => el('th', { textContent: t })))), el('tbody', {}, ...rows))),
+    ...(f.notes.length ? [el('ul', { className: 'feas-notes' }, ...f.notes.map((n) => el('li', { className: 'hint', textContent: n })))] : []),
     ...(f.missing.length ? [el('h4', { textContent: 'Missing calibration data' }), el('ul', {}, ...[...new Set(f.missing)].map((k) => el('li', { textContent: missingText[k] || k })))] : []),
     ...(f.hardware.length ? [el('h4', { textContent: 'Additional hardware' }), el('ul', {}, ...f.hardware.map((h) => el('li', { textContent: h })))] : []),
     ...(K.highRisk(rec) ? [el('div', { className: 'warn small', textContent: 'High-risk protocol (eye-targeted or ultraviolet). It is never run from this app, whatever the device can do.' })] : []),
@@ -595,6 +705,12 @@ async function loadSyntheticDevices() {
   extraDevices = { profiles: r.profiles, measurements: r.measurements };
   renderFeasibilitySelects();
   renderFeasibility();
+  refreshDetail();
+}
+
+/** Redraws the open record (its hardware assessment depends on the device measurements). */
+function refreshDetail() {
+  if (selected && index && index.records.has(selected) && !$('#kb-detail').hidden) openRecord(selected);
 }
 
 // ---------- helpers ----------

@@ -203,3 +203,28 @@ button.linklike { background: none; border: 0; padding: 0; min-height: 0; color:
 table.data tr.ok td { color: var(--ok); }
 #mode-kb a { color: var(--accent); }
 body.embed .top, body.embed .foot { display: none; }
+
+/* v0.5.1: field states, completeness, structured items and the hardware assessment */
+.badge.state-reported, .badge.state-derived { color: #bdf0c5; border-color: #3e8a4a; background: #142a18; }
+.badge.state-conflicting { color: #ffb4a8; border-color: #b04a3a; background: #321610; }
+.badge.state-not_applicable { color: var(--muted); }
+.badge.state-not_reported, .badge.state-source_inaccessible, .badge.state-unclassified, .badge.state-absent { color: #ffd08a; border-color: #a8741f; background: #2e220e; }
+.badge.cat-summary { color: #d7b8ff; border-color: #7a52b0; background: #22163a; }
+table.kv td .badge { white-space: normal; }
+table.kv td .qv { overflow-wrap: anywhere; }
+table.kv td .prov, ul.struct .m { font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+ul.struct { list-style: none; padding: 0; margin: 6px 0 12px; }
+ul.struct li { padding: 6px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.completeness, .hw-assessment, .struct-field { margin-top: 12px; }
+.hw-group h4 { margin: 10px 0 2px; }
+ul.feas-notes { padding-left: 18px; }
+/* Phone width: record details and feasibility read without horizontal scrolling. */
+@media (max-width: 600px) {
+  table.kv th, table.kv td { display: block; width: auto; white-space: normal; padding: 4px 0; }
+  table.kv th { border-bottom: 0; padding-top: 10px; }
+  table.data.stack { display: table; }
+  table.data.stack thead { display: none; }
+  table.data.stack tr { display: block; border-bottom: 1px solid var(--line); padding: 6px 0; }
+  table.data.stack td { display: block; border: 0; padding: 2px 0; overflow-wrap: anywhere; }
+  table.data.stack td::before { content: attr(data-label) ": "; color: var(--muted); font-weight: 600; }
+}

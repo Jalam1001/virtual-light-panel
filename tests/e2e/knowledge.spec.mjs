@@ -310,3 +310,141 @@ test('bundled dataset: real applications are listed by hardware, not as guidance
   await page.locator('#f-protocol').selectOption('REC-APP-GREEN-PAIN');
   await expect(page.locator('#f-result')).not.toHaveAttribute('data-overall', 'achievable');
 });
+
+// ---------- v0.5.1: field states, completeness, channels, arms, hardware assessment ----------
+
+async function loadFeatures(page) {
+  await loadDemo(page);
+  await chooseFile(page, '#kb-file', 'features.synthetic.json', readFileSync(`${FX}features.synthetic.json`, 'utf8'));
+  await expect(page.locator('#kb-report')).toContainText('valid. New dataset');
+  await page.locator('#kb-report button.primary').click();
+  await expect(page.locator('#kb-datasets li[data-dataset="synthetic-features"]')).toHaveCount(1);
+}
+async function openRec(page, id) {
+  await page.evaluate((x) => { location.hash = `#kb/${x}`; }, id);
+  await expect(page.locator('#kb-detail')).toHaveAttribute('data-record', id);
+}
+const noSideScroll = async (page, sel) => {
+  const r = await page.evaluate((s) => { const d = document.documentElement; const n = document.querySelector(s); return { doc: d.scrollWidth - d.clientWidth, el: n ? n.scrollWidth - n.clientWidth : 0, wraps: [...(n ? n.querySelectorAll('.table-wrap') : [])].map((w) => w.scrollWidth - w.clientWidth) }; }, sel);
+  expect(r.doc, 'page scrolls sideways').toBeLessThanOrEqual(0);
+  expect(r.el, `${sel} scrolls sideways`).toBeLessThanOrEqual(0);
+  for (const w of r.wraps) expect(w, 'a table scrolls sideways').toBeLessThanOrEqual(0);
+};
+
+test('v0.5.1 record details: field states, completeness by kind of study, channels and arms', async ({ page }) => {
+  await open(page);
+  await loadFeatures(page);
+  await openRec(page, 'PRO-SYN-BLUERED');
+  const d = page.locator('#kb-detail');
+  await expect(d.locator('.completeness')).toHaveAttribute('data-kind', 'complete');
+  await expect(d.locator('.completeness')).toContainText('Red or near-infrared on tissue');
+  await expect(d.locator('tr[data-field="wavelength"] td')).toHaveAttribute('data-state', 'not_applicable');
+  await expect(d.locator('tr[data-field="wavelength"] td')).toContainText('two discrete channels');
+  await expect(d.locator('tr[data-field="irradiance"] td')).toHaveAttribute('data-state', 'reported');
+  await expect(d.locator('tr[data-field="irradiance"] td')).toContainText('measured at SYNTHETIC skin surface');
+  await expect(d.locator('tr[data-field="area"] td')).toHaveAttribute('data-state', 'not_reported');
+  await expect(d.locator('.struct-field[data-field="channels"]')).toContainText('SYNTHETIC blue: 450 nm');
+  await expect(d.locator('.struct-field[data-field="channels"]')).toContainText('SYNTHETIC red: 630 nm');
+  await expect(d.locator('.struct-field[data-field="arms"]')).toContainText('SYNTHETIC sham arm (placebo, n = 20)');
+  await openRec(page, 'PRO-SYN-NARROW');
+  await expect(d.locator('.completeness')).toHaveAttribute('data-kind', 'insufficient');
+  await expect(d.locator('.completeness li[data-group="amount"]')).toHaveAttribute('data-satisfied', 'false');
+  await expect(d.locator('tr[data-field="irradiance"] td')).toHaveAttribute('data-state', 'source_inaccessible');
+  await expect(d.locator('tr[data-field="irradiance"] td a')).toHaveAttribute('href', 'https://example.org/synthetic/table-3');
+  await expect(d.locator('.badge.cat-unverified')).toHaveCount(1);
+  await openRec(page, 'PRO-SYN-670');
+  await expect(d.locator('tr[data-field="energy_density"] td')).toHaveAttribute('data-state', 'conflicting');
+  await expect(d.locator('tr[data-field="energy_density"] td')).toContainText('as printed: SYNTHETIC 24 mJ/cm2');
+  await openRec(page, 'PRO-SYN-REVIEW');
+  await expect(d.locator('.completeness')).toHaveAttribute('data-kind', 'summary');
+  await expect(d.locator('.badge.cat-summary')).toHaveCount(1);
+  await openRec(page, 'EFF-SYN-DETAIL');
+  await expect(d).toContainText('SYNTHETIC sham light');
+  await expect(d).toContainText('SYNTHETIC mild warmth');
+  await expect(d).toContainText('SYNTHETIC 95% CI 1 to 5');
+  await openRec(page, 'PRO-SYN-BLUERED');
+  await d.locator('button', { hasText: 'Export summary' }).click();
+  const md = await page.evaluate(() => window.__vlp_lastDownload.text);
+  expect(md).toContain('completeness: Red or near-infrared on tissue (photobiomodulation): complete');
+  expect(md).toContain('wavelength: Not applicable');
+  await shot(page, 'v051-record');
+});
+
+test('v0.5.1 study-specific hardware assessment: displays are compatible only with validated measurements', async ({ page }) => {
+  await open(page);
+  await loadFeatures(page);
+  await tab(page, 'protocols', 'recommendations');
+  await openRec(page, 'REC-SYN-APP');
+  const d = page.locator('#kb-detail');
+  await expect(d.locator('.hw-assessment h3')).toHaveText('Study-specific hardware assessment');
+  // No synthetic device measurements loaded: nothing is physically compatible.
+  await expect(d.locator('.hw-group[data-class="physically_compatible"]')).toHaveCount(0);
+  await expect(d.locator('.hw-group[data-class="candidate_unverified"] li[data-hardware="HW-SYN-UNCAL"]')).toContainText('Measurement pending');
+  await expect(d.locator('.hw-group[data-class="partial_or_incompatible"] li[data-hardware="HW-SYN-NIR"]')).toContainText('850 nm cannot match a 670 nm requirement');
+  await expect(d.locator('.hw-group[data-class="clinical_only"] li[data-hardware="HW-SYN-UV"]')).toHaveCount(1);
+  // With the validated synthetic panel's measurements, only that display becomes compatible.
+  await tab(page, 'protocols', 'feasibility');
+  await page.locator('#f-load-devices').click();
+  await openRec(page, 'REC-SYN-APP');
+  await expect(d.locator('.hw-group[data-class="physically_compatible"] li')).toHaveCount(1);
+  await expect(d.locator('.hw-group[data-class="physically_compatible"] li[data-hardware="HW-SYN-DISPLAY"]')).toHaveCount(1);
+  await expect(d.locator('.hw-group[data-class="candidate_unverified"] li[data-hardware="HW-SYN-RED-ONLY"]')).toContainText('Measurement pending');
+  await shot(page, 'v051-hardware');
+});
+
+test('v0.5.1 feasibility judges each channel, and summaries and melanopic EDI are never achievable', async ({ page }) => {
+  await open(page);
+  await loadFeatures(page);
+  await tab(page, 'protocols', 'feasibility');
+  await page.locator('#f-load-devices').click();
+  await page.locator('#f-device').selectOption('synthetic-validated-panel');
+  await page.locator('#f-protocol').selectOption('PRO-SYN-BLUERED');
+  await expect(page.locator('#f-result')).toHaveAttribute('data-overall', 'achievable');
+  await expect(page.locator('#f-result tr[data-channel]')).toHaveCount(2);
+  await expect(page.locator('#f-result tr[data-channel="SYNTHETIC blue"] td').nth(3)).toHaveText('Met');
+  await page.locator('#f-protocol').selectOption('PRO-SYN-670');
+  await expect(page.locator('#f-result tr[data-kind="wavelength"] td').nth(3)).toHaveText('Not met');
+  await page.locator('#f-protocol').selectOption('PRO-SYN-REVIEW');
+  await expect(page.locator('#f-result')).toHaveAttribute('data-overall', 'insufficient');
+  await expect(page.locator('#f-result .feas-notes')).toContainText('Study-level summary');
+  await page.locator('#f-protocol').selectOption('PRO-SYN-BROADBAND');
+  await expect(page.locator('#f-result')).not.toHaveAttribute('data-overall', 'achievable');
+  await expect(page.locator('#f-result .feas-notes')).toContainText('Melanopic EDI');
+  await page.locator('#f-protocol').selectOption('PRO-SYN-UVDOSE');
+  await expect(page.locator('#f-result .feas-notes')).toContainText('Read-only');
+  await tab(page, 'protocols', 'protocols');
+  await page.locator('#p-category').selectOption('summary');
+  await expect(page.locator('#p-items li')).toHaveCount(1);
+  await expect(page.locator('#p-items li[data-record="PRO-SYN-REVIEW"]')).toHaveCount(1);
+  await page.locator('#p-category').selectOption('');
+});
+
+test('v0.5.1 phone width: record details and feasibility read without sideways scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  await loadFeatures(page);
+  await tab(page, 'knowledge', 'browse');
+  for (const id of ['PRO-SYN-BLUERED', 'PRO-SYN-NARROW', 'REC-SYN-APP', 'EFF-SYN-DETAIL']) {
+    await openRec(page, id);
+    await noSideScroll(page, '#kb-detail');
+  }
+  await tab(page, 'protocols', 'feasibility');
+  await page.locator('#f-load-devices').click();
+  await page.locator('#f-protocol').selectOption('PRO-SYN-BLUERED');
+  await expect(page.locator('#f-result tr[data-channel]')).toHaveCount(2);
+  await noSideScroll(page, '#f-result');
+  await shot(page, 'v051-phone');
+});
+
+test('bundled dataset: record details show a state for every parameter and a completeness panel', async ({ page }) => {
+  await open(page);
+  await tab(page, 'knowledge', 'browse');
+  const pro = BIO.protocols[0].id;
+  await openRec(page, pro);
+  await expect(page.locator('#kb-detail .completeness')).toHaveCount(1);
+  const rows = page.locator('#kb-detail tr[data-field="duration"] td[data-state]');
+  await expect(rows).toHaveCount(1);
+  const states = await page.locator('#kb-detail td[data-state]').evaluateAll((ns) => ns.map((n) => n.dataset.state));
+  expect(states.length).toBeGreaterThanOrEqual(16);
+  for (const s of states) expect(['reported', 'derived', 'conflicting', 'not_applicable', 'not_reported', 'source_inaccessible', 'unclassified', 'absent']).toContain(s);
+});
