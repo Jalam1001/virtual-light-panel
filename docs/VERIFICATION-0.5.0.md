@@ -1,6 +1,6 @@
 # Verification report: Virtual Light Panel v0.5.0
 
-Commit tested: `9aeb998` on branch `v0.5.0`, fast-forwarded to `main` for the release (see "Final run"). The first build of this release was tested at `a79157f`; `9aeb998` adds a second research round and the real applications section, and every test below was rerun on it. Date: 2026-12-23.
+Commit tested: `2e56334` on branch `v0.5.0`, fast-forwarded to `main` for the release (see "Final run"). The first build of this release was tested at `a79157f`; `9aeb998` added a second research round and the real applications section, and `2e56334` adds the estimate without an instrument. Every test below was rerun on `2e56334`. Date: 2026-12-23.
 
 This release adds the first scientific dataset (`light-biology` 1.0.0). The report covers two things:
 
@@ -28,7 +28,7 @@ Evidence: branch `ci-evidence` (core, WASM and browser logs, Playwright JSON, sc
 
 | Area | Test | Expected | Actual | Result |
 |---|---|---|---|---|
-| Core | Rust unit tests, golden file current (version entry 0x000500) | all pass | 84 + 1 passed | PASS |
+| Core | Rust unit tests, golden file current (version entry 0x000500) | all pass | 87 + 1 passed (3 new for the estimate model) | PASS |
 | Data | Bundled dataset validates in the web model: no errors, no warnings; not synthetic; every record type present | as stated | 0 errors, 0 warnings, 429 records | PASS |
 | Data | Every reported or derived value names a bundled publication; derived values say how; unknown values are null, never zero | as stated | as stated | PASS |
 | Data | No protocol shown as an established clinical protocol and no recommendation as reviewed guidance before scientific review | as stated | 36 published conditions, 46 incomplete, 20 recommendations not approved | PASS |
@@ -36,11 +36,13 @@ Evidence: branch `ci-evidence` (core, WASM and browser logs, Playwright JSON, sc
 | Data | Feasibility on the four uncalibrated device profiles is never "achievable"; records wholly outside 400 to 750 nm are "not achievable" | as stated | as stated | PASS |
 | Data | The committed dataset equals the builder's output from the extraction files | equal | equal | PASS |
 | Data | Real applications: 12 records tagged `application`; each copies its parameters unchanged from the published protocol it names (or leaves them all unavailable), is not eye-targeted, lists hardware and at least two limits; every number in its evidence summary appears in the records it cites | as stated | as stated | PASS |
-| Web model | WASM, data, model and knowledge tests | all pass | 61 passed, 0 failed | PASS |
-| Android model | JVM tests: `BundledKnowledgeTest` (new: validation, search, relations, graph, regions, modes, categories, feasibility on 4 device profiles and reference export identical to the web model through `bundled-expected.json`), `KnowledgeTest`, `MeasurementsTest`, `RecordExportTest` | all pass | passed in the Android build job (testDebugUnitTest) | PASS |
-| Web | Browser tests, 32 per size × 4 sizes (6 new tests on the bundled dataset, one of them for the real applications list, a record's detail and feasibility; the 7 SYNTHETIC tests run with the bundled library switched off so they still test the tools) | all pass | 128 passed | PASS |
-| Android | Instrumented tests: `AppFlowTest` t01 to t13 (t13 now opens the bundled dataset first, checks the Real applications list, then the SYNTHETIC tools) and `CoreGoldenTest` | all pass | 15 of 15 on each emulator | PASS (emulator) |
+| Estimate | Calibration > Estimate without an instrument: modelled DER range for screen colours (nominal inside the range; blue above red; black unavailable), daylight DER 1, EDI = DER × lux, verdicts against Brown 2022 levels never stronger than the range allows, labelled not calibrated, nothing saved, feasibility unchanged; web and Android identical through `tests/fixtures/estimate-expected.json`; DER values in the golden file for JNI | as stated | as stated | PASS |
+| Web model | WASM, data, model, knowledge and estimate tests | all pass | 64 passed, 0 failed | PASS |
+| Android model | JVM tests: `BundledKnowledgeTest` (new: validation, search, relations, graph, regions, modes, categories, feasibility on 4 device profiles and reference export identical to the web model through `bundled-expected.json`), `KnowledgeTest`, `MeasurementsTest`, `RecordExportTest`, `EstimateTest` (new) | all pass | passed in the Android build job (testDebugUnitTest) | PASS |
+| Web | Browser tests, 33 per size × 4 sizes (6 new tests on the bundled dataset, one of them for the real applications list, a record's detail and feasibility; 1 new test for the estimate screen; the 7 SYNTHETIC tests run with the bundled library switched off so they still test the tools) | all pass | 132 passed | PASS |
+| Android | Instrumented tests: `AppFlowTest` t01 to t13 (t13 now opens the bundled dataset first, checks the Real applications list, then the SYNTHETIC tools), new t14 (estimate screen: typed lux gives the expected range and verdicts; the light sensor button reads or reports) and `CoreGoldenTest` | all pass | 16 of 16 on each emulator | PASS (emulator) |
 | Android | Release APK installs over the published v0.4.0 APK without uninstalling, launches and keeps running | versionName 0.5.0, data kept, no crash | as expected on all 3 (certificate SHA-256 `497ce280…8a3e`, unchanged) | PASS (emulator) |
+| Android | Light sensor on the estimate screen | a reading, or a clear message | the emulators' light sensors sent no value in 2 s, so the app showed "No reading came from the light sensor in 2 s. Type a lux value instead." (screenshot 49b) | PASS (emulator); real sensor NOT TESTED |
 | Hardware | Any physical phone or tablet | | | NOT TESTED |
 
 ## Results: data
@@ -88,6 +90,7 @@ Evidence: branch `ci-evidence` (core, WASM and browser logs, Playwright JSON, sc
 - 10 of 92 publications have no PMID (guidelines, a report, or not indexed); DOIs or source URLs are present for all. Minh 2024 has neither DOI nor PMID; its PubMed Central page is the source.
 - Some second-round values came through a summarising page fetch rather than the article table (Wunsch 2014 device values, Gabel 2013 details); each record says so in its limitations.
 - The format has no "broadband daylight" region: daylight records use the visible regions plus the tag `broadband`.
+- The estimate without an instrument is a model: no screen spectrum has been measured, the band grid is an assumption documented in docs/CALIBRATION-EQUIPMENT.md, and phone light-sensor error is not in the range. It is never used by feasibility.
 - Melanopic EDI is stored (new optional field) but not compared by feasibility yet. No device profile has a measured spectrum, and limits such as "at most 10 lux" need an upper-or-lower direction that the format does not carry; both belong with device calibration.
 - Bundled datasets cannot be corrected by import in the app (an import with the same id is refused); corrections come with a release.
 - Author lists over 15 names end with "et al." (for example Brown 2022 has 18 authors).
@@ -99,6 +102,10 @@ Evidence: branch `ci-evidence` (core, WASM and browser logs, Playwright JSON, sc
 |---|---|
 | `9aeb998` on `v0.5.0`: CI (core, WASM, browser 128) | PASS |
 | `9aeb998` on `v0.5.0`: Android build, unit tests, 3 emulators (15 of 15 each), upgrade over v0.4.0 on all 3, certificate `497ce280…8a3e` | PASS (emulator) |
+| `a3ef6e6` on `v0.5.0`: Android unit test `EstimateTest` failed (the test read a missing colour for daylight; test bug, app unchanged); fixed in `2e56334` | FAIL, fixed |
+| `2e56334` on `v0.5.0`: CI (core 87 + 1, WASM 64, browser 132) | PASS |
+| `2e56334` on `v0.5.0`: Android build, unit tests, 3 emulators (16 of 16 each), upgrade over v0.4.0 on all 3, certificate `497ce280…8a3e` | PASS (emulator) |
 | Earlier Android run on `e9310f8`: the tablet job's tests passed, but its "Publish evidence" step failed (pushing the evidence branch); the rerun on `9aeb998` published all three | Not a test failure |
 | `main` at `9aeb998`: deploy to GitHub Pages; live-site check (browser tests against https://jalam1001.github.io/virtual-light-panel/, version.json 0.5.0) | PASS, 128 of 128 |
+| `main` at `2e56334` and the report commit after it: deploy and live-site check | see the CI run for the report commit |
 | Release v0.5.0 published, assets and checksums checked | waits on Javed publishing |
