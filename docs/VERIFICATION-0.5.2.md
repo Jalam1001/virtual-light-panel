@@ -106,4 +106,16 @@ An earlier run on `0e15e4d` failed one assertion only: `CoreGoldenTest` still ex
 
 ## Release
 
-Not released. After approval: `main` fast-forward, CI, deploy, live check, then the Publish tap with the same signing key, and this report gains a release section.
+Javed approved the report on 2026-12-24 at 16:21 UTC ("Yes, prepare it"), `main` was fast-forwarded from `6f9fa81` to `9ac9a04`, and he published the release at 16:31 UTC.
+
+| Check | Result |
+|---|---|
+| `main` at `9ac9a04`: CI tests, deploy to GitHub Pages, live-site check (browser tests against https://jalam1001.github.io/virtual-light-panel/, including the three new v0.5.2 tests) | PASS, 164 of 164; the live core file (SHA-256 `eaa54b85…9819`) is the tested build |
+| Release v0.5.2 published by Javed (2026-12-24 16:31 UTC), tag at `9ac9a04`; the release workflow attached 9 assets (same set as v0.5.1) | PASS |
+| All 8 files match SHA256SUMS.txt | PASS |
+| The dataset asset is byte-for-byte identical to `data/knowledge/datasets/light-biology.json` (light-biology 1.2.0, 136 publications), and so is the copy bundled inside the APK (`assets/sci/knowledge/datasets/light-biology.json`) | PASS |
+| The science zip holds the dataset, the round 4 extraction files and brief, the reference check, the builder and round modules, and the reports including REFERENCE-AUDIT.md and INTERACTIONS.md | PASS |
+| The web zip reports version 0.5.2 and its core file equals the deployed and released one (`eaa54b85…9819`) | PASS |
+| APK signed with the same certificate (SHA-256 `497ce280…8a3e`, CN=Virtual Light Panel test key), read from the APK's v2 signing block; both APK names identical (SHA-256 `7405c527…1eac`, release build of `9ac9a04`) | PASS |
+| `releases/latest` is v0.5.2, and the site's APK link (`releases/latest/download/virtual-light-panel.apk`) redirects to the v0.5.2 asset | PASS |
+| Physical phone or tablet | NOT TESTED |
