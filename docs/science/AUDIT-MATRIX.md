@@ -2107,7 +2107,7 @@ All 101 original protocols are accounted for, with all 17 parameters each, plus 
 | luminance | unavailable (no reason) | unavailable (not_applicable) |  | Luminance does not describe a red or near-infrared tissue exposure. |  |
 | melanopic edi | absent | unavailable (not_applicable) |  | Melanopic EDI does not apply to red or near-infrared photobiomodulation. |  |
 | duration | reported: 3 min | reported: 3 min | Methods (author manuscript), https://researchportalplus.anu.edu.au/en/publications/photobiomodulation-protects-the-retina-from-light-induced-photore/ |  |  |
-| energy density | reported: 9 J/cm2 | reported: 9 J/cm2 | Methods (author manuscript), https://researchportalplus.anu.edu.au/en/publications/photobiomodulation-protects-the-retina-from-light-induced-photore/ |  |  |
+| energy density | reported: 9 J/cm2 | reported: 9 J/cm2 (conflicting) | Methods (author manuscript), https://researchportalplus.anu.edu.au/en/publications/photobiomodulation-protects-the-retina-from-light-induced-photore/ | The printed fluence does not follow from the printed irradiance and time: 60 mW/cm2 x 180 s = 10.8 J/cm2, not 9 J/cm2. The paper's own figure is kept; the difference is recorded, not corrected. |  |
 | area | unavailable (no reason) | unavailable (not_reported) |  | Not stated in the full text that was read (round 4). |  |
 | distance | reported: 2.5 cm | reported: 2.5 cm | Methods (author manuscript), https://researchportalplus.anu.edu.au/en/publications/photobiomodulation-protects-the-retina-from-light-induced-photore/ |  |  |
 | orientation | unavailable (no reason) | unavailable (not_reported) |  | Not stated in the full text that was read (round 4). |  |

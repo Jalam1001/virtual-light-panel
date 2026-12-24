@@ -589,7 +589,7 @@
    "HW-INCANDESCENT",
    "HW-LED-GENERAL"
   ],
-  "edges": 3272
+  "edges": 3269
  },
  "search": [
   {
@@ -1634,8 +1634,6 @@
     "EFF-ALBARRACIN2011-1",
     "EFF-ALBARRACIN2012-1",
     "EFF-WEINRICH2017-1",
-    "EFF-SANDERSON2018-4",
-    "EFF-SANDERSON2018-1",
     "EFF-CHUNG2012-1",
     "EFF-HUANG2009-1",
     "EFF-PAPAGEORGIOU2000-1",
@@ -1645,7 +1643,6 @@
     "EFF-RUCKER2013-1",
     "EFF-TERMAN2001-1",
     "EFF-OSTRIN2024-1",
-    "EFF-SANDERSON2018-5",
     "EFF-KARU1999-1",
     "EFF-HAMBLIN2017-1",
     "EFF-GABEL2013-1",
@@ -4856,7 +4853,7 @@
      "REG-red"
     ]
    ],
-   "truncated": 379
+   "truncated": 376
   },
   {
    "center": "RES-JEFFERY",
@@ -5972,11 +5969,6 @@
      "EFF-EELLS2008-1",
      "conditions",
      "CON-RETINAL-INJURY"
-    ],
-    [
-     "EFF-SANDERSON2018-1",
-     "regions",
-     "REG-red"
     ],
     [
      "EFF-SANDERSON2018-1",
@@ -7985,9 +7977,6 @@
     "EFF-QUIRK2020-1",
     "EFF-ROJAS2011-1",
     "EFF-RUCKER2013-1",
-    "EFF-SANDERSON2018-1",
-    "EFF-SANDERSON2018-4",
-    "EFF-SANDERSON2018-5",
     "EFF-SCHOLLHORN2023-1",
     "EFF-SHINHMAR2020-1",
     "EFF-SHINHMAR2021-1",
@@ -51835,8 +51824,8 @@
     "950 nm near-infrared inhibits cytochrome c oxidase and lowers mitochondrial membrane potential (cellular or laboratory): 750 + 950 nm together reduced COX-specific oxygen consumption by 10% (about 5-6% each) and mitochondrial respiration by 34% (24-25% each); see EFF-SANDERSON2018-4. [Isolated enzyme and mitochondria (in vitro), under the study's conditions only.]"
    ],
    "text_exposure_sources": [
-    "Electronic display (phone, tablet, monitor): Covers part of this exposure only (A screen can give only the visible part of this exposure, not its NIR_IRA part.) Calibration: Bundled device profiles (Galaxy Tab A9+, OnePlus 8 Pro, Galaxy S26, generic monitor): calibration pending, no measured spectrum, irradiance or illuminance yet, so no display can be shown to reach a study level.",
-    "Dedicated red-light device: Covers part of this exposure only (Red LED and laser devices (620-750 nm) cover only the red part of this exposure.)",
+    "Electronic display (phone, tablet, monitor): Cannot emit this spectral region (Phones, tablets and monitors emit only visible light (about 400-750 nm); the study's NIR_IRA exposure cannot come from a screen.) Calibration: Bundled device profiles (Galaxy Tab A9+, OnePlus 8 Pro, Galaxy S26, generic monitor): calibration pending, no measured spectrum, irradiance or illuminance yet, so no display can be shown to reach a study level.",
+    "Dedicated red-light device: Cannot emit this spectral region (Red LED and laser devices (620-750 nm) do not emit NIR_IRA.)",
     "Dedicated near-infrared device: Used in the cited study (Near-infrared LED and laser devices (750-1400 nm) were used in the study; a different device must match its wavelength and output to be comparable.)",
     "Natural daylight: Covers part of this exposure only (Daylight contains this band but always together with the rest of the solar spectrum, at a level that varies; it cannot give a narrow-band exposure.)",
     "Other specialised optical equipment: Not assessed (Laboratory or clinical equipment was not assessed for this record.)"
@@ -51860,11 +51849,11 @@
    "exposure_sources": [
     [
      "electronic_display",
-     "partial"
+     "cannot_emit_the_band"
     ],
     [
      "dedicated_red_device",
-     "partial"
+     "cannot_emit_the_band"
     ],
     [
      "dedicated_nir_device",
@@ -51879,7 +51868,7 @@
      "not_assessed"
     ]
    ],
-   "display_cannot_reproduce": false
+   "display_cannot_reproduce": true
   },
   "EFF-SANDERSON2018-2": {
    "states": {
@@ -51989,8 +51978,8 @@
    },
    "described": {},
    "text_exposure_sources": [
-    "Electronic display (phone, tablet, monitor): Covers part of this exposure only (A screen can give only the visible part of this exposure, not its NIR_IRA part.) Calibration: Bundled device profiles (Galaxy Tab A9+, OnePlus 8 Pro, Galaxy S26, generic monitor): calibration pending, no measured spectrum, irradiance or illuminance yet, so no display can be shown to reach a study level.",
-    "Dedicated red-light device: Covers part of this exposure only (Red LED and laser devices (620-750 nm) cover only the red part of this exposure.)",
+    "Electronic display (phone, tablet, monitor): Cannot emit this spectral region (Phones, tablets and monitors emit only visible light (about 400-750 nm); the study's NIR_IRA exposure cannot come from a screen.) Calibration: Bundled device profiles (Galaxy Tab A9+, OnePlus 8 Pro, Galaxy S26, generic monitor): calibration pending, no measured spectrum, irradiance or illuminance yet, so no display can be shown to reach a study level.",
+    "Dedicated red-light device: Cannot emit this spectral region (Red LED and laser devices (620-750 nm) do not emit NIR_IRA.)",
     "Dedicated near-infrared device: Used in the cited study (Near-infrared LED and laser devices (750-1400 nm) were used in the study; a different device must match its wavelength and output to be comparable.)",
     "Natural daylight: Emits this spectral region (output not verified) (Daylight is broadband (about 290-2600 nm outdoors, Knoop et al. 2020) and contains this region; its level varies with time, season, weather and glazing.)",
     "Other specialised optical equipment: Not assessed (Laboratory or clinical equipment was not assessed for this record.)"
@@ -51999,11 +51988,11 @@
    "exposure_sources": [
     [
      "electronic_display",
-     "partial"
+     "cannot_emit_the_band"
     ],
     [
      "dedicated_red_device",
-     "partial"
+     "cannot_emit_the_band"
     ],
     [
      "dedicated_nir_device",
@@ -52018,7 +52007,7 @@
      "not_assessed"
     ]
    ],
-   "display_cannot_reproduce": false
+   "display_cannot_reproduce": true
   },
   "EFF-SANDERSON2018-5": {
    "states": {
@@ -52027,8 +52016,8 @@
    },
    "described": {},
    "text_exposure_sources": [
-    "Electronic display (phone, tablet, monitor): Covers part of this exposure only (A screen can give only the visible part of this exposure, not its NIR_IRA part.) Calibration: Bundled device profiles (Galaxy Tab A9+, OnePlus 8 Pro, Galaxy S26, generic monitor): calibration pending, no measured spectrum, irradiance or illuminance yet, so no display can be shown to reach a study level.",
-    "Dedicated red-light device: Covers part of this exposure only (Red LED and laser devices (620-750 nm) cover only the red part of this exposure.)",
+    "Electronic display (phone, tablet, monitor): Cannot emit this spectral region (Phones, tablets and monitors emit only visible light (about 400-750 nm); the study's NIR_IRA exposure cannot come from a screen.) Calibration: Bundled device profiles (Galaxy Tab A9+, OnePlus 8 Pro, Galaxy S26, generic monitor): calibration pending, no measured spectrum, irradiance or illuminance yet, so no display can be shown to reach a study level.",
+    "Dedicated red-light device: Cannot emit this spectral region (Red LED and laser devices (620-750 nm) do not emit NIR_IRA.)",
     "Dedicated near-infrared device: Used in the cited study (Near-infrared LED and laser devices (750-1400 nm) were used in the study; a different device must match its wavelength and output to be comparable.)",
     "Natural daylight: Emits this spectral region (output not verified) (Daylight is broadband (about 290-2600 nm outdoors, Knoop et al. 2020) and contains this region; its level varies with time, season, weather and glazing.)",
     "Other specialised optical equipment: Not assessed (Laboratory or clinical equipment was not assessed for this record.)"
@@ -52037,11 +52026,11 @@
    "exposure_sources": [
     [
      "electronic_display",
-     "partial"
+     "cannot_emit_the_band"
     ],
     [
      "dedicated_red_device",
-     "partial"
+     "cannot_emit_the_band"
     ],
     [
      "dedicated_nir_device",
@@ -52056,7 +52045,7 @@
      "not_assessed"
     ]
    ],
-   "display_cannot_reproduce": false
+   "display_cannot_reproduce": true
   },
   "EFF-STRUBAKOS2020-1": {
    "states": {

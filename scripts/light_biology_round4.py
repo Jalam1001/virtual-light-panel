@@ -220,11 +220,12 @@ M = {
 # several wavelengths, or where the harm being prevented needs its own record.
 CURATED_EFFECTS = {
     'SANDERSON2018': [
-        dict(title='750 nm near-infrared inhibits cytochrome c oxidase (isolated enzyme and mitochondria)', regions=['red', 'NIR_IRA'],
+        dict(title='750 nm near-infrared inhibits cytochrome c oxidase (isolated enzyme and mitochondria)', regions=['NIR_IRA'],
              wavelength_nm={'value': 750, 'unit': 'nm', 'where': 'Abstract', 'quote': 'two NIR wavelengths (750 nm and 950 nm) that reduced the activity of isolated COX'},
              target='COX', mechanism='Light interaction with COX lowering its activity (authors\' model)',
              response='Isolated COX activity reduced by about 5-6%; isolated mitochondria respiration reduced 24-25% (750 or 950 nm)', direction='context_dependent', evidence='cellular_or_laboratory',
-             uncertainties=['In vitro only (bovine liver COX, rat liver mitochondria)', 'Small effect on isolated enzyme', 'Wavelength scan bandwidth 8 nm; LEDs about +/-30 nm']),
+             uncertainties=['In vitro only (bovine liver COX, rat liver mitochondria)', 'Small effect on isolated enzyme', 'Wavelength scan bandwidth 8 nm; LEDs about +/-30 nm',
+                            '750 nm sits on the boundary between the red and near-infrared bands used here (red 620-750 nm, near-infrared 750-1400 nm); it is filed under near-infrared, as the authors describe it']),
         dict(title='810 nm near-infrared activates cytochrome c oxidase (isolated enzyme and mitochondria)', regions=['NIR_IRA'],
              wavelength_nm={'value': 810, 'unit': 'nm', 'where': 'Abstract; Results', 'quote': '810 nm'},
              target='COX', mechanism='COX activation',
@@ -235,11 +236,11 @@ CURATED_EFFECTS = {
              target='COX', mechanism='Light interaction with COX lowering its activity (authors\' model)',
              response='COX activity and respiration reduced; transiently lower mitochondrial membrane potential in HT22 neurons during irradiation (only 950 nm could be tested by fluorescence)', direction='context_dependent', evidence='cellular_or_laboratory',
              uncertainties=['In vitro only', 'Membrane potential assay possible for 950 nm only']),
-        dict(title='750 + 950 nm together: additive inhibition of cytochrome c oxidase', regions=['red', 'NIR_IRA'],
+        dict(title='750 + 950 nm together: additive inhibition of cytochrome c oxidase', regions=['NIR_IRA'],
              wavelength_nm=None, target='COX', mechanism='Additive COX inhibition by two wavelengths',
              response='Combined 750 + 950 nm gave a 10% reduction in COX-specific oxygen consumption (versus about 5-6% for either alone) and a 34% reduction in mitochondrial respiration (versus 24-25%)', direction='context_dependent', evidence='cellular_or_laboratory',
              uncertainties=['In vitro, under the study\'s experimental conditions only']),
-        dict(title='COX-inhibitory near-infrared through the scalp at reperfusion reduces hippocampal neuron loss (rat)', regions=['red', 'NIR_IRA'],
+        dict(title='COX-inhibitory near-infrared through the scalp at reperfusion reduces hippocampal neuron loss (rat)', regions=['NIR_IRA'],
              wavelength_nm=None, target='brain', mechanism='Transient COX inhibition limiting the reperfusion burst of reactive oxygen species (authors\' model)',
              response='Untreated ischaemia/reperfusion: 86% CA1 neuron loss (abstract; 88% in the Results text); 750 and/or 950 nm groups: 11% to 35% loss; 810 nm gave no neuroprotection; no measurable brain temperature rise (<0.1 C)', direction='beneficial', evidence='animal',
              uncertainties=['Preclinical: rat model of global brain ischaemia; no human data', 'Irradiance stated inconsistently (200 mW/cm2 arrays, 50 mW/cm2 at the scalp)', 'Light reaching the brain not measured']),

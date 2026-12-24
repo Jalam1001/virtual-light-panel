@@ -20178,7 +20178,6 @@
    },
    "title": "750 nm near-infrared inhibits cytochrome c oxidase (isolated enzyme and mitochondria)",
    "regions": [
-    "red",
     "NIR_IRA"
    ],
    "target": "TGT-MITOCHONDRIA-CCO",
@@ -20206,7 +20205,8 @@
    "uncertainties": [
     "In vitro only (bovine liver COX, rat liver mitochondria)",
     "Small effect on isolated enzyme",
-    "Wavelength scan bandwidth 8 nm; LEDs about +/-30 nm"
+    "Wavelength scan bandwidth 8 nm; LEDs about +/-30 nm",
+    "750 nm sits on the boundary between the red and near-infrared bands used here (red 620-750 nm, near-infrared 750-1400 nm); it is filed under near-infrared, as the authors describe it"
    ],
    "notes": "Mechanism as described by the source: Light interaction with COX lowering its activity (authors' model)",
    "antagonistic_to": [
@@ -20234,14 +20234,14 @@
    "exposure_sources": [
     {
      "source": "electronic_display",
-     "applicability": "partial",
-     "reason": "A screen can give only the visible part of this exposure, not its NIR_IRA part.",
+     "applicability": "cannot_emit_the_band",
+     "reason": "Phones, tablets and monitors emit only visible light (about 400-750 nm); the study's NIR_IRA exposure cannot come from a screen.",
      "calibration": "Bundled device profiles (Galaxy Tab A9+, OnePlus 8 Pro, Galaxy S26, generic monitor): calibration pending, no measured spectrum, irradiance or illuminance yet, so no display can be shown to reach a study level."
     },
     {
      "source": "dedicated_red_device",
-     "applicability": "partial",
-     "reason": "Red LED and laser devices (620-750 nm) cover only the red part of this exposure."
+     "applicability": "cannot_emit_the_band",
+     "reason": "Red LED and laser devices (620-750 nm) do not emit NIR_IRA."
     },
     {
      "source": "dedicated_nir_device",
@@ -20428,7 +20428,6 @@
    },
    "title": "750 + 950 nm together: additive inhibition of cytochrome c oxidase",
    "regions": [
-    "red",
     "NIR_IRA"
    ],
    "target": "TGT-MITOCHONDRIA-CCO",
@@ -20450,14 +20449,14 @@
    "exposure_sources": [
     {
      "source": "electronic_display",
-     "applicability": "partial",
-     "reason": "A screen can give only the visible part of this exposure, not its NIR_IRA part.",
+     "applicability": "cannot_emit_the_band",
+     "reason": "Phones, tablets and monitors emit only visible light (about 400-750 nm); the study's NIR_IRA exposure cannot come from a screen.",
      "calibration": "Bundled device profiles (Galaxy Tab A9+, OnePlus 8 Pro, Galaxy S26, generic monitor): calibration pending, no measured spectrum, irradiance or illuminance yet, so no display can be shown to reach a study level."
     },
     {
      "source": "dedicated_red_device",
-     "applicability": "partial",
-     "reason": "Red LED and laser devices (620-750 nm) cover only the red part of this exposure."
+     "applicability": "cannot_emit_the_band",
+     "reason": "Red LED and laser devices (620-750 nm) do not emit NIR_IRA."
     },
     {
      "source": "dedicated_nir_device",
@@ -20486,7 +20485,6 @@
    },
    "title": "COX-inhibitory near-infrared through the scalp at reperfusion reduces hippocampal neuron loss (rat)",
    "regions": [
-    "red",
     "NIR_IRA"
    ],
    "target": "TGT-BRAIN-ISCHEMIA",
@@ -20513,14 +20511,14 @@
    "exposure_sources": [
     {
      "source": "electronic_display",
-     "applicability": "partial",
-     "reason": "A screen can give only the visible part of this exposure, not its NIR_IRA part.",
+     "applicability": "cannot_emit_the_band",
+     "reason": "Phones, tablets and monitors emit only visible light (about 400-750 nm); the study's NIR_IRA exposure cannot come from a screen.",
      "calibration": "Bundled device profiles (Galaxy Tab A9+, OnePlus 8 Pro, Galaxy S26, generic monitor): calibration pending, no measured spectrum, irradiance or illuminance yet, so no display can be shown to reach a study level."
     },
     {
      "source": "dedicated_red_device",
-     "applicability": "partial",
-     "reason": "Red LED and laser devices (620-750 nm) cover only the red part of this exposure."
+     "applicability": "cannot_emit_the_band",
+     "reason": "Red LED and laser devices (620-750 nm) do not emit NIR_IRA."
     },
     {
      "source": "dedicated_nir_device",

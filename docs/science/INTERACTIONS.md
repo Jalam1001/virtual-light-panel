@@ -38,12 +38,12 @@ Counted over every effect and protocol record. "Emits this spectral region" is a
 |---|---|---:|
 | electronic display | used in study | 7 |
 | electronic display | emits the band | 52 |
-| electronic display | partial | 111 |
-| electronic display | cannot emit the band | 66 |
+| electronic display | partial | 108 |
+| electronic display | cannot emit the band | 69 |
 | dedicated red device | used in study | 53 |
 | dedicated red device | emits the band | 14 |
-| dedicated red device | partial | 71 |
-| dedicated red device | cannot emit the band | 98 |
+| dedicated red device | partial | 68 |
+| dedicated red device | cannot emit the band | 101 |
 | dedicated nir device | used in study | 27 |
 | dedicated nir device | emits the band | 16 |
 | dedicated nir device | partial | 24 |

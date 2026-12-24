@@ -33,7 +33,7 @@ Regions are organisational categories (spec.json), not biological boundaries. Br
 | Violet and blue | 400-495 nm | 51 | 40 | 37 | 11 |
 | Green | 495-570 nm | 41 | 29 | 28 | 8 |
 | Yellow and amber | 570-620 nm | 37 | 26 | 30 | 7 |
-| Red | 620-750 nm | 80 | 78 | 60 | 12 |
+| Red | 620-750 nm | 80 | 75 | 60 | 12 |
 | Near-infrared (IR-A) | 750-1400 nm | 42 | 46 | 21 | 5 |
 | Longer-wave infrared | 1400-1 mm | 8 | 7 | 4 | 3 |
 | Broadband daylight and white light (tag) | visible | | | | 38 records tagged |
@@ -243,9 +243,6 @@ Regions are organisational categories (spec.json), not biological boundaries. Br
 - Species-dependent direction of red-light effect on eye growth (context_dependent; animal study; Chakraborty et al. 2018)
 - Time outdoors associated with less myopia (beneficial; preliminary or observational human study; French et al. 2013)
 - Longer days associated with slower eye elongation in myopic children (beneficial; preliminary or observational human study; (authors 2013)
-- 750 nm near-infrared inhibits cytochrome c oxidase (isolated enzyme and mitochondria) (context_dependent; cellular or laboratory study; Sanderson et al. 2018)
-- 750 + 950 nm together: additive inhibition of cytochrome c oxidase (context_dependent; cellular or laboratory study; Sanderson et al. 2018)
-- COX-inhibitory near-infrared through the scalp at reperfusion reduces hippocampal neuron loss (rat) (beneficial; animal study; Sanderson et al. 2018)
 - Biphasic dose response of red/NIR photobiomodulation (context_dependent; cellular or laboratory study; Chung et al. 2012)
 - Penetration of 632.8 vs 904 nm in soft tissue is power-independent (context_dependent; animal study; Enwemeka 2000)
 - Red/NIR LLLT protects retina and brain in rodent injury models (context_dependent; animal study; Rojas et al. 2011)

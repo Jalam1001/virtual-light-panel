@@ -20,8 +20,8 @@ const rgbStr = (packed) => `rgb(${(packed >> 16) & 255}, ${(packed >> 8) & 255},
 test('loads the WASM core and shows six modes', async ({ page }) => {
   await open(page, { clock: false });
   await expect(page.locator('#modes .mode')).toHaveCount(6);
-  await expect(page.locator('#core-version')).toHaveText('v0.5.1');
-  await expect(page.locator('#version')).toHaveText('v0.5.1');
+  await expect(page.locator('#core-version')).toHaveText('v0.5.2');
+  await expect(page.locator('#version')).toHaveText('v0.5.2');
   await expect(page.locator('#intensity-out')).toHaveText('30 %');
   await shot(page, 'panel');
 });

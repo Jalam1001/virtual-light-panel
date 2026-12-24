@@ -16,7 +16,7 @@ All 101 protocols were audited against their sources in round 3 (2026-12-24), ev
 | luminance | 3 | 1 | 0 | 68 | 18 | 11 | 3 / 0 / 79 |
 | melanopic edi | 0 | 0 | 4 | 62 | 22 | 13 | 1 / 0 / 81 |
 | duration | 65 | 13 | 1 | 4 | 7 | 11 | 55 / 2 / 25 |
-| energy density | 28 | 9 | 5 | 15 | 26 | 18 | 19 / 5 / 58 |
+| energy density | 27 | 9 | 6 | 15 | 26 | 18 | 19 / 5 / 58 |
 | area | 9 | 4 | 3 | 38 | 34 | 13 | 6 / 1 / 75 |
 | distance | 22 | 1 | 8 | 11 | 32 | 27 | 16 / 1 / 65 |
 | orientation | 33 | 0 | 0 | 11 | 34 | 23 | 8 / 0 / 74 |
@@ -938,6 +938,7 @@ Every parameter that is not reported, not readable or unresolved, with the reaso
 
 - bandwidth: not reported (Not stated in the full text that was read (round 4).)
 - spd: not reported (Not stated in the full text that was read (round 4).)
+- energy density: conflicting or unresolved (The printed fluence does not follow from the printed irradiance and time: 60 mW/cm2 x 180 s = 10.8 J/cm2, not 9 J/cm2. The paper's own figure is kept; the difference is recorded, not corrected.)
 - area: not reported (Not stated in the full text that was read (round 4).)
 - orientation: not reported (Not stated in the full text that was read (round 4).)
 - anatomical location: not reported (Not stated in the full text that was read (round 4).)
@@ -1468,6 +1469,7 @@ These are kept with their original notation (`original`) and a reason, never con
 - EFF-SANDERSON2018-1: In vitro only (bovine liver COX, rat liver mitochondria)
 - EFF-SANDERSON2018-1: Small effect on isolated enzyme
 - EFF-SANDERSON2018-1: Wavelength scan bandwidth 8 nm; LEDs about +/-30 nm
+- EFF-SANDERSON2018-1: 750 nm sits on the boundary between the red and near-infrared bands used here (red 620-750 nm, near-infrared 750-1400 nm); it is filed under near-infrared, as the authors describe it
 - EFF-SANDERSON2018-2: In vitro only for the activation
 - EFF-SANDERSON2018-2: No neuroprotection (OGD cells, rat global ischaemia)
 - EFF-SANDERSON2018-3: In vitro only
