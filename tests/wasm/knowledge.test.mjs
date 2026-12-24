@@ -98,7 +98,7 @@ test('bundled protocols are never guidance; no recommendation is shown as review
   for (const id of K.search(bIndex, '', { types: ['protocols'] })) {
     const r = bIndex.records.get(id).rec;
     assert.equal('recommended' in r, false);
-    assert.ok(['experimental', 'unverified'].includes(K.protocolCategory(r)), `${id}: not shown as an established clinical protocol before review`);
+    assert.ok(['experimental', 'unverified', 'summary'].includes(K.protocolCategory(r)), `${id}: not shown as an established clinical protocol before review`);
   }
   for (const id of K.search(bIndex, '', { types: ['recommendations'] })) {
     const r = bIndex.records.get(id).rec;

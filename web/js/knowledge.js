@@ -812,7 +812,8 @@ export function recordCompleteness(rec) {
       const st = f === 'channels' ? channelsState(rec) : fieldState(rec[f]);
       return { field: f, state: st, value: f !== 'channels' && st === 'conflicting' ? hasValue(rec[f]) : satisfies(st) && st !== 'not_applicable' };
     });
-    const ok = states.some((x) => satisfies(x.state) || (x.state === 'conflicting' && x.value));
+    // A value satisfies the group; not applicable satisfies it only when every field of the group is not applicable.
+    const ok = states.some((x) => x.value) || states.every((x) => x.state === 'not_applicable');
     return { key, label, fields, states, satisfied: ok, not_applicable: ok && !states.some((x) => x.value) };
   });
   const missing = groups.filter((g) => !g.satisfied).map((g) => ({ key: g.key, label: g.label, states: g.states }));
@@ -1051,7 +1052,7 @@ export function feasibility(core, spec, rec, cap, index = null) {
   core.fill(3, rows.map((x) => x.outcome));
   let overall = OVERALL[core.feasOverall()];
   const notes = [];
-  if (isStudySummary(rec)) { overall = 'insufficient'; notes.push('Study-level summary, not a reproducible protocol: nothing to reproduce on a device.'); }
+  if (isStudySummary(rec)) { if (!rows.some((x) => x.outcome === OUTCOME.notPhysical)) overall = 'insufficient'; notes.push('Study-level summary, not a reproducible protocol: nothing to reproduce on a device.'); }
   if (hasValue(rec.melanopic_edi)) {
     notes.push('Melanopic EDI is reported; no device profile holds a measured melanopic EDI, so this cannot be judged. Photopic illuminance alone does not establish melanopic equivalence.');
     if (overall === 'achievable') overall = 'insufficient';

@@ -7,9 +7,11 @@ files; nothing is added.
 Run: python3 scripts/science-report.py
 """
 import collections
+import csv
 import glob
 import json
 import os
+import subprocess
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 DS = os.path.join(ROOT, 'data', 'knowledge', 'datasets', 'light-biology.json')
@@ -28,6 +30,24 @@ EVI = {'established_clinical_or_guideline': 'Established clinical application or
        'cellular_or_laboratory': 'Cellular or laboratory study', 'hypothesis_or_theoretical': 'Hypothesis or theoretical'}
 OBJ = {'OBJ-PREVENTION': 'Prevention and avoiding harm', 'OBJ-OPTIMIZATION': 'Optimization and performance', 'OBJ-THERAPEUTIC': 'Therapeutic'}
 V = d['dataset']['version']
+BASE = os.path.join(ROOT, 'research', 'light-biology', 'baseline', 'light-biology-1.0.0.json')
+AUDIT = os.path.join(ROOT, 'research', 'light-biology', 'round3-audit.json')
+base = json.load(open(BASE, encoding='utf-8'))
+audit = json.load(open(AUDIT, encoding='utf-8'))
+
+
+def status_of(path):
+    # the apps' own completeness and field-state code (web/js/knowledge.js), run through node
+    return json.loads(subprocess.run(['node', os.path.join(ROOT, 'scripts', 'protocol-status.mjs'), path], check=True, capture_output=True, text=True).stdout)
+
+
+NOW = status_of(DS)
+BEFORE = status_of(BASE)
+STATE_LABEL = {'reported': 'Reported', 'derived': 'Derived', 'conflicting': 'Conflicting or unresolved', 'not_applicable': 'Not applicable', 'not_reported': 'Not reported',
+               'source_inaccessible': 'Source inaccessible', 'unclassified': 'Not reported (unclassified)', 'absent': 'Not recorded'}
+CAT_LABEL = {'clinical': 'Established clinical protocol', 'experimental': 'Published experimental conditions', 'unverified': 'Unverified or incomplete', 'summary': 'Study-level summary (not a protocol)'}
+PROFILE_LABEL = {'broadband_circadian': 'Broadband white light or daylight', 'narrowband_visible': 'Narrowband visible light', 'tissue_pbm': 'Red or near-infrared on tissue',
+                 'uv': 'Ultraviolet', 'thermal_ir': 'Far infrared or heat', 'observational_or_review': 'Observational study or review'}
 
 
 def cite(pid):
@@ -140,51 +160,95 @@ w('\n- `source_verified`: the source page was fetched and the values were copied
 w('- `unreviewed`: classification records written for this dataset (targets, conditions, hardware); they make no scientific claim.')
 w('- No record is `scientifically_reviewed` or `approved_for_guidance`: that needs a human scientific reviewer. Certainty (GRADE) is `not_assessed` throughout for the same reason.\n')
 w('## How the apps show the records\n')
-cats = collections.Counter()
-for p in d['protocols']:
-    v = p['verification']['status']
-    rep = lambda q: q and q.get('status') in ('reported', 'derived')
-    complete = rep(p.get('wavelength')) or p.get('regions')
-    amount = any(rep(p.get(k)) for k in ('irradiance', 'illuminance', 'energy_density'))
-    cats['Unverified or incomplete' if v in ('unreviewed', 'superseded_or_withdrawn') or not complete or not amount or not rep(p.get('duration')) else 'Published experimental conditions'] += 1
-for k, n in cats.items():
-    w(f'- Protocols shown as "{k}": {n}')
+cats = collections.Counter(NOW[p['id']]['category'] for p in d['protocols'])
+for k, n in cats.most_common():
+    w(f'- Protocols shown as "{CAT_LABEL[k]}": {n}')
+w(f"- Before (v0.5.0, dataset 1.0.0, same 82 protocols): " + ', '.join(f'"{CAT_LABEL[k]}" {n}' for k, n in collections.Counter(BEFORE[i]['category'] for i in BEFORE).most_common()))
 w(f"- Recommendations shown as \"Not approved as guidance\": {len(d['recommendations'])} (status proposed, pending scientific review)")
 hr = sum(1 for t in ('protocols', 'recommendations') for r in d[t] if r.get('ocular') or any(x in ('UVC', 'UVB', 'UVA') for x in r['regions']))
 w(f'- High risk (eye-targeted or ultraviolet), never run from the app: {hr}\n')
+w('Since v0.5.1 a protocol is judged complete for its kind of study (see MISSING-DATA.md part 1), and observational studies, reviews and guideline summaries are shown as study-level summaries rather than as one reproducible protocol. Clinical and high-risk records stay read-only whatever their completeness.\n')
+w('## Effects: results and certainty\n')
+w('| Result type | Effects |\n|---|---|')
+for k, n in collections.Counter(e.get('result_type', 'not recorded') for e in d['effects']).most_common():
+    w(f'| {k} | {n} |')
+w('\nNull and adverse results are recorded on each effect next to favourable ones (population, sample size, control, endpoint, result, uncertainty, limitations, adverse findings). A review\'s own certainty rating is kept as attributed evidence; the dataset\'s own certainty stays not assessed.\n')
+for e in d['effects']:
+    if e.get('attributed_certainty'):
+        w(f"- {e['id']}: {e['attributed_certainty']}")
+w('')
 w('Clinical protocols from guidelines (for example the MASCC/ISOO oral mucositis protocols) are entered as `clinical` with evidence `established_clinical_or_guideline`, but they are shown as published conditions until a scientist marks them reviewed.\n')
 w('## Validation\n')
 w('- Both apps validate the file on start (schema, units, ranges, references, duplicates, synthetic labels). Errors: 0, warnings: 0 (tests/wasm/knowledge.test.mjs and BundledKnowledgeTest on Android).')
-w('- Every reported or derived value names its publication and the place in it; derived values say how they were worked out.')
+w('- Every reported or derived value names its publication and the place in it; derived values say how they were worked out. Since v0.5.1 most also carry the source address and the date of the round 3 check.')
+w('- Source verified means checked against the source, not scientifically approved. A verified title is never taken as a verified number.')
 w('- A value is marked `reported` only when the number appears in the quoted source text (`scripts/build-light-biology.py`); otherwise it is `derived` with the source text quoted.')
 w('- Unknown values are `unavailable` with value null, never zero.')
 w('- Duplicates: ICNIRP 2013 was found by two workers and merged (same DOI).\n')
 open(os.path.join(OUT, 'EVIDENCE.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
 # ------------------------------------------------------------------ missing data
+F = ['wavelength', 'bandwidth', 'spd', 'irradiance', 'illuminance', 'luminance', 'melanopic_edi', 'duration', 'energy_density', 'area', 'distance', 'orientation', 'anatomical_location', 'time_of_day', 'frequency', 'period', 'population']
+STATES = ['reported', 'derived', 'conflicting', 'not_applicable', 'not_reported', 'source_inaccessible', 'unclassified']
 L = []
 w = L.append
 w(f'# Missing measurements and unresolved questions (dataset light-biology {V})\n')
-w('Generated by `scripts/science-report.py`. Part 1 is counted from the protocols; part 2 is copied from the extraction files (what could not be verified and why); part 3 lists values kept only as text.\n')
+w('Generated by `scripts/science-report.py`. Field states and completeness are computed with the apps\' own code (`web/js/knowledge.js`, through `scripts/protocol-status.mjs`). '
+  'The v0.5.0 baseline is `research/light-biology/baseline/light-biology-1.0.0.json`. The field-by-field audit is in [AUDIT-MATRIX.md](AUDIT-MATRIX.md) and the conflicts in [CONFLICTS.md](CONFLICTS.md).\n')
 w('## 1. Protocol parameters\n')
-F = ['wavelength', 'bandwidth', 'spd', 'irradiance', 'illuminance', 'luminance', 'melanopic_edi', 'duration', 'energy_density', 'area', 'distance', 'orientation', 'anatomical_location', 'time_of_day', 'frequency', 'period', 'population']
-w(f"| Parameter | Reported | Derived | Unavailable (of {len(d['protocols'])}) |\n|---|---|---|---|")
+w(f"All {len(d['protocols'])} protocols were audited against their sources in round 3 (2026-12-24), every one of the 17 parameters. A missing parameter now says why it is missing.\n")
+w('| Parameter | Reported | Derived | Conflicting or unresolved | Not applicable | Not reported | Source inaccessible | v0.5.0: reported / derived / unavailable |\n|---|---|---|---|---|---|---|---|')
 for f in F:
-    c = collections.Counter(qstat(p.get(f)) for p in d['protocols'])
-    w(f"| {f.replace('_', ' ')} | {c['reported']} | {c['derived']} | {c['unavailable']} |")
-w('\n### Protocols missing a core parameter\n')
-w('Core parameters: wavelength, an amount (irradiance, illuminance or energy density) and duration. Feasibility cannot be judged on these, and the apps show them as incomplete.\n')
+    c = collections.Counter(NOW[p['id']]['states'][f] for p in d['protocols'])
+    b0 = collections.Counter(qstat(p.get(f)) for p in base['protocols'])
+    w(f"| {f.replace('_', ' ')} | {c['reported']} | {c['derived']} | {c['conflicting']} | {c['not_applicable']} | {c['not_reported']} | {c['source_inaccessible']} | {b0['reported']} / {b0['derived']} / {b0['unavailable']} |")
+w('\nUnavailable values are never zero. "Not applicable" means the parameter does not exist for that kind of study (for example a single peak wavelength for broadband white light, or a distance for daylight); "Source inaccessible" means the part of the source that would give it could not be read (paywall or bot check, never worked around); "Conflicting or unresolved" means the sources disagree or the value is in a notation the field cannot hold (for example melanopic lux of the older Lucas convention, standard erythema doses, percent of body surface), with the source notation kept in the record.\n')
+w('### Completeness, before and after\n')
+w('v0.5.0 counted a protocol as incomplete when it lacked a reported wavelength (or region), an amount (irradiance, illuminance or energy density) or a duration. That penalised broadband studies, where no single wavelength exists, and missed narrowband or multi-peak studies without their spectrum or dose. v0.5.1 judges each protocol by what its kind of study needs (the requirement groups are in `REQUIREMENTS` in `web/js/knowledge.js` and the same in `Knowledge.kt`), and does not judge observational studies and reviews as protocols at all.\n')
+lb = sum(1 for i in BEFORE if not BEFORE[i]['legacy_complete'])
+ln = sum(1 for i in NOW if not NOW[i]['legacy_complete'])
+kinds = collections.Counter(NOW[i]['kind'] for i in NOW)
+w('| Measure | v0.5.0 data | v0.5.1 data |\n|---|---|---|')
+w(f'| Incomplete by the v0.5.0 rule | {lb} | {ln} |')
+w(f'| Complete by the v0.5.0 rule | {len(BEFORE) - lb} | {len(NOW) - ln} |')
+w(f"| Revised rule: complete for its kind of study | n/a | {kinds['complete']} |")
+w(f"| Revised rule: insufficient for its kind of study | n/a | {kinds['insufficient']} |")
+w(f"| Revised rule: study-level summary (observational, review, guideline summary) | n/a | {kinds['summary']} |\n")
+w('No completeness is reached by guessing: a group counts as met only by a reported or derived value, or when every parameter of the group is marked not applicable with a reason.\n')
+w('| Kind of study | Protocols | Complete | Insufficient |\n|---|---|---|---|')
+for prof, name in PROFILE_LABEL.items():
+    ids = [i for i in NOW if NOW[i]['profile'] == prof]
+    if ids:
+        w(f"| {name} | {len(ids)} | {sum(1 for i in ids if NOW[i]['kind'] == 'complete')} | {sum(1 for i in ids if NOW[i]['kind'] == 'insufficient')} |")
+w('\n### Protocols insufficient for their kind of study\n')
 for p in d['protocols']:
-    miss = []
-    if qstat(p['wavelength']) == 'unavailable':
-        miss.append('wavelength')
-    if all(qstat(p.get(k)) == 'unavailable' for k in ('irradiance', 'illuminance', 'energy_density')):
-        miss.append('irradiance, illuminance and energy density')
-    if qstat(p['duration']) == 'unavailable':
-        miss.append('duration')
-    if miss:
-        w(f"- {p['id']} ({cite(p['publications'][0])}): no {', no '.join(miss)}")
-w('\n## 2. Unresolved items from the literature extraction\n')
+    st = NOW[p['id']]
+    if st['kind'] == 'insufficient':
+        w(f"- {p['id']} ({cite(p['publications'][0])}, {PROFILE_LABEL[st['profile']].lower()}): " + '; '.join(f"{m['label']} ({', '.join(m['states'])})" for m in st['missing']))
+w('\n### Study-level summaries (not a reproducible protocol)\n')
+for p in d['protocols']:
+    if NOW[p['id']]['kind'] == 'summary':
+        w(f"- {p['id']} ({cite(p['publications'][0])}): {p.get('exposure_basis', '').replace('_', ' ')}")
+w('\n### Why each missing applicable parameter is missing\n')
+w('Every parameter that is not reported, not readable or unresolved, with the reason the audit gives. Not-applicable parameters are listed in the audit matrix.\n')
+for p in d['protocols']:
+    rows = []
+    for f in F:
+        q = p.get(f) or {}
+        stt = NOW[p['id']]['states'][f]
+        if stt in ('not_reported', 'source_inaccessible', 'conflicting', 'unclassified'):
+            rows.append(f"{f.replace('_', ' ')}: {STATE_LABEL[stt].lower()}" + (f" ({q.get('reason_note')[:220]})" if q.get('reason_note') else ''))
+    if rows:
+        w(f"**{p['id']}** ({cite(p['publications'][0])})\n")
+        for r in rows:
+            w(f'- {r}')
+        w('')
+w('## 2. Unresolved items from the literature extraction\n')
+w('Round 3 (2026-12-24, `research/light-biology/extraction/round3/`): what each auditor could and could not read.\n')
+for f in sorted(glob.glob(os.path.join(EXT, 'round3', '*.json'))):
+    x = json.load(open(f, encoding='utf-8'))
+    w(f"- **{x['group']}**: {x.get('worker_note', '')}")
+w('\nEarlier rounds (kept for the record; many are resolved by round 3, see the audit matrix):\n')
 for f in sorted(glob.glob(os.path.join(EXT, '*.json'))) + sorted(glob.glob(os.path.join(EXT, 'round2', '*.json'))):
     x = json.load(open(f, encoding='utf-8'))
     if x.get('unresolved'):
@@ -192,18 +256,95 @@ for f in sorted(glob.glob(os.path.join(EXT, '*.json'))) + sorted(glob.glob(os.pa
         for u in x['unresolved']:
             w(f'- {u}')
         w('')
-w('## 3. Values kept only as text\n')
-w('Values in a unit the format does not accept (power in mW, energy in J, spectral irradiance, sizes as dimensions) or given in words are not stored as numbers; the source wording is in the record\'s notes. See `research/light-biology/conversion-log.md`.\n')
+w('## 3. Values in a notation the fields cannot hold\n')
+w('These are kept with their original notation (`original`) and a reason, never converted without the inputs a conversion needs (no lux to irradiance without a spectrum, no spectral irradiance to irradiance without the band, no power to irradiance without the area).\n')
 for p in d['protocols']:
-    n = p.get('notes') or ''
-    parts = [s for s in n.split('not stored as a value')[:-1]]
-    if parts:
-        w(f"- {p['id']}: {n.count('not stored as a value')} value(s) kept as text")
+    for f in F + ['spectral_irradiance', 'optical_power', 'total_energy', 'weighted_dose', 'source_dimensions', 'thermal_condition', 'pulsing', 'measurement_location']:
+        q = p.get(f)
+        if isinstance(q, dict) and q.get('status') == 'unavailable' and q.get('reason') == 'conflicting':
+            w(f"- {p['id']} {f.replace('_', ' ')}: {(q.get('original') or '')[:200]}" + (f" ({q.get('reason_note')[:200]})" if q.get('reason_note') else ''))
 w('\n## 4. Open scientific questions recorded with the effects\n')
 for e in d['effects']:
     for u in e.get('uncertainties', []):
         w(f"- {e['id']}: {u}")
 open(os.path.join(OUT, 'MISSING-DATA.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+
+
+# ------------------------------------------------------------------ audit matrix and conflicts
+def short(q):
+    if not isinstance(q, dict):
+        return 'absent'
+    st = q.get('status')
+    if st in ('reported', 'derived'):
+        v = q.get('value')
+        if v is None:
+            v = q.get('description', '')
+        elif isinstance(v, list) and v and isinstance(v[0], list):
+            v = f'{len(v)} points'
+        elif isinstance(v, list):
+            v = '–'.join(str(x) for x in v)
+        return f"{st}: {str(v)[:80]}{(' ' + q['unit']) if q.get('unit') and not isinstance(q.get('value'), str) else ''}" + (' (conflicting)' if q.get('reason') == 'conflicting' else '')
+    return f"unavailable ({q.get('reason', 'no reason')})"
+
+
+def cell(x):
+    return str(x).replace('|', '/').replace('\n', ' ')
+
+
+L = []
+w = L.append
+w(f'# Before/after audit matrix (dataset light-biology 1.0.0 to {V})\n')
+w('Generated by `scripts/science-report.py` from `research/light-biology/round3-audit.json` (written by the build from `research/light-biology/extraction/round3/`). '
+  'One row per protocol and parameter: the v0.5.0 value or status, the v0.5.1 value or state, the source place, and the reason for anything still missing. '
+  '"Corrected" means an original value was changed, not just reclassified. The same rows are in `AUDIT-MATRIX.csv`.\n')
+w(f"All {len({r['protocol'] for r in audit['rows']})} original protocols are accounted for, with all 17 parameters each, plus the new optional quantities where a source gave them.\n")
+chg = collections.Counter(r['audit'].get('change', 'unchanged') for r in audit['rows'])
+w('| Change | Rows |\n|---|---|')
+for k, n in chg.most_common():
+    w(f'| {k} | {n} |')
+w('')
+csvrows = []
+cur = None
+for r in audit['rows']:
+    if r['protocol'] != cur:
+        cur = r['protocol']
+        w(f'\n## {cur}\n')
+        w('| Parameter | v0.5.0 | v0.5.1 | Source | Reason or note | Corrected |\n|---|---|---|---|---|---|')
+    a = r['audit']
+    after = r['after'] or {}
+    srcp = ', '.join(x for x in [a.get('location') or '', a.get('source_url') or ''] if x)
+    reason = after.get('reason_note') or a.get('reason') or ''
+    corr = 'yes' if a.get('change') == 'corrected' else ''
+    w(f"| {r['field'].replace('_', ' ')} | {cell(short(r['before']))} | {cell(short(after))} | {cell(srcp)[:220]} | {cell(reason)[:260]} | {corr} |")
+    csvrows.append([r['protocol'], r['field'], short(r['before']), short(after), a.get('location') or '', a.get('source_url') or '', a.get('quote') or '', reason, a.get('change', ''), a.get('previous') or ''])
+open(os.path.join(OUT, 'AUDIT-MATRIX.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+with open(os.path.join(OUT, 'AUDIT-MATRIX.csv'), 'w', encoding='utf-8', newline='') as fh:
+    cw = csv.writer(fh)
+    cw.writerow(['protocol', 'parameter', 'v0.5.0', 'v0.5.1', 'location', 'source_url', 'quote', 'reason_or_note', 'change', 'previous_as_described_by_auditor'])
+    cw.writerows(csvrows)
+
+L = []
+w = L.append
+w(f'# Evidence and units conflict list (dataset light-biology {V})\n')
+w('Generated by `scripts/science-report.py` from the round 3 audit. Each item gives the values, where each appears, and whether it is rounding or a substantive conflict. '
+  'Values are kept as the source prints them; nothing here was silently changed. Kinds: rounding, substantive, units, sample_count, arithmetic.\n')
+kc = collections.Counter(c.get('kind', 'unspecified') for c in audit['conflicts'])
+w('| Kind | Items |\n|---|---|')
+for k, n in kc.most_common():
+    w(f'| {k} | {n} |')
+w('')
+for k in [x for x, _ in kc.most_common()]:
+    w(f'\n## {k}\n')
+    for c in audit['conflicts']:
+        if c.get('kind', 'unspecified') != k:
+            continue
+        vals = ' vs '.join(str(x) for x in (c.get('values') or []))
+        where = '; '.join(str(x) for x in (c.get('where') or []))
+        w(f"- **{c.get('protocol', '')}** {c.get('what', '')}: {vals}" + (f" (where: {where})" if where else '') + (f". {c['note']}" if c.get('note') else ''))
+w('\n## Corrections to v0.5.0 values\n')
+for c in audit['corrections']:
+    w(f"- **{c.get('protocol')}** {c.get('field')}: {str(c.get('previous'))[:200]} → {str(c.get('updated'))[:300]}" + (f" ({str(c.get('reason'))[:300]})" if c.get('reason') else ''))
+open(os.path.join(OUT, 'CONFLICTS.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
 # ------------------------------------------------------------------ applications
 def fmtq(q):
@@ -235,9 +376,19 @@ for r in [x for x in d['recommendations'] if x['id'].startswith('REC-APP-')]:
     for f in ('wavelength', 'irradiance', 'illuminance', 'melanopic_edi', 'energy_density', 'duration', 'distance', 'time_of_day', 'frequency'):
         if f in r:
             w(f"- {f.replace('_', ' ')}: {fmtq(r[f])}")
-    w('\nHardware that can deliver it:\n')
-    for h in r['hardware']:
-        w(f"- {hw[h]['name']} (`{h}`)")
+    w('\nStudy-specific hardware assessment:\n')
+    CLS = [('used_in_study', 'Hardware used in the cited study'), ('candidate_unverified', 'Candidate hardware, unverified'), ('physically_compatible', 'Physical compatibility established'),
+           ('partial_or_incompatible', 'Partial or incompatible'), ('clinical_only', 'Clinical-only or high-risk')]
+    ha = r.get('hardware_assessment') or []
+    for cls, name in CLS:
+        items = [x for x in ha if x['class'] == cls]
+        if items:
+            w(f'*{name}*\n')
+            for x in items:
+                w(f"- {hw[x['hardware']]['name']} (`{x['hardware']}`)" + (f" for {', '.join(x['protocols'])}" if x.get('protocols') else '') + f": {x['reason']}")
+            w('')
+    if not any(x['class'] == 'physically_compatible' for x in ha):
+        w('No hardware here has physical compatibility established: no device has been measured. Physical compatibility would not establish efficacy, safety or clinical equivalence.')
     w('\nLimits and precautions:\n')
     for pc in r['precautions']:
         w(f'- {pc}')
@@ -247,4 +398,4 @@ for r in [x for x in d['recommendations'] if x['id'].startswith('REC-APP-')]:
         w('- Related app modes: ' + ', '.join(r['related_modes']))
     w('\nSources: ' + '; '.join(f"[{cite(x)}]({link(x)})" for x in r['supporting_publications']) + '\n')
 open(os.path.join(OUT, 'APPLICATIONS.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
-print('wrote docs/science/COVERAGE.md, EVIDENCE.md, MISSING-DATA.md, APPLICATIONS.md')
+print('wrote docs/science/COVERAGE.md, EVIDENCE.md, MISSING-DATA.md, APPLICATIONS.md, AUDIT-MATRIX.md, AUDIT-MATRIX.csv, CONFLICTS.md')

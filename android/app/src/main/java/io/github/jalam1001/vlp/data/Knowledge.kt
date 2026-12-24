@@ -813,7 +813,8 @@ object Kb {
                 val st = if (f == "channels") channelsState(rec) else fieldState(rec.v(f))
                 FieldState(f, st, if (f != "channels" && st == "conflicting") hasValue(rec.v(f)) else satisfies(st) && st != "not_applicable")
             }
-            val ok = states.any { satisfies(it.state) || (it.state == "conflicting" && it.value) }
+            // A value satisfies the group; not applicable satisfies it only when every field of the group is not applicable.
+            val ok = states.any { it.value } || states.all { it.state == "not_applicable" }
             ReqGroup(g.key, g.label, g.fields, states, ok, ok && states.none { it.value })
         }
         val missing = groups.filter { !it.satisfied }.map { Missing(it.key, it.label, it.states) }
@@ -1074,7 +1075,7 @@ object Kb {
         core.fill(3, rows.map { it.outcome.toDouble() })
         var overall = OVERALL[core.feasOverall()] ?: "insufficient"
         val notes = mutableListOf<String>()
-        if (isStudySummary(rec)) { overall = "insufficient"; notes += "Study-level summary, not a reproducible protocol: nothing to reproduce on a device." }
+        if (isStudySummary(rec)) { if (rows.none { it.outcome == NOT_PHYSICAL }) overall = "insufficient"; notes += "Study-level summary, not a reproducible protocol: nothing to reproduce on a device." }
         if (hasValue(rec.v("melanopic_edi"))) {
             notes += "Melanopic EDI is reported; no device profile holds a measured melanopic EDI, so this cannot be judged. Photopic illuminance alone does not establish melanopic equivalence."
             if (overall == "achievable") overall = "insufficient"

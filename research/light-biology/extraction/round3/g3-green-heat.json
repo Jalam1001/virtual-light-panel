@@ -1,0 +1,4607 @@
+{
+ "group": "g3-green-heat",
+ "worker_note": "All 10 protocols and 10 effects audited against full texts: PMC (Martin x2, Noseda, Ibrahim, Vatansever, Wan, Chen), ScienceDirect (Schroeder; earlier only abstract), J-STAGE full-text HTML (Tei), JAMA Network (Laukkanen), PubMed abstract of Lin 2007 (trial cited by Vatansever). Not readable: PubMed record 18449210 (reCAPTCHA, not worked), J-STAGE PDF and clinicaltrials.gov API (robots_disallowed), Europe PMC REST from shell (host not allowed) and via fetch (rate limited twice). Quotes were extracted through a page-reading tool asked for verbatim text; a few table-derived items are marked as not verbatim. Noseda: last 20k characters (end of Discussion/references) not read.",
+ "protocols": [
+  {
+   "protocol_id": "PRO-MARTIN2021CEPH-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Abstract, Methods, Results, figure legends, Discussion read (three passes)."
+    },
+    {
+     "url": "https://clinicaltrials.gov/api/v2/studies/NCT03677206",
+     "what": "registry",
+     "via": "registry",
+     "ok": false,
+     "note": "Fetch refused (robots_disallowed); registry record not read."
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32903062/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": false,
+     "note": "Not re-fetched; PubMed served a reCAPTCHA on another record in this session. PMID/DOI confirmed on the PMC page."
+    }
+   ],
+   "parameter_profile": "narrowband_visible",
+   "exposure_basis": "trial_arm",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 525,
+     "unit": "nm",
+     "original": "525 ± 10 nm",
+     "location": "Methods (Light Emitting Diodes / light exposure)",
+     "quote": "Patients were provided with GLED of 525 ± 10 nm wavelength with similar exposure parameters.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": {
+      "kind": "tolerance",
+      "value": 10,
+      "note": "± 10 nm as printed; not stated as FWHM"
+     },
+     "reason": null,
+     "change": "unchanged",
+     "previous": "525 nm reported"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Only '± 10 nm' around the 525 nm peak is printed (stored as wavelength tolerance); no FWHM or spectral width is stated.",
+     "change": "reclassified",
+     "previous": "unavailable; note said ± 10 nm kept as text"
+    },
+    "spd": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "#LS-AC60-6-GR, 525 nanometer wavelength (i.e., green), 8 watts, 120 Volts, 120-degree beam angle",
+     "location": "Methods, Light Emitting Diodes",
+     "quote": "#LS-AC60-6-GR, 525 nanometer wavelength (i.e., green), 8 watts, 120 Volts, 120-degree beam angle;",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Descriptive only: no measured spectrum published. White control strip (#LS-AC60-66-WH, 9.6 W) belongs to the WLED arm, not this record.",
+     "change": "corrected",
+     "previous": "description mixed green and white strip specs"
+    },
+    "irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No irradiance or radiometric value given; only illuminance (lux).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "illuminance": {
+     "status": "reported",
+     "value": [
+      4,
+      100
+     ],
+     "unit": "lx",
+     "original": "between 4 and 100 lux measured at approximately 2 and 1 meters from a luxmeter",
+     "location": "Methods, light exposure protocol (WLED paragraph)",
+     "quote": "to achieve a light intensity of between 4 and 100 lux measured at approximately 2 and 1 meters from a luxmeter",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": "luxmeter at approximately 1-2 m from the strip (eye position not stated)",
+     "uncertainty": {
+      "kind": "range",
+      "value": [
+       4,
+       100
+      ],
+      "note": "Range stated in the WLED (control) paragraph; GLED was given 'similar exposure parameters', so the GLED value is implied, not separately stated or measured in the text."
+     },
+     "reason": "Applies to GLED only via 'similar exposure parameters'.",
+     "change": "corrected",
+     "previous": "[4,100] lx stored on the green record with no note that it was stated for WLED"
+    },
+    "luminance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No luminance stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated; cannot be derived because no measured spectrum is published.",
+     "change": "added",
+     "previous": "field missing in record"
+    },
+    "duration": {
+     "status": "reported",
+     "value": [
+      1,
+      2
+     ],
+     "unit": "h",
+     "original": "minimum of 1 hour/day ... option to increase ... to 2 hours/day",
+     "location": "Methods, light exposure protocol",
+     "quote": "use it in a dark room for a minimum of 1 hour/day with the option to increase the exposure time to 2 hours/day",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Actual hours/day were logged but not reported as a mean in the text read.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "energy_density": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No radiant exposure given (illuminance only, no spectrum).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "area": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ambient room exposure viewed normally from 1-2 m; no irradiated area. Source size is in extra.source_dimensions.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "reported",
+     "value": [
+      1,
+      2
+     ],
+     "unit": "m",
+     "original": "between 1 and 2 meters from their eyes",
+     "location": "Methods, light exposure protocol",
+     "quote": "Patients were free to change the distance of the light source between 1 and 2 meters from their eyes.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": "light source to eyes",
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "strip kept in field of vision; normal blinking; not staring directly at strip",
+     "unit": null,
+     "original": null,
+     "location": "Methods, light exposure protocol",
+     "quote": "They were encouraged to blink at a normal rate and not to stare directly at the strips.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "eyes (ambient viewing of strip in a dark room)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "Patients were instructed to keep the LED strips in their fields of vision",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "eyes (room light from strip; dark room), quote on dark room only"
+    },
+    "time_of_day": {
+     "status": "reported",
+     "value": "same time each day (clock time not specified)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "We asked the patients to undergo the light therapy at the same time everyday all at once.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "daily",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "use it in a dark room for a minimum of 1 hour/day with the option to increase the exposure time to 2 hours/day",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "period": {
+     "status": "reported",
+     "value": "10 weeks WLED, 2-week washout, then 10 weeks GLED",
+     "unit": null,
+     "original": null,
+     "location": "Abstract/Methods",
+     "quote": "followed by exposure for 1–2 hours daily to green light emitting diodes (GLED) for 10 weeks.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "population": {
+     "status": "conflicting",
+     "value": "adults (18+) with episodic or chronic migraine dissatisfied with prior therapy; mean age 52.2 ± 3 y (24-72); all but two female",
+     "unit": null,
+     "original": null,
+     "location": "Abstract vs Results",
+     "quote": "We recruited (29 total) patients of whom 7 had episodic migraine (EM) and 22 had chronic migraine (CM).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "reclassified",
+     "previous": "reported '7 episodic + 22 chronic migraine (Abstract)'",
+     "values": [
+      "Abstract: 29 total, 7 EM, 22 CM",
+      "Results: 8 EM ('8 patients had fewer than 15 migraines/month'), 22 CM (sum 30)"
+     ]
+    }
+   },
+   "channels": [],
+   "extra": {
+    "source_dimensions": {
+     "status": "reported",
+     "value": 2,
+     "unit": "m",
+     "original": "approximately 2 meters long",
+     "location": "Methods",
+     "quote": "Patients were provided with a white light emitting diode (WLED) strip that was approximately 2 meters long.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Length stated for the WLED strip; GLED strip length not stated separately.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "optical_power": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Only electrical rating (8 W, 120 V) stated; optical output power not given. Electrical watts are not optical power.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "pulsing": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated (AC-powered strip; flicker not described).",
+     "change": "added",
+     "previous": null
+    },
+    "measurement_location": {
+     "status": "reported",
+     "value": "luxmeter at approximately 2 m and 1 m",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "A luxmeter (Tondaj LX1010B, Amazon.com) was used to determine the illuminance",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Which end of the range corresponds to which distance: Cephalalgia says 4-100 lux at ~2 and 1 m (i.e. 4 lx at 2 m, 100 lx at 1 m); the companion Pain Medicine paper states the reverse order.",
+     "change": "added",
+     "previous": null
+    },
+    "dimming": {
+     "status": "reported",
+     "value": "two of every three diodes covered with tape along the strip",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "We used tape to sequentially cover two diodes and leave one diode uncovered for the length of the LED strip",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": null
+    },
+    "room": {
+     "status": "reported",
+     "value": "dark room",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "use it in a dark room for a minimum of 1 hour/day",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": null
+    }
+   },
+   "arms": [
+    {
+     "label": "WLED control phase (white LED strip, 10 weeks)",
+     "role": "control",
+     "light_condition": "white LED strip #LS-AC60-66-WH, 9.6 W, taped to 4-100 lux at ~2-1 m, 1-2 h/day in a dark room, 1-2 m from eyes",
+     "n": null,
+     "n_quote": "All patients finished the WLED treatment and crossed over to GLED.",
+     "location": "Results",
+     "maps_to": null,
+     "note": "Same patients (fixed order, not randomized). n = all enrolled (29 per Abstract or 30 per Results counts). No separate protocol record exists for this arm; its stimulus is currently described only in this record's equipment_note/outcomes."
+    },
+    {
+     "label": "GLED phase (green LED strip, 10 weeks) - episodic migraine",
+     "role": "intervention",
+     "light_condition": "525 ± 10 nm green LED strip, 'similar exposure parameters' to WLED, 1-2 h/day",
+     "n": 7,
+     "n_quote": "We found an 86% responder rate (6 out of 7 patients) for EM patients",
+     "location": "Results",
+     "maps_to": "PRO-MARTIN2021CEPH-1",
+     "note": "8 EM per Results; one EM patient lost to follow-up after GLED ('One patient with EM was lost to followup after receiving the GLED.')"
+    },
+    {
+     "label": "GLED phase - chronic migraine",
+     "role": "intervention",
+     "light_condition": "as above",
+     "n": 19,
+     "n_quote": "and 63% responder rate (12 out of 19) for CM patients.",
+     "location": "Results",
+     "maps_to": "PRO-MARTIN2021CEPH-1",
+     "note": "22 CM enrolled; analysed n varies by outcome and figure (15-22); the paper does not explain 19 vs 22."
+    }
+   ],
+   "hardware_used": {
+    "description": "LED strips from ledsupply.com: green #LS-AC60-6-GR (525 nm, 8 W, 120 V, 120-degree beam), white #LS-AC60-66-WH (9.6 W, 120 V, 120-degree beam), ~2 m, diodes partly taped; Tondaj LX1010B luxmeter",
+    "quote": "All LED strips were purchased from ledsupply.com (VT, USA).",
+    "location": "Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831"
+   },
+   "corrections": [
+    {
+     "field": "illuminance",
+     "previous": "[4,100] lx presented as the green-phase value",
+     "updated": "[4,100] lx with note: stated for WLED; GLED 'similar exposure parameters'",
+     "reason": "Arms mixed: the lux sentence is in the WLED paragraph",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "location": "Methods"
+    },
+    {
+     "field": "spd",
+     "previous": "green and white strip specs merged",
+     "updated": "green strip spec only; white strip moved to WLED arm",
+     "reason": "Do not store one arm's stimulus on another arm's record",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "location": "Methods"
+    },
+    {
+     "field": "population",
+     "previous": "reported 7 EM + 22 CM",
+     "updated": "conflicting (Abstract 7 EM/29 total vs Results 8 EM/22 CM)",
+     "reason": "Sample count conflict",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "location": "Abstract; Results"
+    },
+    {
+     "field": "time_of_day",
+     "previous": "unavailable",
+     "updated": "same time each day, clock time not given",
+     "reason": "Stated in Methods",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "location": "Methods"
+    },
+    {
+     "field": "orientation",
+     "previous": "unavailable",
+     "updated": "strip in field of vision, no staring",
+     "reason": "Stated in Methods",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "episodic migraine count",
+     "values": [
+      "7 EM, 22 CM, 29 total",
+      "8 EM, 22 CM"
+     ],
+     "where": [
+      "Abstract",
+      "Results (patient characteristics)"
+     ],
+     "kind": "sample_count",
+     "note": "Not resolved by the paper. Possible explanation (not stated by the authors): 8 EM enrolled, one lost to follow-up after GLED, leaving 7 analysed (responders 6/7). Abstract total 29 then does not equal 8+22=30."
+    },
+    {
+     "what": "chronic migraine analysed n",
+     "values": [
+      "22 enrolled",
+      "19 (responder analysis, Fig 2B)",
+      "21 (Fig 4B)",
+      "18 (Fig 6)",
+      "15-22 (Fig 5)"
+     ],
+     "where": [
+      "Results",
+      "figure legends"
+     ],
+     "kind": "sample_count",
+     "note": "Varies by outcome; incomplete/illegible surveys excluded per Methods."
+    },
+    {
+     "what": "CM GLED baseline SEM",
+     "values": [
+      "22.3 ± 1.2",
+      "22.3 ± 1.3"
+     ],
+     "where": [
+      "Abstract",
+      "Results"
+     ],
+     "kind": "rounding",
+     "note": "Minor."
+    },
+    {
+     "what": "lux-to-distance mapping",
+     "values": [
+      "4-100 lux at ~2 and 1 m (Cephalalgia)",
+      "4 and 100 lux at ~1 and 2 m, respectively (Pain Medicine, same trial NCT03677206)"
+     ],
+     "where": [
+      "Cephalalgia Methods",
+      "Pain Medicine Methods"
+     ],
+     "kind": "substantive",
+     "note": "Same range, opposite order. Physically, higher lux at the shorter distance (Cephalalgia wording) is expected; the Pain Medicine order looks like a wording error but neither paper corrects it."
+    },
+    {
+     "what": "statistical test for paired comparisons",
+     "values": [
+      "Wilcoxon matched-pairs (Methods, Fig 2)",
+      "Mann-Whitney (Fig 5 legend)"
+     ],
+     "where": [
+      "Methods",
+      "Figure 5 legend"
+     ],
+     "kind": "substantive",
+     "note": "Methods say paired data used Wilcoxon; Fig 5 legend cites Mann-Whitney."
+    }
+   ],
+   "notes": "Same trial registration (NCT03677206) as the fibromyalgia paper. Illuminance is the only light amount; no irradiance, spectrum or melanopic EDI. Compliance: 7 WLED patients missed 2.7 ± 0.7 days, 9 GLED patients missed 4.3 ± 0.7 days (p=0.1269). Authors: placebo response and calm environments cannot be discounted."
+  },
+  {
+   "protocol_id": "PRO-NOSEDA2016-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "First 100,000 of 120,000 characters read (Abstract, Methods, Results); end of Discussion/references not read."
+    }
+   ],
+   "parameter_profile": "narrowband_visible",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 530,
+     "unit": "nm",
+     "original": "green (530 ± 10 nm)",
+     "location": "Methods (psychophysics)",
+     "quote": "The first light was white, the second was blue (447 ± 10 nm), the third was green (530 ± 10 nm),",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": {
+      "kind": "tolerance",
+      "value": 10,
+      "note": "± 10 nm"
+     },
+     "reason": "Single value = the green condition this record's effect is about; all colours are in channels/arms.",
+     "change": "added",
+     "previous": "unavailable; colours kept as text in notes"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Only ± 10 nm printed for each colour (stored as tolerance); no FWHM stated.",
+     "change": "reclassified",
+     "previous": "unavailable; '± 10 nm' kept as text"
+    },
+    "spd": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "full-field ganzfeld ColorDome (Diagnosys LLC)",
+     "location": "Methods",
+     "quote": "Repeated calibrations of our ColorDome with the international light technologies photometer (ILT1700)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Spectra were verified with an Ocean Optics Maya LSL spectrometer but not published.",
+     "change": "unchanged",
+     "previous": "ColorDome description"
+    },
+    "irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given; the dome delivered different power per colour to equalise perceived luminance.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "illuminance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given; intensity specified as luminance (cd/m2).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "reported",
+     "value": [
+      1,
+      100
+     ],
+     "unit": "cd/m2",
+     "original": "1, 5, 20, 50 and 100 cd·m −2",
+     "location": "Methods (psychophysics)",
+     "quote": "(1, 5, 20, 50 and 100 cd·m −2 ) every 30 s.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": "ColorDome stimulus luminance (calibrated with ILT1700 photometer)",
+     "uncertainty": null,
+     "reason": "Discrete steps 1, 5, 20, 50, 100 cd/m2; luminance equalised across colours.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "melanopic_edi": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated; spectra not published.",
+     "change": "added",
+     "previous": "field missing in record"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 30,
+     "unit": "s",
+     "original": "every 30 s",
+     "location": "Methods (psychophysics)",
+     "quote": "(1, 5, 20, 50 and 100 cd·m −2 ) every 30 s.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "30 s per intensity step; five steps = 150 s light per colour series (derived: 5 x 30 s), each series preceded by 3 min total darkness.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "energy_density": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "area": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full-field ganzfeld stimulation of the visual field; no irradiated area.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Head/eye distance to the dome not stated for humans (rats: stimulator 1 cm from cornea, separate experiment).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "patient positioned in front of the full-field ganzfeld",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "positioned in front of a full-field ganzfeld ColorDome (Diagnosys LLC)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Eyes open/closed not stated.",
+     "change": "added",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "eyes (full-field)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "full-field ganzfeld ColorDome (Diagnosys LLC)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated; testing was during untreated migraine attacks.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "single test session per patient during an untreated migraine attack (one series per colour)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "These assessments were made during untreated migraine attacks.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable (unclassified)"
+    },
+    "period": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Acute single-session psychophysics; no treatment period.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "population": {
+     "status": "reported",
+     "value": "69 migraine patients enrolled; 41 completed psychophysics during migraine",
+     "unit": null,
+     "original": null,
+     "location": "Results",
+     "quote": "Of these, 41 completed the psychophysical assessments during migraine.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "same"
+    }
+   },
+   "channels": [
+    {
+     "label": "blue",
+     "wavelength": {
+      "status": "reported",
+      "value": 447,
+      "unit": "nm",
+      "original": "447 ± 10 nm",
+      "location": "Methods (psychophysics)",
+      "quote": "The first light was white, the second was blue (447 ± 10 nm), the third was green (530 ± 10 nm),",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": {
+       "kind": "tolerance",
+       "value": 10,
+       "note": "± 10 nm as printed"
+      },
+      "reason": null,
+      "change": "added",
+      "previous": null
+     },
+     "bandwidth": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "only ± 10 nm printed",
+      "change": "added",
+      "previous": null
+     },
+     "irradiance": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "power differed per colour to equalise luminance; values not given",
+      "change": "added",
+      "previous": null
+     },
+     "energy_density": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "not given",
+      "change": "added",
+      "previous": null
+     },
+     "note": "Presented sequentially as separate stimuli (white, blue, green, amber, red), not simultaneously."
+    },
+    {
+     "label": "green",
+     "wavelength": {
+      "status": "reported",
+      "value": 530,
+      "unit": "nm",
+      "original": "530 ± 10 nm",
+      "location": "Methods (psychophysics)",
+      "quote": "The first light was white, the second was blue (447 ± 10 nm), the third was green (530 ± 10 nm),",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": {
+       "kind": "tolerance",
+       "value": 10,
+       "note": "± 10 nm as printed"
+      },
+      "reason": null,
+      "change": "added",
+      "previous": null
+     },
+     "bandwidth": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "only ± 10 nm printed",
+      "change": "added",
+      "previous": null
+     },
+     "irradiance": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "power differed per colour to equalise luminance; values not given",
+      "change": "added",
+      "previous": null
+     },
+     "energy_density": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "not given",
+      "change": "added",
+      "previous": null
+     },
+     "note": "Presented sequentially as separate stimuli (white, blue, green, amber, red), not simultaneously."
+    },
+    {
+     "label": "amber",
+     "wavelength": {
+      "status": "reported",
+      "value": 590,
+      "unit": "nm",
+      "original": "590 ± 10 nm",
+      "location": "Methods (psychophysics)",
+      "quote": "the fourth was amber (590 ± 10 nm), and the fifth was red (627 ± 10 nm).",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": {
+       "kind": "tolerance",
+       "value": 10,
+       "note": "± 10 nm as printed"
+      },
+      "reason": null,
+      "change": "added",
+      "previous": null
+     },
+     "bandwidth": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "only ± 10 nm printed",
+      "change": "added",
+      "previous": null
+     },
+     "irradiance": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "power differed per colour to equalise luminance; values not given",
+      "change": "added",
+      "previous": null
+     },
+     "energy_density": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "not given",
+      "change": "added",
+      "previous": null
+     },
+     "note": "Presented sequentially as separate stimuli (white, blue, green, amber, red), not simultaneously."
+    },
+    {
+     "label": "red",
+     "wavelength": {
+      "status": "reported",
+      "value": 627,
+      "unit": "nm",
+      "original": "627 ± 10 nm",
+      "location": "Methods (psychophysics)",
+      "quote": "the fourth was amber (590 ± 10 nm), and the fifth was red (627 ± 10 nm).",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": {
+       "kind": "tolerance",
+       "value": 10,
+       "note": "± 10 nm as printed"
+      },
+      "reason": null,
+      "change": "added",
+      "previous": null
+     },
+     "bandwidth": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "only ± 10 nm printed",
+      "change": "added",
+      "previous": null
+     },
+     "irradiance": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "power differed per colour to equalise luminance; values not given",
+      "change": "added",
+      "previous": null
+     },
+     "energy_density": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "not given",
+      "change": "added",
+      "previous": null
+     },
+     "note": "Presented sequentially as separate stimuli (white, blue, green, amber, red), not simultaneously."
+    }
+   ],
+   "extra": {
+    "measurement_location": {
+     "status": "reported",
+     "value": "ColorDome output calibrated with ILT1700 photometer and Ocean Optics Maya LSL spectrometer",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "and an Ocean Optics Maya LSL spectrometer were used to verify that the different colours",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": null
+    },
+    "pre_adaptation": {
+     "status": "reported",
+     "value": "20 min in dimly lit room, then 3 min total darkness before each series",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "Prior to testing, patients were allowed to sit in a dimly lit room for 20 min.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": null
+    },
+    "rat_stimulus": {
+     "status": "reported",
+     "value": "ColourBurst stimulator 1 cm from cornea, same colours, max 100 cd/m2, 1-min dark-light-dark cycles (anaesthetised rats)",
+     "unit": null,
+     "original": null,
+     "location": "Methods (animal)",
+     "quote": "positioned 1 cm from the cornea.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Animal experiment, not part of the human protocol.",
+     "change": "added",
+     "previous": null
+    },
+    "erg_vep": {
+     "status": "reported",
+     "value": "ERG/VEP (interictal): flashes 3.0 cd·s·m−2, 4 ms; cone ERG on 30 cd·m−2 background",
+     "unit": null,
+     "original": null,
+     "location": "Methods (ERG/VEP)",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": null
+    }
+   },
+   "arms": [
+    {
+     "label": "white",
+     "role": "comparator",
+     "light_condition": "white, 1-100 cd/m2 steps, 30 s each",
+     "n": 41,
+     "n_quote": "Of these, 41 completed the psychophysical assessments during migraine.",
+     "location": "Results",
+     "maps_to": null,
+     "note": "Within-subject; colour order fixed (white, blue, green, amber, red)."
+    },
+    {
+     "label": "blue 447 ± 10 nm",
+     "role": "comparator",
+     "light_condition": "blue, same luminance steps",
+     "n": 41,
+     "n_quote": "as above",
+     "location": "Methods/Results",
+     "maps_to": null,
+     "note": "within-subject"
+    },
+    {
+     "label": "green 530 ± 10 nm",
+     "role": "intervention",
+     "light_condition": "green, same luminance steps",
+     "n": 41,
+     "n_quote": "as above",
+     "location": "Methods/Results",
+     "maps_to": "PRO-NOSEDA2016-1",
+     "note": "within-subject"
+    },
+    {
+     "label": "amber 590 ± 10 nm",
+     "role": "comparator",
+     "light_condition": "amber, same luminance steps",
+     "n": 41,
+     "n_quote": "as above",
+     "location": "Methods/Results",
+     "maps_to": null,
+     "note": "within-subject"
+    },
+    {
+     "label": "red 627 ± 10 nm",
+     "role": "comparator",
+     "light_condition": "red, same luminance steps",
+     "n": 41,
+     "n_quote": "as above",
+     "location": "Methods/Results",
+     "maps_to": null,
+     "note": "within-subject"
+    },
+    {
+     "label": "rats (thalamic electrophysiology)",
+     "role": "comparator",
+     "light_condition": "white/blue/green/red via ColourBurst 1 cm from cornea, max 100 cd/m2",
+     "n": 25,
+     "n_quote": "Twenty-five male Sprague-Dawley rats (250–350 g) were initially anaesthetized with a single dose",
+     "location": "Methods",
+     "maps_to": null,
+     "note": "Animal; 6 successful experiments, 97 neurons (Results). Not a human arm."
+    }
+   ],
+   "hardware_used": {
+    "description": "Diagnosys ColorDome full-field ganzfeld (humans); Diagnosys ColourBurst stimulator (rats); ILT1700 photometer and Ocean Optics Maya LSL spectrometer for calibration",
+    "quote": "positioned in front of a full-field ganzfeld ColorDome (Diagnosys LLC)",
+    "location": "Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697"
+   },
+   "corrections": [
+    {
+     "field": "wavelength",
+     "previous": "unavailable (colours kept in notes)",
+     "updated": "530 ± 10 nm for green; four colour channels added",
+     "reason": "Stated in Methods",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "location": "Methods"
+    },
+    {
+     "field": "frequency",
+     "previous": "unavailable",
+     "updated": "single session during untreated migraine",
+     "reason": "Stated",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "ERG sample",
+     "values": [
+      "46 recorded, 3 excluded (Methods)",
+      "45 tested, 43 reliable (Results)"
+     ],
+     "where": [
+      "Methods",
+      "Results"
+     ],
+     "kind": "sample_count",
+     "note": "Affects ERG sub-study, not the psychophysics n (41)."
+    }
+   ],
+   "notes": "Not a therapeutic protocol: acute photophobia psychophysics. Channels are sequential conditions, not a mixed spectrum. Human (n=41 psychophysics) and rat (anaesthetised) data must stay separate."
+  },
+  {
+   "protocol_id": "PRO-IBRAHIM2017-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods, Results, figure legends read."
+    }
+   ],
+   "parameter_profile": "narrowband_visible",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 525,
+     "unit": "nm",
+     "original": "525 nanometer wavelength (i.e., green)",
+     "location": "Methods 2.3",
+     "quote": "525 nanometer wavelength (i.e., green)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Tolerance not stated in this paper.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods 2.3",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No bandwidth or tolerance stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "LED strip #LS-AC60-6-GR (525 nm, 8 W, 120 V, 120-degree beam), ledsupply.com",
+     "location": "Methods 2.3",
+     "quote": "LED strips were affixed to the outside of clear plastic cages",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Descriptive; no measured spectrum. Blue (472 nm) and white strips belong to comparator arms.",
+     "change": "corrected",
+     "previous": "description mixed green with blue/white comparator strips"
+    },
+    "irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods/Results",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given (lux only).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "illuminance": {
+     "status": "reported",
+     "value": 4,
+     "unit": "lx",
+     "original": "4 lux",
+     "location": "Results 3.1",
+     "quote": "As the 4 lux GLED exposure for 8 hours was sufficient for achieving maximal antinociception, we used this lux level for all subsequent experiments.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": "not stated (Tondaj LX1010B lux meter; cage floor vs eye level not given)",
+     "uncertainty": null,
+     "reason": "The value is printed in the quoted sentence; other tested levels 12, 36, 110, 330 lx are dose-response arms.",
+     "change": "reclassified",
+     "previous": "derived 4 lx"
+    },
+    "luminance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given; no spectrum published.",
+     "change": "added",
+     "previous": "field missing in record"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 8,
+     "unit": "h",
+     "original": "8 hours daily",
+     "location": "Methods 2.3",
+     "quote": "The bulk of the studies were thus performed with 8 hours daily exposure for 5 days.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "energy_density": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "area": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Whole-cage ambient illumination of freely moving rats; no irradiated area.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods 2.3",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Strips on the outside of the cage; strip-to-animal or strip-to-eye distance not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "LED strips affixed to the outside of clear plastic cages",
+     "unit": null,
+     "original": null,
+     "location": "Methods 2.3",
+     "quote": "LED strips were affixed to the outside of clear plastic cages",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "eyes (visual route confirmed with opaque vs clear contact lenses); whole animal illuminated",
+     "unit": null,
+     "original": null,
+     "location": "Results",
+     "quote": "rats fitted for eight hours with 'green' contacts that permit light transmission in the green part of the visual spectrum",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Exposure timing within the 12-h light/dark housing cycle not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "daily",
+     "unit": null,
+     "original": null,
+     "location": "Methods 2.3",
+     "quote": "The bulk of the studies were thus performed with 8 hours daily exposure for 5 days.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "period": {
+     "status": "reported",
+     "value": "5 days",
+     "unit": null,
+     "original": null,
+     "location": "Methods 2.3",
+     "quote": "The bulk of the studies were thus performed with 8 hours daily exposure for 5 days.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "population": {
+     "status": "reported",
+     "value": "adult male and female Sprague-Dawley and male Long Evans rats (animal study)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "rats were randomly assigned (n=6 per group)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "ANIMAL study; n=6 per group (Figure 1 legend).",
+     "change": "unchanged",
+     "previous": null
+    }
+   },
+   "channels": [],
+   "extra": {
+    "room": {
+     "status": "reported",
+     "value": "dark room devoid of other light",
+     "unit": null,
+     "original": null,
+     "location": "Methods 2.3",
+     "quote": "in a dark room devoid of any other source of light",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": null
+    },
+    "optical_power": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods 2.3",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "8 W is the electrical rating of a full strip, not optical power.",
+     "change": "added",
+     "previous": null
+    },
+    "measurement_location": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Lux meter position not stated.",
+     "change": "added",
+     "previous": null
+    }
+   },
+   "arms": [
+    {
+     "label": "ambient room light / no LED",
+     "role": "control",
+     "light_condition": "room light (fluorescent), no LED exposure",
+     "n": 6,
+     "n_quote": "rats were randomly assigned (n=6 per group)",
+     "location": "Figure 1 legend",
+     "maps_to": null,
+     "note": "animal"
+    },
+    {
+     "label": "green LED 4 lx, 8 h/day, 5 days",
+     "role": "intervention",
+     "light_condition": "525 nm, 4 lx",
+     "n": 6,
+     "n_quote": "rats were randomly assigned (n=6 per group)",
+     "location": "Results 3.1",
+     "maps_to": "PRO-IBRAHIM2017-1",
+     "note": "main condition used for subsequent experiments"
+    },
+    {
+     "label": "green LED 12, 36, 110 lx",
+     "role": "comparator",
+     "light_condition": "525 nm, dose-response",
+     "n": 6,
+     "n_quote": "Similar levels of PWLs were observed with rats exposed to 12, 36, or 110 lux GLED levels",
+     "location": "Results 3.1",
+     "maps_to": null,
+     "note": "similar response to 4 lx"
+    },
+    {
+     "label": "green LED 330 lx (one full strip)",
+     "role": "comparator",
+     "light_condition": "525 nm, 330 lx",
+     "n": 6,
+     "n_quote": "using a fixed amount (330 lux – which represents one full 'strip') of green LED over time",
+     "location": "Methods 2.3",
+     "maps_to": null,
+     "note": "pilot / dose-response"
+    },
+    {
+     "label": "blue LED",
+     "role": "comparator",
+     "light_condition": "472 nm, 110 lx",
+     "n": 6,
+     "n_quote": "rats exposed to blue LED (472 nm wavelength; 110 lux)",
+     "location": "Results",
+     "maps_to": null,
+     "note": "no antinociception reported"
+    },
+    {
+     "label": "white LED",
+     "role": "comparator",
+     "light_condition": "white LED strip 9.6 W, 575 lx",
+     "n": 6,
+     "n_quote": "white LED (575 lux)",
+     "location": "Results",
+     "maps_to": null,
+     "note": "comparator"
+    },
+    {
+     "label": "green LED + opaque contact lenses",
+     "role": "control",
+     "light_condition": "green LED with light-blocking lenses",
+     "n": 6,
+     "n_quote": null,
+     "location": "Results",
+     "maps_to": null,
+     "note": "blocked antinociception (visual route)"
+    },
+    {
+     "label": "green LED + clear contact lenses",
+     "role": "control",
+     "light_condition": "green LED with clear lenses",
+     "n": 6,
+     "n_quote": null,
+     "location": "Results",
+     "maps_to": null,
+     "note": "lens control"
+    },
+    {
+     "label": "green-transmitting contacts + room light",
+     "role": "comparator",
+     "light_condition": "room light filtered by green contacts, 8 h",
+     "n": 6,
+     "n_quote": "developed antinociception when exposed to room light (Fig. 4C).",
+     "location": "Results",
+     "maps_to": null,
+     "note": "no lux stated for this arm"
+    }
+   ],
+   "hardware_used": {
+    "description": "ledsupply.com LED strips: #LS-AC60-6-GR green 525 nm 8 W; #LS-AC60-6-BL blue 472 nm 8 W; #LS-AC60-66-WH white 9.6 W; all 120 V, 120-degree beam; Tondaj LX1010B lux meter",
+    "quote": "LED strips were affixed to the outside of clear plastic cages",
+    "location": "Methods 2.3",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385"
+   },
+   "corrections": [
+    {
+     "field": "illuminance",
+     "previous": "derived 4 lx",
+     "updated": "reported 4 lx",
+     "reason": "Number is printed in Results 3.1",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "location": "Results 3.1"
+    },
+    {
+     "field": "spd",
+     "previous": "mixed green/blue/white description",
+     "updated": "green strip only; others as comparator arms",
+     "reason": "Do not merge arms",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+     "location": "Methods 2.3"
+    }
+   ],
+   "conflicts": [],
+   "notes": "ANIMAL STUDY (rats); must not be presented as human evidence. Numerical latencies/thresholds only in figures; text gives significance only. Antinociception lasted 4 days after cessation (acute model); in SNL neuropathic rats thermal latencies took 10 days and mechanical thresholds 4 days to return to baseline."
+  },
+  {
+   "protocol_id": "PRO-MARTIN2021PM-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Abstract, Methods, Results, Tables 2-7 (as rendered), Discussion read."
+    },
+    {
+     "url": "https://clinicaltrials.gov/api/v2/studies/NCT03677206",
+     "what": "registry",
+     "via": "registry",
+     "ok": false,
+     "note": "robots_disallowed; not read."
+    }
+   ],
+   "parameter_profile": "narrowband_visible",
+   "exposure_basis": "trial_arm",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 525,
+     "unit": "nm",
+     "original": "525-nm wavelength [i.e., green]",
+     "location": "Methods",
+     "quote": "The green LEDs were #LS-AC60-6-GR (525-nm wavelength [i.e., green], 8 watts, 120 volts, 120-degree beam angle)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No ± tolerance printed in this paper (the Cephalalgia paper gives ± 10 nm for the same strip).",
+     "change": "unchanged",
+     "previous": null
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No bandwidth or tolerance stated in this paper.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "#LS-AC60-6-GR (525-nm, 8 watts, 120 volts, 120-degree beam angle)",
+     "location": "Methods",
+     "quote": "The green LEDs were #LS-AC60-6-GR (525-nm wavelength [i.e., green], 8 watts, 120 volts, 120-degree beam angle)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Descriptive only; no measured spectrum. Dark-room condition moved to extra.room.",
+     "change": "corrected",
+     "previous": "'LED strip in dark room, no other light source' (room condition, not a spectrum)"
+    },
+    "irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given (lux only).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "illuminance": {
+     "status": "reported",
+     "value": [
+      4,
+      100
+     ],
+     "unit": "lx",
+     "original": "4 and 100 lux measured at approximately 1 and 2 meters, respectively",
+     "location": "Methods (WLED setup)",
+     "quote": "We used electrical tape to cover some light bulbs to achieve light intensity of 4 and 100 lux",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": "lux meter at ~1 and 2 m (position relative to eyes not stated)",
+     "uncertainty": {
+      "kind": "range",
+      "value": [
+       4,
+       100
+      ],
+      "note": "Stated for the WLED phase; GLED had 'similar exposure parameters as the WLED'."
+     },
+     "reason": "Arm attribution: value stated for WLED.",
+     "change": "corrected",
+     "previous": "[4,100] lx presented as the green value"
+    },
+    "luminance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given (the paper mentions 'luminous emittance' but gives no cd/m2).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given; no spectrum.",
+     "change": "added",
+     "previous": "field missing in record"
+    },
+    "duration": {
+     "status": "reported",
+     "value": [
+      1,
+      2
+     ],
+     "unit": "h",
+     "original": "minimum of 1 hour every day ... 2 hours daily",
+     "location": "Methods",
+     "quote": "except the light strip we provided for a minimum of 1 hour every day, with the option to increase",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Self-reported mean use: GLED 1.45 ± 0.02 (SEM) h/day; WLED 1.6 ± 0.02 h/day.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "energy_density": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "area": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ambient room exposure viewed normally; no irradiated area.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "reported",
+     "value": [
+      1,
+      2
+     ],
+     "unit": "m",
+     "original": "between 1 and 2 meters from their eyes",
+     "location": "Methods",
+     "quote": "Patients were free to change the distance of the light source between 1 and 2 meters from their eyes",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": "light source to eyes",
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "quote taken from the lux-measurement sentence (meter distance), not the eye-distance sentence"
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "normal blinking; not staring directly at the light source",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "blink at a normal rate, and not to stare directly at the light source",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "eyes (ambient viewing in a dark room)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "Patients were free to change the distance of the light source between 1 and 2 meters from their eyes",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "daily",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "except the light strip we provided for a minimum of 1 hour every day, with the option to increase",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "period": {
+     "status": "reported",
+     "value": "10 weeks WLED, 2-week washout, 10 weeks GLED",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "of 4 lux and maximum of 100 lux, the patients were crossed over to the GLED after a 2-week \"washout\" period.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "population": {
+     "status": "reported",
+     "value": "adults with fibromyalgia (UA chronic pain clinic); 23 recruited, 21 completed both phases; 20 female, 1 male; mean age 53.25 ± 2.9 y (26-75)",
+     "unit": null,
+     "original": null,
+     "location": "Results",
+     "quote": "We recruited 23 patients with fibromyalgia into the study.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Abstract says 21 enrolled; Results say 23 recruited and 2 withdrew, so 21 = completers.",
+     "change": "corrected",
+     "previous": "21 adults with fibromyalgia (Abstract 'enrolled 21')"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "room": {
+     "status": "reported",
+     "value": "dark room with no other source of light",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "The patients were instructed to take the LED strip home and use it in a dark room with no other source of light",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": null
+    },
+    "source_dimensions": {
+     "status": "reported",
+     "value": 2,
+     "unit": "m",
+     "original": "2 meters long",
+     "location": "Methods",
+     "quote": "The patients were initially provided with a WLED strip that was 2 meters long.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Stated for WLED strip.",
+     "change": "added",
+     "previous": null
+    },
+    "dimming": {
+     "status": "reported",
+     "value": "two of every three bulbs covered with electrical tape",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "To achieve this intensity, we covered two of every three light bulbs across the whole 2-meter strip.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": null
+    },
+    "optical_power": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "8 W is the electrical rating.",
+     "change": "added",
+     "previous": null
+    }
+   },
+   "arms": [
+    {
+     "label": "WLED control phase",
+     "role": "control",
+     "light_condition": "white LED #LS-AC60-66-WH (9.6 W), taped, 4-100 lx, 1-2 h/day, 10 weeks",
+     "n": 21,
+     "n_quote": "White light: 8.71 ± 0.24 → 8.14 ± 0.40 (P = 0.14, n = 21) [Table 2 as rendered]",
+     "location": "Table 2",
+     "maps_to": null,
+     "note": "23 started WLED; 2 withdrew ('One patient withdrew from the study because of lack of effect.'); fixed order, same patients."
+    },
+    {
+     "label": "GLED phase",
+     "role": "intervention",
+     "light_condition": "525 nm green LED, 'similar exposure parameters as the WLED', 1-2 h/day, 10 weeks",
+     "n": 21,
+     "n_quote": "GLED | 8.38 ± 0.27 | 4.86 ± 0.44 (Table 2)",
+     "location": "Table 2",
+     "maps_to": "PRO-MARTIN2021PM-1",
+     "note": "Secondary outcomes analysed on fewer (FIQ n=16, EQ-5D n=17, SF-MPQ n=18)."
+    }
+   ],
+   "hardware_used": {
+    "description": "ledsupply.com strips: green #LS-AC60-6-GR (525 nm, 8 W, 120 V, 120-degree), white #LS-AC60-66-WH (9.6 W); 2 m, two of three bulbs taped; HDE lux meter; 'not manufactured as medical devices'",
+    "quote": "A lux meter (HDE, Allentown, Pennsylvania, USA) was used to determine the illuminance and luminous emittance",
+    "location": "Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/"
+   },
+   "corrections": [
+    {
+     "field": "population",
+     "previous": "21 enrolled",
+     "updated": "23 recruited, 2 withdrew, 21 completed",
+     "reason": "Results text",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "location": "Results"
+    },
+    {
+     "field": "distance",
+     "previous": "quote from lux-meter sentence",
+     "updated": "quote from eye-distance sentence",
+     "reason": "Meter distance is not eye distance",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "location": "Methods"
+    },
+    {
+     "field": "illuminance",
+     "previous": "green value",
+     "updated": "WLED value, GLED similar",
+     "reason": "Arm attribution",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "location": "Methods"
+    },
+    {
+     "field": "spd",
+     "previous": "room condition",
+     "updated": "strip spec",
+     "reason": "Field misuse",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "enrolled count",
+     "values": [
+      "21 enrolled (Abstract)",
+      "23 recruited, 21 completed (Results)"
+     ],
+     "where": [
+      "Abstract",
+      "Results"
+     ],
+     "kind": "sample_count",
+     "note": "Resolved by the paper: 2 withdrew during WLED."
+    },
+    {
+     "what": "lux-to-distance mapping",
+     "values": [
+      "4 and 100 lux at ~1 and 2 m, respectively (this paper)",
+      "4-100 lux at ~2 and 1 m (Cephalalgia)"
+     ],
+     "where": [
+      "Methods",
+      "Cephalalgia Methods"
+     ],
+     "kind": "substantive",
+     "note": "Opposite order for the same set-up; this paper's order is physically unexpected."
+    },
+    {
+     "what": "pain NPS GLED",
+     "values": [
+      "8.38 ± 0.27 to 4.86 ± 0.44 (Table 2)",
+      "8.4 ± 0.3 to 4.9 ± 0.4 (Results text)"
+     ],
+     "where": [
+      "Table 2",
+      "Results"
+     ],
+     "kind": "rounding",
+     "note": "Rounding."
+    }
+   ],
+   "notes": "Same registry NCT03677206 as migraine paper. Exposure time self-reported only."
+  },
+  {
+   "protocol_id": "PRO-SCHROEDER2008-1",
+   "sources_read": [
+    {
+     "url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "what": "full text",
+     "via": "publisher",
+     "ok": true,
+     "note": "ScienceDirect article page (JID) read: Materials and Methods, Results, figure legends, Discussion."
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18449210/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": false,
+     "note": "reCAPTCHA 'Checking your browser' page; not worked."
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": [
+      760,
+      1440
+     ],
+     "unit": "nm",
+     "original": "between 760 and 1440 nm",
+     "location": "Materials and Methods",
+     "quote": "This device emits wavelengths between 760 and 1440 nm",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Continuous water-filtered IRA band (range, not a peak).",
+     "change": "unchanged",
+     "previous": null
+    },
+    "bandwidth": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Broadband IRA source described by its emitted range; no single-peak bandwidth.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "water-filtered IR-A irradiation source (Hydrosun 500)",
+     "location": "Materials and Methods",
+     "quote": "This device emits wavelengths between 760 and 1440 nm",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No spectral curve published.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 105,
+     "unit": "mW/cm2",
+     "original": "105 mW cm−2",
+     "location": "Materials and Methods",
+     "quote": "found to be 105 mW cm−2 at a lamp-to-target distance of 40 cm",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": "target (skin) plane at 40 cm lamp-to-target distance",
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Near-infrared (IRA, 760-1440 nm) source; photometric/circadian quantities do not describe this exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Near-infrared (IRA, 760-1440 nm) source; photometric/circadian quantities do not describe this exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Near-infrared (IRA, 760-1440 nm) source; photometric/circadian quantities do not describe this exposure.",
+     "change": "added",
+     "previous": "field missing in record"
+    },
+    "duration": {
+     "status": "reported",
+     "value": [
+      57,
+      114
+     ],
+     "unit": "min",
+     "original": "57–114 minutes",
+     "location": "Materials and Methods",
+     "quote": "The IRA radiation doses of 360–720 J cm−2 were applied in 57–114 minutes;",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "derivation": "Consistency check: 360 J/cm2 / 0.105 W/cm2 = 3429 s = 57.1 min; 720 / 0.105 = 6857 s = 114.3 min (inputs: Materials and Methods)."
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": [
+      360,
+      720
+     ],
+     "unit": "J/cm2",
+     "original": "360–720 J cm−2",
+     "location": "Materials and Methods",
+     "quote": "The IRA radiation doses of 360–720 J cm−2 were applied in 57–114 minutes;",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "360 J/cm2 (Raman study) and 360 or 720 J/cm2 (MMP-1 study); 720 J/cm2 for the topical antioxidant study.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Materials and Methods",
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Irradiated field size not stated (4-mm punch biopsies taken).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "reported",
+     "value": 40,
+     "unit": "cm",
+     "original": "lamp-to-target distance of 40 cm",
+     "location": "Materials and Methods",
+     "quote": "found to be 105 mW cm−2 at a lamp-to-target distance of 40 cm",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Materials and Methods",
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Lamp orientation/subject posture not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "buttock skin",
+     "unit": null,
+     "original": null,
+     "location": "Results",
+     "quote": "normal buttock skin of 23 healthy human volunteers was irradiated with a single dose of 360 or 720 J cm−2 IRA radiation",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Materials and Methods",
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "single exposure",
+     "unit": null,
+     "original": null,
+     "location": "Results",
+     "quote": "normal buttock skin of 23 healthy human volunteers was irradiated with a single dose of 360 or 720 J cm−2 IRA radiation",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "period": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Single exposure; biopsies at 24 and 48 h after irradiation (no treatment period).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "population": {
+     "status": "conflicting",
+     "value": "healthy non-smoking adult volunteers (skin types I-IV, ages ~21-64 per tables)",
+     "unit": null,
+     "original": null,
+     "location": "Materials and Methods vs Results",
+     "quote": "buttock skin of healthy human volunteers (n=32; non smokers",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "23 + 9 = 32 would fit a total across the MMP-1 and Raman studies, but the paper does not say so and the topical-antioxidant 9 are not placed.",
+     "change": "reclassified",
+     "previous": "reported 'n=32 total'",
+     "values": [
+      "n=32 (Materials and Methods)",
+      "23 volunteers in the MMP-1 study (Results)",
+      "9 volunteers Raman antioxidant study",
+      "9 volunteers topical antioxidant study (6 analysed)"
+     ]
+    }
+   },
+   "channels": [],
+   "extra": {
+    "thermal_condition": {
+     "status": "reported",
+     "value": "no skin cooling or temperature measurement described; 'none of the volunteers experienced extensive heating'",
+     "unit": null,
+     "original": null,
+     "location": "Materials and Methods",
+     "quote": "none of the volunteers experienced extensive heating.",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Heat load not quantified; optical dose (above) is separate from any thermal effect.",
+     "change": "added",
+     "previous": null
+    },
+    "measurement_location": {
+     "status": "reported",
+     "value": "irradiance at target plane, 40 cm from lamp",
+     "unit": null,
+     "original": null,
+     "location": "Materials and Methods",
+     "quote": "found to be 105 mW cm−2 at a lamp-to-target distance of 40 cm",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": null
+    },
+    "sham": {
+     "status": "reported",
+     "value": "contralateral area of buttock skin treated identically without IRA",
+     "unit": null,
+     "original": null,
+     "location": "Materials and Methods",
+     "quote": "For sham treatment, another area of buttock skin was treated completely identical, except that no IRA was applied.",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": null
+    }
+   },
+   "arms": [
+    {
+     "label": "IRA 360 or 720 J/cm2 (MMP-1 study)",
+     "role": "intervention",
+     "light_condition": "Hydrosun 500, 760-1440 nm, 105 mW/cm2 at 40 cm, 57-114 min",
+     "n": 23,
+     "n_quote": "normal buttock skin of 23 healthy human volunteers was irradiated with a single dose of 360 or 720 J cm−2 IRA radiation",
+     "location": "Results",
+     "maps_to": "PRO-SCHROEDER2008-1",
+     "note": "Split between 360 and 720 J/cm2 not given in the text read."
+    },
+    {
+     "label": "sham-irradiated skin (same volunteers)",
+     "role": "control",
+     "light_condition": "no IRA, otherwise identical",
+     "n": 23,
+     "n_quote": "For sham treatment, another area of buttock skin was treated completely identical, except that no IRA was applied.",
+     "location": "Materials and Methods",
+     "maps_to": null,
+     "note": "within-subject"
+    },
+    {
+     "label": "IRA 360 J/cm2, Raman antioxidant measurement",
+     "role": "intervention",
+     "light_condition": "IRA 360 J/cm2",
+     "n": 9,
+     "n_quote": "means±SEM of nine volunteers",
+     "location": "Figure legend",
+     "maps_to": "PRO-SCHROEDER2008-1",
+     "note": ""
+    },
+    {
+     "label": "topical 1% antioxidant mixture 20 min before IRA 720 J/cm2",
+     "role": "intervention",
+     "light_condition": "IRA 720 J/cm2 after topical grape seed extract/ubiquinone/vitamin C/vitamin E",
+     "n": 9,
+     "n_quote": "treated with a topical preparation containing 1% antioxidant mixture 20 minutes before irradiation",
+     "location": "Figure 4",
+     "maps_to": null,
+     "note": "6 of 9 responders analysed ('means±SEM of six volunteers'); comparator is IRA without antioxidant (vehicle control not confirmed in text read)."
+    }
+   ],
+   "hardware_used": {
+    "description": "Hydrosun 500 water-filtered IR-A source (Hydrosun Medizintechnik, Müllheim, Germany)",
+    "quote": "This device emits wavelengths between 760 and 1440 nm",
+    "location": "Materials and Methods",
+    "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241"
+   },
+   "corrections": [
+    {
+     "field": "population",
+     "previous": "n=32 reported",
+     "updated": "conflicting n=32 vs 23 (+9, +9)",
+     "reason": "Sample counts differ between Methods and Results",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "location": "Methods; Results"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "number of volunteers",
+     "values": [
+      "n=32",
+      "23 (MMP-1)",
+      "9 (Raman)",
+      "9 (topical antioxidant, 6 analysed)"
+     ],
+     "where": [
+      "Materials and Methods",
+      "Results",
+      "Figure legends",
+      "Figure 4"
+     ],
+     "kind": "sample_count",
+     "note": "Not reconciled in the paper."
+    }
+   ],
+   "notes": "Profile tissue_pbm used for an IRA (760-1440 nm) skin exposure; this is a harm-mechanism study (MMP-1 induction), not a therapy. MISSING-DATA said only the abstract had been read; the full text has now been read on ScienceDirect and the earlier values (105 mW/cm2, 40 cm, 360-720 J/cm2, 57-114 min) are confirmed."
+  },
+  {
+   "protocol_id": "PRO-SCHROEDER2008-2",
+   "sources_read": [
+    {
+     "url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "what": "full text",
+     "via": "publisher",
+     "ok": true,
+     "note": "Cell culture section and Figure 3 legend read."
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": [
+      760,
+      1440
+     ],
+     "unit": "nm",
+     "original": "between 760 and 1440 nm",
+     "location": "Materials and Methods",
+     "quote": "This device emits wavelengths between 760 and 1440 nm",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Device described once in Methods; the text read does not restate the source for the fibroblast exposure.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "bandwidth": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Broadband IRA band; no single-peak bandwidth.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "water-filtered IR-A (Hydrosun 500)",
+     "location": "Materials and Methods",
+     "quote": "This device emits wavelengths between 760 and 1440 nm",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Assumes the same Hydrosun 500 source as in vivo; not restated for cells.",
+     "change": "added",
+     "previous": "unavailable (unclassified)"
+    },
+    "irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Cell culture; Figure 3 legend",
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated for the fibroblast irradiation; the 105 mW/cm2 at 40 cm is the in vivo set-up and must not be copied.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Near-infrared (IRA, 760-1440 nm) source; photometric/circadian quantities do not describe this exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Near-infrared (IRA, 760-1440 nm) source; photometric/circadian quantities do not describe this exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Near-infrared (IRA, 760-1440 nm) source; photometric/circadian quantities do not describe this exposure.",
+     "change": "added",
+     "previous": "field missing in record"
+    },
+    "duration": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Figure 3 legend",
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Exposure time not stated for cells; cannot be derived because the in vitro irradiance is not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": 360,
+     "unit": "J/cm2",
+     "original": "IRA (360 J cm−2)",
+     "location": "Figure 3 legend",
+     "quote": "exposed to IRA (360 J cm−2) radiation",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Cell culture",
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated (Petri dishes).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Cell culture",
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated for cells.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Cell culture",
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "In vitro cell culture (primary human dermal fibroblasts).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "time_of_day": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "In vitro.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "single exposure",
+     "unit": null,
+     "original": null,
+     "location": "Figure 3 legend",
+     "quote": "exposed to IRA (360 J cm−2) radiation",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable (unclassified)"
+    },
+    "period": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Single exposure; MMP-1 mRNA analysed 24 h later.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "population": {
+     "status": "reported",
+     "value": "primary human dermal fibroblasts from neonatal foreskin, three donors (passages 4-12, confluent, serum-starved)",
+     "unit": null,
+     "original": null,
+     "location": "Cell culture",
+     "quote": "Human dermal fibroblasts were isolated from neonatal foreskin obtained from three different donors.",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable (unclassified)"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "thermal_condition": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Cell culture",
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Temperature control during cell irradiation not described.",
+     "change": "added",
+     "previous": null
+    }
+   },
+   "arms": [
+    {
+     "label": "IRA 360 J/cm2, no antioxidant",
+     "role": "intervention",
+     "light_condition": "IRA 360 J/cm2",
+     "n": 3,
+     "n_quote": "Primary human dermal fibroblasts from three different donors were incubated with no antioxidants (−),",
+     "location": "Figure 3 legend",
+     "maps_to": "PRO-SCHROEDER2008-2",
+     "note": "n = donors; a second series of nine experiments reported 5.3 ± 1.3-fold."
+    },
+    {
+     "label": "sham (unirradiated) cells",
+     "role": "control",
+     "light_condition": "no IRA",
+     "n": null,
+     "n_quote": null,
+     "location": "Results",
+     "maps_to": null,
+     "note": ""
+    },
+    {
+     "label": "IRA 360 J/cm2 + antioxidant (10 µM vitamin C, 1 µM vitamin E, 10 µM EGCG, 100 µM epicatechin, 100 µM phenylpropionic acid)",
+     "role": "intervention",
+     "light_condition": "IRA 360 J/cm2 with antioxidant pre/post-incubation",
+     "n": 3,
+     "n_quote": "10 μM ascorbic acid (Vit C), 1 μM α-tocopherol (Vit E), 10 μM epigallocatechingallat (EGCG), 100 μM (−)-epicatechin (EC), or 100 μM phenylpropionic acid",
+     "location": "Figure 3 legend",
+     "maps_to": null,
+     "note": "one arm per antioxidant"
+    }
+   ],
+   "hardware_used": {
+    "description": "Hydrosun 500 water-filtered IR-A source (as described in Methods)",
+    "quote": "This device emits wavelengths between 760 and 1440 nm",
+    "location": "Materials and Methods",
+    "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241"
+   },
+   "corrections": [
+    {
+     "field": "population",
+     "previous": "unavailable",
+     "updated": "primary dermal fibroblasts, 3 donors",
+     "reason": "Stated",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "location": "Cell culture"
+    },
+    {
+     "field": "duration",
+     "previous": "unavailable (unclassified)",
+     "updated": "not_reported (do not derive from in vivo irradiance)",
+     "reason": "In vitro irradiance not stated",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+     "location": "Figure 3 legend"
+    }
+   ],
+   "conflicts": [],
+   "notes": "In vitro only."
+  },
+  {
+   "protocol_id": "PRO-TEI2016WAON-1",
+   "sources_read": [
+    {
+     "url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "what": "full text",
+     "via": "publisher",
+     "ok": true,
+     "note": "J-STAGE full-text HTML (Methods, Results, Table 2, Discussion/limitations)."
+    },
+    {
+     "url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_article",
+     "what": "abstract",
+     "via": "publisher",
+     "ok": true,
+     "note": "J-STAGE article page; no PMID shown."
+    },
+    {
+     "url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_pdf",
+     "what": "full text",
+     "via": "publisher",
+     "ok": false,
+     "note": "PDF fetch refused (robots_disallowed)."
+    },
+    {
+     "url": "https://u-toyama.elsevierpure.com/en/publications/waon-therapy-for-managing-chronic-heart-failure-results-from-a-mu/",
+     "what": "abstract",
+     "via": "repository",
+     "ok": true,
+     "note": "University of Toyama research portal record; shows PMID 27001189 and DOI."
+    }
+   ],
+   "parameter_profile": "thermal_ir",
+   "exposure_basis": "trial_arm",
+   "fields": {
+    "wavelength": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No far-infrared waveband or heater specification given in Methods; do not infer.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "far infrared-ray dry sauna (Waon therapy equipment), uniformly maintained at 60℃",
+     "location": "Methods",
+     "quote": "Waon therapy uses a far infrared-ray dry sauna (Waon therapy equipment), which is uniformly maintained at 60℃",
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No spectrum. The 60 ℃ is a thermal condition (moved to extra.thermal_condition), not a spectral property.",
+     "change": "corrected",
+     "previous": "spd held sauna description incl. 60 C"
+    },
+    "irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Whole-body heat exposure in a far-infrared dry sauna; no optical/photometric quantity is described and none may be inferred from sauna conditions.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Whole-body heat exposure in a far-infrared dry sauna; no optical/photometric quantity is described and none may be inferred from sauna conditions.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Whole-body heat exposure in a far-infrared dry sauna; no optical/photometric quantity is described and none may be inferred from sauna conditions.",
+     "change": "added",
+     "previous": "field missing in record"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 15,
+     "unit": "min",
+     "original": "15 min",
+     "location": "Methods",
+     "quote": "Patients remained seated for 15 min, and then rested supine while covered with a warm blanket for an additional 30 min.",
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "15 min in the 60 ℃ sauna; followed by 30 min supine under a warm blanket outside it (session total 45 min, derived 15+30).",
+     "change": "unchanged",
+     "previous": null
+    },
+    "energy_density": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given; must not be inferred from sauna temperature/time.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "area": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Whole-body exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "seated in sauna 15 min, then supine under a warm blanket 30 min",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "Patients remained seated for 15 min, and then rested supine while covered with a warm blanket for an additional 30 min.",
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "whole body",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "Waon therapy uses a far infrared-ray dry sauna (Waon therapy equipment), which is uniformly maintained at 60℃",
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "once daily, 5 days per week",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "Waon therapy was performed once daily, 5 days each week for 2 weeks, for a total of 10 sessions.",
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "once daily (Abstract)"
+    },
+    "period": {
+     "status": "conflicting",
+     "value": "2 weeks (10 sessions)",
+     "unit": null,
+     "original": null,
+     "location": "Methods vs Abstract",
+     "quote": "Waon therapy was performed once daily, 5 days each week for 2 weeks, for a total of 10 sessions.",
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Methods is the detailed description; both give 10 sessions.",
+     "change": "corrected",
+     "previous": "10 days (Abstract)",
+     "values": [
+      "Methods: 5 days each week for 2 weeks, 10 sessions",
+      "Abstract: once daily for 10 days"
+     ]
+    },
+    "population": {
+     "status": "reported",
+     "value": "hospitalized advanced chronic HF (BNP >500 pg/ml at admission, >300 pg/ml after >1 week of medical therapy), 19 institutes; 76 Waon, 73 control; mean age 66 y, 61% men",
+     "unit": null,
+     "original": null,
+     "location": "Abstract; Methods",
+     "quote": "In total, 76 Waon therapy and 73 control patients (mean age 66 years, men 61%, mean plasma BNP 777 pg/ml) were studied.",
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_article",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    }
+   },
+   "channels": [],
+   "extra": {
+    "thermal_condition": {
+     "status": "reported",
+     "value": 60,
+     "unit": null,
+     "original": "60℃",
+     "location": "Methods",
+     "quote": "Waon therapy uses a far infrared-ray dry sauna (Waon therapy equipment), which is uniformly maintained at 60℃",
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Sauna air temperature (unit ℃, not a storage unit). Physiological response: Introduction states core temperature rises ~1.0-1.2 ℃ (general Waon description, not measured in this trial); body temperature change not reported in Results. Oral cold-water hydration given to replace sweat loss.",
+     "change": "added",
+     "previous": "60 C held in spd"
+    },
+    "post_sauna_rest": {
+     "status": "reported",
+     "value": 30,
+     "unit": "min",
+     "original": "30 min",
+     "location": "Methods",
+     "quote": "Patients remained seated for 15 min, and then rested supine while covered with a warm blanket for an additional 30 min.",
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": null
+    },
+    "hydration": {
+     "status": "reported",
+     "value": "oral cold water to compensate for perspiration weight loss",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "oral hydration with cold water was provided to compensate for the weight loss from perspiration.",
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": null
+    }
+   },
+   "arms": [
+    {
+     "label": "Waon therapy + optimal medical therapy",
+     "role": "intervention",
+     "light_condition": "far-infrared dry sauna 60 ℃, 15 min seated + 30 min blanket rest, 10 sessions over 2 weeks",
+     "n": 76,
+     "n_quote": "Finally, 76 patients were assigned to the Waon therapy group, and the remaining 73 were assigned to the control group.",
+     "location": "Results",
+     "maps_to": "PRO-TEI2016WAON-1",
+     "note": "153 enrolled, 4 excluded; randomization by minimization."
+    },
+    {
+     "label": "control: optimal medical therapy",
+     "role": "control",
+     "light_condition": "no sauna",
+     "n": 73,
+     "n_quote": "Patients in the control group continued the optimal medical therapy during the 2-week study period.",
+     "location": "Methods",
+     "maps_to": null,
+     "note": "Unblinded."
+    }
+   ],
+   "hardware_used": {
+    "description": "far infrared-ray dry sauna ('Waon therapy equipment'); manufacturer and heater wavelength not stated",
+    "quote": "Waon therapy uses a far infrared-ray dry sauna (Waon therapy equipment), which is uniformly maintained at 60℃",
+    "location": "Methods",
+    "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en"
+   },
+   "corrections": [
+    {
+     "field": "frequency/period",
+     "previous": "once daily for 10 days",
+     "updated": "once daily, 5 days/week for 2 weeks (10 sessions)",
+     "reason": "Methods wording",
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "location": "Methods"
+    },
+    {
+     "field": "spd",
+     "previous": "60 C stored as spectral description",
+     "updated": "60 ℃ moved to thermal_condition",
+     "reason": "Separate heat from optical description",
+     "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "schedule",
+     "values": [
+      "once daily for 10 days",
+      "once daily, 5 days each week for 2 weeks, 10 sessions"
+     ],
+     "where": [
+      "Abstract",
+      "Methods"
+     ],
+     "kind": "substantive",
+     "note": "Same session count; consecutive days vs 5/week."
+    }
+   ],
+   "notes": "Heat therapy: no optical dose; wavelength/irradiance left not_reported and must not be inferred. CTR control pre-value '60.5±0.8' looks like a typo in Table 2 (as rendered)."
+  },
+  {
+   "protocol_id": "PRO-VATANSEVER2012-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Review read (FIR definition, hemodialysis section, thermal vs non-thermal discussion)."
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/17267744/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": true,
+     "note": "Original trial cited by the review: Lin CC et al. J Am Soc Nephrol 2007;18(3):985-92, DOI 10.1681/ASN.2006050534 (abstract only; full text not read)."
+    }
+   ],
+   "parameter_profile": "observational_or_review",
+   "exposure_basis": "evidence_synthesis",
+   "fields": {
+    "wavelength": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Hemodialysis section; Abstract",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "The review does not give the waveband of the device used in the cited hemodialysis trial (Lin et al.); nor does the Lin 2007 abstract. The review's 'λ = 3–100 μm' is its general FIR definition, not this regimen.",
+     "change": "reclassified",
+     "previous": "derived [3000,100000] nm from the general FIR definition"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Hemodialysis section",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Hemodialysis section",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given beyond device name.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Hemodialysis section",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given for this regimen.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Far-infrared exposure; photometric quantity not meaningful.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Far-infrared exposure; photometric quantity not meaningful.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Far-infrared exposure.",
+     "change": "added",
+     "previous": "field missing in record"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 40,
+     "unit": "min",
+     "original": "40 min",
+     "location": "Hemodialysis section",
+     "quote": "FIR was used for 40 min",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Confirmed in the Lin 2007 abstract: 'A WS TY101 FIR emitter was used for 40 min'.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "energy_density": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Hemodialysis section",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Hemodialysis section",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Hemodialysis section",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given for this regimen (a 30 cm distance in the review belongs to a separate rhinitis study).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Hemodialysis section",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "arteriovenous fistula (vascular access)",
+     "unit": null,
+     "original": null,
+     "location": "Hemodialysis section",
+     "quote": "used a WS TY-101N® FIR emitter to treat vascular access malfunction.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable (unclassified)"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Hemodialysis section",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Hemodialysis section",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Sessions per week not stated in the review or the Lin 2007 abstract.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "period": {
+     "status": "reported",
+     "value": "1 year",
+     "unit": null,
+     "original": null,
+     "location": "Hemodialysis section",
+     "quote": "patients who received FIR therapy for 1 year",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "population": {
+     "status": "reported",
+     "value": "145 hemodialysis patients (72 FIR, 73 control) in the cited Lin et al. trial",
+     "unit": null,
+     "original": null,
+     "location": "Hemodialysis section",
+     "quote": "145 HD patients (73 in the control group and 72 in the FIR-treated group)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable (unclassified)"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "thermal_condition": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Hemodialysis section",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Skin/tissue temperature not given for this regimen.",
+     "change": "added",
+     "previous": null
+    }
+   },
+   "arms": [
+    {
+     "label": "FIR (Lin et al., as summarised)",
+     "role": "intervention",
+     "light_condition": "WS TY-101N FIR emitter, 40 min, 1 year",
+     "n": 72,
+     "n_quote": "145 HD patients (73 in the control group and 72 in the FIR-treated group)",
+     "location": "Hemodialysis section",
+     "maps_to": "PRO-VATANSEVER2012-1",
+     "note": "Lin 2007 abstract names the device 'WS TY101'."
+    },
+    {
+     "label": "control (Lin et al.)",
+     "role": "control",
+     "light_condition": "no FIR",
+     "n": 73,
+     "n_quote": "as above",
+     "location": "Hemodialysis section",
+     "maps_to": null,
+     "note": ""
+    }
+   ],
+   "hardware_used": {
+    "description": "WS TY-101N FIR emitter (review's wording); 'WS TY101' in the Lin 2007 abstract",
+    "quote": "used a WS TY-101N® FIR emitter to treat vascular access malfunction.",
+    "location": "Hemodialysis section",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878"
+   },
+   "corrections": [
+    {
+     "field": "wavelength",
+     "previous": "derived 3000-100000 nm",
+     "updated": "not_reported",
+     "reason": "General FIR definition is not the device's band",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "location": "Abstract"
+    },
+    {
+     "field": "population",
+     "previous": "unavailable",
+     "updated": "145 HD patients (72/73)",
+     "reason": "Stated",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+     "location": "Hemodialysis section"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "device model",
+     "values": [
+      "WS TY-101N (review)",
+      "WS TY101 (Lin 2007 abstract; Wan 2017; Chen 2022)"
+     ],
+     "where": [
+      "Vatansever hemodialysis section",
+      "Lin 2007 abstract"
+     ],
+     "kind": "substantive",
+     "note": "Probably the same device family; naming differs."
+    }
+   ],
+   "notes": "Narrative review (no systematic search, no certainty grading). Record summarises one cited trial; better to link Lin 2007 directly if it is added."
+  },
+  {
+   "protocol_id": "PRO-WAN2017-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods, Results, Table 1 (as rendered), Discussion."
+    }
+   ],
+   "parameter_profile": "observational_or_review",
+   "exposure_basis": "evidence_synthesis",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": [
+      5000,
+      25000
+     ],
+     "unit": "nm",
+     "original": "between 5 and 25 µm",
+     "location": "Discussion/Methods (device description)",
+     "quote": "which generates FIR rays with wavelengths between 5 and 25 µm.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Unit conversion of a printed value (µm to nm) is not a derivation; band of the most commonly used device (WS TY101), not of every included trial.",
+     "change": "reclassified",
+     "previous": "derived [5000,25000] nm"
+    },
+    "bandwidth": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Broadband thermal emitter given as a range.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No spectrum.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods/Table 1",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Far-infrared exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Far-infrared exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Far-infrared exposure.",
+     "change": "added",
+     "previous": "field missing in record"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 40,
+     "unit": "min",
+     "original": "40 min",
+     "location": "Discussion/Methods",
+     "quote": "with the treatment time of 40 min during HD.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "energy_density": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "reported",
+     "value": 20,
+     "unit": "cm",
+     "original": "20 cm above the AVF",
+     "location": "Discussion/Methods",
+     "quote": "The FIR radiator was set at a height of 20 cm above the AVF",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "radiator above the fistula",
+     "unit": null,
+     "original": null,
+     "location": "Discussion/Methods",
+     "quote": "The FIR radiator was set at a height of 20 cm above the AVF",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "arteriovenous fistula",
+     "unit": null,
+     "original": null,
+     "location": "Discussion/Methods",
+     "quote": "The FIR radiator was set at a height of 20 cm above the AVF",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "time_of_day": {
+     "status": "reported",
+     "value": "during hemodialysis sessions",
+     "unit": null,
+     "original": null,
+     "location": "Discussion/Methods",
+     "quote": "with the treatment time of 40 min during HD.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Relative to dialysis; clock time not given.",
+     "change": "added",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "3/week in most trials; 2/week in one trial (Feng et al.)",
+     "unit": null,
+     "original": null,
+     "location": "Table 1",
+     "quote": "Table 1 lists frequency as \"3/week\" for most trials and \"2/week\" for Feng et al. (table cells, no prose sentence)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "quote marked 'as read'; one trial said to be 45 min twice weekly"
+    },
+    "period": {
+     "status": "reported",
+     "value": "3 weeks to 12 months across trials",
+     "unit": null,
+     "original": null,
+     "location": "Results",
+     "quote": "with a study duration of 3 weeks–12 months.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "paraphrase of table"
+    },
+    "population": {
+     "status": "reported",
+     "value": "hemodialysis patients with AVF; 21 trials, 1899 patients (960 FIR, 939 control)",
+     "unit": null,
+     "original": null,
+     "location": "Results",
+     "quote": "These 21 studies involved a total of 1899 HD patients, of whom 960 were treated with FIR and 939 were",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "hemodialysis patients"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "thermal_condition": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "added",
+     "previous": null
+    }
+   },
+   "arms": [
+    {
+     "label": "FIR (pooled)",
+     "role": "intervention",
+     "light_condition": "mostly WS TY101 FIR emitter 20 cm above AVF, 40 min during HD",
+     "n": 960,
+     "n_quote": "These 21 studies involved a total of 1899 HD patients, of whom 960 were treated with FIR and 939 were",
+     "location": "Results",
+     "maps_to": "PRO-WAN2017-1",
+     "note": ""
+    },
+    {
+     "label": "control (pooled)",
+     "role": "control",
+     "light_condition": "no FIR (described by the authors as 'placebo')",
+     "n": 939,
+     "n_quote": "treated with placebo.",
+     "location": "Results",
+     "maps_to": null,
+     "note": "Authors' word 'placebo'; whether sham devices were used is not stated in what was read."
+    }
+   ],
+   "hardware_used": {
+    "description": "WS TY101 FIR emitter (WS Far Infrared Medical Technology Co., Taipei) - most commonly used in included trials",
+    "quote": "WS TY101 FIR emitter (WS Far Infrared Medical Technology Co., Ltd., Taipei, Taiwan) was the most commonly used type",
+    "location": "Discussion/Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/"
+   },
+   "corrections": [
+    {
+     "field": "wavelength",
+     "previous": "derived",
+     "updated": "reported (µm->nm conversion only)",
+     "reason": "Printed value",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "location": "Discussion"
+    },
+    {
+     "field": "population",
+     "previous": "hemodialysis patients",
+     "updated": "21 trials, 1899 patients (960/939)",
+     "reason": "Stated",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+     "location": "Results"
+    }
+   ],
+   "conflicts": [],
+   "notes": "Meta-analysis of RCTs and quasi-RCTs; Cochrane risk of bias; no GRADE rating."
+  },
+  {
+   "protocol_id": "PRO-CHEN2022FIR-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods, Results, Table 2, Discussion/limitations."
+    },
+    {
+     "url": "https://clinicaltrials.gov/study/NCT01138254",
+     "what": "registry",
+     "via": "registry",
+     "ok": false,
+     "note": "Not fetched (clinicaltrials.gov refused the API fetch for another record as robots_disallowed); registration read only as cited in the paper."
+    }
+   ],
+   "parameter_profile": "thermal_ir",
+   "exposure_basis": "trial_arm",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": [
+      3000,
+      25000
+     ],
+     "unit": "nm",
+     "original": "between 3 and 25 μm (a peak at 5 to 6 μm)",
+     "location": "Methods",
+     "quote": "with the wavelength of the machine ranging between 3 and 25 μm (a peak at 5 to 6 μm)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "µm->nm conversion of printed values; peak 5-6 µm (5000-6000 nm) kept in spd.",
+     "change": "reclassified",
+     "previous": "derived [3000,25000] nm"
+    },
+    "bandwidth": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Broadband thermal emitter given as range plus peak region.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "3 and 25 μm (a peak at 5 to 6 μm)",
+     "location": "Methods",
+     "quote": "with the wavelength of the machine ranging between 3 and 25 μm (a peak at 5 to 6 μm)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Far-infrared exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Far-infrared exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Far-infrared exposure.",
+     "change": "added",
+     "previous": "field missing in record"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 40,
+     "unit": "min",
+     "original": "40 min per session",
+     "location": "Methods",
+     "quote": "for 40 min per session, 3 times per week, starting from the second day after AVF creation",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "energy_density": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "reported",
+     "value": 25,
+     "unit": "cm",
+     "original": "approximately 25 cm above the surface of the AVF",
+     "location": "Methods",
+     "quote": "The top radiator was set at a height of approximately 25 cm above the surface of the AVF.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "measurement_location": "radiator to AVF skin surface",
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "top radiator above the AVF",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "The top radiator was set at a height of approximately 25 cm above the surface of the AVF.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "arteriovenous fistula (upper extremity, newly created)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "The top radiator was set at a height of approximately 25 cm above the surface of the AVF.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Clock time not stated; after hemodialysis started, sessions were given during HD.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "3 times per week",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "for 40 min per session, 3 times per week, starting from the second day after AVF creation",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "period": {
+     "status": "reported",
+     "value": "12 months from the second day after AVF creation",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "for 40 min per session, 3 times per week, starting from the second day after AVF creation",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "population": {
+     "status": "reported",
+     "value": "advanced diabetic kidney disease (eGFR 5-20 mL/min/1.73m2) with new AVF; 101 randomized (50 FIR, 51 control)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "estimated glomerular filtration rate between 5 and 20 mL/min/1.73m2 body surface area",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "advanced diabetic kidney disease (no n)"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "thermal_condition": {
+     "status": "reported",
+     "value": "skin temperature not reported; no thermal injuries reported",
+     "unit": null,
+     "original": null,
+     "location": "Results",
+     "quote": "No patients reported thermal injuries related to FIR therapy.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Do not infer an optical dose from this.",
+     "change": "added",
+     "previous": null
+    }
+   },
+   "arms": [
+    {
+     "label": "FIR + upper-extremity exercise",
+     "role": "intervention",
+     "light_condition": "WS TY101 FIR emitter 25 cm above AVF, 40 min, 3x/week, 12 months",
+     "n": 50,
+     "n_quote": "101 randomized (FIR n=50; control n=51) [as rendered on PMC page; not a verbatim sentence]",
+     "location": "Results (CONSORT)",
+     "maps_to": "PRO-CHEN2022FIR-1",
+     "note": "144 enrolled, 43 excluded."
+    },
+    {
+     "label": "control: upper-extremity exercise only",
+     "role": "control",
+     "light_condition": "no FIR, no sham",
+     "n": 51,
+     "n_quote": "there is no sham treatment for the control group in the study protocol",
+     "location": "Methods/limitations",
+     "maps_to": null,
+     "note": ""
+    }
+   ],
+   "hardware_used": {
+    "description": "WS TY101 FIR emitter (WS Far IR Medical Technology Co., Ltd., Taipei, Taiwan)",
+    "quote": "WSTM TY101 FIR emitter (WS Far IR Medical Technology Co., Ltd., Taipei, Taiwan)",
+    "location": "Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/"
+   },
+   "corrections": [
+    {
+     "field": "wavelength",
+     "previous": "derived",
+     "updated": "reported",
+     "reason": "Printed value, unit conversion only",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "location": "Methods"
+    },
+    {
+     "field": "population",
+     "previous": "no n",
+     "updated": "101 randomized (50/51)",
+     "reason": "Stated",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+     "location": "Results"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "12-month access flow p value",
+     "values": [
+      "p = 0.001 (text)",
+      "p = 0.006 (Table 2)"
+     ],
+     "where": [
+      "Results",
+      "Table 2"
+     ],
+     "kind": "substantive",
+     "note": "Minor statistical discrepancy."
+    }
+   ],
+   "notes": "Registered NCT01138254 on 7 June 2010 after recruitment began (Nov 2008), as stated by the paper."
+  }
+ ],
+ "effects": [
+  {
+   "effect_id": "EFF-MARTIN2021CEPH-1",
+   "population": "Adults with episodic (EM) or chronic (CM) migraine dissatisfied with prior therapy; mean age 52.2 y; all but two female",
+   "sample_size": {
+    "value": 29,
+    "quote": "We recruited (29 total) patients of whom 7 had episodic migraine (EM) and 22 had chronic migraine (CM).",
+    "location": "Abstract (Results text gives 8 EM + 22 CM; conflict)"
+   },
+   "control": "Preceding 10-week white LED phase in the same patients (fixed order, not randomized)",
+   "endpoint": "Headache days per month (primary); headache intensity (NPS), HIT-6, EQ-5D-5L, SF-MPQ (secondary)",
+   "direction": "beneficial",
+   "result": "GLED: combined 18.4 ± 1.6 to 7.4 ± 1.3 headache days/month (~60% reduction); EM 7.9 ± 1.6 to 2.4 ± 1.1; CM 22.3 ± 1.3 to 9.4 ± 1.6. WLED: EM 7.8 ± 1.4 to 5.9 ± 1.3 and CM 23.1 ± 1.4 to 21.5 ± 1.9 (not significant); combined 18.2 ± 1.8 to 16.5 ± 2.0 (significant). Responders (>50%) after GLED: 6/7 EM (86%), 12/19 CM (63%). NPS headache phase combined GLED 8 ± 0.3 to 3.2 ± 0.4; WLED 8.5 ± 0.3 to 7.9 ± 0.4.",
+   "uncertainty": "Values are mean ± SEM. Significance only in figure legends: Wilcoxon matched-pairs, *p<0.05, ***p<0.001 (Fig 2); no exact p values in text. No between-phase (GLED vs WLED) test reported in the text read.",
+   "limitations": [
+    "one-way fixed-order crossover (white then green), not randomized",
+    "patients not blinded to colour",
+    "small proof-of-concept sample",
+    "selection of patients dissatisfied with prior therapy (authors)",
+    "placebo response and calm environment cannot be discounted (authors)",
+    "self-administered home exposure; patient-chosen distance/intensity",
+    "sample counts inconsistent (Abstract vs Results; CM n varies 15-22 by outcome)",
+    "WLED phase also produced a small significant combined reduction"
+   ],
+   "adverse_findings": [
+    "No adverse events were reported (authors)"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+   "location": "Abstract; Results; Figure 2 legend",
+   "change": "added",
+   "notes": "WLED control results recorded alongside GLED."
+  },
+  {
+   "effect_id": "EFF-NOSEDA2016-1",
+   "population": "Migraine patients with normal eyesight, tested during untreated migraine attacks; plus anaesthetised male Sprague-Dawley rats (separate)",
+   "sample_size": {
+    "value": 41,
+    "quote": "Of these, 41 completed the psychophysical assessments during migraine.",
+    "location": "Results (69 enrolled)"
+   },
+   "control": "Within-subject comparison with white, blue, amber and red light at equal luminance; pre-light baseline",
+   "endpoint": "Self-rated headache intensity (0-10) and proportion reporting intensification/reduction during light; ERG/VEP amplitudes; rat thalamic neuron firing",
+   "direction": "context_dependent",
+   "result": "At 100 cd/m2 nearly 80% reported headache intensification with all colours except green, which affected about half that proportion; green reduced pain intensity in ~20% of patients (proportion of patients, not a 20% reduction). Green vs other colours P < 0.0001; green vs baseline P = 0.7. Rats: blue P < 0.0001, white P = 0.011, green P = 0.395 vs baseline for LP/Po neuron activation.",
+   "uncertainty": "Mixed linear models (humans); exact logistic regression and Fisher randomization test (rats); per-intensity percentages only in Figure 1A.",
+   "limitations": [
+    "acute 30-s steps only; not a therapeutic trial",
+    "self-report outcome",
+    "fixed colour order",
+    "ERG/VEP done interictally on subsets (ERG counts inconsistent: 46/3 excluded vs 45/43)",
+    "rat data from anaesthetised animals"
+   ],
+   "adverse_findings": [
+    "Light of most colours intensified headache in ~80% at 100 cd/m2 (experimental outcome); green still intensified headache in about 40%"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+   "location": "Results",
+   "change": "added",
+   "notes": "The HMS news paraphrase ('about 20 percent' pain reduction) misstates the result; do not use it."
+  },
+  {
+   "effect_id": "EFF-IBRAHIM2017-1",
+   "population": "ANIMAL: adult male and female Sprague-Dawley and male Long Evans rats (naive, incision/acute and spinal nerve ligation neuropathic models)",
+   "sample_size": {
+    "value": 6,
+    "quote": "rats were randomly assigned (n=6 per group)",
+    "location": "Figure 1 legend"
+   },
+   "control": "Ambient room light; blue LED (472 nm, 110 lx); white LED (575 lx); opaque vs clear contact lenses; naloxone",
+   "endpoint": "Thermal paw withdrawal latency and mechanical withdrawal threshold; rotarod; spinal PENK expression",
+   "direction": "beneficial",
+   "result": "4 lx green LED for 8 h/day increased paw withdrawal latencies vs non-exposed rats; 12, 36, 110 lx similar; 330 lx about half-maximal; effect maintained 4 days after cessation; in SNL rats thermal latencies took 10 days and mechanical thresholds 4 days to return to baseline; reversed by naloxone (20 mg/kg i.p., 20 µg i.t.); blocked by opaque contact lenses; no rotarod impairment (p>0.05); no tolerance over 12 days.",
+   "uncertainty": "Text gives p<0.05 only; numeric latencies/thresholds only in figures.",
+   "limitations": [
+    "rodent model only",
+    "retinal irradiance/spectrum not reported; lux meter position not stated",
+    "translation to humans not established by this study",
+    "no numerical effect sizes in text"
+   ],
+   "adverse_findings": [
+    "None reported; eye histology showed no damage from either contact lens; no motor impairment"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+   "location": "Results",
+   "change": "added",
+   "notes": "Keep labelled as animal evidence."
+  },
+  {
+   "effect_id": "EFF-MARTIN2021PM-1",
+   "population": "Adults with fibromyalgia, University of Arizona chronic pain clinic; 20 female, 1 male; mean age 53.25 y",
+   "sample_size": {
+    "value": 21,
+    "quote": "We enrolled 21 adult patients with fibromyalgia recruited from the University of Arizona chronic pain clinic",
+    "location": "Abstract (Results: 23 recruited, 2 withdrew, 21 completed)"
+   },
+   "control": "Preceding 10-week white LED phase in the same patients (fixed order)",
+   "endpoint": "Average pain intensity NPS 0-10 (primary); FIQ, EQ-5D-5L, SF-MPQ",
+   "direction": "beneficial",
+   "result": "NPS GLED 8.38 ± 0.27 to 4.86 ± 0.44 (P < 0.0001, n=21); WLED 8.71 ± 0.24 to 8.14 ± 0.40 (P = 0.14, n=21); reduction 3.5 ± 0.4 vs 0.6 ± 0.3. FIQ GLED 71.62 to 42.7 (P < 0.0001, n=16), WLED 76.53 to 66.1 (P = 0.012, n=19). EQ-5D-5L index GLED 0.44 to 0.70 (P = 0.0002, n=17), WLED 0.37 to 0.50 (P = 0.0061). SF-MPQ: GLED 12/15 descriptors improved (n=18), WLED 6/15 (n=20). 11 patients self-reported reducing pain medication during GLED.",
+   "uncertainty": "Mean ± SEM; P values as above (Table 2, 3, 5).",
+   "limitations": [
+    "one-way fixed-order crossover, not randomized",
+    "not blinded to colour",
+    "small sample, nearly all female",
+    "exposure time only self-reported",
+    "mechanism not tested in humans",
+    "medication change not quantifiable",
+    "WLED also improved FIQ and EQ-5D significantly"
+   ],
+   "adverse_findings": [
+    "No adverse events were reported or noticed in any of the participants secondary to either WLED or GLED exposure (authors)"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+   "location": "Results; Tables 2-7",
+   "change": "added",
+   "notes": ""
+  },
+  {
+   "effect_id": "EFF-LAUKKANEN2015-1",
+   "population": "2315 middle-aged (42-60 y) men from Eastern Finland (KIHD cohort), baseline 1984-1989",
+   "sample_size": {
+    "value": 2315,
+    "quote": "a population-based sample of 2315 middle-aged (age range, 42-60 years) men from Eastern Finland",
+    "location": "Abstract"
+   },
+   "control": "Reference: 1 sauna session per week (frequency); <11 min per session (duration)",
+   "endpoint": "Sudden cardiac death, fatal CHD, fatal CVD, all-cause mortality (median follow-up 20.7 y)",
+   "direction": "beneficial",
+   "result": "190 SCDs, 281 fatal CHDs, 407 fatal CVDs, 929 deaths. Adjusted HR SCD 0.78 (95% CI 0.57-1.07) for 2-3/week and 0.37 (0.18-0.75) for 4-7/week vs 1/week. Table 2: fatal CHD 0.77 (0.60-0.99) and 0.52 (0.31-0.88); fatal CVD 0.73 (0.59-0.89) and 0.50 (0.33-0.77); all-cause 0.76 (0.66-0.88) and 0.60 (0.46-0.80). Session >19 min vs <11 min: SCD HR 0.48 (0.31-0.75); duration not associated with all-cause mortality. Sauna temperature mean 78.9 °C (SD 9.6; range 40-100), self-reported.",
+   "uncertainty": "95% CIs as above; P for trend ≤ .005 for CHD, CVD and all-cause mortality.",
+   "limitations": [
+    "observational cohort: residual confounding possible (authors)",
+    "regression dilution bias not corrected (authors)",
+    "sauna habits assessed once by questionnaire",
+    "men only, Finland; may not apply to women or other heat exposures",
+    "exposure is whole-body heat; no optical waveband"
+   ],
+   "adverse_findings": [
+    "None reported in what was read"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2130724",
+   "location": "Abstract; Table 2; Methods",
+   "change": "added",
+   "notes": "No protocol record exists for this study. If one is added: parameter_profile observational_or_review, exposure_basis observational_association, thermal_condition 78.9 °C mean (SD 9.6), dry air humidity 10-20%, frequency categories 1, 2-3, 4-7/week, duration <11, 11-19, >19 min; no wavelength."
+  },
+  {
+   "effect_id": "EFF-SCHROEDER2008-1",
+   "population": "Healthy non-smoking adult volunteers (buttock skin in vivo); primary human dermal fibroblasts (in vitro)",
+   "sample_size": {
+    "value": 23,
+    "quote": "normal buttock skin of 23 healthy human volunteers was irradiated with a single dose of 360 or 720 J cm−2 IRA radiation",
+    "location": "Results (Methods says n=32 overall; conflict)"
+   },
+   "control": "Sham-irradiated skin of the same individuals; antioxidant vs no antioxidant",
+   "endpoint": "MMP-1 mRNA/protein in skin; skin antioxidant content (Raman); MMP-1 mRNA in fibroblasts",
+   "direction": "harmful",
+   "result": "MMP-1 upregulation (>1.5-fold) in 19/23 volunteers (~80%), 3- to 14-fold vs sham in responders; increased in dermis not epidermis. Raman: significant antioxidant decrease within 5 min after 360 J/cm2 (P<0.05, n=9). Topical 1% antioxidant mixture before 720 J/cm2: protection 25-100% (n=6 analysed). Fibroblasts (360 J/cm2): MMP-1 2.2 ± 0.4-fold (three donors) and 5.3 ± 1.3-fold (nine experiments); EGCG, epicatechin and vitamin C protective; vitamin E and phenylpropionic acid not significant.",
+   "uncertainty": "In vitro mean ± SEM; Raman P<0.05; no SD/p for in vivo MMP-1 fold changes in the text read.",
+   "limitations": [
+    "biomarker outcome, not clinical photoaging",
+    "high single doses (360-720 J/cm2) from a water-filtered IRA lamp",
+    "skin temperature not measured/controlled",
+    "sample counts inconsistent (32 vs 23 + 9)",
+    "small subgroups"
+   ],
+   "adverse_findings": [
+    "MMP-1 induction and antioxidant depletion are the study's harmful outcomes; 'none of the volunteers experienced extensive heating'"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+   "location": "Results; Figure legends",
+   "change": "added",
+   "notes": ""
+  },
+  {
+   "effect_id": "EFF-TEI2016WAON-1",
+   "population": "Hospitalized advanced chronic heart failure (BNP >500 pg/ml at admission and >300 pg/ml after >1 week of therapy), 19 Japanese institutes; mean age 66, 61% men",
+   "sample_size": {
+    "value": 149,
+    "quote": "In total, 76 Waon therapy and 73 control patients (mean age 66 years, men 61%, mean plasma BNP 777 pg/ml) were studied.",
+    "location": "Abstract"
+   },
+   "control": "Optimal medical therapy alone for 2 weeks (unblinded)",
+   "endpoint": "BNP ratio before/after (primary); NYHA class, 6MWD, cardiothoracic ratio, adverse events",
+   "direction": "beneficial",
+   "result": "Primary endpoint null between groups: change in plasma BNP did not reach significance (between-group P=0.4179); log BNP fell within the Waon group (P=0.0135) but not control (P=0.1422). 6MWD +44.9 ± 49.3 m vs +12.7 ± 72.4 m (between-group P=0.0062). CTR -1.58 ± 2.81% vs -0.28 ± 2.97% (P=0.0086). NYHA improved more with Waon (P<0.05). Adverse events 17 (22%) vs 11 (15%), P=0.2962; no serious adverse events, no deaths.",
+   "uncertainty": "Mean ± SD; P values as stated (Table 2).",
+   "limitations": [
+    "primary endpoint (BNP ratio) not significant between groups",
+    "unblinded (authors)",
+    "only 10 sessions over 2 weeks; authors suggest 20-40 may be needed",
+    "no hard endpoints",
+    "groups differed in BMI and diabetes",
+    "waveband/heater not specified"
+   ],
+   "adverse_findings": [
+    "Waon-related events: BP decrease (2), hypovolemia (2), increased urine volume (1), weight decrease (1), bleeding after tooth extraction (1); one paroxysmal atrial fibrillation in the Waon group; no serious adverse events"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_html/-char/en",
+   "location": "Results; Table 2",
+   "change": "corrected",
+   "notes": "Direction 'beneficial' should be read with the null primary endpoint; result_type mixed."
+  },
+  {
+   "effect_id": "EFF-VATANSEVER2012-1",
+   "population": "Narrative review of FIR biological effects; for AVF: 145 hemodialysis patients in Lin et al. (72 FIR, 73 control)",
+   "sample_size": {
+    "value": 145,
+    "quote": "145 HD patients (73 in the control group and 72 in the FIR-treated group)",
+    "location": "Hemodialysis section"
+   },
+   "control": "No FIR (Lin et al.)",
+   "endpoint": "AVF malfunction incidence, access flow (as summarised)",
+   "direction": "beneficial",
+   "result": "AVF malfunction 12.5 vs 30.1% (p<0.01); one episode per 67.7 vs 26.7 patient-months (p = 0.03); FIR 'could improve access flow' (no numbers in the review). Lin 2007 abstract: single-session Qa change 13.2 ± 114.7 vs -33.4 ± 132.3 ml/min (P = 0.021); unassisted patency 85.9 vs 67.6% (P < 0.01).",
+   "uncertainty": "p values as stated; no CIs.",
+   "limitations": [
+    "narrative review, no systematic search",
+    "mechanism stated by the authors as 'a hypothetical explanation at present'",
+    "thermal and non-thermal effects not separated for the AVF use",
+    "single cited trial for AVF"
+   ],
+   "adverse_findings": [
+    "Not reported in the review"
+   ],
+   "attributed_certainty": "none stated (narrative review, no grading)",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+   "location": "Hemodialysis section",
+   "change": "added",
+   "notes": "Lin 2007 numbers from its PubMed abstract (https://pubmed.ncbi.nlm.nih.gov/17267744/)."
+  },
+  {
+   "effect_id": "EFF-WAN2017-1",
+   "population": "Hemodialysis patients with AVF; 21 RCTs/quasi-RCTs (English or Chinese), 1899 patients (960 FIR, 939 control)",
+   "sample_size": {
+    "value": 1899,
+    "quote": "These 21 studies involved a total of 1899 HD patients, of whom 960 were treated with FIR and 939 were",
+    "location": "Results"
+   },
+   "control": "Control/'placebo' (as pooled)",
+   "endpoint": "Access blood flow, AVF diameter, primary patency, occlusion, needling pain",
+   "direction": "beneficial",
+   "result": "Primary patency RR 1.24 (95% CI 1.12-1.37; p < .001; 4 trials, I2 0%); occlusion RR 0.20 (0.08-0.46; p < .001; 5 trials, I2 0%); access blood flow MD 81.69 mL/min (46.17-117.21; 10 trials, I2 86%); AVF diameter MD 0.36 mm (0.22-0.51; 5 trials, I2 68%); needling pain RR 0.08 (0.06-0.10; 3 trials, I2 99%).",
+   "uncertainty": "95% CIs and I2 as stated.",
+   "limitations": [
+    "small trials, some of poor quality (authors)",
+    "randomization incompletely described; no trial described allocation concealment; blinding not clearly reported",
+    "quasi-randomised trials included",
+    "high heterogeneity for flow, diameter and pain",
+    "asymmetric funnel plots (possible publication bias); Chinese-language trials",
+    "most follow-up < 1 year"
+   ],
+   "adverse_findings": [
+    "none of the included studies reported on adverse events (no safety data, not evidence of safety)"
+   ],
+   "attributed_certainty": "none stated (no GRADE; Cochrane risk-of-bias tool used, authors call some trials poor quality)",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+   "location": "Abstract; Results; Discussion",
+   "change": "added",
+   "notes": ""
+  },
+  {
+   "effect_id": "EFF-CHEN2022FIR-1",
+   "population": "Advanced diabetic kidney disease (eGFR 5-20 mL/min/1.73m2) with newly created AVF, single centre, Taiwan",
+   "sample_size": {
+    "value": 101,
+    "quote": "101 randomized (FIR n=50; control n=51) [as rendered, not verbatim]",
+    "location": "Results (CONSORT)"
+   },
+   "control": "Upper-extremity exercise only, no FIR, no sham",
+   "endpoint": "AVF failure within 12 months (primary); unassisted patency, maturation, access flow, plasma ADMA",
+   "direction": "beneficial",
+   "result": "AVF failure 16% vs 35.3% (p = 0.027); unassisted patency at 12 months 84% vs 64.7% (p = 0.017); physiologic maturation at 3 months 88% vs 68.6% (p = 0.034); clinical maturation 84% vs 62.7% (p = 0.029); Qa at 12 months 1089.4 vs 842.0 mL/min (p = 0.001 text / 0.006 Table 2); ADMA change -0.070 vs 0.060 µM at 12 months (p = 0.001) but absolute ADMA levels did not differ at any time point.",
+   "uncertainty": "p values as stated.",
+   "limitations": [
+    "no sham control",
+    "single centre",
+    "only systemic ADMA measured",
+    "only new AVFs",
+    "registered after recruitment began",
+    "irradiance not reported"
+   ],
+   "adverse_findings": [
+    "No patients in the experimental group complained of any adverse effects associated with FIR therapy; no thermal injuries reported"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+   "location": "Results; Table 2",
+   "change": "added",
+   "notes": ""
+  }
+ ],
+ "publications": [
+  {
+   "id": "PUB-MARTIN2021CEPH",
+   "pmid": "32903062",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+   "doi": "10.1177/0333102420956711",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034831",
+   "corrections": [
+    "Results give 8 EM + 22 CM; Abstract 7 EM, 29 total (record as conflict)"
+   ],
+   "access": "PMC full text read; registry NCT03677206 not readable (robots_disallowed)."
+  },
+  {
+   "id": "PUB-MARTIN2021PM",
+   "pmid": "33155057",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+   "doi": "10.1093/pm/pnaa329",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7861466/",
+   "corrections": [
+    "Sample: 23 recruited, 2 withdrew, 21 completed (Abstract 'enrolled 21')",
+    "PMC page cites Pain Med 2020;22(1):118-130 (issue year 2021, online 2020)"
+   ],
+   "access": "PMC full text read."
+  },
+  {
+   "id": "PUB-NOSEDA2016",
+   "pmid": "27190022",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+   "doi": "10.1093/brain/aww119",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4939697",
+   "corrections": [],
+   "access": "PMC full text read (first 100k of 120k characters)."
+  },
+  {
+   "id": "PUB-IBRAHIM2017",
+   "pmid": "28092651",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+   "doi": "10.1097/j.pain.0000000000000767",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242385",
+   "corrections": [
+    "Pain 2017;158(2):347-360"
+   ],
+   "access": "PMC full text read."
+  },
+  {
+   "id": "PUB-HMS2016GREEN",
+   "pmid": null,
+   "pmid_confirmed_at": null,
+   "doi": null,
+   "doi_confirmed_at": null,
+   "corrections": [],
+   "access": "Not re-read: news article, not a source for numbers. Its paraphrase ('about 20 percent') conflicts with Noseda 2016 (~20% of patients)."
+  },
+  {
+   "id": "PUB-SCHROEDER2008",
+   "pmid": "18449210",
+   "pmid_confirmed_at": "web search listing pairs https://pubmed.ncbi.nlm.nih.gov/18449210/ with this title; the PubMed page itself showed a reCAPTCHA (not worked); ScienceDirect page shows no PMID",
+   "doi": "10.1038/jid.2008.116",
+   "doi_confirmed_at": "https://www.sciencedirect.com/science/article/pii/S0022202X15336241",
+   "corrections": [
+    "Full text now read: n=32 (Methods) vs 23 (Results)"
+   ],
+   "access": "ScienceDirect full text read; PubMed blocked by reCAPTCHA."
+  },
+  {
+   "id": "PUB-TEI2016WAON",
+   "pmid": "27001189",
+   "pmid_confirmed_at": "https://u-toyama.elsevierpure.com/en/publications/waon-therapy-for-managing-chronic-heart-failure-results-from-a-mu/",
+   "doi": "10.1253/circj.CJ-16-0051",
+   "doi_confirmed_at": "https://www.jstage.jst.go.jp/article/circj/80/4/80_CJ-16-0051/_article",
+   "corrections": [
+    "Schedule per Methods: once daily, 5 days/week for 2 weeks (10 sessions)"
+   ],
+   "access": "J-STAGE full-text HTML read; PDF refused (robots); PMID confirmed on University of Toyama repository record."
+  },
+  {
+   "id": "PUB-VATANSEVER2012",
+   "pmid": "23833705",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+   "doi": "10.1515/plm-2012-0034",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699878",
+   "corrections": [],
+   "access": "PMC full text read. Cited trial Lin 2007 (J Am Soc Nephrol 18:985-92, DOI 10.1681/ASN.2006050534) abstract read on PubMed; its PMID 17267744 is in the PubMed URL but was not shown in the fetched text."
+  },
+  {
+   "id": "PUB-WAN2017",
+   "pmid": "28805538",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+   "doi": "10.1080/0886022X.2017.1361835",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446143/",
+   "corrections": [],
+   "access": "PMC full text read."
+  },
+  {
+   "id": "PUB-CHEN2022FIR",
+   "pmid": "35887935",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+   "doi": "10.3390/jcm11144168",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325296/",
+   "corrections": [],
+   "access": "PMC full text read; registry NCT01138254 not read."
+  },
+  {
+   "id": "PUB-LAUKKANEN2015",
+   "pmid": "25705824",
+   "pmid_confirmed_at": "https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2130724 (citation block on JAMA page as read; also web search listing)",
+   "doi": "10.1001/jamainternmed.2014.8187",
+   "doi_confirmed_at": "https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2130724",
+   "corrections": [
+    "Full text now read (earlier only abstract): sauna temperature 78.9 °C (SD 9.6), self-reported"
+   ],
+   "access": "JAMA Network full-text page read without sign-in."
+  }
+ ]
+}

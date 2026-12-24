@@ -1,0 +1,5227 @@
+{
+ "group": "g5-pbm-clinical-brain",
+ "worker_note": "Read: Zadik 2019 full text (University of Groningen repository PDF, Tables 1-2 via text extraction with row-token check); MASCC/ISOO 2020 guideline Table 2 (PMC7540329); PubMed records for Zadik, Barrett, Chow and the five Zadik source trials (abstracts: Barasch 1995 via Europe PMC, Schubert 2007, Gautam 2015, Antunes 2013, Oton-Leite 2015 via PubMed); full texts in PMC for Arany 2014, Naeser 2014, Liebert 2021, Gonzalez-Lima 2014, Anders 2015, Buzza 2024, Blanco 2015; Liebert Supplementary Table 1 (Springer Nature file, read visually). Not readable: Barrett 2013 Methods/Results (Elsevier paywall), Chow 2009 full text (Lancet paywall), source-trial full texts for Barasch, Schubert, Antunes, Oton-Leite. Europe PMC REST was rate-limited by the fetch service for most queries. Zadik arithmetic: only protocol 1 (Barasch) is substantively inconsistent (31.25 mW/cm2 x 40 s = 1.25 vs printed 1.0 J/cm2); protocols 4 and 5 are rounding; 2 and 3 are consistent. No CAPTCHA met; nothing signed in or bought.",
+ "protocols": [
+  {
+   "protocol_id": "PRO-ZADIK2019-1",
+   "sources_read": [
+    {
+     "url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "what": "guideline",
+     "via": "repository",
+     "ok": true,
+     "note": "University of Groningen repository copy of the publisher PDF (version of record). Tables 1 and 2 and Methods read via text extraction (WebFetch); cell order confirmed by asking for raw row tokens. Methods: parameters 'their validity was confirmed using standard dose equations' and 'if they were not reported, we calculated the power density (irradiance, mW/cm2)'."
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7540329",
+     "what": "table",
+     "via": "PMC",
+     "ok": true,
+     "note": "Elad et al. 2020 Cancer 126:4423 MASCC/ISOO clinical practice guideline (PMID 32786044, DOI 10.1002/cncr.33100), Table 2: identical values to Zadik Table 1 for all five protocols; no distance or frequency columns; footnote a 'For details, see Zadik et al, 2019.'"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31286228/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": true,
+     "note": "PMID 31286228 and DOI shown (cloud browser)."
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22helium-neon%20laser%20effects%20on%20conditioning-induced%20oral%20mucositis%22&format=json&resultType=core",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "Barasch A et al. Cancer 1995;76(12):2550-2556, PMID 8625084. Abstract only (Wiley full text paywalled). Abstract gives no laser power, fluence, time or spot size. Split-mouth design."
+    },
+    {
+     "url": "https://link.springer.com/10.1007/s00520-019-04890-2",
+     "what": "abstract",
+     "via": "publisher",
+     "ok": false,
+     "note": "Springer page showed no tables to the fetch tool; direct article URL returned a client error."
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "clinical_guideline_protocol",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 632.8,
+     "unit": "nm",
+     "original": "632.8 nm",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Wavelength (nm): 632.8",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline Tables 1-2 and MASCC/ISOO 2020 Table 2 give a single laser wavelength, no bandwidth.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Laser source: single emission wavelength reported; no spectral distribution applies/was given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 31.25,
+     "unit": "mW/cm2",
+     "original": "31.25 mW/cm2",
+     "location": "Zadik 2019 Table 1 (p. 3973); same value in Table 2 and MASCC/ISOO 2020 Table 2",
+     "quote": "Power density (irradiance; mW/cm2): 31.25",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not an ocular/circadian exposure; melanopic EDI does not apply to light applied to tissue.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 40,
+     "unit": "s",
+     "original": "40 sec per spot",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Time per spot (sec): 40",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value; note this is time per spot, not per session"
+    },
+    "energy_density": {
+     "status": "conflicting",
+     "value": 1.0,
+     "unit": "J/cm2",
+     "original": "1.0 J/cm2",
+     "location": "Zadik 2019 Table 1 (p. 3973); Table 2; MASCC/ISOO 2020 Table 2",
+     "quote": "Energy density (fluence; J/cm2): 1.0",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "conflicting",
+     "change": "reclassified",
+     "previous": "reported, same value",
+     "derivation": "check: irradiance x time = 31.25 mW/cm2 x 40 s = 1.25 J/cm2 (guideline prints 1.0)"
+    },
+    "area": {
+     "status": "reported",
+     "value": 0.8,
+     "unit": "cm2",
+     "original": "0.8 cm2",
+     "location": "Zadik 2019 Table 1 (p. 3973); same in MASCC/ISOO 2020 Table 2",
+     "quote": "Spot size (cm2): 0.8",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "distance": {
+     "status": "reported",
+     "value": "<1 cm",
+     "unit": null,
+     "original": "<1 cm",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Distance from the tissue: <1 cm",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Stated as text, not a single number in an accepted unit; kept as text.",
+     "change": "reclassified",
+     "previous": "unavailable; text kept only in notes"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline tables give no probe angle/orientation.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "intra-oral, 18 sites",
+     "unit": null,
+     "original": "Number of sites: 18",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Number of sites: 18",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value; guideline does not name the individual sites"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated in the guideline tables or text read.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "Daily",
+     "unit": null,
+     "original": "Daily",
+     "location": "Zadik 2019 Table 1 (p. 3973) (MASCC/ISOO 2020 Table 2 has no frequency column)",
+     "quote": "Frequency: Daily",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "period": {
+     "status": "reported",
+     "value": "From day after cessation of conditioning for 5 days",
+     "unit": null,
+     "original": "From day after cessation of conditioning for 5 days",
+     "location": "Zadik 2019 Table 1 (p. 3973); same text in MASCC/ISOO 2020 Table 2 'Duration' column",
+     "quote": "Duration: From day after cessation of conditioning for 5 days",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "population": {
+     "status": "reported",
+     "value": "adults undergoing HSCT with high-dose conditioning",
+     "unit": null,
+     "original": null,
+     "location": "Zadik 2019 Results / Table 1 cancer treatment modality",
+     "quote": null,
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "optical_power": {
+     "status": "reported",
+     "value": 25,
+     "unit": "mW",
+     "original": "25 mW",
+     "location": "Zadik 2019 Table 2, row Barasch et al. 1995 [8]",
+     "quote": "Power (mW): 25 (row tokens: 632.8 | 25 | 1 | 40 | 31.25 | 18 | Y (1,3))",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "not stored (earlier note: Table 2 powers seen only in a tool summary)",
+     "derivation": "cross-check: irradiance x spot = 31.25 x 0.8 = 25.0 mW"
+    },
+    "total_energy": {
+     "status": "derived",
+     "value": 1.0,
+     "unit": "J",
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent",
+     "derivation": "energy per spot = power x time = 25 mW x 40 s = 1.0 J (Table 2 power, Table 1 time); per session multiply by number of sites (18)"
+    },
+    "pulsing": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline tables do not state CW or pulsed delivery.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "measurement_location": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline does not state where irradiance was measured (aperture vs tissue).",
+     "change": "added",
+     "previous": "absent"
+    },
+    "source_dimensions": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not in guideline tables.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "spectral_irradiance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Laser line; no spectral irradiance given.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "weighted_dose": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not UV.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "thermal_condition": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No thermal flag for this protocol in Table 1.",
+     "change": "added",
+     "previous": "absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "He-Ne laser side of mouth (left or right of midline)",
+     "role": "intervention",
+     "light_condition": "He-Ne 632.8 nm laser per guideline Table 1/2 (parameters not in the abstract)",
+     "n": 20,
+     "n_quote": "Twenty patients received laser radiation to their oral mucosa, either left or right of midline.",
+     "location": "Barasch 1995 abstract (Europe PMC record)",
+     "maps_to": "PRO-ZADIK2019-1",
+     "note": "Split-mouth: the same 20 patients provide both sides."
+    },
+    {
+     "label": "Untreated/sham contralateral side",
+     "role": "placebo",
+     "light_condition": "no laser (sham-treated contralateral side, per abstract summary)",
+     "n": 20,
+     "n_quote": "Twenty patients received laser radiation to their oral mucosa, either left or right of midline.",
+     "location": "Barasch 1995 abstract",
+     "maps_to": null,
+     "note": "Within-patient control; not a separate group."
+    }
+   ],
+   "hardware_used": {
+    "description": "He-Ne laser (Zadik Table 2 'PBM source'); device model not given in the guideline",
+    "quote": "PBM source: He-Ne laser",
+    "location": "Zadik 2019 Table 2",
+    "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf"
+   },
+   "corrections": [
+    {
+     "field": "energy_density",
+     "previous": "reported 1.0 J/cm2",
+     "updated": "conflicting (value kept 1.0 J/cm2 as printed; arithmetic gives 1.25 J/cm2)",
+     "reason": "Guideline's own irradiance x time does not give the printed fluence",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "location": "Table 1, Table 2"
+    },
+    {
+     "field": "distance",
+     "previous": "unavailable (text in notes)",
+     "updated": "reported as text \"<1 cm\"",
+     "reason": "Value is stated in Table 1",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "location": "Table 1"
+    },
+    {
+     "field": "optical_power (extra)",
+     "previous": "not stored",
+     "updated": "25 mW reported",
+     "reason": "Table 2 Power (mW) column read",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "location": "Table 2"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "fluence vs irradiance x time",
+     "values": [
+      "printed fluence 1.0 J/cm2",
+      "31.25 mW/cm2 x 40 s = 1.25 J/cm2",
+      "energy per spot 25 mW x 40 s = 1.0 J"
+     ],
+     "where": [
+      "Zadik 2019 Table 1 and Table 2; MASCC/ISOO 2020 Table 2",
+      "computed from Table 1 irradiance and time",
+      "computed from Table 2 power (25 mW) and Table 1 time"
+     ],
+     "kind": "arithmetic",
+     "note": "Substantive inconsistency (25 %), not rounding. He-Ne lasers are continuous-wave, so pulsing does not explain it. It is not a per-point vs total issue for the stated per-spot time. The printed 1.0 equals the energy per spot in J (25 mW x 40 s), or the fluence over a 1 cm2 area; with the printed 0.8 cm2 spot (25 mW / 0.8 cm2 = 31.25 mW/cm2) the fluence would be 1.25 J/cm2. Likely J per point reported as J/cm2 or fluence computed for 1 cm2; Barasch 1995 full text (which would settle it) is paywalled. Guideline values left unchanged."
+    }
+   ],
+   "notes": "Guideline protocol based on a single source trial (Barasch et al. 1995 [8]). Table 2 marks it '*' = data confirmed with the original study's corresponding author. Guideline Discussion: once a protocol is selected all its parameters should be followed. Barasch 1995 abstract: 'Oral mucositis and pain scores were significantly lower for the treated versus the untreated side'; parameters could not be checked against the trial (full text paywalled)."
+  },
+  {
+   "protocol_id": "PRO-ZADIK2019-2",
+   "sources_read": [
+    {
+     "url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "what": "guideline",
+     "via": "repository",
+     "ok": true,
+     "note": "University of Groningen repository copy of the publisher PDF (version of record). Tables 1 and 2 and Methods read via text extraction (WebFetch); cell order confirmed by asking for raw row tokens. Methods: parameters 'their validity was confirmed using standard dose equations' and 'if they were not reported, we calculated the power density (irradiance, mW/cm2)'."
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7540329",
+     "what": "table",
+     "via": "PMC",
+     "ok": true,
+     "note": "Elad et al. 2020 Cancer 126:4423 MASCC/ISOO clinical practice guideline (PMID 32786044, DOI 10.1002/cncr.33100), Table 2: identical values to Zadik Table 1 for all five protocols; no distance or frequency columns; footnote a 'For details, see Zadik et al, 2019.'"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31286228/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": true,
+     "note": "PMID 31286228 and DOI shown (cloud browser)."
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/17393191/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": true,
+     "note": "Schubert MM et al. Support Care Cancer 2007;15(10):1145-54, PMID 17393191, DOI 10.1007/s00520-007-0238-7. Abstract read in the cloud browser; full text (Springer) not read."
+    },
+    {
+     "url": "https://link.springer.com/10.1007/s00520-019-04890-2",
+     "what": "abstract",
+     "via": "publisher",
+     "ok": false,
+     "note": "Springer page showed no tables to the fetch tool; direct article URL returned a client error."
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "clinical_guideline_protocol",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 650,
+     "unit": "nm",
+     "original": "650 nm",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Wavelength (nm): 650",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline Tables 1-2 and MASCC/ISOO 2020 Table 2 give a single laser wavelength, no bandwidth.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Laser source: single emission wavelength reported; no spectral distribution applies/was given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 1000,
+     "unit": "mW/cm2",
+     "original": "1000* mW/cm2",
+     "location": "Zadik 2019 Table 1 (p. 3973); same value in Table 2 and MASCC/ISOO 2020 Table 2",
+     "quote": "Power density (irradiance; mW/cm2): 1000*",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not an ocular/circadian exposure; melanopic EDI does not apply to light applied to tissue.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 2,
+     "unit": "s",
+     "original": "2 sec per spot",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Time per spot (sec): 2",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value; note this is time per spot, not per session"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": 2.0,
+     "unit": "J/cm2",
+     "original": "2.0 J/cm2",
+     "location": "Zadik 2019 Table 1 (p. 3973); Table 2; MASCC/ISOO 2020 Table 2",
+     "quote": "Energy density (fluence; J/cm2): 2.0",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value",
+     "derivation": "check: irradiance x time = 1000 mW/cm2 x 2 s = 2.0 J/cm2 (guideline prints 2.0)"
+    },
+    "area": {
+     "status": "reported",
+     "value": 0.04,
+     "unit": "cm2",
+     "original": "0.04 cm2",
+     "location": "Zadik 2019 Table 1 (p. 3973); same in MASCC/ISOO 2020 Table 2",
+     "quote": "Spot size (cm2): 0.04",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "distance": {
+     "status": "reported",
+     "value": "In contact",
+     "unit": null,
+     "original": "In contact",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Distance from the tissue: In contact",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Stated as text, not a single number in an accepted unit; kept as text.",
+     "change": "reclassified",
+     "previous": "unavailable; text kept only in notes"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline tables give no probe angle/orientation.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "intra-oral, 54–70 sites",
+     "unit": null,
+     "original": "Number of sites: 54–70",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Number of sites: 54–70",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value; guideline does not name the individual sites"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated in the guideline tables or text read.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "Daily",
+     "unit": null,
+     "original": "Daily",
+     "location": "Zadik 2019 Table 1 (p. 3973) (MASCC/ISOO 2020 Table 2 has no frequency column)",
+     "quote": "Frequency: Daily",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "period": {
+     "status": "reported",
+     "value": "From 1st day of conditioning till day +2 post-HSCT (for 7–13 days)",
+     "unit": null,
+     "original": "From 1st day of conditioning till day +2 post-HSCT (for 7–13 days)",
+     "location": "Zadik 2019 Table 1 (p. 3973); same text in MASCC/ISOO 2020 Table 2 'Duration' column",
+     "quote": "Duration: From 1st day of conditioning till day +2 post-HSCT (for 7–13 days)",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "population": {
+     "status": "reported",
+     "value": "adults undergoing HSCT with high-dose conditioning",
+     "unit": null,
+     "original": null,
+     "location": "Zadik 2019 Results / Table 1 cancer treatment modality",
+     "quote": null,
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "optical_power": {
+     "status": "reported",
+     "value": 40,
+     "unit": "mW",
+     "original": "40 mW",
+     "location": "Zadik 2019 Table 2, row Schubert et al. 2007 [15]",
+     "quote": "Power (mW): 40 (row tokens: 650 | 40 | 2 | 2 | 1000 | 54–70 | Y (1,3))",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "not stored (earlier note: Table 2 powers seen only in a tool summary)",
+     "derivation": "cross-check: irradiance x spot = 1000 x 0.04 = 40.0 mW"
+    },
+    "total_energy": {
+     "status": "derived",
+     "value": 0.08,
+     "unit": "J",
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent",
+     "derivation": "energy per spot = power x time = 40 mW x 2 s = 0.08 J (Table 2 power, Table 1 time); per session multiply by number of sites (54–70)"
+    },
+    "pulsing": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline tables do not state CW or pulsed delivery.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "measurement_location": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline does not state where irradiance was measured (aperture vs tissue).",
+     "change": "added",
+     "previous": "absent"
+    },
+    "source_dimensions": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not in guideline tables.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "spectral_irradiance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Laser line; no spectral irradiance given.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "weighted_dose": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not UV.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "thermal_condition": {
+     "status": "reported",
+     "value": "potential thermal effect",
+     "unit": null,
+     "original": "* Potential thermal effect",
+     "location": "Table 1 footnote; MASCC/ISOO 2020 Table 2 footnote b",
+     "quote": "This involves a potential thermal effect; the clinician is advised to pay attention to the specific parameters.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7540329",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "adverse_effects text only"
+    }
+   },
+   "arms": [
+    {
+     "label": "650 nm GaAlAs diode laser",
+     "role": "intervention",
+     "light_condition": "650 nm, 2 J/cm2, daily, to lower labial mucosa, buccal mucosa, lateral/ventral tongue, floor of mouth",
+     "n": null,
+     "n_quote": "Seventy patients were enrolled and randomized into 1 of 3 treatment groups: 650 nm laser, 780 nm laser or placebo.",
+     "location": "Schubert 2007 abstract",
+     "maps_to": "PRO-ZADIK2019-2",
+     "note": "Per-arm n not in abstract (70 total)."
+    },
+    {
+     "label": "780 nm GaAlAs diode laser",
+     "role": "comparator",
+     "light_condition": "780 nm, 2 J/cm2; Zadik Table 2 row '780 | 70 | 2000 | N' (70 mW, not effective)",
+     "n": null,
+     "n_quote": "randomized into 1 of 3 treatment groups",
+     "location": "Schubert 2007 abstract; Zadik 2019 Table 2",
+     "maps_to": null,
+     "note": "Not part of the recommended protocol; guideline marks it N (not effective)."
+    },
+    {
+     "label": "Placebo",
+     "role": "placebo",
+     "light_condition": "placebo (no active laser)",
+     "n": null,
+     "n_quote": "randomized into 1 of 3 treatment groups",
+     "location": "Schubert 2007 abstract",
+     "maps_to": null,
+     "note": null
+    }
+   ],
+   "hardware_used": {
+    "description": "Diode laser (Zadik Table 2 'PBM source'); device model not given in the guideline",
+    "quote": "PBM source: Diode laser",
+    "location": "Zadik 2019 Table 2",
+    "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf"
+   },
+   "corrections": [
+    {
+     "field": "distance",
+     "previous": "unavailable (text in notes)",
+     "updated": "reported as text \"In contact\"",
+     "reason": "Value is stated in Table 1",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "location": "Table 1"
+    },
+    {
+     "field": "optical_power (extra)",
+     "previous": "not stored",
+     "updated": "40 mW reported",
+     "reason": "Table 2 Power (mW) column read",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "location": "Table 2"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "arithmetic check",
+     "values": [
+      "1000 mW/cm2 x 2 s = 2.0 J/cm2 (printed 2.0)",
+      "40 mW / 0.04 cm2 = 1000 mW/cm2"
+     ],
+     "where": [
+      "Zadik Table 1/2",
+      "computed"
+     ],
+     "kind": "arithmetic",
+     "note": "No mismatch: consistent. Recorded so the integrator sees the check was made. Table 2 also lists Schubert's 780 nm arm (70 mW, N = not effective); it is not part of the recommended protocol."
+    }
+   ],
+   "notes": "Guideline protocol based on a single source trial (Schubert et al. 2007 [15]). Table 2 marks it '*' = data confirmed with the original study's corresponding author. Guideline Discussion: once a protocol is selected all its parameters should be followed. Schubert 2007 abstract: 'with energy densities of 2 J/cm2' (consistent with guideline 2.0 J/cm2); 'The 650 nm wavelength reduced the severity of oral mucositis and pain scores.'; 'no adverse events were noted'."
+  },
+  {
+   "protocol_id": "PRO-ZADIK2019-3",
+   "sources_read": [
+    {
+     "url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "what": "guideline",
+     "via": "repository",
+     "ok": true,
+     "note": "University of Groningen repository copy of the publisher PDF (version of record). Tables 1 and 2 and Methods read via text extraction (WebFetch); cell order confirmed by asking for raw row tokens. Methods: parameters 'their validity was confirmed using standard dose equations' and 'if they were not reported, we calculated the power density (irradiance, mW/cm2)'."
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7540329",
+     "what": "table",
+     "via": "PMC",
+     "ok": true,
+     "note": "Elad et al. 2020 Cancer 126:4423 MASCC/ISOO clinical practice guideline (PMID 32786044, DOI 10.1002/cncr.33100), Table 2: identical values to Zadik Table 1 for all five protocols; no distance or frequency columns; footnote a 'For details, see Zadik et al, 2019.'"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31286228/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": true,
+     "note": "PMID 31286228 and DOI shown (cloud browser)."
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25704314/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": true,
+     "note": "Gautam AP et al. J Photochem Photobiol B 2015;144:51-6, PMID 25704314, DOI 10.1016/j.jphotobiol.2015.01.011. Abstract gives full laser parameters."
+    },
+    {
+     "url": "https://link.springer.com/10.1007/s00520-019-04890-2",
+     "what": "abstract",
+     "via": "publisher",
+     "ok": false,
+     "note": "Springer page showed no tables to the fetch tool; direct article URL returned a client error."
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "clinical_guideline_protocol",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 632.8,
+     "unit": "nm",
+     "original": "632.8 nm",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Wavelength (nm): 632.8",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline Tables 1-2 and MASCC/ISOO 2020 Table 2 give a single laser wavelength, no bandwidth.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Laser source: single emission wavelength reported; no spectral distribution applies/was given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 24,
+     "unit": "mW/cm2",
+     "original": "24 mW/cm2",
+     "location": "Zadik 2019 Table 1 (p. 3973); same value in Table 2 and MASCC/ISOO 2020 Table 2",
+     "quote": "Power density (irradiance; mW/cm2): 24",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not an ocular/circadian exposure; melanopic EDI does not apply to light applied to tissue.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 125,
+     "unit": "s",
+     "original": "125 sec per spot",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Time per spot (sec): 125",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value; note this is time per spot, not per session"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": 3.0,
+     "unit": "J/cm2",
+     "original": "3.0 J/cm2",
+     "location": "Zadik 2019 Table 1 (p. 3973); Table 2; MASCC/ISOO 2020 Table 2",
+     "quote": "Energy density (fluence; J/cm2): 3.0",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value",
+     "derivation": "check: irradiance x time = 24 mW/cm2 x 125 s = 3.0 J/cm2 (guideline prints 3.0)"
+    },
+    "area": {
+     "status": "reported",
+     "value": 1,
+     "unit": "cm2",
+     "original": "1 cm2",
+     "location": "Zadik 2019 Table 1 (p. 3973); MASCC/ISOO 2020 Table 2 prints 1.00",
+     "quote": "Spot size (cm2): 1",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "distance": {
+     "status": "reported",
+     "value": "< 1 cm",
+     "unit": null,
+     "original": "< 1 cm",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Distance from the tissue: < 1 cm",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Stated as text, not a single number in an accepted unit; kept as text.",
+     "change": "reclassified",
+     "previous": "unavailable; text kept only in notes"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline tables give no probe angle/orientation.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "intra-oral, 12 sites",
+     "unit": null,
+     "original": "Number of sites: 12",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Number of sites: 12",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value; guideline does not name the individual sites"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated in the guideline tables or text read.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "5 days/wk.",
+     "unit": null,
+     "original": "5 days/wk.",
+     "location": "Zadik 2019 Table 1 (p. 3973) (MASCC/ISOO 2020 Table 2 has no frequency column)",
+     "quote": "Frequency: 5 days/wk.",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "period": {
+     "status": "reported",
+     "value": "Entire RT course",
+     "unit": null,
+     "original": "Entire RT course",
+     "location": "Zadik 2019 Table 1 (p. 3973); same text in MASCC/ISOO 2020 Table 2 'Duration' column",
+     "quote": "Duration: Entire RT course",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "population": {
+     "status": "reported",
+     "value": "head and neck cancer patients treated with radiotherapy without chemotherapy",
+     "unit": null,
+     "original": null,
+     "location": "Zadik 2019 Results / Table 1 cancer treatment modality",
+     "quote": null,
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "optical_power": {
+     "status": "reported",
+     "value": 24,
+     "unit": "mW",
+     "original": "24 mW",
+     "location": "Zadik 2019 Table 2, row Gautam et al. 2015 [16]",
+     "quote": "Power (mW): 24 (row tokens: 632.8 | 24 | 3 | 125 | 24 | 12 | Y (1,2,3,4))",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "not stored (earlier note: Table 2 powers seen only in a tool summary)",
+     "derivation": "cross-check: irradiance x spot = 24 x 1 = 24 mW"
+    },
+    "total_energy": {
+     "status": "derived",
+     "value": 3.0,
+     "unit": "J",
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent",
+     "derivation": "energy per spot = power x time = 24 mW x 125 s = 3.0 J (Table 2 power, Table 1 time); per session multiply by number of sites (12)"
+    },
+    "pulsing": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline tables do not state CW or pulsed delivery.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "measurement_location": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline does not state where irradiance was measured (aperture vs tissue).",
+     "change": "added",
+     "previous": "absent"
+    },
+    "source_dimensions": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not in guideline tables.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "spectral_irradiance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Laser line; no spectral irradiance given.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "weighted_dose": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not UV.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "thermal_condition": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No thermal flag for this protocol in Table 1.",
+     "change": "added",
+     "previous": "absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "He-Ne LLLT",
+     "role": "intervention",
+     "light_condition": "632.8 nm, 0.024 W/cm2, 3.0 J/point, 12 locations, 125 s/point, beam spot 1 cm2, <1 cm, 5 sessions/week",
+     "n": 22,
+     "n_quote": "into laser (22) and placebo (24) groups",
+     "location": "Gautam 2015 abstract",
+     "maps_to": "PRO-ZADIK2019-3",
+     "note": "Elderly H&N cancer patients, RT 66 Gy."
+    },
+    {
+     "label": "Placebo",
+     "role": "placebo",
+     "light_condition": "no laser",
+     "n": 24,
+     "n_quote": "into laser (22) and placebo (24) groups",
+     "location": "Gautam 2015 abstract",
+     "maps_to": null,
+     "note": "'whereas placebo group did not receive laser'"
+    }
+   ],
+   "hardware_used": {
+    "description": "He-Ne laser (Zadik Table 2 'PBM source'); device model not given in the guideline",
+    "quote": "PBM source: He-Ne laser",
+    "location": "Zadik 2019 Table 2",
+    "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf"
+   },
+   "corrections": [
+    {
+     "field": "distance",
+     "previous": "unavailable (text in notes)",
+     "updated": "reported as text \"< 1 cm\"",
+     "reason": "Value is stated in Table 1",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "location": "Table 1"
+    },
+    {
+     "field": "optical_power (extra)",
+     "previous": "not stored",
+     "updated": "24 mW reported",
+     "reason": "Table 2 Power (mW) column read",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "location": "Table 2"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "dose unit: trial J/point vs guideline J/cm2",
+     "values": [
+      "trial: dosage=3.0 J/point, beam spot size=1 cm(2), beam aperture diameter=0.6 mm",
+      "guideline: 3.0 J/cm2, spot 1 cm2"
+     ],
+     "where": [
+      "Gautam 2015 abstract (PubMed 25704314)",
+      "Zadik Table 1"
+     ],
+     "kind": "units",
+     "note": "Numerically consistent because the irradiated spot is 1 cm2 (24 mW/cm2 x 125 s = 3.0 J/cm2). The 0.6 mm aperture is the probe exit, not the treated area; irradiance at the aperture would be far higher. No arithmetic mismatch."
+    }
+   ],
+   "notes": "Guideline protocol based on a single source trial (Gautam et al. 2015 [16]). Table 2 marks it '*' = data confirmed with the original study's corresponding author. Guideline Discussion: once a protocol is selected all its parameters should be followed. Gautam 2015 abstract: 'power density=0.024 W/cm(2), dosage=3.0 J/point at six anatomical sites bilaterally i.e. 12 locations, total dose/session=36 J, beam aperture diameter=0.6 mm, beam spot size=1 cm(2) ... irradiation time/point=125 s, 5 sessions/week, non-contact method-distance between probe and irradiated tissues <1 cm'. Matches the guideline (the trial states dose per point in J; with a 1 cm2 spot this equals 3.0 J/cm2)."
+  },
+  {
+   "protocol_id": "PRO-ZADIK2019-4",
+   "sources_read": [
+    {
+     "url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "what": "guideline",
+     "via": "repository",
+     "ok": true,
+     "note": "University of Groningen repository copy of the publisher PDF (version of record). Tables 1 and 2 and Methods read via text extraction (WebFetch); cell order confirmed by asking for raw row tokens. Methods: parameters 'their validity was confirmed using standard dose equations' and 'if they were not reported, we calculated the power density (irradiance, mW/cm2)'."
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7540329",
+     "what": "table",
+     "via": "PMC",
+     "ok": true,
+     "note": "Elad et al. 2020 Cancer 126:4423 MASCC/ISOO clinical practice guideline (PMID 32786044, DOI 10.1002/cncr.33100), Table 2: identical values to Zadik Table 1 for all five protocols; no distance or frequency columns; footnote a 'For details, see Zadik et al, 2019.'"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31286228/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": true,
+     "note": "PMID 31286228 and DOI shown (cloud browser)."
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24044799/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": true,
+     "note": "Antunes HS et al. Radiother Oncol 2013;109(2):297-302, PMID 24044799, DOI 10.1016/j.radonc.2013.08.010. Abstract only (Elsevier paywalled)."
+    },
+    {
+     "url": "https://link.springer.com/10.1007/s00520-019-04890-2",
+     "what": "abstract",
+     "via": "publisher",
+     "ok": false,
+     "note": "Springer page showed no tables to the fetch tool; direct article URL returned a client error."
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "clinical_guideline_protocol",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 660,
+     "unit": "nm",
+     "original": "660 nm",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Wavelength (nm): 660",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline Tables 1-2 and MASCC/ISOO 2020 Table 2 give a single laser wavelength, no bandwidth.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Laser source: single emission wavelength reported; no spectral distribution applies/was given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 417,
+     "unit": "mW/cm2",
+     "original": "417* mW/cm2",
+     "location": "Zadik 2019 Table 1 (p. 3973); same value in Table 2 and MASCC/ISOO 2020 Table 2",
+     "quote": "Power density (irradiance; mW/cm2): 417*",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not an ocular/circadian exposure; melanopic EDI does not apply to light applied to tissue.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 10,
+     "unit": "s",
+     "original": "10 sec per spot",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Time per spot (sec): 10",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value; note this is time per spot, not per session"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": 4.2,
+     "unit": "J/cm2",
+     "original": "4.2 J/cm2",
+     "location": "Zadik 2019 Table 1 (p. 3973); Table 2; MASCC/ISOO 2020 Table 2",
+     "quote": "Energy density (fluence; J/cm2): 4.2",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value",
+     "derivation": "check: irradiance x time = 417 mW/cm2 x 10 s = 4.17 J/cm2 (guideline prints 4.2)"
+    },
+    "area": {
+     "status": "reported",
+     "value": 0.24,
+     "unit": "cm2",
+     "original": "0.24 cm2",
+     "location": "Zadik 2019 Table 1 (p. 3973); same in MASCC/ISOO 2020 Table 2",
+     "quote": "Spot size (cm2): 0.24",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "distance": {
+     "status": "reported",
+     "value": "In contact",
+     "unit": null,
+     "original": "In contact",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Distance from the tissue: In contact",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Stated as text, not a single number in an accepted unit; kept as text.",
+     "change": "reclassified",
+     "previous": "unavailable; text kept only in notes"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline tables give no probe angle/orientation.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "intra-oral, 72 sites",
+     "unit": null,
+     "original": "Number of sites: 72",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Number of sites: 72",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value; guideline does not name the individual sites"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated in the guideline tables or text read.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "5 days/wk.",
+     "unit": null,
+     "original": "5 days/wk.",
+     "location": "Zadik 2019 Table 1 (p. 3973) (MASCC/ISOO 2020 Table 2 has no frequency column)",
+     "quote": "Frequency: 5 days/wk.",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "period": {
+     "status": "reported",
+     "value": "Entire RT course",
+     "unit": null,
+     "original": "Entire RT course",
+     "location": "Zadik 2019 Table 1 (p. 3973); same text in MASCC/ISOO 2020 Table 2 'Duration' column",
+     "quote": "Duration: Entire RT course",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "population": {
+     "status": "reported",
+     "value": "head and neck cancer patients treated with radiotherapy and chemotherapy",
+     "unit": null,
+     "original": null,
+     "location": "Zadik 2019 Results / Table 1 cancer treatment modality",
+     "quote": null,
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "optical_power": {
+     "status": "reported",
+     "value": 100,
+     "unit": "mW",
+     "original": "100 mW",
+     "location": "Zadik 2019 Table 2, row Antunes et al., 2013 [17]",
+     "quote": "Power (mW): 100 (row tokens: 660 | 100 | 4.2 | 10 | 417 | 72 | Y (1,3))",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "not stored (earlier note: Table 2 powers seen only in a tool summary)",
+     "derivation": "cross-check: irradiance x spot = 417 x 0.24 = 100.08 mW"
+    },
+    "total_energy": {
+     "status": "derived",
+     "value": 1.0,
+     "unit": "J",
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent",
+     "derivation": "energy per spot = power x time = 100 mW x 10 s = 1.0 J (Table 2 power, Table 1 time); per session multiply by number of sites (72)"
+    },
+    "pulsing": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline tables do not state CW or pulsed delivery.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "measurement_location": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline does not state where irradiance was measured (aperture vs tissue).",
+     "change": "added",
+     "previous": "absent"
+    },
+    "source_dimensions": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not in guideline tables.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "spectral_irradiance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Laser line; no spectral irradiance given.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "weighted_dose": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not UV.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "thermal_condition": {
+     "status": "reported",
+     "value": "potential thermal effect",
+     "unit": null,
+     "original": "* Potential thermal effect",
+     "location": "Table 1 footnote; MASCC/ISOO 2020 Table 2 footnote b",
+     "quote": "This involves a potential thermal effect; the clinician is advised to pay attention to the specific parameters.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7540329",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "adverse_effects text only"
+    }
+   },
+   "arms": [
+    {
+     "label": "LLLT",
+     "role": "intervention",
+     "light_condition": "diode InGaAlP 660 nm, 100 mW, 1 J, 4 J/cm2 (abstract)",
+     "n": null,
+     "n_quote": "94 HNSCC patients entered a prospective, randomized, double-blind, placebo-controlled phase III trial",
+     "location": "Antunes 2013 abstract",
+     "maps_to": "PRO-ZADIK2019-4",
+     "note": "Per-arm n not in abstract (94 total)."
+    },
+    {
+     "label": "Placebo",
+     "role": "placebo",
+     "light_condition": "placebo (sham)",
+     "n": null,
+     "n_quote": "randomized, double-blind, placebo-controlled",
+     "location": "Antunes 2013 abstract",
+     "maps_to": null,
+     "note": null
+    }
+   ],
+   "hardware_used": {
+    "description": "Diode laser (Zadik Table 2 'PBM source'); device model not given in the guideline",
+    "quote": "PBM source: Diode laser",
+    "location": "Zadik 2019 Table 2",
+    "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf"
+   },
+   "corrections": [
+    {
+     "field": "distance",
+     "previous": "unavailable (text in notes)",
+     "updated": "reported as text \"In contact\"",
+     "reason": "Value is stated in Table 1",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "location": "Table 1"
+    },
+    {
+     "field": "optical_power (extra)",
+     "previous": "not stored",
+     "updated": "100 mW reported",
+     "reason": "Table 2 Power (mW) column read",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "location": "Table 2"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "fluence vs irradiance x time",
+     "values": [
+      "printed 4.2 J/cm2",
+      "417 mW/cm2 x 10 s = 4.17 J/cm2",
+      "Antunes 2013 abstract: 4J/cm(2) and 1J"
+     ],
+     "where": [
+      "Zadik Table 1/2; MASCC/ISOO 2020 Table 2",
+      "computed",
+      "Antunes 2013 abstract (PubMed 24044799)"
+     ],
+     "kind": "rounding",
+     "note": "Arithmetic consistent within rounding (100 mW / 0.24 cm2 = 416.7 mW/cm2; 1 J / 0.24 cm2 = 4.17 J/cm2). The trial abstract rounds to 4 J/cm2."
+    }
+   ],
+   "notes": "Guideline protocol based on a single source trial (Antunes et al., 2013 [17]). Table 2 marks it '*' = data confirmed with the original study's corresponding author. Guideline Discussion: once a protocol is selected all its parameters should be followed. Antunes 2013 abstract: 'A diode InGaAlP (660nm-100mW-1J-4J/cm(2)) was used.' Trial states 4 J/cm2; guideline states 4.2 J/cm2 (1 J / 0.24 cm2 = 4.17 J/cm2): rounding."
+  },
+  {
+   "protocol_id": "PRO-ZADIK2019-5",
+   "sources_read": [
+    {
+     "url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "what": "guideline",
+     "via": "repository",
+     "ok": true,
+     "note": "University of Groningen repository copy of the publisher PDF (version of record). Tables 1 and 2 and Methods read via text extraction (WebFetch); cell order confirmed by asking for raw row tokens. Methods: parameters 'their validity was confirmed using standard dose equations' and 'if they were not reported, we calculated the power density (irradiance, mW/cm2)'."
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7540329",
+     "what": "table",
+     "via": "PMC",
+     "ok": true,
+     "note": "Elad et al. 2020 Cancer 126:4423 MASCC/ISOO clinical practice guideline (PMID 32786044, DOI 10.1002/cncr.33100), Table 2: identical values to Zadik Table 1 for all five protocols; no distance or frequency columns; footnote a 'For details, see Zadik et al, 2019.'"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31286228/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": true,
+     "note": "PMID 31286228 and DOI shown (cloud browser)."
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25824475/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": true,
+     "note": "Oton-Leite AF et al. Lasers Surg Med 2015;47(4):296-305, PMID 25824475, DOI 10.1002/lsm.22349 (identified by PubMed search as the Oton-Leite 2015 trial; Zadik reference [18] itself not re-read for its DOI). Abstract gives no laser parameters; Wiley full text not read."
+    },
+    {
+     "url": "https://link.springer.com/10.1007/s00520-019-04890-2",
+     "what": "abstract",
+     "via": "publisher",
+     "ok": false,
+     "note": "Springer page showed no tables to the fetch tool; direct article URL returned a client error."
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "clinical_guideline_protocol",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 660,
+     "unit": "nm",
+     "original": "660 nm",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Wavelength (nm): 660",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline Tables 1-2 and MASCC/ISOO 2020 Table 2 give a single laser wavelength, no bandwidth.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Laser source: single emission wavelength reported; no spectral distribution applies/was given.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 625,
+     "unit": "mW/cm2",
+     "original": "625* mW/cm2",
+     "location": "Zadik 2019 Table 1 (p. 3973); same value in Table 2 and MASCC/ISOO 2020 Table 2",
+     "quote": "Power density (irradiance; mW/cm2): 625*",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not an ocular/circadian exposure; melanopic EDI does not apply to light applied to tissue.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 10,
+     "unit": "s",
+     "original": "10 sec per spot",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Time per spot (sec): 10",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value; note this is time per spot, not per session"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": 6.2,
+     "unit": "J/cm2",
+     "original": "6.2 J/cm2",
+     "location": "Zadik 2019 Table 1 (p. 3973); Table 2; MASCC/ISOO 2020 Table 2",
+     "quote": "Energy density (fluence; J/cm2): 6.2",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value",
+     "derivation": "check: irradiance x time = 625 mW/cm2 x 10 s = 6.25 J/cm2 (guideline prints 6.2)"
+    },
+    "area": {
+     "status": "reported",
+     "value": 0.04,
+     "unit": "cm2",
+     "original": "0.04 cm2",
+     "location": "Zadik 2019 Table 1 (p. 3973); same in MASCC/ISOO 2020 Table 2",
+     "quote": "Spot size (cm2): 0.04",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "distance": {
+     "status": "reported",
+     "value": "In contact",
+     "unit": null,
+     "original": "In contact",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Distance from the tissue: In contact",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Stated as text, not a single number in an accepted unit; kept as text.",
+     "change": "reclassified",
+     "previous": "unavailable; text kept only in notes"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline tables give no probe angle/orientation.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "intra-oral, 69 sites",
+     "unit": null,
+     "original": "Number of sites: 69",
+     "location": "Zadik 2019 Table 1 (p. 3973)",
+     "quote": "Number of sites: 69",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value; guideline does not name the individual sites"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated in the guideline tables or text read.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "3 days/wk. (alternate days)",
+     "unit": null,
+     "original": "3 days/wk. (alternate days)",
+     "location": "Zadik 2019 Table 1 (p. 3973) (MASCC/ISOO 2020 Table 2 has no frequency column)",
+     "quote": "Frequency: 3 days/wk. (alternate days)",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "period": {
+     "status": "reported",
+     "value": "Entire RT course",
+     "unit": null,
+     "original": "Entire RT course",
+     "location": "Zadik 2019 Table 1 (p. 3973); same text in MASCC/ISOO 2020 Table 2 'Duration' column",
+     "quote": "Duration: Entire RT course",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    },
+    "population": {
+     "status": "reported",
+     "value": "head and neck cancer patients treated with radiotherapy and chemotherapy",
+     "unit": null,
+     "original": null,
+     "location": "Zadik 2019 Results / Table 1 cancer treatment modality",
+     "quote": null,
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same value"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "optical_power": {
+     "status": "reported",
+     "value": 25,
+     "unit": "mW",
+     "original": "25 mW",
+     "location": "Zadik 2019 Table 2, row Oton-Leite et al. 2015 [18]",
+     "quote": "Power (mW): 25 (row tokens: 660 | 25 | 6.2 | 10 | 625 | 69 | Y (1))",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "not stored (earlier note: Table 2 powers seen only in a tool summary)",
+     "derivation": "cross-check: irradiance x spot = 625 x 0.04 = 25.0 mW"
+    },
+    "total_energy": {
+     "status": "derived",
+     "value": 0.25,
+     "unit": "J",
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent",
+     "derivation": "energy per spot = power x time = 25 mW x 10 s = 0.25 J (Table 2 power, Table 1 time); per session multiply by number of sites (69)"
+    },
+    "pulsing": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline tables do not state CW or pulsed delivery.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "measurement_location": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Guideline does not state where irradiance was measured (aperture vs tissue).",
+     "change": "added",
+     "previous": "absent"
+    },
+    "source_dimensions": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not in guideline tables.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "spectral_irradiance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Laser line; no spectral irradiance given.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "weighted_dose": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not UV.",
+     "change": "added",
+     "previous": "absent"
+    },
+    "thermal_condition": {
+     "status": "reported",
+     "value": "potential thermal effect",
+     "unit": null,
+     "original": "* Potential thermal effect",
+     "location": "Table 1 footnote; MASCC/ISOO 2020 Table 2 footnote b",
+     "quote": "This involves a potential thermal effect; the clinician is advised to pay attention to the specific parameters.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7540329",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "adverse_effects text only"
+    }
+   },
+   "arms": [
+    {
+     "label": "Laser",
+     "role": "intervention",
+     "light_condition": "LLLT three times a week (parameters not in abstract)",
+     "n": null,
+     "n_quote": "Thirty patients were randomized into two groups: control and laser.",
+     "location": "Oton-Leite 2015 abstract",
+     "maps_to": "PRO-ZADIK2019-5",
+     "note": "Per-arm n not in abstract (30 total)."
+    },
+    {
+     "label": "Control (sham)",
+     "role": "placebo",
+     "light_condition": "sham irradiation",
+     "n": null,
+     "n_quote": "control group received sham irradiation",
+     "location": "Oton-Leite 2015 abstract",
+     "maps_to": null,
+     "note": null
+    }
+   ],
+   "hardware_used": {
+    "description": "Diode laser (Zadik Table 2 'PBM source'); device model not given in the guideline",
+    "quote": "PBM source: Diode laser",
+    "location": "Zadik 2019 Table 2",
+    "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf"
+   },
+   "corrections": [
+    {
+     "field": "distance",
+     "previous": "unavailable (text in notes)",
+     "updated": "reported as text \"In contact\"",
+     "reason": "Value is stated in Table 1",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "location": "Table 1"
+    },
+    {
+     "field": "optical_power (extra)",
+     "previous": "not stored",
+     "updated": "25 mW reported",
+     "reason": "Table 2 Power (mW) column read",
+     "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+     "location": "Table 2"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "fluence vs irradiance x time",
+     "values": [
+      "printed 6.2 J/cm2",
+      "625 mW/cm2 x 10 s = 6.25 J/cm2"
+     ],
+     "where": [
+      "Zadik Table 1/2; MASCC/ISOO 2020 Table 2",
+      "computed"
+     ],
+     "kind": "rounding",
+     "note": "Rounding/truncation of 6.25 to 6.2 (2 % difference). 25 mW / 0.04 cm2 = 625 mW/cm2 consistent; energy per spot 0.25 J. Source trial abstract gives no parameters to check."
+    }
+   ],
+   "notes": "Guideline protocol based on a single source trial (Oton-Leite et al. 2015 [18]). Table 2 marks it '*' = data confirmed with the original study's corresponding author. Guideline Discussion: once a protocol is selected all its parameters should be followed. Oton-Leite 2015 abstract: 'LLLT was performed three times a week in the laser group, while control group received sham irradiation.' Parameters (660 nm, 25 mW, 6.2 J/cm2, 10 s) not checkable in the abstract."
+  },
+  {
+   "protocol_id": "PRO-ARANY2014-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods 'Laser treatments' (in vitro and in vivo), figure legends, Results. PMID 24871130 shown."
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 810,
+     "unit": "nm",
+     "original": "810-nm",
+     "location": "Methods, Laser treatments (in vivo uses the same unit)",
+     "quote": "an 810-nm GaAlAs laser diode system (driver, temperature controller, and cooling mount)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported 810 nm"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Methods give no laser bandwidth.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Single-wavelength diode laser; 'continuous wave' is a temporal property, now stored under extra.pulsing.",
+     "change": "reclassified",
+     "previous": "reported 'continuous wave' as spd"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 10,
+     "unit": "mW/cm2",
+     "original": "0.01 W/cm2",
+     "location": "Methods, Laser treatments: in vivo",
+     "quote": "used at 0.01 W/cm2 for 5 min in continuous mode",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "reclassified",
+     "previous": "derived 10 mW/cm2 (unit conversion only; the value is stated)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not an ocular/circadian exposure; melanopic EDI does not apply to light applied to tissue.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 5,
+     "unit": "min",
+     "original": "5 min",
+     "location": "Methods, Laser treatments: in vivo",
+     "quote": "used at 0.01 W/cm2 for 5 min in continuous mode",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": 3,
+     "unit": "J/cm2",
+     "original": "3 J/cm2",
+     "location": "Methods, Laser treatments: in vivo",
+     "quote": "for a total dose of 3 J/cm2",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported",
+     "derivation": "check: 10 mW/cm2 x 300 s = 3.0 J/cm2 (consistent)"
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "In vivo spot size not stated; only a 400-um fiber end piece placed on the pulp, moved continuously.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "reported",
+     "value": "in contact (end piece placed directly on exposed pulp)",
+     "unit": null,
+     "original": "placed directly on the exposed pulpal tissue",
+     "location": "Methods, Laser treatments: in vivo",
+     "quote": "the end piece was placed directly on the exposed pulpal tissue",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Text, not a number",
+     "change": "reclassified",
+     "previous": "unavailable; text in notes"
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "end piece moved continuously in a smooth, uniform motion",
+     "unit": null,
+     "original": null,
+     "location": "Methods, Laser treatments: in vivo",
+     "quote": "moved continuously in a smooth, uniform motion during treatments",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "exposed pulpal tissue (molar pulp capping, rats and mice)",
+     "unit": null,
+     "original": null,
+     "location": "Methods, Laser treatments: in vivo",
+     "quote": "the end piece was placed directly on the exposed pulpal tissue",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "once",
+     "unit": null,
+     "original": null,
+     "location": "Methods, Laser treatments: in vivo",
+     "quote": "Animals were treated only once and followed for 8 weeks (mice) or 12 weeks (rats).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "period": {
+     "status": "reported",
+     "value": "single treatment; follow-up 12 weeks (rats), 8 weeks (mice)",
+     "unit": null,
+     "original": null,
+     "location": "Methods, Laser treatments: in vivo",
+     "quote": "followed for 8 weeks (mice) or 12 weeks (rats)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "'12 weeks (rats); 8 weeks (mice)' without saying this is follow-up, not treatment period"
+    },
+    "population": {
+     "status": "reported",
+     "value": "rats (pulp-capping model); DSPP-Cre TGF-betaRII fl/fl and TGF-betaRII fl/fl mice",
+     "unit": null,
+     "original": null,
+     "location": "Methods; Fig. 1D and Fig. 6 legends",
+     "quote": "Data are individual animals represented by unique symbols (n = 7).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "unavailable"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "pulsing": {
+     "status": "reported",
+     "value": "continuous wave",
+     "unit": null,
+     "original": "continuous mode",
+     "location": "Methods, Laser treatments",
+     "quote": "used at 0.01 W/cm2 for 5 min in continuous mode",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "stored as spd"
+    },
+    "optical_power": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Absolute laser power (W or mW) not stated; a power meter check is mentioned.",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "total_energy": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated; cannot be derived without the irradiated area.",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "source_dimensions": {
+     "status": "reported",
+     "value": "400-um fiber delivery",
+     "unit": null,
+     "original": "400-μm fiber",
+     "location": "Methods, Laser treatments: in vivo",
+     "quote": "This unit has a 400-μm fiber delivery system",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "equipment_note only"
+    },
+    "measurement_location": {
+     "status": "reported",
+     "value": "power meter check before each experiment (location not stated)",
+     "unit": null,
+     "original": null,
+     "location": "Methods, Laser treatments",
+     "quote": "Laser dose was checked before each experiment with a power meter (Newport).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent"
+    },
+    "thermal_condition": {
+     "status": "reported",
+     "value": "handpiece moved to avoid appreciable heating; no temperature measured",
+     "unit": null,
+     "original": null,
+     "location": "Methods, Laser treatments: in vivo",
+     "quote": "to ensure that there was no appreciable heating",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "Rat molar, LPL-treated pulp-capping site",
+     "role": "intervention",
+     "light_condition": "810 nm, 0.01 W/cm2, 5 min, 3 J/cm2, once",
+     "n": 7,
+     "n_quote": "Data are individual animals represented by unique symbols (n = 7).",
+     "location": "Fig. 1D legend",
+     "maps_to": "PRO-ARANY2014-1",
+     "note": "Split design: each animal had a treated and an untreated site."
+    },
+    {
+     "label": "Rat molar, untreated pulp-capping site",
+     "role": "control",
+     "light_condition": "no laser",
+     "n": 7,
+     "n_quote": "one site received LPL treatment, whereas the other served as a control (no laser)",
+     "location": "Results/Fig. 1",
+     "maps_to": null,
+     "note": "Same 7 animals."
+    },
+    {
+     "label": "Rats + TGF-betaRI inhibitor SB431542 + LPL",
+     "role": "comparator",
+     "light_condition": "same laser dose with inhibitor",
+     "n": 4,
+     "n_quote": "each data point represents individual animal (n = 4)",
+     "location": "Fig. 6A legend",
+     "maps_to": null,
+     "note": "Mechanistic arm; inhibitor prevented tertiary dentin induction."
+    },
+    {
+     "label": "DSPPCre TGF-betaRII fl/fl mice, LPL vs no treatment",
+     "role": "comparator",
+     "light_condition": "same laser dose",
+     "n": 3,
+     "n_quote": "n = 3 (per Fig. 6D legend, as read)",
+     "location": "Fig. 6D legend",
+     "maps_to": null,
+     "note": "Knockout: no LPL effect."
+    },
+    {
+     "label": "TGF-betaRII fl/fl (wild-type) mice",
+     "role": "comparator",
+     "light_condition": "same laser dose",
+     "n": 2,
+     "n_quote": "a normal dentin repair response was noted in TGF-βRII fl/fl mice (n = 2)",
+     "location": "Results",
+     "maps_to": null,
+     "note": null
+    }
+   ],
+   "hardware_used": {
+    "description": "810 nm GaAlAs laser diode system with 400-um fiber (Newport)",
+    "quote": "with a fiber optic delivery system (400 μm fiber) (all from Newport)",
+    "location": "Methods, Laser treatments",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395"
+   },
+   "corrections": [
+    {
+     "field": "irradiance",
+     "previous": "derived 10 mW/cm2",
+     "updated": "reported 0.01 W/cm2 (= 10 mW/cm2)",
+     "reason": "Value is printed; W/cm2 to mW/cm2 is a unit conversion, not a derivation",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "location": "Methods, in vivo"
+    },
+    {
+     "field": "spd",
+     "previous": "reported 'continuous wave'",
+     "updated": "not_applicable; CW moved to extra.pulsing",
+     "reason": "CW is temporal, not spectral",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "location": "Methods"
+    },
+    {
+     "field": "population",
+     "previous": "unavailable",
+     "updated": "rats and DSPP-Cre/TGF-betaRII mice",
+     "reason": "Stated in Methods/legends",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "location": "Fig. 1D, Fig. 6"
+    },
+    {
+     "field": "period",
+     "previous": "12 weeks (rats); 8 weeks (mice)",
+     "updated": "single treatment; follow-up 12 weeks rats / 8 weeks mice",
+     "reason": "These are follow-up times, not a treatment period",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [],
+   "notes": "Single in vivo exposure; spot size and absolute power are not stated, so irradiance cannot be reproduced from power. Absent animal welfare/adverse data on the light itself."
+  },
+  {
+   "protocol_id": "PRO-ARANY2014-2",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods 'Laser treatments: in vitro assays' and LTGF-beta1 MEF section."
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 810,
+     "unit": "nm",
+     "original": "810-nm",
+     "location": "Methods, Laser treatments: in vitro",
+     "quote": "an 810-nm GaAlAs laser diode system",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Single-wavelength diode laser; CW stored under extra.pulsing.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "irradiance": {
+     "status": "derived",
+     "value": 10,
+     "unit": "mW/cm2",
+     "original": null,
+     "location": "Methods, in vitro",
+     "quote": "Power density (irradiance, W/cm2) was varied to achieve various energy densities (fluence, J/cm2)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Irradiance was varied between experiments; this value applies only to the 3 J/cm2 exposures.",
+     "change": "reclassified",
+     "previous": "unavailable (text 'varied' in notes)",
+     "derivation": "irradiance = fluence / time = 3 J/cm2 (Methods, LTGF-beta1 MEFs) / 300 s (5 min, Methods 'treatment time (5 min) was kept constant') = 10 mW/cm2"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not an ocular/circadian exposure; melanopic EDI does not apply to light applied to tissue.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 5,
+     "unit": "min",
+     "original": "5 min",
+     "location": "Methods, in vitro",
+     "quote": "treatment time (5 min) was kept constant in all experiments.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": 3,
+     "unit": "J/cm2",
+     "original": "3 J/cm2",
+     "location": "Methods, LTGF-beta1-transfected MEFs",
+     "quote": "LPL treatment at 3 J/cm2 was performed",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Other in vitro experiments used varied fluences; 3 J/cm2 is the MEF condition.",
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "area": {
+     "status": "derived",
+     "value": [
+      3.14,
+      19.6
+     ],
+     "unit": "cm2",
+     "original": "spot size of 20, 30, or 50 mm",
+     "location": "Methods, in vitro",
+     "quote": "a spot size of 20, 30, or 50 mm for four wells in a 96-well plate, one 35-mm dish, or one 60-mm dish, respectively",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "reclassified",
+     "previous": "unavailable (diameters in notes)",
+     "derivation": "area = pi x (d/2)^2 for d = 20, 30, 50 mm = 3.14, 7.07, 19.6 cm2 (assumes the printed 'spot size' is a diameter)"
+    },
+    "distance": {
+     "status": "reported",
+     "value": "varied to set the spot size (beam divergence 15 degrees)",
+     "unit": null,
+     "original": null,
+     "location": "Methods, in vitro",
+     "quote": "by varying the target distance (beam divergence, 15°)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No single distance value",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated beyond target distance.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "In vitro cell culture; no anatomical site.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "time_of_day": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "In vitro.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Number of exposures per culture not stated in the section read.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "period": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated in the section read.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "population": {
+     "status": "reported",
+     "value": "human dental stem cells and LTGF-beta1-transfected mouse embryonic fibroblasts (in vitro)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "LPL treatment at 3 J/cm2 was performed",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "unavailable"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "pulsing": {
+     "status": "reported",
+     "value": "continuous wave",
+     "unit": null,
+     "original": null,
+     "location": "Methods, in vitro",
+     "quote": "was used in continuous wave mode.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent"
+    },
+    "source_dimensions": {
+     "status": "reported",
+     "value": "400-um fiber",
+     "unit": null,
+     "original": null,
+     "location": "Methods, in vitro",
+     "quote": "with a fiber optic delivery system (400 μm fiber) (all from Newport)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "equipment_note"
+    },
+    "optical_power": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "measurement_location": {
+     "status": "reported",
+     "value": "power meter check before each experiment",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "Laser dose was checked before each experiment with a power meter (Newport).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent"
+    },
+    "total_energy": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "LPL-irradiated cultures",
+     "role": "intervention",
+     "light_condition": "810 nm CW, 5 min, fluence varied (3 J/cm2 in MEF assays)",
+     "n": null,
+     "n_quote": "a 10% dose variance was included in all in vitro experiments",
+     "location": "Methods",
+     "maps_to": "PRO-ARANY2014-2",
+     "note": "Replicate counts not extracted."
+    },
+    {
+     "label": "Non-irradiated cultures",
+     "role": "control",
+     "light_condition": "no laser",
+     "n": null,
+     "n_quote": null,
+     "location": "Methods/Results",
+     "maps_to": null,
+     "note": null
+    }
+   ],
+   "hardware_used": {
+    "description": "810 nm GaAlAs laser diode with 400-um fiber (Newport)",
+    "quote": "an 810-nm GaAlAs laser diode system (driver, temperature controller, and cooling mount)",
+    "location": "Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395"
+   },
+   "corrections": [
+    {
+     "field": "irradiance",
+     "previous": "unavailable",
+     "updated": "derived 10 mW/cm2 for the 3 J/cm2 exposures",
+     "reason": "fluence / fixed 5-min time",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "location": "Methods"
+    },
+    {
+     "field": "area",
+     "previous": "unavailable",
+     "updated": "derived 3.14-19.6 cm2 from printed spot diameters",
+     "reason": "geometric conversion",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [],
+   "notes": "In vitro dose-finding: irradiance and fluence were varied; this record represents the 3 J/cm2 / 5 min condition."
+  },
+  {
+   "protocol_id": "PRO-BARRETT2013-1",
+   "sources_read": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23200785/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": true,
+     "note": "PMID 23200785, DOI shown; abstract read in full (cloud browser)."
+    },
+    {
+     "url": "https://www.sciencedirect.com/science/article/pii/S0306452212011268",
+     "what": "abstract",
+     "via": "publisher",
+     "ok": false,
+     "note": "ScienceDirect shows abstract, introduction and truncated section snippets only; Methods paywalled (not signed in, not bought)."
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3953713",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Gonzalez-Lima & Barrett 2014 editorial by the same authors, explicitly describing the 2013 study: 1064 nm, 250 mW/cm2, 60 J/cm2, right forehead."
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4662930",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Blanco, Maddox, Gonzalez-Lima 2015: a DIFFERENT experiment (n=30, WCST) with 3.4 W, 13.6 cm2, 4 min per location x 2 locations; NOT substituted into Barrett 2013."
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "trial_arm",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 1064,
+     "unit": "nm",
+     "original": "1064-nm",
+     "location": "Barrett 2013 Introduction (ScienceDirect); also Gonzalez-Lima & Barrett 2014",
+     "quote": "we administered LLLT with a 1064-nm laser",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0306452212011268",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "bandwidth": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Barrett 2013 Methods paywalled; not in the abstract or the 2014 editorial.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Single-wavelength laser.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 250,
+     "unit": "mW/cm2",
+     "original": "250 mW/cm2",
+     "location": "Gonzalez-Lima & Barrett 2014 (Front Syst Neurosci 8:36), describing Barrett & Gonzalez-Lima 2013",
+     "quote": "The power density (or irradiance), 250 mW/cm2, as well as the cumulative energy density (or fluence), 60 J/cm2",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3953713",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Value comes from the same authors' 2014 editorial that explicitly describes this 2013 experiment; Barrett 2013's own Methods could not be read.",
+     "change": "unchanged",
+     "previous": "reported (same source)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not an ocular/circadian exposure; melanopic EDI does not apply to light applied to tissue.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "derived",
+     "value": 240,
+     "unit": "s",
+     "original": null,
+     "location": "derived from Gonzalez-Lima & Barrett 2014",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3953713",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Cumulative exposure time per irradiated area; whether delivered as one 4-min exposure or split between sites cannot be confirmed for the 2013 study.",
+     "change": "unchanged",
+     "previous": "derived 240 s",
+     "derivation": "duration = fluence / irradiance = 60 J/cm2 / 0.25 W/cm2 = 240 s (both values from PMC3953713)"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": 60,
+     "unit": "J/cm2",
+     "original": "60 J/cm2",
+     "location": "Gonzalez-Lima & Barrett 2014, describing the 2013 study",
+     "quote": "the cumulative energy density (or fluence), 60 J/cm2",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3953713",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "From the same authors' description of this experiment; 2013 Methods unreadable.",
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "area": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Barrett 2013 Methods paywalled; 2014 editorial gives no beam area. Blanco 2015's 13.6 cm2 belongs to a different experiment and is not used.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "distance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Methods paywalled.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "orientation": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Methods paywalled.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "right forehead",
+     "unit": null,
+     "original": null,
+     "location": "Gonzalez-Lima & Barrett 2014, Figure 1 caption; Barrett 2013 abstract says 'forehead'",
+     "quote": "after transcranial infrared stimulation to the right forehead",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3953713",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "time_of_day": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Methods paywalled.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Methods paywalled; the abstract speaks of 'treatment' with PANAS before and 2 weeks after, implying one session, but this is not stated as such in what could be read.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "period": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Methods paywalled; abstract: PANAS-X 'administered immediately before treatment and 2 weeks after treatment' (follow-up, not treatment period).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "population": {
+     "status": "reported",
+     "value": "healthy volunteers",
+     "unit": null,
+     "original": null,
+     "location": "Barrett 2013 abstract",
+     "quote": "applied to the forehead of healthy volunteers using the laser diode CG-5000",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/23200785/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "optical_power": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Barrett 2013 Methods paywalled. Visible calibration snippet: 'A range of power levels from 0.4 to 20 W was programmed into the laser' (calibration, not the treatment power). Blanco 2015's 3.4 W is another experiment.",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "pulsing": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated in abstract/editorial.",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "total_energy": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Needs beam area; not readable.",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "source_dimensions": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Methods paywalled.",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "measurement_location": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Methods paywalled.",
+     "change": "reclassified",
+     "previous": "absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "Transcranial laser (treated)",
+     "role": "intervention",
+     "light_condition": "1064 nm, 250 mW/cm2, 60 J/cm2, right forehead (per 2014 editorial)",
+     "n": 20,
+     "n_quote": "treated (n=20) vs. placebo control (n=20) groups",
+     "location": "Barrett 2013 abstract",
+     "maps_to": "PRO-BARRETT2013-1",
+     "note": "Treated group 10 males, 10 females (2014 editorial Fig. 1 caption)."
+    },
+    {
+     "label": "Placebo control",
+     "role": "placebo",
+     "light_condition": "placebo (sham) laser; details in paywalled Methods",
+     "n": 20,
+     "n_quote": "treated (n=20) vs. placebo control (n=20) groups",
+     "location": "Barrett 2013 abstract",
+     "maps_to": null,
+     "note": "MeSH: Double-Blind Method."
+    }
+   ],
+   "hardware_used": {
+    "description": "laser diode CG-5000 (Cell Gen Therapeutics per the lab's later papers)",
+    "quote": "using the laser diode CG-5000",
+    "location": "Barrett 2013 abstract",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/23200785/"
+   },
+   "corrections": [],
+   "conflicts": [],
+   "notes": "Classification made honestly: irradiance and fluence are reported, but only via the same authors' 2014 editorial that explicitly describes this experiment (not the 2013 paper itself). Beam area (13.6 cm2), power (3.4 W) and 4 min x 2 locations come from Blanco 2015 and Vargas 2017, which are separate experiments; Vargas says it follows 'the same stimulation procedure' as Barrett & Gonzalez-Lima, which is a procedure statement, not confirmation of the 2013 values. They were not substituted. Previous record's values are kept; area/duration remain unconfirmed for 2013."
+  },
+  {
+   "protocol_id": "PRO-NAESER2014-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods (LED device and LED treatment method), Table 2 placements, Results; PMID 24568233 and DOI shown. Final ~12% of page text (references/end matter) not read."
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "trial_arm",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": null,
+     "unit": "nm",
+     "original": "633 nm (9 red diodes) and 870 nm (52 NIR diodes)",
+     "location": "Methods, LED device",
+     "quote": "9 red diodes, 633 nm, and 52 NIR diodes, 870 nm were embedded into each LED cluster head",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Two discrete spectral channels; stored in channels, not as a 633-870 nm range.",
+     "change": "corrected",
+     "previous": "reported as range [633, 870]"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "LED bandwidths not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No spectrum given; only two LED peak wavelengths.",
+     "change": "reclassified",
+     "previous": "reported (device description stored as spd)"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 22.2,
+     "unit": "mW/cm2",
+     "original": "22.2 mW/cm2",
+     "location": "Methods, LED device",
+     "quote": "22.48 cm2 in size; 500 mW total power; 22.2 mW/cm2 power density; continuous wave.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Combined red+NIR per cluster head; per-channel irradiance not reported.",
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not an ocular/circadian exposure; melanopic EDI does not apply to light applied to tissue.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 10,
+     "unit": "min",
+     "original": "10 min",
+     "location": "Methods; Abstract",
+     "quote": "was applied for 10 min to each of 11 scalp placements (13 J/cm2).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Per placement; six cluster heads at once, Set A then Set B; total LED time per visit 20 min.",
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": 13,
+     "unit": "J/cm2",
+     "original": "13 J/cm2",
+     "location": "Abstract; Methods",
+     "quote": "was applied for 10 min to each of 11 scalp placements (13 J/cm2).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported",
+     "derivation": "check: 22.2 mW/cm2 x 600 s = 13.3 J/cm2 (rounding)"
+    },
+    "area": {
+     "status": "reported",
+     "value": 22.48,
+     "unit": "cm2",
+     "original": "22.48 cm2",
+     "location": "Methods, LED device",
+     "quote": "22.48 cm2 in size; 500 mW total power; 22.2 mW/cm2 power density; continuous wave.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "reclassified",
+     "previous": "derived 22.5 cm2 from 5.35 cm diameter"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No distance given; cluster heads held on the head with a soft nylon cap (contact implied, not stated).",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "Set A: midline front hairline, L & R forehead, occiput (precuneus), vertex, plus one foot placement; Set B: L & R just behind front hairline (pupil line), L & R temples, L & R posterior-superior to each ear",
+     "unit": null,
+     "original": null,
+     "location": "Table 2; Methods",
+     "quote": "six, 5.35 cm diameter LED cluster heads were applied simultaneously for 10 min during Set A",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "partial list (temples, vertex, posterior-superior to ears) missing forehead/frontal/occipital and the foot placement"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "3 per week (Mon, Wed, Fri), minimum 48 h apart",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "Each participant received 18 treatments (Monday, Wednesday, and Friday, minimum of 48 h between treatments), for 6 weeks.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "period": {
+     "status": "reported",
+     "value": "18 treatments over 6 weeks; testing pre, 1 week, 1 month and 2 months after the 18th treatment",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "Each participant received 18 treatments (Monday, Wednesday, and Friday, minimum of 48 h between treatments), for 6 weeks.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "population": {
+     "status": "reported",
+     "value": "chronic mild TBI (nonpenetrating), 6 males, age 26-62, 10 months to 8 years post-injury",
+     "unit": null,
+     "original": null,
+     "location": "Methods, Participants",
+     "quote": "Eleven, chronic, mTBI cases with nonpenetrating brain injury (6 males) participated.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "'chronic mild TBI adults' (age and time since injury added)"
+    }
+   },
+   "channels": [
+    {
+     "label": "red",
+     "wavelength": {
+      "status": "reported",
+      "value": 633,
+      "unit": "nm",
+      "original": "633 nm",
+      "location": "Methods, LED device",
+      "quote": "9 red diodes, 633 nm",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": null,
+      "change": "added",
+      "previous": "part of a range"
+     },
+     "bandwidth": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": null,
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "Not stated.",
+      "change": "reclassified",
+      "previous": "absent"
+     },
+     "irradiance": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": null,
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "Only combined 22.2 mW/cm2 reported.",
+      "change": "reclassified",
+      "previous": "absent"
+     },
+     "energy_density": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": null,
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "Only combined 13 J/cm2 reported.",
+      "change": "reclassified",
+      "previous": "absent"
+     },
+     "note": "9 diodes per cluster head"
+    },
+    {
+     "label": "NIR",
+     "wavelength": {
+      "status": "reported",
+      "value": 870,
+      "unit": "nm",
+      "original": "870 nm",
+      "location": "Methods, LED device",
+      "quote": "52 NIR diodes, 870 nm",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": null,
+      "change": "added",
+      "previous": "part of a range"
+     },
+     "bandwidth": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": null,
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "Not stated.",
+      "change": "reclassified",
+      "previous": "absent"
+     },
+     "irradiance": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": null,
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "Only combined value reported.",
+      "change": "reclassified",
+      "previous": "absent"
+     },
+     "energy_density": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": null,
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "Only combined value reported.",
+      "change": "reclassified",
+      "previous": "absent"
+     },
+     "note": "52 diodes per cluster head"
+    }
+   ],
+   "extra": {
+    "optical_power": {
+     "status": "reported",
+     "value": 500,
+     "unit": "mW",
+     "original": "500 mW total power",
+     "location": "Methods, LED device",
+     "quote": "500 mW total power",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Per cluster head, red+NIR combined",
+     "change": "added",
+     "previous": "inside spd text"
+    },
+    "total_energy": {
+     "status": "derived",
+     "value": 300,
+     "unit": "J",
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent",
+     "derivation": "per cluster-head placement: 500 mW x 600 s = 300 J (Methods power and time); not stated by the paper"
+    },
+    "pulsing": {
+     "status": "reported",
+     "value": "continuous wave",
+     "unit": null,
+     "original": "continuous wave",
+     "location": "Methods, LED device",
+     "quote": "22.2 mW/cm2 power density; continuous wave.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "inside spd text"
+    },
+    "source_dimensions": {
+     "status": "reported",
+     "value": 5.35,
+     "unit": "cm",
+     "original": "5.35 cm diameter",
+     "location": "Methods, LED device",
+     "quote": "Each LED cluster head had a 5.35 cm diameter",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "used for derived area"
+    },
+    "measurement_location": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "Open-protocol transcranial LED",
+     "role": "intervention",
+     "light_condition": "633 + 870 nm LED cluster heads, 22.2 mW/cm2, 10 min/placement, 13 J/cm2, 18 sessions",
+     "n": 11,
+     "n_quote": "Eleven, chronic, mTBI cases with nonpenetrating brain injury (6 males) participated.",
+     "location": "Methods",
+     "maps_to": "PRO-NAESER2014-1",
+     "note": "No sham/control arm; pre-post comparison."
+    }
+   ],
+   "hardware_used": {
+    "description": "MedX Health LED Console Unit Model 1100 with 5.35 cm LED cluster heads held by a soft nylon cap",
+    "quote": "The LED cluster heads were held in place with a soft nylon cap.",
+    "location": "Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367"
+   },
+   "corrections": [
+    {
+     "field": "wavelength",
+     "previous": "range [633, 870] nm",
+     "updated": "two channels 633 nm and 870 nm",
+     "reason": "Discrete LED types, not a band",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "location": "Methods"
+    },
+    {
+     "field": "area",
+     "previous": "derived 22.5 cm2",
+     "updated": "reported 22.48 cm2",
+     "reason": "Area is printed",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "location": "Methods"
+    },
+    {
+     "field": "anatomical_location",
+     "previous": "partial scalp list",
+     "updated": "full Set A/Set B list incl. foot placement",
+     "reason": "Table 2",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "location": "Table 2"
+    },
+    {
+     "field": "spd",
+     "previous": "reported (device description)",
+     "updated": "not_reported; description moved to channels/extra",
+     "reason": "No spectrum given",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "fluence check",
+     "values": [
+      "13 J/cm2 printed",
+      "22.2 mW/cm2 x 600 s = 13.3 J/cm2"
+     ],
+     "where": [
+      "Abstract/Methods",
+      "computed"
+     ],
+     "kind": "rounding",
+     "note": "Consistent within rounding."
+    },
+    {
+     "what": "number of placements",
+     "values": [
+      "'11 scalp placements' (Abstract)",
+      "Table 2 lists 12 placements: 11 scalp + 1 foot"
+     ],
+     "where": [
+      "Abstract",
+      "Table 2"
+     ],
+     "kind": "sample_count",
+     "note": "Not a contradiction: the 12th placement is on the foot, not the scalp."
+    }
+   ],
+   "notes": "Open-protocol pilot; the device is a clinical LED unit with six cluster heads used simultaneously."
+  },
+  {
+   "protocol_id": "PRO-LIEBERT2021-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8249215",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods (PBM treatment protocol, allocation), Results, Table 3, Discussion; PMID 34215216."
+    },
+    {
+     "url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+     "what": "supplement",
+     "via": "publisher",
+     "ok": true,
+     "note": "Additional file 1 (Springer Medizin, Springer Nature's portal), redirects to files.springernature.com. Supplementary Table 1 read visually in the cloud browser (PDF page 2). Article is CC BY 4.0."
+    },
+    {
+     "url": "https://bmcneurol.biomedcentral.com/articles/10.1186/s12883-021-02248-y",
+     "what": "full text",
+     "via": "publisher",
+     "ok": true,
+     "note": "License CC BY 4.0; no direct link to Additional file 1 shown to the fetch tool."
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "trial_arm",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": null,
+     "unit": "nm",
+     "original": "904nm (laser diodes, GaAs); 810 nm (5 x LED diodes)",
+     "location": "Supplementary Table 1",
+     "quote": "Wavelength: 904nm | 810 nm",
+     "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Two discrete sources/wavelengths; stored in channels.",
+     "change": "corrected",
+     "previous": "unavailable (Supplementary Table 1 not read)"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated in Supplementary Table 1.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No spectrum; device list only.",
+     "change": "reclassified",
+     "previous": "reported (device description)"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": null,
+     "unit": "mW/cm2",
+     "original": "47 mW/cm2 (laser, per diode); 100, 75, 25 mW/cm2 (LED posterior, anterior, nasal)",
+     "location": "Supplementary Table 1, 'Power density per diode'",
+     "quote": "Power density per diode: 47 mW/cm2 | 47 mW/cm2 | 100 mW/cm2 | 75 mW/cm2 | 25 mW/cm2",
+     "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Different per source; see channels.",
+     "change": "corrected",
+     "previous": "unavailable"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Photometric quantity; tissue photobiomodulation dose is radiometric (red/NIR applied to tissue), not light judged at the eye.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not an ocular/circadian exposure; melanopic EDI does not apply to light applied to tissue.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": null,
+     "unit": "s",
+     "original": "Irradiation time per point: 30 s (clinic laser), 60 s (home laser), 2100 s (VieLight); total 330 s, 660 s, 2100 s",
+     "location": "Supplementary Table 1",
+     "quote": "Irradiation time per point: 30 s | 60 s | 2100 s",
+     "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Per source; see channels and conflicts (VieLight time vs energy).",
+     "change": "corrected",
+     "previous": "unavailable"
+    },
+    "energy_density": {
+     "status": "derived",
+     "value": null,
+     "unit": "J/cm2",
+     "original": "energy per point printed in J only (3.6 J laser; 60/45/15 J LED)",
+     "location": "Supplementary Table 1",
+     "quote": null,
+     "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Laser fluence per diode derived in channels (1.41 and 2.82 J/cm2); LED fluence not derived (spot '~1 cm' ambiguous, time/energy conflict).",
+     "change": "corrected",
+     "previous": "unavailable; joule totals in notes",
+     "derivation": "laser: 47 mW/cm2 x 30 s = 1.41 J/cm2 (clinic), x 60 s = 2.82 J/cm2 (home)"
+    },
+    "area": {
+     "status": "reported",
+     "value": 0.635,
+     "unit": "cm2",
+     "original": "0.635 cm2 (laser beam spot); LED '~1 cm'",
+     "location": "Supplementary Table 1, 'Beam spot size'",
+     "quote": "Beam spot size: 0.635 cm2 | 0.635 cm2 | ~1 cm | ~1 cm | ~1 cm",
+     "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "0.635 cm2 applies to the laser diodes; the LED value is printed '~1 cm' with a length unit (diameter or a missing square), so not stored.",
+     "change": "corrected",
+     "previous": "unavailable"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Supplementary Table 1 and Methods give no distance/contact.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "transcranial (VieLight posterior x3 and anterior x1 LEDs), intranasal (1 LED), transdermal C1/C2 neck (2 points) and abdomen (9 points) with the laser",
+     "unit": null,
+     "original": null,
+     "location": "Methods, PBM treatment protocol; Supplementary Table 1 'Number of sites'",
+     "quote": "transdermally to the C1/C2 region of the neck and to the abdomen with an Irradia MID 2.5 laser device",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8249215",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "sites listed without point counts"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "clinic: 3x/week weeks 1-4, 2x/week weeks 5-8, 1x/week weeks 9-12; home: 3x/week",
+     "unit": null,
+     "original": null,
+     "location": "Methods; Supplementary Table 1",
+     "quote": "3 times per week for weeks 1 to 4, reduced to twice per week for weeks 5 to 8,",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8249215",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "period": {
+     "status": "reported",
+     "value": "12 weeks clinic, then home 40 weeks (Group A) or 25 weeks (Group B): 52 / 37 weeks total",
+     "unit": null,
+     "original": null,
+     "location": "Methods; Outcome measures",
+     "quote": "52 weeks for Group A and 37 weeks for Group B",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8249215",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "population": {
+     "status": "reported",
+     "value": "12 people with idiopathic Parkinson's disease",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "The first 12 applicants were interviewed and examined by a neurologist",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8249215",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    }
+   },
+   "channels": [
+    {
+     "label": "904 nm laser, clinic (Irradia/SYMBYX), neck C1/C2 + abdomen",
+     "wavelength": {
+      "status": "reported",
+      "value": 904,
+      "unit": "nm",
+      "original": "904nm",
+      "location": "Supplementary Table 1",
+      "quote": "Wavelength: 904nm",
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": null,
+      "change": "added",
+      "previous": "wavelength unavailable"
+     },
+     "bandwidth": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": null,
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "Not stated.",
+      "change": "reclassified",
+      "previous": "absent"
+     },
+     "irradiance": {
+      "status": "reported",
+      "value": 47,
+      "unit": "mW/cm2",
+      "original": "47 mW/cm2",
+      "location": "Supplementary Table 1, 'Power density per diode'",
+      "quote": "Power density per diode: 47 mW/cm2",
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "per diode",
+      "change": "added",
+      "previous": "unavailable"
+     },
+     "optical_power": {
+      "status": "reported",
+      "value": 30,
+      "unit": "mW",
+      "original": "30 mW",
+      "location": "Supplementary Table 1, 'Output power'",
+      "quote": "Output power: 30 mW",
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "per diode (average)",
+      "change": "added",
+      "previous": "absent"
+     },
+     "note": "4 diodes, total 120 mW; 30 s per point; 3.6 J per point; 11 points; 330 s; 39.6 J per treatment; pulsed 50 Hz, peak 25,000 mW; weeks 1-12 in clinic",
+     "energy_density": {
+      "status": "derived",
+      "value": 1.41,
+      "unit": "J/cm2",
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": null,
+      "change": "added",
+      "previous": "absent",
+      "derivation": "per diode: 47 mW/cm2 x 30 s = 1.41 J/cm2 (Supplementary Table 1 power density and time per point); average-power basis"
+     }
+    },
+    {
+     "label": "904 nm laser, home (PDCare/MIDCARE), neck C1/C2 + abdomen",
+     "wavelength": {
+      "status": "reported",
+      "value": 904,
+      "unit": "nm",
+      "original": "904nm",
+      "location": "Supplementary Table 1",
+      "quote": "Wavelength: 904nm",
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": null,
+      "change": "added",
+      "previous": "wavelength unavailable"
+     },
+     "bandwidth": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": null,
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "Not stated.",
+      "change": "reclassified",
+      "previous": "absent"
+     },
+     "irradiance": {
+      "status": "reported",
+      "value": 47,
+      "unit": "mW/cm2",
+      "original": "47 mW/cm2",
+      "location": "Supplementary Table 1, 'Power density per diode'",
+      "quote": "Power density per diode: 47 mW/cm2",
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "per diode",
+      "change": "added",
+      "previous": "unavailable"
+     },
+     "optical_power": {
+      "status": "reported",
+      "value": 30,
+      "unit": "mW",
+      "original": "30 mW",
+      "location": "Supplementary Table 1, 'Output power'",
+      "quote": "Output power: 30 mW",
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "per diode (average)",
+      "change": "added",
+      "previous": "absent"
+     },
+     "note": "Supp. Table prints 3 diodes, but total 60 mW and main text '2 diodes' (see conflicts); 60 s per point; 3.6 J per point; 660 s; 39.6 J per treatment; pulsed 50 Hz, peak 25,000 mW; home weeks 12 to 37/52",
+     "energy_density": {
+      "status": "derived",
+      "value": 2.82,
+      "unit": "J/cm2",
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": null,
+      "change": "added",
+      "previous": "absent",
+      "derivation": "per diode: 47 mW/cm2 x 60 s = 2.82 J/cm2 (Supplementary Table 1)"
+     }
+    },
+    {
+     "label": "810 nm LED, VieLight Neuro Gamma posterior (transcranial)",
+     "wavelength": {
+      "status": "reported",
+      "value": 810,
+      "unit": "nm",
+      "original": "810 nm",
+      "location": "Supplementary Table 1",
+      "quote": "Wavelength: 810 nm",
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": null,
+      "change": "added",
+      "previous": "wavelength unavailable"
+     },
+     "bandwidth": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": null,
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "Not stated.",
+      "change": "reclassified",
+      "previous": "absent"
+     },
+     "irradiance": {
+      "status": "reported",
+      "value": 100,
+      "unit": "mW/cm2",
+      "original": "100 mW/cm2",
+      "location": "Supplementary Table 1, 'Power density per diode'",
+      "quote": "Power density per diode: 100 mW/cm2",
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "per diode",
+      "change": "added",
+      "previous": "unavailable"
+     },
+     "optical_power": {
+      "status": "reported",
+      "value": 100,
+      "unit": "mW",
+      "original": "100 mW",
+      "location": "Supplementary Table 1, 'Output power'",
+      "quote": "Output power: 100 mW",
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "per diode (average)",
+      "change": "added",
+      "previous": "absent"
+     },
+     "note": "3 diodes; 60 J per point; 180 J per treatment; pulsed 40 Hz (duty cycle not stated)",
+     "energy_density": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": null,
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "Supplementary Table 1 gives energy per point in J, not J/cm2; LED spot printed as '~1 cm' (unit ambiguous), so no fluence derived.",
+      "change": "reclassified",
+      "previous": "absent"
+     }
+    },
+    {
+     "label": "810 nm LED, VieLight Neuro Gamma anterior (transcranial)",
+     "wavelength": {
+      "status": "reported",
+      "value": 810,
+      "unit": "nm",
+      "original": "810 nm",
+      "location": "Supplementary Table 1",
+      "quote": "Wavelength: 810 nm",
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": null,
+      "change": "added",
+      "previous": "wavelength unavailable"
+     },
+     "bandwidth": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": null,
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "Not stated.",
+      "change": "reclassified",
+      "previous": "absent"
+     },
+     "irradiance": {
+      "status": "reported",
+      "value": 75,
+      "unit": "mW/cm2",
+      "original": "75 mW/cm2",
+      "location": "Supplementary Table 1, 'Power density per diode'",
+      "quote": "Power density per diode: 75 mW/cm2",
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "per diode",
+      "change": "added",
+      "previous": "unavailable"
+     },
+     "optical_power": {
+      "status": "reported",
+      "value": 75,
+      "unit": "mW",
+      "original": "75 mW",
+      "location": "Supplementary Table 1, 'Output power'",
+      "quote": "Output power: 75 mW",
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "per diode (average)",
+      "change": "added",
+      "previous": "absent"
+     },
+     "note": "1 diode; 45 J; pulsed 40 Hz",
+     "energy_density": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": null,
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "Supplementary Table 1 gives energy per point in J, not J/cm2; LED spot printed as '~1 cm' (unit ambiguous), so no fluence derived.",
+      "change": "reclassified",
+      "previous": "absent"
+     }
+    },
+    {
+     "label": "810 nm LED, VieLight nasal (intranasal)",
+     "wavelength": {
+      "status": "reported",
+      "value": 810,
+      "unit": "nm",
+      "original": "810 nm",
+      "location": "Supplementary Table 1",
+      "quote": "Wavelength: 810 nm",
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": null,
+      "change": "added",
+      "previous": "wavelength unavailable"
+     },
+     "bandwidth": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": null,
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "Not stated.",
+      "change": "reclassified",
+      "previous": "absent"
+     },
+     "irradiance": {
+      "status": "reported",
+      "value": 25,
+      "unit": "mW/cm2",
+      "original": "25 mW/cm2",
+      "location": "Supplementary Table 1, 'Power density per diode'",
+      "quote": "Power density per diode: 25 mW/cm2",
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "per diode",
+      "change": "added",
+      "previous": "unavailable"
+     },
+     "optical_power": {
+      "status": "reported",
+      "value": 25,
+      "unit": "mW",
+      "original": "25 mW",
+      "location": "Supplementary Table 1, 'Output power'",
+      "quote": "Output power: 25 mW",
+      "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "per diode (average)",
+      "change": "added",
+      "previous": "absent"
+     },
+     "note": "1 diode; 15 J; pulsed 40 Hz",
+     "energy_density": {
+      "status": "not_reported",
+      "value": null,
+      "unit": null,
+      "original": null,
+      "location": null,
+      "quote": null,
+      "source_url": null,
+      "measurement_location": null,
+      "uncertainty": null,
+      "reason": "Supplementary Table 1 gives energy per point in J, not J/cm2; LED spot printed as '~1 cm' (unit ambiguous), so no fluence derived.",
+      "change": "reclassified",
+      "previous": "absent"
+     }
+    }
+   ],
+   "extra": {
+    "optical_power": {
+     "status": "reported",
+     "value": null,
+     "unit": "mW",
+     "original": "per diode 30 mW (laser), 100/75/25 mW (LED); total 120 mW (clinic laser), 60 mW (home laser), 400 mW (VieLight)",
+     "location": "Supplementary Table 1",
+     "quote": "Total output power: 120 mW | 60mW | 400 mW",
+     "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent"
+    },
+    "total_energy": {
+     "status": "reported",
+     "value": null,
+     "unit": "J",
+     "original": "laser 39.6 J per treatment; LEDs 180 J + 45 J + 15 J",
+     "location": "Supplementary Table 1, 'Total energy dose per treatment'",
+     "quote": "Total energy dose per treatment: 39.6 J | 39.6 J | 180 J | 45 J | 15 J",
+     "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "joule totals in notes (from main text)"
+    },
+    "pulsing": {
+     "status": "reported",
+     "value": "laser pulsed 50 Hz, peak power 25,000 mW; LEDs pulsed 40 Hz; duty cycle not stated",
+     "unit": null,
+     "original": "Pulse frequency: 50 Hz | 50 Hz | 40 Hz | 40 Hz | 40 Hz; Peak power: 25,000 mW",
+     "location": "Supplementary Table 1",
+     "quote": "Pulse frequency: 50 Hz | 50 Hz | 40 Hz | 40 Hz | 40 Hz",
+     "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent"
+    },
+    "source_dimensions": {
+     "status": "reported",
+     "value": "laser beam spot 0.635 cm2; LED '~1 cm'",
+     "unit": null,
+     "original": null,
+     "location": "Supplementary Table 1",
+     "quote": "Beam spot size: 0.635 cm2 | 0.635 cm2 | ~1 cm",
+     "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent"
+    },
+    "measurement_location": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "thermal_condition": {
+     "status": "reported",
+     "value": "Class 1 lasers; no safety glasses needed",
+     "unit": null,
+     "original": "Laser class: 1",
+     "location": "Supplementary Table 1; Methods",
+     "quote": "The treatment protocol used LEDs and Class 1 lasers with no need for safety glasses.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8249215",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "Group A (immediate treatment)",
+     "role": "intervention",
+     "light_condition": "clinic PBM weeks 1-12 (904 nm laser neck/abdomen + 810 nm VieLight transcranial/intranasal), then home 40 weeks",
+     "n": 6,
+     "n_quote": "Participants were allocated into groups based on order of enrolment (Group A first 6; Group B subsequent 6).",
+     "location": "Methods",
+     "maps_to": "PRO-LIEBERT2021-1",
+     "note": "Abstract says 'Six were randomly chosen'; Methods say order of enrolment (see conflicts)."
+    },
+    {
+     "label": "Group B (14-week waitlist, then same treatment)",
+     "role": "control",
+     "light_condition": "no PBM for 14 weeks (waitlist), then identical protocol, home 25 weeks",
+     "n": 6,
+     "n_quote": "The remaining 6 were waitlisted for 14 weeks before commencing the same treatment.",
+     "location": "Abstract/Methods",
+     "maps_to": "PRO-LIEBERT2021-1",
+     "note": "Own control during waitlist; no sham. 10 of 12 completed the home period."
+    }
+   ],
+   "hardware_used": {
+    "description": "VieLight Neuro Gamma (4 LEDs) and VieLight Gamma nasal (1 LED), 810 nm; Irradia MID 2.5 (4 diodes) or MIDCARE (2 diodes) 904 nm laser (Supplementary Table 1 header: 'SYMBYX PDCARE LASER', manufacturer Spectra Analytic Irradia AB)",
+    "quote": "The PBM was administered transcranially with a VieLight Neuro Gamma device (4 LEDs, 240 joules),",
+    "location": "Methods; Supplementary Table 1",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8249215"
+   },
+   "corrections": [
+    {
+     "field": "wavelength",
+     "previous": "unavailable",
+     "updated": "channels 904 nm (laser) and 810 nm (LED)",
+     "reason": "Supplementary Table 1 read",
+     "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+     "location": "Supplementary Table 1"
+    },
+    {
+     "field": "irradiance",
+     "previous": "unavailable",
+     "updated": "47 mW/cm2 per laser diode; 100/75/25 mW/cm2 per LED",
+     "reason": "Supplementary Table 1",
+     "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+     "location": "Supplementary Table 1"
+    },
+    {
+     "field": "duration",
+     "previous": "unavailable",
+     "updated": "30 s / 60 s per laser point; 2100 s VieLight",
+     "reason": "Supplementary Table 1",
+     "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+     "location": "Supplementary Table 1"
+    },
+    {
+     "field": "area",
+     "previous": "unavailable",
+     "updated": "0.635 cm2 laser spot",
+     "reason": "Supplementary Table 1",
+     "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+     "location": "Supplementary Table 1"
+    },
+    {
+     "field": "energy_density",
+     "previous": "unavailable",
+     "updated": "derived 1.41 / 2.82 J/cm2 per laser diode",
+     "reason": "power density x time",
+     "source_url": "https://www.springermedizin.de/resource/supplementary/12883_2021_2248_MOESM1_ESM.pdf/19323448",
+     "location": "Supplementary Table 1"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "VieLight energy vs time",
+     "values": [
+      "60 J per point at 100 mW, 45 J at 75 mW, 15 J at 25 mW",
+      "Irradiation time per point 2100 s",
+      "100 mW x 2100 s = 210 J at continuous output"
+     ],
+     "where": [
+      "Supplementary Table 1",
+      "Supplementary Table 1",
+      "computed"
+     ],
+     "kind": "arithmetic",
+     "note": "Energies imply 600 s at the printed output power; 2100 s would match only with ~29 % effective duty cycle in 40 Hz pulsing, which is not stated. Unresolved; could be pulsed delivery or a substantive error."
+    },
+    {
+     "what": "Home laser diode count",
+     "values": [
+      "Number of diodes: 3 (home use laser)",
+      "Total output power 60mW = 2 x 30 mW",
+      "Methods: 'MIDCARE laser device (2 diodes 39.6 joules)'"
+     ],
+     "where": [
+      "Supplementary Table 1",
+      "Supplementary Table 1",
+      "Methods"
+     ],
+     "kind": "substantive",
+     "note": "Table's '3' contradicts its own total power and the main text; 2 diodes is consistent with 60 mW and 3.6 J per point at 60 s."
+    },
+    {
+     "what": "VieLight total energy",
+     "values": [
+      "Main text: Neuro Gamma 4 LEDs 240 J plus nasal 1 LED 15 J (255 J)",
+      "Supplement: 180 J + 45 J + 15 J = 240 J including nasal (Neuro Gamma 225 J)"
+     ],
+     "where": [
+      "Methods, PBM treatment protocol",
+      "Supplementary Table 1"
+     ],
+     "kind": "substantive",
+     "note": "15 J difference; unresolved."
+    },
+    {
+     "what": "Allocation method",
+     "values": [
+      "'Six were randomly chosen' (Abstract)",
+      "'allocated into groups based on order of enrolment' (Methods)"
+     ],
+     "where": [
+      "Abstract",
+      "Methods"
+     ],
+     "kind": "substantive",
+     "note": "Affects whether Group B is a randomized control."
+    }
+   ],
+   "notes": "Combined multi-site, multi-device protocol (two lasers at 904 nm used at different phases; VieLight LEDs at 810 nm). The Discussion also mentions '904 nm laser PBM protocol was based on experimental models'. LED beam spot printed '~1 cm' (length unit)."
+  }
+ ],
+ "effects": [
+  {
+   "effect_id": "EFF-ZADIK2019-1",
+   "population": "Cancer patients: HSCT recipients; head and neck cancer patients receiving RT with or without chemotherapy",
+   "sample_size": {
+    "value": null,
+    "quote": "Guideline; no pooled n. Source trials: Barasch n=20 (split-mouth), Schubert n=70 (3 arms), Gautam n=46 (22 laser / 24 placebo), Antunes n=94, Oton-Leite n=30",
+    "location": "Source trial abstracts (PubMed/Europe PMC)"
+   },
+   "control": "Placebo/sham laser in the source RCTs (contralateral sham side in Barasch 1995)",
+   "endpoint": "Prevention of oral mucositis (severity/incidence) and related pain",
+   "direction": "beneficial",
+   "result": "MASCC/ISOO Recommendation for intra-oral PBM to prevent OM: HSCT (LoE I), H&N RT without CT (LoE II), H&N RT-CT (LoE I). Source trials: Antunes 2013 grade 3-4 OM 6.4% LLLT vs 40.5% placebo, RR 0.158; Gautam 2015 severe OM p=0.016, severe pain p=0.023, weight loss p=0.004, enteral feeding p=0.667 (no difference); Schubert 2007 650 nm reduced OM severity and pain, 780 nm arm marked not effective (N) in Zadik Table 2. Null: No Guideline Possible for treatment of established OM, chemotherapy-related OM, extra-oral PBM in HSCT.",
+   "uncertainty": "Antunes 2013: CI 95% 0.050-0.498 for RR; others p values as stated; guideline gives no pooled CI",
+   "limitations": [
+    "Each recommended protocol rests on a single source trial",
+    "Abstract: 'The reported clinical settings were extremely variable, limiting data integration.'",
+    "Parameters must not be mixed between protocols",
+    "Barasch 1995 protocol: printed fluence (1.0 J/cm2) inconsistent with irradiance x time (1.25 J/cm2)",
+    "Source-trial full texts (Barasch, Schubert, Antunes, Oton-Leite) not readable; only abstracts"
+   ],
+   "adverse_findings": [
+    "Three protocols (417, 625, 1000 mW/cm2) flagged 'potential thermal effect' (Zadik Table 1; MASCC/ISOO 2020 Table 2 footnote b)",
+    "Schubert 2007: 'no adverse events were noted'",
+    "Barasch 1995: treatment 'well-tolerated'"
+   ],
+   "attributed_certainty": "MASCC/ISOO level of evidence I (HSCT; H&N RT-CT) and II (H&N RT without CT); guideline category 'Recommendation' (the review's own rating, not GRADE)",
+   "source_url": "https://pure.rug.nl/ws/portalfiles/portal/98533605/Zadik2019_Article_SystematicReviewOfPhotobiomodu.pdf",
+   "location": "Zadik 2019 Abstract, Table 1, Table 2; source trial abstracts",
+   "change": "added",
+   "notes": "Effect record previously had no population/n/result fields; wavelength set [632.8, 660] is a list of protocol wavelengths (632.8, 650, 660), not a band."
+  },
+  {
+   "effect_id": "EFF-ARANY2014-1",
+   "population": "Rats (molar pulp capping); DSPPCre TGF-betaRII fl/fl and TGF-betaRII fl/fl mice; human dental stem cells in vitro",
+   "sample_size": {
+    "value": 7,
+    "quote": "Data are individual animals represented by unique symbols (n = 7).",
+    "location": "Fig. 1D legend"
+   },
+   "control": "Contralateral untreated pulp-capping site in the same rat; mechanistic controls: TGF-betaRI inhibitor (n=4 rats), TGF-betaRII conditional knockout mice (n=3)",
+   "endpoint": "Tertiary dentin volume by micro-CT at 12 weeks (rats); in vitro latent TGF-beta1 activation and odontoblast differentiation",
+   "direction": "beneficial",
+   "result": "'Increased tertiary dentin volumes were observed 12 weeks after LPL treatment compared to controls by μCT'; inhibitor 'prevented tertiary dentin induction'; knockout mice showed 'similar amounts of tertiary dentin induction to untreated controls'.",
+   "uncertainty": "Wilcoxon matched-pairs signed rank test; exact P value not given in the text read. Inflammation at 24 h: P > 0.05 (paired t test).",
+   "limitations": [
+    "Animal and in vitro only",
+    "Very small groups (n = 7, 4, 3, 2)",
+    "Single exposure; absolute power and in vivo spot size not stated"
+   ],
+   "adverse_findings": [
+    "No significant difference in inflammation at 24 h (P > 0.05); no adverse effects of light reported"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+   "location": "Results; Fig. 1, Fig. 6",
+   "change": "added",
+   "notes": null
+  },
+  {
+   "effect_id": "EFF-BARRETT2013-1",
+   "population": "Healthy volunteers",
+   "sample_size": {
+    "value": 40,
+    "quote": "treated (n=20) vs. placebo control (n=20) groups",
+    "location": "Abstract (PubMed 23200785)"
+   },
+   "control": "Placebo (sham) laser, double-blind (MeSH: Double-Blind Method)",
+   "endpoint": "Psychomotor vigilance task (PVT) reaction time; delayed match-to-sample (DMS) memory; PANAS-X affect before and 2 weeks after",
+   "direction": "beneficial",
+   "result": "PVT reaction time 'significantly improved' in treated vs placebo, especially high novelty-seeking subjects; DMS 'significant improvement' in retrieval latency and correct trials; overall affect improved significantly in treated group.",
+   "uncertainty": "Not readable: test statistics and p values are in the paywalled full text; abstract gives none.",
+   "limitations": [
+    "Methods and Results full text paywalled (Elsevier); only abstract, introduction and the authors' 2014 editorial read",
+    "Healthy young volunteers, small sample (20 per group)",
+    "Beam area and exact exposure geometry for 2013 not confirmed"
+   ],
+   "adverse_findings": [
+    "Not reported in the abstract (adverse-event data in full text not readable)"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/23200785/",
+   "location": "Abstract",
+   "change": "added",
+   "notes": "Treated group 10 males and 10 females (Gonzalez-Lima & Barrett 2014, Fig. 1 caption)."
+  },
+  {
+   "effect_id": "EFF-NAESER2014-1",
+   "population": "Chronic mild TBI, nonpenetrating; 6 males; age 26-62; 10 months to 8 years post-injury",
+   "sample_size": {
+    "value": 11,
+    "quote": "Eleven, chronic, mTBI cases with nonpenetrating brain injury (6 males) participated.",
+    "location": "Methods, Participants"
+   },
+   "control": "None (open protocol; pre- vs post-treatment)",
+   "endpoint": "Stroop (executive function), CVLT-II (verbal learning/memory), sleep, PTSD (PCL-C), tested pre, 1 week, 1 and 2 months after 18th treatment",
+   "direction": "beneficial",
+   "result": "Significant linear trends: Stroop Trial 3 F=14.228, p=0.004; Stroop Trial 4 F=16.091, p=0.003; CVLT-II Total Trials 1-5 F=14.470, p=0.003; CVLT-II Long Delay Free Recall F=11.873, p=0.006. Improved sleep reported (no numbers). All four PTSD cases showed a clinically meaningful or reliable decrease.",
+   "uncertainty": "df=1 for each F as stated; no CIs",
+   "limitations": [
+    "No sham/placebo control; practice effects possible",
+    "n=11",
+    "Missing scores replaced with the group mean for that time point",
+    "PTSD data at 2 months for only three participants",
+    "Authors call for placebo-controlled studies"
+   ],
+   "adverse_findings": [
+    "'There were no adverse events or negative side effects.'"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+   "location": "Results",
+   "change": "added",
+   "notes": null
+  },
+  {
+   "effect_id": "EFF-LIEBERT2021-1",
+   "population": "Idiopathic Parkinson's disease",
+   "sample_size": {
+    "value": 12,
+    "quote": "The first 12 applicants were interviewed and examined by a neurologist",
+    "location": "Methods"
+   },
+   "control": "Waitlist: Group B (n=6) untreated for 14 weeks, acting as own controls; no sham",
+   "endpoint": "Primary: Timed Up-and-Go (TUG); secondary: 10 m walk speed, stride length, TUG cognitive, step test, tandem stance, MoCA, spiral test",
+   "direction": "beneficial",
+   "result": "TUG median (IQR) 8.0 s (1.6) at enrolment, 7.1 s (1.3) after 12 weeks, 6.58 s (1.9) after home treatment; 10 m walk speed 1.12 (0.29), 1.70 (0.35), 1.74 (0.41) m/s (Table 3). 'A statistically significant improvement (Wilcoxon Signed Ranks Test) was seen over the clinic-treatment period in the primary outcome measure of TUG'.",
+   "uncertainty": "Exact p values not given in text; Table 3 marks * p<0.05, ** p<0.01 (placement ambiguous in the extraction)",
+   "limitations": [
+    "n=12, no sham arm",
+    "Allocation: abstract says random, Methods say order of enrolment",
+    "2 of 12 did not complete home treatment (respiratory infections; carer died)",
+    "Supplementary device table has internal inconsistencies (see protocol conflicts)"
+   ],
+   "adverse_findings": [
+    "'No adverse side effects or safety concerns were reported from the PBM treatment'"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8249215",
+   "location": "Results; Table 3",
+   "change": "added",
+   "notes": "Wavelengths now verified from Supplementary Table 1: 904 nm (laser) and 810 nm (LED); the earlier uncertainty 'wavelengths not verified' can be dropped."
+  },
+  {
+   "effect_id": "EFF-BUZZA2024-1",
+   "population": "Published mammalian PBM nerve-block experiments (13 publications: 9 experiments at 808-830 nm, 5 at 633 nm); ex vivo rat tissue",
+   "sample_size": {
+    "value": 4,
+    "quote": "n = 4 (ex vivo validation)",
+    "location": "Methods/Results, ex vivo validation"
+   },
+   "control": "Model comparison of effective vs non-effective doses (binary outcome); no experimental control arm",
+   "endpoint": "Separation of effective vs ineffective small-fiber nerve-block doses when expressed as estimated irradiance at the nerve",
+   "direction": "context_dependent",
+   "result": "Irradiance-at-nerve threshold 'followed a nonlinear path with respect to PBM application duration' for both 633 nm and 808-830 nm; 'lower irradiances may be needed for 633 nm light compared to 808–830 nm light' (authors say data too sparse). Ex vivo 808 nm, 1 W, 1 mm fiber: 0.001207 W/cm2 through skin, 0.000855, 0.000593, 0.000383 W/cm2 with 1-3 muscle layers.",
+   "uncertainty": "Ex vivo: ± 5.35e-5, 6.41e-5, 3.54e-5, 2.74e-5 W/cm2; thresholds only shown graphically (Figs. 3-4)",
+   "limitations": [
+    "Limited number of experiments met inclusion criteria",
+    "Outputs of simplified models; sensitivity of assumptions not evaluated",
+    "Binary effective/not effective outcome",
+    "Single applications only; continuous-wave only",
+    "633 nm data lack in vivo behavioural data"
+   ],
+   "adverse_findings": [
+    "None reported (modelling study)"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11482420",
+   "location": "Abstract; Results; Discussion",
+   "change": "corrected",
+   "notes": "Direction changed from 'beneficial' to 'context_dependent': the paper estimates dose thresholds for nerve block (a modelled mechanism), not a measured clinical benefit. Effect wavelength [633, 830] stored as range: these are two groups (633 nm; 808-830 nm), not a continuous band."
+  },
+  {
+   "effect_id": "EFF-CHOW2009-1",
+   "population": "Patients with acute or chronic neck pain",
+   "sample_size": {
+    "value": 820,
+    "quote": "We identified 16 randomised controlled trials including a total of 820 patients.",
+    "location": "Abstract (PubMed 19913903)"
+   },
+   "control": "Placebo or active treatment",
+   "endpoint": "Pain intensity (change in mm on 100 mm VAS); categorical pain improvement",
+   "direction": "beneficial",
+   "result": "Acute: RR 1.69 for pain improvement vs placebo (2 trials). Chronic: RR 4.05 (5 trials, categorical); VAS reduced 19.86 mm (11 trials); follow-up 1-22 weeks: 22.07 mm reduction (7 trials).",
+   "uncertainty": "95% CI 1.22-2.33; 2.74-5.98; 10.04-29.68 mm; 17.42-26.72 mm",
+   "limitations": [
+    "Only the abstract readable (Lancet full text paywalled); dose/wavelength subgroup analyses and risk-of-bias ratings not checked",
+    "Pools trials of 'any wavelength' with heterogeneous doses; no single reproducible protocol",
+    "An erratum exists (Lancet 2010;375(9718):894), content not read"
+   ],
+   "adverse_findings": [
+    "'Side-effects from LLLT were mild and not different from those of placebo.'"
+   ],
+   "attributed_certainty": "Not stated in the abstract; any certainty/quality rating in the full text could not be read",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/19913903/",
+   "location": "Abstract",
+   "change": "added",
+   "notes": "Evidence synthesis: no per-wavelength recipe; should be treated as exposure_basis evidence_synthesis (no protocol record exists for it in this group)."
+  }
+ ],
+ "publications": [
+  {
+   "id": "PUB-ZADIK2019",
+   "pmid": "31286228",
+   "pmid_confirmed_at": "https://pubmed.ncbi.nlm.nih.gov/31286228/",
+   "doi": "10.1007/s00520-019-04890-2",
+   "doi_confirmed_at": "https://pubmed.ncbi.nlm.nih.gov/31286228/",
+   "corrections": [
+    "Limitation text 'PMID left null' is outdated: PMID 31286228 confirmed on PubMed (record already holds it)",
+    "Full author list on PubMed ends Cheng KKF, Elad S; MASCC/ISOO Mucositis Study Group (corporate author)"
+   ],
+   "access": "Full text via University of Groningen repository (publisher PDF); MASCC/ISOO 2020 guideline (Elad et al., PMID 32786044, PMC7540329) Table 2 read; source-trial abstracts read on PubMed/Europe PMC."
+  },
+  {
+   "id": "PUB-ARANY2014",
+   "pmid": "24871130",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+   "doi": "10.1126/scitranslmed.3008234",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4113395",
+   "corrections": [
+    "Europe PMC REST record also lists PMID 24871130 / PMC4113395"
+   ],
+   "access": "Full text (PMC)."
+  },
+  {
+   "id": "PUB-BARRETT2013",
+   "pmid": "23200785",
+   "pmid_confirmed_at": "https://pubmed.ncbi.nlm.nih.gov/23200785/",
+   "doi": "10.1016/j.neuroscience.2012.11.016",
+   "doi_confirmed_at": "https://pubmed.ncbi.nlm.nih.gov/23200785/",
+   "corrections": [
+    "PubMed lists it as Randomized Controlled Trial; published 2013 Jan 29 (Epub 2012 Nov 27)"
+   ],
+   "access": "Abstract only (PubMed); ScienceDirect abstract/introduction/snippets; Methods paywalled."
+  },
+  {
+   "id": "PUB-NAESER2014",
+   "pmid": "24568233",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+   "doi": "10.1089/neu.2013.3244",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043367",
+   "corrections": [],
+   "access": "Full text (PMC), last ~12% of page text not read."
+  },
+  {
+   "id": "PUB-LIEBERT2021",
+   "pmid": "34215216",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8249215",
+   "doi": "10.1186/s12883-021-02248-y",
+   "doi_confirmed_at": "https://bmcneurol.biomedcentral.com/articles/10.1186/s12883-021-02248-y",
+   "corrections": [
+    "Limitation 'Supplementary Table 1 not read' is now resolved: read (904 nm lasers, 810 nm LEDs)",
+    "Allocation: abstract 'randomly chosen' vs Methods 'order of enrolment'",
+    "Regions should include NIR (810, 904 nm); not red"
+   ],
+   "access": "Full text (PMC, CC BY 4.0) and Additional file 1 (Springer Nature)."
+  },
+  {
+   "id": "PUB-GONZALEZLIMA2014",
+   "pmid": "24672439",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3953713",
+   "doi": "10.3389/fnsys.2014.00036",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3953713",
+   "corrections": [
+    "Limitation 'PMID not shown on the page read' is outdated: PMC page shows PMID 24672439",
+    "Article type on PMC: editorial"
+   ],
+   "access": "Full text (PMC)."
+  },
+  {
+   "id": "PUB-ANDERS2015",
+   "pmid": "25844681",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4390214",
+   "doi": "10.1089/pho.2015.9848",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4390214",
+   "corrections": [
+    "Editorial; no numeric parameters (no wavelength ranges or doses)"
+   ],
+   "access": "Full text (PMC)."
+  },
+  {
+   "id": "PUB-BUZZA2024",
+   "pmid": "38759478",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11482420",
+   "doi": "10.1016/j.jphotobiol.2024.112929",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11482420",
+   "corrections": [
+    "Population: 13 publications with class Mammalia inclusion (not stated as animal-only); 9 experiments at 808-830 nm, 5 at 633 nm"
+   ],
+   "access": "Full text (PMC)."
+  },
+  {
+   "id": "PUB-CHOW2009",
+   "pmid": "19913903",
+   "pmid_confirmed_at": "https://pubmed.ncbi.nlm.nih.gov/19913903/",
+   "doi": "10.1016/S0140-6736(09)61522-1",
+   "doi_confirmed_at": "https://pubmed.ncbi.nlm.nih.gov/19913903/",
+   "corrections": [
+    "Abstract now read on PubMed itself (earlier via QxMD mirror, not an allowed source); record url could point to PubMed",
+    "Erratum: Lancet 2010 Mar 13;375(9718):894"
+   ],
+   "access": "Abstract (PubMed). Lancet full text paywalled."
+  }
+ ]
+}

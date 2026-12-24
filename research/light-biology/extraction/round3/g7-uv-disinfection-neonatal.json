@@ -1,0 +1,3608 @@
+{
+ "group": "g7-uv-disinfection-neonatal",
+ "worker_note": "Read in full: MacLean 2009, Buonanno 2020 (Methods via cloud browser; WebFetch refused the page), Eadie 2021, Fukui 2020, Kousha 2023, Sugihara 2024, Sugihara 2025 (PMC); MacLean 2014 accepted manuscript (Strathprints); ICNIRP 2020 note; Sengillo 2021 abstract. MacLean 2010: abstract + truncated ScienceDirect preview only (paywall), so irradiance, hours and geometry remain source_inaccessible. Kemper 2022: the official AAP guideline could NOT be read (publications.aap.org Cloudflare security check, left untouched; not in PMC/Europe PMC; PubMed reCAPTCHA), so the mW vs µW unit for intensive phototherapy spectral irradiance is NOT confirmed; stored as extra.spectral_irradiance source_inaccessible with unit null. Europe PMC REST was rate-limited for WebFetch at times and was read in the cloud browser. Figure S1 of Kousha 2023 (spectrum) not readable.",
+ "protocols": [
+  {
+   "protocol_id": "PRO-KEMPER2022-1",
+   "sources_read": [
+    {
+     "url": "https://publications.aap.org/pediatrics/article/150/3/e2022058859/188726/Clinical-Practice-Guideline-Revision-Management-of",
+     "what": "guideline",
+     "via": "publisher",
+     "ok": false,
+     "note": "Cloudflare security verification page in cloud browser and WebFetch client_error; not worked, not waited out."
+    },
+    {
+     "url": "https://doi.org/10.1542/peds.2022-058859",
+     "what": "guideline",
+     "via": "publisher",
+     "ok": false,
+     "note": "Redirects to publications.aap.org (same block)."
+    },
+    {
+     "url": "https://www.aap.org/en/patient-care/hyperbilirubinemia/",
+     "what": "guideline",
+     "via": "official body",
+     "ok": true,
+     "note": "AAP topic page: links to DOI of guideline and technical report only; no irradiance, wavelength or unit text."
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1542/peds.2022-058859%22%20OR%20DOI:%2210.1016/j.jhin.2010.07.010%22%20OR%20DOI:%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI:%2210.1080/09273948.2020.1834587%22%20OR%20DOI:%2210.1371/journal.pone.0235948%22%20OR%20DOI:%2210.1128/AEM.01892-08%22&format=json&resultType=lite&pageSize=10",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "Record PMID 35927462, DOI 10.1542/peds.2022-058859, Pediatrics 150(3):e2022058859, pubType practice guideline; isOpenAccess N, inPMC N, inEPMC N, hasPDF N (no full text in PMC/Europe PMC)."
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35927462/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": false,
+     "note": "reCAPTCHA interstitial; not worked."
+    }
+   ],
+   "parameter_profile": "narrowband_visible",
+   "exposure_basis": "clinical_guideline_protocol",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 475,
+     "unit": "nm",
+     "original": "around 475 nm",
+     "location": "Phototherapy section, printed p. 7 (copy of publisher PDF)",
+     "quote": "at a wavelength around 475 nm",
+     "source_url": "https://renaissance.stonybrookmedicine.edu/system/files/Clinical%20Practice%20Guideline%202022%20Management%20of%20Hyperbilirubinemia%20in%20the%20Newborn.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Approximate peak. Value from round-1 read of a third-party-hosted copy of the publisher PDF (Stony Brook Medicine site, now 'Access Restricted'); not an official AAP copy, not re-read this round.",
+     "change": "unchanged",
+     "previous": "475 nm reported"
+    },
+    "bandwidth": {
+     "status": "reported",
+     "value": [
+      460,
+      490
+     ],
+     "unit": "nm",
+     "original": "460 to 490 nm",
+     "location": "Phototherapy section, printed p. 7 (copy of publisher PDF)",
+     "quote": "Light outside the 460 to 490 nm range provides unnecessary heat and potentially harmful wavelengths.",
+     "source_url": "https://renaissance.stonybrookmedicine.edu/system/files/Clinical%20Practice%20Guideline%202022%20Management%20of%20Hyperbilirubinemia%20in%20the%20Newborn.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Band of useful emission (not a FWHM). Value from round-1 read of a third-party-hosted copy of the publisher PDF (Stony Brook Medicine site, now 'Access Restricted'); not an official AAP copy, not re-read this round.",
+     "change": "unchanged",
+     "previous": "460-490 nm reported"
+    },
+    "spd": {
+     "status": "reported",
+     "value": "narrow-spectrum LED blue light",
+     "unit": null,
+     "original": null,
+     "location": "Phototherapy section (copy of publisher PDF)",
+     "quote": "Intensive phototherapy requires a narrow-spectrum LED blue light",
+     "source_url": "https://renaissance.stonybrookmedicine.edu/system/files/Clinical%20Practice%20Guideline%202022%20Management%20of%20Hyperbilirubinemia%20in%20the%20Newborn.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Value from round-1 read of a third-party-hosted copy of the publisher PDF (Stony Brook Medicine site, now 'Access Restricted'); not an official AAP copy, not re-read this round.",
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://renaissance.stonybrookmedicine.edu/system/files/Clinical%20Practice%20Guideline%202022%20Management%20of%20Hyperbilirubinemia%20in%20the%20Newborn.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "The guideline specifies a spectral irradiance (per nm) for intensive phototherapy, not a broadband irradiance; per the round-1 copy no broadband value is given. Spectral irradiance is held in extra.spectral_irradiance. Official text could not be re-read this round.",
+     "change": "reclassified",
+     "previous": "unavailable, unit mW/cm2; candidate '30 mW/cm2 per nm' held in notes"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Phototherapy for bilirubin is specified radiometrically (spectral irradiance in the 460-490 nm band); photometric illuminance is not a dosing quantity for this protocol.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not a viewed-display protocol; skin irradiation of the infant.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not a circadian/eye-mediated protocol; target is bilirubin in skin.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "duration": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": "until TSB at least 2 mg/dL below the hour-specific threshold at initiation (KAS 15)",
+     "location": null,
+     "quote": null,
+     "source_url": "https://renaissance.stonybrookmedicine.edu/system/files/Clinical%20Practice%20Guideline%202022%20Management%20of%20Hyperbilirubinemia%20in%20the%20Newborn.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Duration is criterion-based, not a fixed time: discontinuation is an option once TSB has fallen at least 2 mg/dL below the hour-specific threshold at initiation (KAS 15, round-1 copy). Official text not re-readable this round.",
+     "change": "reclassified",
+     "previous": "unavailable; criterion held in notes"
+    },
+    "energy_density": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://publications.aap.org/pediatrics/article/150/3/e2022058859/188726/Clinical-Practice-Guideline-Revision-Management-of",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Official AAP full text not readable this round: publications.aap.org (and doi.org redirect) showed a Cloudflare 'Performing security verification' page (left untouched); Europe PMC record 35927462 shows inPMC N, inEPMC N, hasPDF N; PubMed showed a reCAPTCHA page. Round-1 copy extraction recorded no dose.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": "as much of the infant's surface area as possible",
+     "location": null,
+     "quote": null,
+     "source_url": "https://renaissance.stonybrookmedicine.edu/system/files/Clinical%20Practice%20Guideline%202022%20Management%20of%20Hyperbilirubinemia%20in%20the%20Newborn.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No numeric irradiated area; guideline asks for maximal body surface exposure (round-1 copy).",
+     "change": "reclassified",
+     "previous": "unavailable; text held in notes"
+    },
+    "distance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://publications.aap.org/pediatrics/article/150/3/e2022058859/188726/Clinical-Practice-Guideline-Revision-Management-of",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Official AAP full text not readable this round: publications.aap.org (and doi.org redirect) showed a Cloudflare 'Performing security verification' page (left untouched); Europe PMC record 35927462 shows inPMC N, inEPMC N, hasPDF N; PubMed showed a reCAPTCHA page. Round-1 copy extraction recorded no distance.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "orientation": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://publications.aap.org/pediatrics/article/150/3/e2022058859/188726/Clinical-Practice-Guideline-Revision-Management-of",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Official AAP full text not readable this round: publications.aap.org (and doi.org redirect) showed a Cloudflare 'Performing security verification' page (left untouched); Europe PMC record 35927462 shows inPMC N, inEPMC N, hasPDF N; PubMed showed a reCAPTCHA page. Round-1 copy extraction recorded none.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "whole body skin surface (as much surface area as possible)",
+     "unit": null,
+     "original": "as much of the infant's surface area as possible",
+     "location": "Phototherapy section (copy of publisher PDF)",
+     "quote": "as much of the infant's surface area as possible",
+     "source_url": "https://renaissance.stonybrookmedicine.edu/system/files/Clinical%20Practice%20Guideline%202022%20Management%20of%20Hyperbilirubinemia%20in%20the%20Newborn.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Value from round-1 read of a third-party-hosted copy of the publisher PDF (Stony Brook Medicine site, now 'Access Restricted'); not an official AAP copy, not re-read this round.",
+     "change": "unchanged",
+     "previous": "whole body skin surface"
+    },
+    "time_of_day": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Phototherapy is started when hour-specific TSB exceeds the threshold, not at a clock time.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "frequency": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://publications.aap.org/pediatrics/article/150/3/e2022058859/188726/Clinical-Practice-Guideline-Revision-Management-of",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Official AAP full text not readable this round: publications.aap.org (and doi.org redirect) showed a Cloudflare 'Performing security verification' page (left untouched); Europe PMC record 35927462 shows inPMC N, inEPMC N, hasPDF N; PubMed showed a reCAPTCHA page. Continuous vs intermittent use not recorded in round-1 extraction.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "period": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://publications.aap.org/pediatrics/article/150/3/e2022058859/188726/Clinical-Practice-Guideline-Revision-Management-of",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Official AAP full text not readable this round: publications.aap.org (and doi.org redirect) showed a Cloudflare 'Performing security verification' page (left untouched); Europe PMC record 35927462 shows inPMC N, inEPMC N, hasPDF N; PubMed showed a reCAPTCHA page. ",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "population": {
+     "status": "reported",
+     "value": "newborn infants >= 35 weeks gestation",
+     "unit": null,
+     "original": "Newborn Infant 35 or More Weeks of Gestation",
+     "location": "Title (Europe PMC record)",
+     "quote": "Clinical Practice Guideline Revision: Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation.",
+     "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1542/peds.2022-058859%22%20OR%20DOI:%2210.1016/j.jhin.2010.07.010%22%20OR%20DOI:%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI:%2210.1080/09273948.2020.1834587%22%20OR%20DOI:%2210.1371/journal.pone.0235948%22%20OR%20DOI:%2210.1128/AEM.01892-08%22&format=json&resultType=lite&pageSize=10",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported (title)"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "spectral_irradiance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": "30 mW/cm2 per nm (text layer of third-party-hosted copy; glyph may be a lost micro sign)",
+     "location": "Phototherapy section, printed p. 7 (copy)",
+     "quote": "an irradiance of at least 30 mW/cm2 per nm at a wavelength around 475 nm",
+     "source_url": "https://renaissance.stonybrookmedicine.edu/system/files/Clinical%20Practice%20Guideline%202022%20Management%20of%20Hyperbilirubinemia%20in%20the%20Newborn.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "NOT RESOLVED. The PRD expects µW/cm2/nm (minimum 30, intensive phototherapy, ~475 nm, 460-490 nm), but no official AAP source could be read to confirm the unit: Official AAP full text not readable this round: publications.aap.org (and doi.org redirect) showed a Cloudflare 'Performing security verification' page (left untouched); Europe PMC record 35927462 shows inPMC N, inEPMC N, hasPDF N; PubMed showed a reCAPTCHA page. The only verbatim text ever read is the third-party copy's text layer, which shows 'mW'. Do not store a unit until the publisher PDF or an official AAP page is read by a human or an allowed route. Keep the value as a minimum ('at least').",
+     "change": "added",
+     "previous": "held only in notes as '30 mW/cm2 per nm ... unverified'"
+    },
+    "optical_power": null,
+    "total_energy": null,
+    "source_dimensions": null,
+    "pulsing": null,
+    "weighted_dose": null,
+    "thermal_condition": null,
+    "measurement_location": {
+     "status": "source_inaccessible",
+     "reason": "Where the spectral irradiance is measured (e.g. infant skin surface) could not be read from the official text."
+    }
+   },
+   "arms": [],
+   "hardware_used": {
+    "description": "Narrow-spectrum LED blue-light phototherapy device (clinical neonatal phototherapy unit); no make/model in the guideline",
+    "quote": "Intensive phototherapy requires a narrow-spectrum LED blue light",
+    "location": "Phototherapy section (copy of publisher PDF)",
+    "source_url": "https://renaissance.stonybrookmedicine.edu/system/files/Clinical%20Practice%20Guideline%202022%20Management%20of%20Hyperbilirubinemia%20in%20the%20Newborn.pdf"
+   },
+   "corrections": [
+    {
+     "field": "spectral_irradiance",
+     "previous": "30 'mW/cm2 per nm' in notes only",
+     "updated": "extra.spectral_irradiance status source_inaccessible, unit null, original kept",
+     "reason": "Official AAP text unreadable (Cloudflare; not in PMC/Europe PMC); unit still unconfirmed; separated from broadband irradiance as required",
+     "source_url": "https://publications.aap.org/pediatrics/article/150/3/e2022058859/188726/Clinical-Practice-Guideline-Revision-Management-of",
+     "location": "publisher page"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "unit of intensive-phototherapy spectral irradiance",
+     "values": [
+      "30 mW/cm2 per nm (text layer of third-party copy)",
+      "30 µW/cm2/nm (expected per PRD; not seen in any official source this round)"
+     ],
+     "where": [
+      "https://renaissance.stonybrookmedicine.edu/system/files/Clinical%20Practice%20Guideline%202022%20Management%20of%20Hyperbilirubinemia%20in%20the%20Newborn.pdf",
+      "not read"
+     ],
+     "kind": "units",
+     "note": "Unresolved; not a confirmed conflict in the guideline itself. A 1000-fold difference: must not be stored as mW."
+    }
+   ],
+   "notes": "Clinical-only, informational; neonatal phototherapy is a medical device therapy under clinician care. Guideline gives no study arms. A separate AAP publication (2011 technical report 'Phototherapy to Prevent Severe Neonatal Hyperbilirubinemia', Pediatrics 128(4):e1046) surfaced in search and is a possible official place to check the unit convention, but it was not read (same publications.aap.org Cloudflare block) and is a different document, so nothing from it is used."
+  },
+  {
+   "protocol_id": "PRO-MACLEAN2009-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods, Results, Table 2 read."
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1542/peds.2022-058859%22%20OR%20DOI:%2210.1016/j.jhin.2010.07.010%22%20OR%20DOI:%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI:%2210.1080/09273948.2020.1834587%22%20OR%20DOI:%2210.1371/journal.pone.0235948%22%20OR%20DOI:%2210.1128/AEM.01892-08%22&format=json&resultType=lite&pageSize=10",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "PMID 19201962, PMC2663198, DOI 10.1128/aem.01892-08, Appl Environ Microbiol 75(7):1932-1937."
+    }
+   ],
+   "parameter_profile": "narrowband_visible",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 405,
+     "unit": "nm",
+     "original": "close to 405 nm",
+     "location": "Materials and Methods",
+     "quote": "the center wavelength for maximum emission is close to 405 nm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "bandwidth": {
+     "status": "reported",
+     "value": 10,
+     "unit": "nm",
+     "original": "∼10 nm at full-width half-maximum",
+     "location": "Materials and Methods",
+     "quote": "the bandwidth is ∼10 nm at full-width half-maximum",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "FWHM, approximate",
+     "change": "unchanged",
+     "previous": null
+    },
+    "spd": {
+     "status": "reported",
+     "value": "narrow-band 405 nm LED array (~10 nm FWHM)",
+     "unit": null,
+     "original": null,
+     "location": "Materials and Methods",
+     "quote": "the center wavelength for maximum emission is close to 405 nm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 10,
+     "unit": "mW/cm2",
+     "original": "around 10 mW/cm2",
+     "location": "Materials and Methods",
+     "quote": "at this distance an irradiance of around 10 mW/cm2 at the surface of the liquid was recorded using a radiant power meter.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+     "measurement_location": "surface of the liquid sample",
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "10 mW/cm2 (measurement location not recorded)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Radiometric in vitro bacterial exposure; photometric quantities not relevant.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not a viewed source.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "In vitro bacterial suspensions; no eye.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 360,
+     "unit": "min",
+     "original": "up to a 360-min duration",
+     "location": "Materials and Methods / Results",
+     "quote": "up to a 360-min duration",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Maximum exposure time; S. aureus ~5-log reduction 'following exposure between 60 and 90 min'; times per organism follow from dose/10 mW/cm2.",
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": [
+      36,
+      216
+     ],
+     "unit": "J/cm2",
+     "original": "Dose (J cm−2) 36 ... 216",
+     "location": "Table 2",
+     "quote": "36 J/cm2 for 103 and 107 CFU/ml and 41 J/cm2 for 109 CFU/ml.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Table 2 doses for the reported log reductions span 36 J/cm2 (S. aureus, 5 log) to 216 J/cm2 (E. faecalis, 2.6 log). Dose defined as irradiance (W/cm2) x exposure time (s).",
+     "change": "corrected",
+     "previous": "36 J/cm2 (S. aureus only)"
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Sample held in one well of a 12-well microplate (2 ml, 7 mm depth); exposed area not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "distance": {
+     "status": "reported",
+     "value": 2,
+     "unit": "cm",
+     "original": "approximately 2 cm",
+     "location": "Materials and Methods",
+     "quote": "The distance between the sample and the LED array was approximately 2 cm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "LED array directly above a single sample well",
+     "unit": null,
+     "original": null,
+     "location": "Materials and Methods",
+     "quote": "directly above a single sample well",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": null
+    },
+    "anatomical_location": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "In vitro; no tissue.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "time_of_day": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "In vitro laboratory exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "frequency": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Single continuous exposure per sample.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "period": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Single exposure per sample; no repeated schedule.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "population": {
+     "status": "reported",
+     "value": "hospital-associated bacterial pathogens (11 organisms, Table 2), 2-ml liquid suspensions",
+     "unit": null,
+     "original": null,
+     "location": "Abstract / Table 2",
+     "quote": "Selected bacterial pathogens, all commonly associated with hospital-acquired infections",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    }
+   },
+   "channels": [],
+   "extra": {
+    "spectral_irradiance": null,
+    "optical_power": null,
+    "total_energy": null,
+    "source_dimensions": {
+     "status": "reported",
+     "value": "99 LEDs in an 11 by 9 matrix (physical dimensions not given)",
+     "quote": "close-packed rectangular array of 99 individual LEDs in an 11 by 9 matrix",
+     "location": "Materials and Methods",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198"
+    },
+    "pulsing": {
+     "status": "not_reported",
+     "reason": "Continuous illumination implied; no pulsing described."
+    },
+    "weighted_dose": null,
+    "thermal_condition": {
+     "status": "reported",
+     "value": "sample temperature 27 ± 1°C",
+     "quote": "with a mean temperature of 27 ± 1°C",
+     "location": "Materials and Methods",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198"
+    },
+    "measurement_location": {
+     "status": "reported",
+     "value": "surface of the liquid",
+     "quote": "at the surface of the liquid was recorded using a radiant power meter.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198"
+    }
+   },
+   "arms": [
+    {
+     "label": "405 nm exposed suspensions",
+     "role": "intervention",
+     "light_condition": "405 nm, ~10 mW/cm2 at liquid surface, 2 cm, durations up to 360 min",
+     "n": null,
+     "n_quote": "a minimum of triplicate samples examined for each experiment; at least two independent experiments",
+     "location": "Materials and Methods",
+     "maps_to": "PRO-MACLEAN2009-1",
+     "note": "n is replicate samples, not subjects"
+    },
+    {
+     "label": "non-exposed controls",
+     "role": "control",
+     "light_condition": "no 405 nm light; continuously agitated",
+     "n": null,
+     "n_quote": "Control samples were established; these were continuously agitated but not exposed to 405-nm light.",
+     "location": "Materials and Methods",
+     "maps_to": null,
+     "note": "nonexposed control samples showed no significant change throughout these experiments."
+    }
+   ],
+   "hardware_used": {
+    "description": "OptoDiode Corp OD-405-99-070 405 nm LED array (99 LEDs, 11 x 9)",
+    "quote": "close-packed rectangular array of 99 individual LEDs in an 11 by 9 matrix",
+    "location": "Materials and Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198"
+   },
+   "corrections": [
+    {
+     "field": "energy_density",
+     "previous": "36 J/cm2",
+     "updated": "36-216 J/cm2 range across Table 2 organisms",
+     "reason": "Protocol covers all organisms; 36 J/cm2 is S. aureus only",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+     "location": "Table 2"
+    },
+    {
+     "field": "duration",
+     "previous": "unavailable",
+     "updated": "up to 360 min",
+     "reason": "stated in source",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [],
+   "notes": "Laboratory only. 36 J/cm2 at 10 mW/cm2 corresponds to 3600 s (60 min), consistent with the stated 60-90 min for S. aureus."
+  },
+  {
+   "protocol_id": "PRO-MACLEAN2010-1",
+   "sources_read": [
+    {
+     "url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+     "what": "abstract",
+     "via": "publisher",
+     "ok": true,
+     "note": "Abstract and a truncated preview only (Intro and start of Study A); full text paywalled."
+    },
+    {
+     "url": "https://pureportal.strath.ac.uk/en/publications/environmental-decontamination-of-a-hospital-isolation-room-using-/",
+     "what": "abstract",
+     "via": "repository",
+     "ok": true,
+     "note": "Abstract; no full-text file."
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1542/peds.2022-058859%22%20OR%20DOI:%2210.1016/j.jhin.2010.07.010%22%20OR%20DOI:%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI:%2210.1080/09273948.2020.1834587%22%20OR%20DOI:%2210.1371/journal.pone.0235948%22%20OR%20DOI:%2210.1128/AEM.01892-08%22&format=json&resultType=lite&pageSize=10",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "PMID 20864210, DOI 10.1016/j.jhin.2010.07.010, J Hosp Infect 76(3):247-251; inPMC N."
+    },
+    {
+     "url": "https://strathprints.strath.ac.uk/48883/1/DOI_10.1016_j.jhin.2014.06.004_accepted_manuscript.pdf",
+     "what": "full text",
+     "via": "repository",
+     "ok": true,
+     "note": "Same group's 2014 review (accepted manuscript) describes this trial (its ref 58) without irradiance or hours; used only for context, no values filled from it."
+    }
+   ],
+   "parameter_profile": "narrowband_visible",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 405,
+     "unit": "nm",
+     "original": "405 nm",
+     "location": "Abstract",
+     "quote": "The ceiling-mounted HINS-light EDS emits high-intensity 405 nm light",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "bandwidth": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full text paywalled: ScienceDirect shows only a preview ('Access through your organization' / 'Purchase PDF'); not in PMC/Europe PMC (inPMC N); Strathclyde Pure record has no file. Methods not readable; not purchased. ",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "spd": {
+     "status": "reported",
+     "value": "high-intensity narrow-spectrum 405 nm light",
+     "unit": null,
+     "original": null,
+     "location": "Abstract",
+     "quote": "The ceiling-mounted HINS-light EDS emits high-intensity 405 nm light",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "The 2014 review (same group) says the EDS also incorporates white LEDs so output is predominantly white; not confirmed for the 2010 system from the 2010 paper.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "irradiance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full text paywalled: ScienceDirect shows only a preview ('Access through your organization' / 'Purchase PDF'); not in PMC/Europe PMC (inPMC N); Strathclyde Pure record has no file. Methods not readable; not purchased. The 2014 review gives no mW/cm2 either.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "illuminance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full text paywalled: ScienceDirect shows only a preview ('Access through your organization' / 'Purchase PDF'); not in PMC/Europe PMC (inPMC N); Strathclyde Pure record has no file. Methods not readable; not purchased. ",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Room ceiling fixture judged by surface bacterial counts; not a viewed-display protocol.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Environmental decontamination study; no eye-mediated outcome.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "duration": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full text paywalled: ScienceDirect shows only a preview ('Access through your organization' / 'Purchase PDF'); not in PMC/Europe PMC (inPMC N); Strathclyde Pure record has no file. Methods not readable; not purchased. Preview shows Study A used 24-h phases (counts before switch-on, after 24 h on, and after switch-off) and the Introduction says the system was 'operated continuously during daylight hours in occupied rooms'; full schedule not readable.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "energy_density": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full text paywalled: ScienceDirect shows only a preview ('Access through your organization' / 'Purchase PDF'); not in PMC/Europe PMC (inPMC N); Strathclyde Pure record has no file. Methods not readable; not purchased. ",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "area": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full text paywalled: ScienceDirect shows only a preview ('Access through your organization' / 'Purchase PDF'); not in PMC/Europe PMC (inPMC N); Strathclyde Pure record has no file. Methods not readable; not purchased. Room dimensions not visible.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "distance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full text paywalled: ScienceDirect shows only a preview ('Access through your organization' / 'Purchase PDF'); not in PMC/Europe PMC (inPMC N); Strathclyde Pure record has no file. Methods not readable; not purchased. Mounting height not visible.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "ceiling-mounted",
+     "unit": null,
+     "original": null,
+     "location": "Abstract",
+     "quote": "The ceiling-mounted HINS-light EDS emits high-intensity 405 nm light",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "anatomical_location": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Environmental surfaces of a room; no tissue target.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "time_of_day": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full text paywalled: ScienceDirect shows only a preview ('Access through your organization' / 'Purchase PDF'); not in PMC/Europe PMC (inPMC N); Strathclyde Pure record has no file. Methods not readable; not purchased. Preview Introduction: 'operated continuously during daylight hours in occupied rooms' (general statement; trial-specific hours not readable).",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "frequency": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full text paywalled: ScienceDirect shows only a preview ('Access through your organization' / 'Purchase PDF'); not in PMC/Europe PMC (inPMC N); Strathclyde Pure record has no file. Methods not readable; not purchased. ",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "period": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full text paywalled: ScienceDirect shows only a preview ('Access through your organization' / 'Purchase PDF'); not in PMC/Europe PMC (inPMC N); Strathclyde Pure record has no file. Methods not readable; not purchased. ",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "population": {
+     "status": "reported",
+     "value": "burns-unit isolation room surfaces; unoccupied and occupied by an MRSA-infected burns patient",
+     "unit": null,
+     "original": null,
+     "location": "Abstract",
+     "quote": "reductions between 56% and 86% were achieved",
+     "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    }
+   },
+   "channels": [],
+   "extra": {
+    "spectral_irradiance": null,
+    "optical_power": null,
+    "total_energy": null,
+    "source_dimensions": null,
+    "pulsing": null,
+    "weighted_dose": null,
+    "thermal_condition": null,
+    "measurement_location": {
+     "status": "source_inaccessible",
+     "reason": "Full text paywalled: ScienceDirect shows only a preview ('Access through your organization' / 'Purchase PDF'); not in PMC/Europe PMC (inPMC N); Strathclyde Pure record has no file. Methods not readable; not purchased. "
+    }
+   },
+   "arms": [
+    {
+     "label": "Study A: unoccupied room, before / 24 h EDS on / after switch-off",
+     "role": "intervention",
+     "light_condition": "HINS-light EDS on (before-after, same room)",
+     "n": 30,
+     "n_quote": "30 samples collected before the HINS-light EDS was switched on",
+     "location": "Methods preview (ScienceDirect)",
+     "maps_to": "PRO-MACLEAN2010-1",
+     "note": "n = contact-plate samples per sampling round, not patients; ~90% reduction"
+    },
+    {
+     "label": "Study B: room occupied by MRSA-infected burns patient",
+     "role": "intervention",
+     "light_condition": "HINS-light EDS on",
+     "n": null,
+     "n_quote": null,
+     "location": "Abstract",
+     "maps_to": "PRO-MACLEAN2010-1",
+     "note": "56-86% reductions; sample counts not readable"
+    },
+    {
+     "label": "Study C: on/off phases",
+     "role": "intervention",
+     "light_condition": "HINS-light EDS on, then off",
+     "n": null,
+     "n_quote": null,
+     "location": "Abstract",
+     "maps_to": "PRO-MACLEAN2010-1",
+     "note": "62% reduction; counts returned to normal two days after switch-off"
+    },
+    {
+     "label": "EDS off periods (before-after comparator)",
+     "role": "control",
+     "light_condition": "standard room lighting, EDS off",
+     "n": null,
+     "n_quote": null,
+     "location": "Abstract",
+     "maps_to": null,
+     "note": "Within-room before/after comparison, not randomised"
+    }
+   ],
+   "hardware_used": {
+    "description": "Ceiling-mounted HINS-light Environmental Decontamination System (405 nm)",
+    "quote": "The ceiling-mounted HINS-light EDS emits high-intensity 405 nm light",
+    "location": "Abstract",
+    "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312"
+   },
+   "corrections": [],
+   "conflicts": [],
+   "notes": "Irradiance, exposure hours, unit count and room geometry remain unknown (paywall). Abstract claim that the light is 'harmless to patients and staff' is the authors' statement; no safety outcome measured in the abstract."
+  },
+  {
+   "protocol_id": "PRO-BUONANNO2020-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Read in the cloud browser (WebFetch's summariser refused the page); Methods 'Far-UVC lamp and dosimetry', 'Experimental protocol', Tables 1-2, competing interests and change history read."
+    }
+   ],
+   "parameter_profile": "uv",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 222,
+     "unit": "nm",
+     "original": "222-nm",
+     "location": "Methods, Far-UVC lamp and dosimetry",
+     "quote": "The far-UVC source used in this study was a 12 W 222-nm KrCl excimer lamp module made by USHIO America (Item #9101711, Cypress, CA).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "222 nm (title)"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Filtered to reduce emission outside the 222 nm KrCl peak; no FWHM or band given.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "spd": {
+     "status": "reported",
+     "value": "filtered KrCl excimer, single 222 nm emission peak (proprietary optical filtering window)",
+     "unit": null,
+     "original": null,
+     "location": "Methods, Far-UVC lamp and dosimetry",
+     "quote": "The lamp is equipped with a proprietary optical filtering window to reduce lamp emissions outside of the 222 nm KrCl emission peak.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 90,
+     "unit": "uW/cm2",
+     "original": "approximately 90 μW/cm2",
+     "location": "Methods, Far-UVC lamp and dosimetry",
+     "quote": "Measurements using the silicon photodetector indicated an exposure intensity of approximately 90 μW/cm2 across the exposure area.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+     "measurement_location": "across the exposure window area, at the position of the aerosol",
+     "uncertainty": null,
+     "reason": "Authors then 'conservatively estimated the intensity across the entire exposure area to be 100 μW/cm2' allowing ~15% reflectance from the aluminium back surface; 100 μW/cm2 is what the 2 mJ/cm2 dose is based on.",
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "UV-C exposure of aerosol; photometric quantities not applicable.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not a viewed source.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No eye; UV-C.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 20,
+     "unit": "s",
+     "original": "approximately 20 seconds",
+     "location": "Methods, Benchtop aerosol irradiation chamber",
+     "quote": "The volume of the UV exposure region was 4.2 L so each aerosol was exposed for approximately 20 seconds as it traversed the window.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Per-particle exposure; each sampling run lasted 30 minutes with the lamp on.",
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": [
+      0.5,
+      2.0
+     ],
+     "unit": "mJ/cm2",
+     "original": "0.5, 1.0 and 2.0 mJ/cm2",
+     "location": "Methods, Experimental protocol",
+     "quote": "thereby delivering the three test doses of 0.5, 1.0 and 2.0 mJ/cm2.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Delivered test doses (plus 0 = lamp off). The previous 1.2 and 1.7 mJ/cm2 are fitted D99.9 outcome values (Table 2), not exposure parameters; moved to the effect.",
+     "change": "corrected",
+     "previous": "[1.2, 1.7] mJ/cm2 (D99.9 results)"
+    },
+    "area": {
+     "status": "derived",
+     "value": 665.6,
+     "unit": "cm2",
+     "original": "26 cm × 25.6 cm",
+     "location": "Methods, Benchtop aerosol irradiation chamber",
+     "quote": "directed at the 26 cm × 25.6 cm × 254 μm UV-transmitting plastic window",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Exposure window area; derivation 26 cm x 25.6 cm = 665.6 cm2 (window dimensions, Methods).",
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "distance": {
+     "status": "reported",
+     "value": 22,
+     "unit": "cm",
+     "original": "22 cm",
+     "location": "Methods, Far-UVC lamp and dosimetry",
+     "quote": "The lamp was positioned 22 cm away from the exposure chamber window and directed at the center of the window.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "lamp directed at the centre of the chamber window",
+     "unit": null,
+     "original": null,
+     "location": "Methods, Far-UVC lamp and dosimetry",
+     "quote": "The lamp was positioned 22 cm away from the exposure chamber window and directed at the center of the window.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "anatomical_location": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No human or tissue exposure; aerosolised virus.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "time_of_day": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Laboratory chamber.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "frequency": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Single pass of aerosol through the beam per sampling run.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "period": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No repeated schedule.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "population": {
+     "status": "reported",
+     "value": "aerosolised human coronaviruses HCoV-229E and HCoV-OC43",
+     "unit": null,
+     "original": null,
+     "location": "Methods, Viral strains",
+     "quote": "HCoV-229E (VR-740) and HCoV-OC43 (VR-1558) were propagated in human diploid lung MRC-5 fibroblasts (CCL-171) and WI-38 (CCL-75), respectively",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "spectral_irradiance": null,
+    "optical_power": {
+     "status": "not_reported",
+     "reason": "Lamp is described as a '12 W' module (rated, not stated as optical output); optical power not reported."
+    },
+    "total_energy": null,
+    "source_dimensions": {
+     "status": "not_reported",
+     "reason": "Lamp module dimensions not given; chamber window 26 cm x 25.6 cm x 254 μm (TOPAS) is the exposure aperture."
+    },
+    "pulsing": {
+     "status": "not_reported",
+     "reason": "Continuous operation during 30-min sampling implied."
+    },
+    "weighted_dose": {
+     "status": "not_reported",
+     "reason": "Doses are incident 222 nm radiant exposure (unweighted). Discussion cites a regulatory limit 'of 23 mJ/cm2 per 8-hour exposure' (abstract '~3 mJ/cm2/hour'), not a dose given in the experiment."
+    },
+    "thermal_condition": {
+     "status": "reported",
+     "value": "chamber average 24 °C, average RH 66%",
+     "quote": "The chamber operated at an average relative humidity of 66% and an average temperature of 24 °C across all runs.",
+     "location": "Methods, Irradiation chamber performance",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/"
+    },
+    "measurement_location": {
+     "status": "reported",
+     "value": "within the chamber at the position of the aerosol (Newport 818-UV/DB detector, 843-R meter)",
+     "quote": "Dosimetry was performed prior to starting an experiment to measure the fluence within the chamber at the position of the aerosol.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/"
+    }
+   },
+   "arms": [
+    {
+     "label": "0 mJ/cm2 (lamp off)",
+     "role": "control",
+     "light_condition": "excimer lamp turned off",
+     "n": null,
+     "n_quote": "Zero-dose control studies were conducted with the excimer lamp turned off.",
+     "location": "Methods, Experimental protocol",
+     "maps_to": null,
+     "note": ""
+    },
+    {
+     "label": "0.5 mJ/cm2",
+     "role": "intervention",
+     "light_condition": "222 nm, two attenuating sheets",
+     "n": null,
+     "n_quote": null,
+     "location": "Methods",
+     "maps_to": "PRO-BUONANNO2020-1",
+     "note": ""
+    },
+    {
+     "label": "1.0 mJ/cm2",
+     "role": "intervention",
+     "light_condition": "222 nm, one attenuating sheet",
+     "n": null,
+     "n_quote": null,
+     "location": "Methods",
+     "maps_to": "PRO-BUONANNO2020-1",
+     "note": ""
+    },
+    {
+     "label": "2.0 mJ/cm2",
+     "role": "intervention",
+     "light_condition": "222 nm, ~100 μW/cm2 x ~20 s",
+     "n": null,
+     "n_quote": null,
+     "location": "Methods",
+     "maps_to": "PRO-BUONANNO2020-1",
+     "note": "Repeat experiments: n = 3 (HCoV-229E), n = 4 (HCoV-OC43) per Figure 1 legend and Data analysis"
+    }
+   ],
+   "hardware_used": {
+    "description": "USHIO America 12 W 222-nm KrCl excimer lamp module, Item #9101711, proprietary filtering window",
+    "quote": "The far-UVC source used in this study was a 12 W 222-nm KrCl excimer lamp module made by USHIO America (Item #9101711, Cypress, CA).",
+    "location": "Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/"
+   },
+   "corrections": [
+    {
+     "field": "energy_density",
+     "previous": "[1.2, 1.7] mJ/cm2",
+     "updated": "[0.5, 2.0] mJ/cm2 delivered (0, 0.5, 1.0, 2.0)",
+     "reason": "1.2/1.7 are fitted D99.9 results, not exposure conditions",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+     "location": "Methods, Experimental protocol; Table 2"
+    },
+    {
+     "field": "irradiance/duration/distance/area",
+     "previous": "unavailable (Methods not extracted in earlier rounds)",
+     "updated": "90 μW/cm2 (100 estimated), ~20 s per particle, 22 cm, 665.6 cm2 window",
+     "reason": "Methods now read",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "regulatory exposure limit used for the time-to-inactivation estimates",
+     "values": [
+      "~3 mJ/cm2/hour (Abstract)",
+      "23 mJ/cm2 per 8-hour exposure (Discussion)"
+     ],
+     "where": [
+      "Abstract",
+      "Discussion"
+     ],
+     "kind": "rounding",
+     "note": "23/8 = 2.9 mJ/cm2 per hour; same limit, rounded."
+    },
+    {
+     "what": "irradiance basis of dose",
+     "values": [
+      "~90 μW/cm2 measured",
+      "100 μW/cm2 conservative estimate incl. ~15% reflection"
+     ],
+     "where": [
+      "Methods",
+      "Methods"
+     ],
+     "kind": "rounding",
+     "note": "Not a contradiction; dose 2 mJ/cm2 = 100 μW/cm2 x 20 s."
+    }
+   ],
+   "notes": "Laboratory chamber only; no human exposure. Competing interests: D.J.B. holds a granted patent on filtered 222 nm UV virus inactivation, has a non-financial collaboration with Eden Park Illumination; Columbia University has licensed UV technology to USHIO Inc. The Competing Interests section was revised (original incomplete), an Editor's Note (9/19/2021) says the statement is under dispute, and a Correction was published (10.1038/s41598-021-97508-9). UV records stay informational/high-risk."
+  },
+  {
+   "protocol_id": "PRO-EADIE2021-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods, Results, Discussion read; PMID 33471372, DOI 10.1111/php.13385, Photochem Photobiol 97(3):527-531 shown."
+    }
+   ],
+   "parameter_profile": "uv",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 222,
+     "unit": "nm",
+     "original": "peak wavelength emission at 222 nm",
+     "location": "Methods",
+     "quote": "a filtered KrCl excimer far‐UVC system with a peak wavelength emission at 222 nm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Spectrum measured (Bentham IDR300 spectroradiometer) and shown normalised in Figure 1; no bandwidth/FWHM stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "spd": {
+     "status": "reported",
+     "value": "filtered KrCl excimer, peak 222 nm; measured spectrum in Figure 1 (normalised)",
+     "unit": null,
+     "original": null,
+     "location": "Methods, Figure 1",
+     "quote": "a filtered KrCl excimer far‐UVC system with a peak wavelength emission at 222 nm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 6.1,
+     "unit": "mW/cm2",
+     "original": "6.1 mW cm−2",
+     "location": "Methods",
+     "quote": "Average irradiance on the skin surface from the filtered far‐UVC source was 6.1 mW cm−2 in the wavelength range 200–400 nm.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "measurement_location": "skin surface; integrated 200-400 nm",
+     "uncertainty": null,
+     "reason": "One exposure with additional filtering had 5.8 mW cm−2. Radiometer IL1400A/SEL220 calibrated against the spectroradiometer.",
+     "change": "unchanged",
+     "previous": "6.1 mW/cm2 (measurement band/location not recorded)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "UV-C skin exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not a viewed source.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "UV-C skin exposure; eye not studied.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "duration": {
+     "status": "reported",
+     "value": [
+      250,
+      3000
+     ],
+     "unit": "s",
+     "original": "250, 1000, 2000 and 3000 s",
+     "location": "Methods",
+     "quote": "for exposure times of 250, 1000, 2000 and 3000 s.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Four discrete exposure times (fragment of the site sentence).",
+     "change": "unchanged",
+     "previous": null
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": [
+      1500,
+      18000
+     ],
+     "unit": "mJ/cm2",
+     "original": "1500, 6000, 12 000 and 18 000 mJ cm−2",
+     "location": "Methods",
+     "quote": "The inner forearm exposures were 1500, 6000, 12 000 and 18 000 mJ cm−2.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Unweighted radiant exposure (200-400 nm). Four discrete doses.",
+     "change": "reclassified",
+     "previous": "derived [1500, 18000]"
+    },
+    "area": {
+     "status": "derived",
+     "value": 25,
+     "unit": "cm2",
+     "original": "5 × 5 cm areas",
+     "location": "Methods",
+     "quote": "5 × 5 cm areas on the left and right inner forearms were exposed on several occasions",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Per exposure site: 5 cm x 5 cm = 25 cm2.",
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Source-to-skin distance not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "left and right inner forearms",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "5 × 5 cm areas on the left and right inner forearms were exposed on several occasions",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "self-exposures on several occasions (number of sessions not given)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "A 37‐year‐old male, Fitzpatrick Skin Type II, performed multiple self‐exposures",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "period": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Overall study span not stated; follow-up hourly 0-12 h and at 24 h after exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "population": {
+     "status": "reported",
+     "value": "1 adult (37-year-old male), Fitzpatrick skin type II",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "A 37‐year‐old male, Fitzpatrick Skin Type II, performed multiple self‐exposures",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "1 adult, Fitzpatrick skin type II"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "spectral_irradiance": null,
+    "optical_power": null,
+    "total_energy": null,
+    "source_dimensions": null,
+    "pulsing": null,
+    "weighted_dose": {
+     "status": "not_reported",
+     "reason": "No CIE-erythema-weighted dose, SED or MED for this device; doses are unweighted. The 40-50 mJ cm−2 MED in the Discussion refers to an unfiltered device in another study."
+    },
+    "thermal_condition": null,
+    "measurement_location": {
+     "status": "reported",
+     "value": "skin surface (200-400 nm band)",
+     "quote": "Average irradiance on the skin surface from the filtered far‐UVC source was 6.1 mW cm−2 in the wavelength range 200–400 nm.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665"
+    }
+   },
+   "arms": [
+    {
+     "label": "1500 mJ/cm2 (250 s)",
+     "role": "intervention",
+     "light_condition": "filtered 222 nm, 6.1 mW/cm2",
+     "n": 1,
+     "n_quote": "A 37‐year‐old male, Fitzpatrick Skin Type II, performed multiple self‐exposures",
+     "location": "Methods",
+     "maps_to": "PRO-EADIE2021-1",
+     "note": "within-subject dose levels"
+    },
+    {
+     "label": "6000 mJ/cm2 (1000 s)",
+     "role": "intervention",
+     "light_condition": "as above",
+     "n": 1,
+     "n_quote": null,
+     "location": "Methods",
+     "maps_to": "PRO-EADIE2021-1",
+     "note": ""
+    },
+    {
+     "label": "12 000 mJ/cm2 (2000 s)",
+     "role": "intervention",
+     "light_condition": "as above",
+     "n": 1,
+     "n_quote": null,
+     "location": "Methods",
+     "maps_to": "PRO-EADIE2021-1",
+     "note": "tape stripping 1 h after one 2000 s exposure"
+    },
+    {
+     "label": "18 000 mJ/cm2 (3000 s)",
+     "role": "intervention",
+     "light_condition": "as above",
+     "n": 1,
+     "n_quote": null,
+     "location": "Methods",
+     "maps_to": "PRO-EADIE2021-1",
+     "note": ""
+    },
+    {
+     "label": "additional-filtering exposure",
+     "role": "comparator",
+     "light_condition": "222 nm with additional filtering, 5.8 mW/cm2",
+     "n": 1,
+     "n_quote": "For the exposure with additional filtering, the average irradiance on the skin surface was 5.8 mW cm−2.",
+     "location": "Methods",
+     "maps_to": null,
+     "note": "dose for this exposure not extracted"
+    }
+   ],
+   "hardware_used": {
+    "description": "SafeZoneUVC filtered KrCl excimer system (Ushio Inc., Tokyo)",
+    "quote": "a filtered KrCl excimer far‐UVC system with a peak wavelength emission at 222 nm",
+    "location": "Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665"
+   },
+   "corrections": [
+    {
+     "field": "energy_density",
+     "previous": "derived",
+     "updated": "reported",
+     "reason": "Doses are stated verbatim in Methods",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "location": "Methods"
+    },
+    {
+     "field": "area / anatomical_location",
+     "previous": "unavailable",
+     "updated": "5 x 5 cm sites (25 cm2 derived), inner forearms",
+     "reason": "stated in Methods",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [],
+   "notes": "n = 1 self-experiment by an author; eye not investigated ('The ICNIRP limits of exposure also apply to the eye, which this study has not investigated.'). Doses far above exposure limits; informational/high-risk only. Arithmetic check: 6.1 mW/cm2 x 250 s = 1525 mJ/cm2, x 3000 s = 18 300 mJ/cm2 (stated as 1500 and 18 000; rounding)."
+  },
+  {
+   "protocol_id": "PRO-FUKUI2020-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods, Results, figure legends read; trial registration UMIN000027449 stated in text."
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1542/peds.2022-058859%22%20OR%20DOI:%2210.1016/j.jhin.2010.07.010%22%20OR%20DOI:%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI:%2210.1080/09273948.2020.1834587%22%20OR%20DOI:%2210.1371/journal.pone.0235948%22%20OR%20DOI:%2210.1128/AEM.01892-08%22&format=json&resultType=lite&pageSize=10",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "PMID 32785216, PMC7423062, DOI 10.1371/journal.pone.0235948, PLoS One 15(8):e0235948, pubType clinical trial phase I."
+    }
+   ],
+   "parameter_profile": "uv",
+   "exposure_basis": "trial_arm",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 222,
+     "unit": "nm",
+     "original": "222 nm",
+     "location": "Figure 2 legend",
+     "quote": "with the maximum output wavelength being 222 nm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "bandwidth": {
+     "status": "reported",
+     "value": [
+      200,
+      230
+     ],
+     "unit": "nm",
+     "original": "200 to 230 nm",
+     "location": "Methods",
+     "quote": "an optical filter that restricts spectra emitting light ranging from 200 to 230 nm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Filter pass band, not FWHM.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "spd": {
+     "status": "reported",
+     "value": "Kr-Cl excimer lamp with optical filter (200-230 nm)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "an optical filter that restricts spectra emitting light ranging from 200 to 230 nm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 5.5,
+     "unit": "mW/cm2",
+     "original": "5.5 mW/cm2",
+     "location": "Methods",
+     "quote": "and was observed to be 5.5 mW/cm2",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Measured with an S-172/UIT250 accumulated UV meter (Ushio); measurement position not stated. Fragment of the irradiance sentence.",
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "UV-C skin exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not a viewed source.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "UV-C skin exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "duration": {
+     "status": "derived",
+     "value": [
+      9.1,
+      90.9
+     ],
+     "unit": "s",
+     "original": null,
+     "location": "Methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Derivation: time = dose / irradiance; 50 mJ/cm2 / 5.5 mW/cm2 = 9.1 s; 500 mJ/cm2 / 5.5 mW/cm2 = 90.9 s (doses Methods Steps 1-1, 1-2, 2; irradiance Methods). No exposure time is stated in the paper; device 'can monitor the irradiation time' (Fig 3 legend).",
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": [
+      50,
+      500
+     ],
+     "unit": "mJ/cm2",
+     "original": "50-500 mJ/cm2",
+     "location": "Results / Methods",
+     "quote": "no erythema was observed in all 20 participants at all doses (50–500 mJ/cm2) of 222-nm UVC irradiation",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Step 1-1: 50, 100, 200; Step 1-2: 300, 400, 500 (only if no erythema); Step 2: 500 mJ/cm2. Unweighted.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Irradiated field size not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Irradiation distance not stated ('handy irradiation port').",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "back, between T3 and T12 vertebrae",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "irradiated at the portion between the third thoracic vertebra and the 12th thoracic vertebrae",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "frequency": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Single irradiation per test site; no repeat schedule stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "period": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Erythema read 24 h later; swabs 5 and 30 min; biopsy within 1 h; no treatment period.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "population": {
+     "status": "reported",
+     "value": "20 healthy male volunteers, mean age 33.7 (26-43) years",
+     "unit": null,
+     "original": null,
+     "location": "Results",
+     "quote": "All 20 enrolled volunteers were men with a mean age of 33.7 (26–43) years.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "20 healthy volunteers"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "spectral_irradiance": null,
+    "optical_power": null,
+    "total_energy": null,
+    "source_dimensions": null,
+    "pulsing": null,
+    "weighted_dose": {
+     "status": "not_reported",
+     "reason": "Unweighted doses; MED defined from observed erythema (none found up to 500 mJ/cm2)."
+    },
+    "thermal_condition": null,
+    "measurement_location": {
+     "status": "not_reported",
+     "reason": "Meter position relative to skin not stated."
+    }
+   },
+   "arms": [
+    {
+     "label": "Step 1-1: 50, 100, 200 mJ/cm2",
+     "role": "intervention",
+     "light_condition": "222 nm, back skin sites",
+     "n": 20,
+     "n_quote": "This trial was conducted on 20 healthy volunteers.",
+     "location": "Abstract/Methods",
+     "maps_to": "PRO-FUKUI2020-1",
+     "note": "single-arm, within-subject dose sites"
+    },
+    {
+     "label": "Step 1-2: 300, 400, 500 mJ/cm2",
+     "role": "intervention",
+     "light_condition": "222 nm; only participants without erythema in Step 1-1",
+     "n": 20,
+     "n_quote": "no erythema was observed in all 20 participants at all doses (50–500 mJ/cm2)",
+     "location": "Results",
+     "maps_to": "PRO-FUKUI2020-1",
+     "note": ""
+    },
+    {
+     "label": "Step 2: 500 mJ/cm2 (bactericidal + CPD)",
+     "role": "intervention",
+     "light_condition": "222 nm, 500 mJ/cm2",
+     "n": 19,
+     "n_quote": "In all 20 sets of samples, one set was accidentally discarded before the colony number was counted.",
+     "location": "Results",
+     "maps_to": "PRO-FUKUI2020-1",
+     "note": "19 analysed for colonies"
+    },
+    {
+     "label": "non-irradiated skin region (CPD) / pre-irradiation swab (bacteria)",
+     "role": "control",
+     "light_condition": "no UV",
+     "n": 20,
+     "n_quote": null,
+     "location": "Methods",
+     "maps_to": null,
+     "note": "within-subject comparators"
+    }
+   ],
+   "hardware_used": {
+    "description": "SafeZoneUVC 222 nm device (Ushio Inc.), Kr-Cl excimer lamp with 200-230 nm optical filter, handy irradiation port",
+    "quote": "It has a handy irradiation port and can monitor the irradiation time.",
+    "location": "Methods / Fig 3 legend",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062"
+   },
+   "corrections": [
+    {
+     "field": "irradiance",
+     "previous": "unavailable",
+     "updated": "5.5 mW/cm2",
+     "reason": "stated in Methods",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "location": "Methods"
+    },
+    {
+     "field": "population",
+     "previous": "20 healthy volunteers",
+     "updated": "20 healthy men, mean age 33.7 (26-43)",
+     "reason": "Results",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+     "location": "Results"
+    }
+   ],
+   "conflicts": [],
+   "notes": "Ushio Inc. is an author affiliation and the device maker. The existing limitation 'Three authors received salaries from USHIO' was not re-found in the PMC text read (no funding/competing-interests passage surfaced); keep only as unverified. Eye not assessed; no eye-protection statement found."
+  },
+  {
+   "protocol_id": "PRO-KOUSHA2023-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods, Results, Table 1 read; Figure S1 (spectrum) not readable as text. PMID 37029739, DOI 10.1111/php.13805, Photochem Photobiol 100(1):137-145 shown."
+    }
+   ],
+   "parameter_profile": "uv",
+   "exposure_basis": "trial_arm",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 222,
+     "unit": "nm",
+     "original": "222 nm",
+     "location": "Methods",
+     "quote": "primary emission wavelength of 222 nm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No bandwidth in text; spectrum only in Figure S1 (not readable as text).",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "spd": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Lamp spectral irradiance is given only as Supplementary Figure S1 (graph); not readable with the tools used.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 11.5,
+     "unit": "uW/cm2",
+     "original": "11.5 μW cm−2",
+     "location": "Methods",
+     "quote": "Directly under the lamp, at a height of 2 m from the ground, the measured irradiance was 11.5 μW cm−2.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+     "measurement_location": "directly under a lamp, 2 m above floor (not at the eye)",
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "11.5 uW/cm2 (measurement location only in note)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "UV-C room exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not a viewed source.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "UV-C room exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 6,
+     "unit": "h",
+     "original": "6 h (ten o'clock to four o'clock)",
+     "location": "Methods",
+     "quote": "a 6 h exposure would result in a UV dose of 248 mJ cm−2 with the lamps on continuously.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable; '10:00 to 16:00' in notes"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": [
+      24.8,
+      248
+     ],
+     "unit": "mJ/cm2",
+     "original": "248 mJ cm−2 (continuous); 24.8 mJ cm−2 (duty cycle)",
+     "location": "Methods",
+     "quote": "a 6 h exposure would result in a UV dose of 248 mJ cm−2 with the lamps on continuously.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+     "measurement_location": "point 2 m above floor directly under a lamp (authors' calculation, not measured at eye)",
+     "uncertainty": null,
+     "reason": "Authors' calculated dose at the measurement point; duty cycle: '72 cycles within 6 h which would result in a UV dose of 24.8 mJ cm−2'. Measured head-top dosimeters: up to 50 mJ cm−2; eye dose not measured. Unweighted; weighting not stated.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "area": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Whole-room exposure (room 12 m × 5.9 m × 3 m); no exposed skin/eye area defined.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Lamp-to-eye distance not given; irradiance reported at 2 m height under a lamp in a 3 m high room.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "ceiling-installed lamps (eight)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "Eight filtered KrCl excimer lamps (Biotile, Biocare UV) were installed in the ceiling",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "ceiling-mounted, directed downward (paraphrase, 'directed downward' not found)"
+    },
+    "anatomical_location": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ambient whole-room exposure of seated occupants; dosimeters on top of head; eye symptoms are the outcome.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "time_of_day": {
+     "status": "reported",
+     "value": "10:00-16:00",
+     "unit": null,
+     "original": "from ten o'clock in the morning to four o'clock in the afternoon",
+     "location": "Methods",
+     "quote": "from ten o'clock in the morning to four o'clock in the afternoon.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "duty cycle 30 s on / 270 s off (1:9), or continuous, or no lamps",
+     "unit": null,
+     "original": "30 s on, 270 s off (1:9)",
+     "location": "Methods",
+     "quote": "Far‐UVC Lamps with a DUTY cycle of 30 s on, 270 s off (1:9).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "period": {
+     "status": "reported",
+     "value": "3 study days per participant (one per condition), at least 3 days apart",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "The three scenarios were randomly assigned to study day 1, 2 or 3.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "'at least 3 days apart' from summary of Methods, not quoted verbatim",
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "population": {
+     "status": "reported",
+     "value": "37 adult volunteers in a simulated office (38 recruited)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "A total of 38 participants were recruited for the study with one failing to attend the first study day.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    }
+   },
+   "channels": [],
+   "extra": {
+    "spectral_irradiance": {
+     "status": "source_inaccessible",
+     "reason": "Figure S1 only (graph)."
+    },
+    "optical_power": null,
+    "total_energy": null,
+    "source_dimensions": null,
+    "pulsing": {
+     "status": "reported",
+     "value": "30 s on / 270 s off (1:9) in the duty-cycle condition",
+     "quote": "Far‐UVC Lamps with a DUTY cycle of 30 s on, 270 s off (1:9).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573"
+    },
+    "weighted_dose": {
+     "status": "not_reported",
+     "reason": "Whether doses are unweighted or ACGIH/ICNIRP-effective is not stated; no TLV statement found."
+    },
+    "thermal_condition": null,
+    "measurement_location": {
+     "status": "reported",
+     "value": "irradiance: 2 m above floor directly under a lamp; dosimeters: top of head (caps)",
+     "quote": "Directly under the lamp, at a height of 2 m from the ground, the measured irradiance was 11.5 μW cm−2.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573"
+    }
+   },
+   "arms": [
+    {
+     "label": "no lamps",
+     "role": "control",
+     "light_condition": "NO Far-UVC Lamps switched on",
+     "n": 37,
+     "n_quote": "A total of 38 participants were recruited for the study with one failing to attend the first study day.",
+     "location": "Methods/Table 1",
+     "maps_to": null,
+     "note": "within-participant crossover; groups A-E (8, 4, 7, 10, 8)"
+    },
+    {
+     "label": "duty cycle",
+     "role": "intervention",
+     "light_condition": "30 s on / 270 s off, calc. 24.8 mJ/cm2 per 6 h at 2 m",
+     "n": 37,
+     "n_quote": null,
+     "location": "Methods",
+     "maps_to": "PRO-KOUSHA2023-1",
+     "note": "per-condition n not separately stated"
+    },
+    {
+     "label": "continuous",
+     "role": "intervention",
+     "light_condition": "lamps on all the time, calc. 248 mJ/cm2 per 6 h at 2 m; head dosimeters up to 50 mJ/cm2",
+     "n": 37,
+     "n_quote": null,
+     "location": "Methods/Abstract",
+     "maps_to": "PRO-KOUSHA2023-1",
+     "note": "The current single record mixes the duty-cycle and continuous arms (energy_density range spans both); integrator may split."
+    }
+   ],
+   "hardware_used": {
+    "description": "Eight filtered KrCl excimer lamps (Biotile, Biocare UV), ceiling-installed",
+    "quote": "Eight filtered KrCl excimer lamps (Biotile, Biocare UV) were installed in the ceiling",
+    "location": "Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573"
+   },
+   "corrections": [
+    {
+     "field": "time_of_day / duration",
+     "previous": "unavailable",
+     "updated": "10:00-16:00, 6 h",
+     "reason": "stated in Methods",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+     "location": "Methods"
+    },
+    {
+     "field": "orientation",
+     "previous": "ceiling-mounted, directed downward",
+     "updated": "installed in the ceiling",
+     "reason": "'directed downward' was a paraphrase not found in text",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [],
+   "notes": "Randomised order of conditions to study days; participants not blinded; questionnaires only (SPEED, OSDI), no ophthalmic examination. Arithmetic check: 11.5 μW/cm2 x 21 600 s = 248.4 mJ/cm2; 72 x 30 s x 11.5 = 24.8 mJ/cm2 (consistent). Record 'ocular': false although eye discomfort is the outcome; integrator may want ocular true."
+  },
+  {
+   "protocol_id": "PRO-SUGIHARA2024-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods, Results, Table 2, conflict-of-interest statement read; page shows DOI and date 2024-08-19 but not journal/volume/PMID."
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1111/php.14016%22&format=json&resultType=core",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "PMID 39161063, PMC11913762, Photochemistry and photobiology 101(2):517-526, print 2025-03-01, first published 2024-08-19."
+    }
+   ],
+   "parameter_profile": "uv",
+   "exposure_basis": "trial_arm",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 222,
+     "unit": "nm",
+     "original": "peak wavelength of 222 nm",
+     "location": "Methods",
+     "quote": "Each unit emitted a peak wavelength of 222 nm and had a cut‐off filter that cut wavelengths longer than 230 nm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Cut-off filter above 230 nm; no FWHM given.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "spd": {
+     "status": "reported",
+     "value": "KrCl excimer, peak 222 nm, cut-off filter >230 nm",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "Each unit emitted a peak wavelength of 222 nm and had a cut‐off filter that cut wavelengths longer than 230 nm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": [
+      3.1,
+      3.4
+     ],
+     "unit": "uW/cm2",
+     "original": "3.1–3.4 μW/cm2",
+     "location": "Methods",
+     "quote": "at the same irradiance (3.1–3.4 μW/cm2)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+     "measurement_location": "subject's eye level, behind the transmitting spectacle lens",
+     "uncertainty": null,
+     "reason": "Measured with VUV-S172/UIT-250 (USHIO).",
+     "change": "unchanged",
+     "previous": "3.1-3.4 uW/cm2 (measurement location not recorded)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "UV-C ocular exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "UV-C lamp; luminance not relevant.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "UV-C exposure; not a circadian protocol.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "duration": {
+     "status": "reported",
+     "value": [
+      2,
+      6
+     ],
+     "unit": "h",
+     "original": "2, 4 or 6 h",
+     "location": "Methods",
+     "quote": "exposed to 222‐nm UVC at doses of 22, 50, and 75 mJ/cm2",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Discrete durations 2 h (22 mJ/cm2), 4 h (50) and 6 h (75) per Methods dose assignment; quote is the abstract dose fragment.",
+     "change": "added",
+     "previous": "unavailable; '[2, 4, 6] h' in notes"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": [
+      22,
+      75
+     ],
+     "unit": "mJ/cm2",
+     "original": "22, 50, and 75 mJ/cm2",
+     "location": "Abstract / Methods",
+     "quote": "exposed to 222‐nm UVC at doses of 22, 50, and 75 mJ/cm2",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+     "measurement_location": "eye level behind spectacle lens",
+     "uncertainty": null,
+     "reason": "Three discrete doses; unweighted 222 nm radiant exposure (weighting not stated). Context in paper: ACGIH TLV for 222 nm previously 22 mJ/cm2 per day, 'now been revised to 160 mJ/cm2 per day'.",
+     "change": "added",
+     "previous": "unavailable; '[22, 50, 75] mJ/cm2' in notes"
+    },
+    "area": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Free-field exposure of the eye from a lamp at 200 cm; no defined irradiated area.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "distance": {
+     "status": "reported",
+     "value": 200,
+     "unit": "cm",
+     "original": "200 cm",
+     "location": "Methods",
+     "quote": "adjusted so that the distance between the subject's eyes and the UVC lamp was 200 cm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "subject seated facing a TV monitor (watching a movie), lamp 200 cm from the eyes",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "the subjects spent time watching a movie on a TV monitor",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Earlier text 'lamp placed under the viewed monitor' was a paraphrase; lamp position relative to the monitor not re-confirmed verbatim.",
+     "change": "corrected",
+     "previous": "lamp under a TV monitor the subjects watched (paraphrase)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "right eye irradiated; left (control) eye behind UV-cut filter (~0.3% transmittance at 222 nm)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "The filter cut wavelengths shorter than 400 nm, and the transmittance was around 0.3% at 222 nm.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "right eye irradiated; left eye behind UV-cut filter (paraphrase)"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No clock time given.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "frequency": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "One irradiation session per subject implied; not stated as a schedule.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "period": {
+     "status": "reported",
+     "value": "follow-up: baseline, 24 h, 1, 3 and 6 months",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "Baseline (within 1 week before), 24 h, and 1, 3, and 6 months after irradiation",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Quote reconstructed from the Methods list via the reader; verify exact wording.",
+     "change": "unchanged",
+     "previous": "follow-up to 6 months"
+    },
+    "population": {
+     "status": "reported",
+     "value": "5 healthy adults, 29-47 years (mean 40.0 ± 7.3), 4 male",
+     "unit": null,
+     "original": null,
+     "location": "Abstract / Methods",
+     "quote": "This prospective, interventional study involved five subjects aged 29–47 years",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    }
+   },
+   "channels": [],
+   "extra": {
+    "spectral_irradiance": null,
+    "optical_power": null,
+    "total_energy": null,
+    "source_dimensions": null,
+    "pulsing": null,
+    "weighted_dose": {
+     "status": "not_reported",
+     "reason": "Doses are 222 nm radiant exposure; no ACGIH/ICNIRP effective dose computed. Paper cites ACGIH TLV 22 mJ/cm2 (previous) and 160 mJ/cm2 per day (revised)."
+    },
+    "thermal_condition": null,
+    "measurement_location": {
+     "status": "reported",
+     "value": "subject's eye level behind the transmitting spectacle lens",
+     "quote": "the irradiance was measured at the subject's eye level behind the transmitting spectacle lens with an ultraviolet irradiance meter (VUV‐S172/UIT‐250 USHIO INC)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/"
+    }
+   },
+   "arms": [
+    {
+     "label": "22 mJ/cm2 (2 h)",
+     "role": "intervention",
+     "light_condition": "222 nm, 3.1-3.4 μW/cm2 at eye, right eye",
+     "n": 1,
+     "n_quote": "22 mJ/cm2 (n = 1, study ID = UVC01)",
+     "location": "Methods",
+     "maps_to": "PRO-SUGIHARA2024-1",
+     "note": ""
+    },
+    {
+     "label": "50 mJ/cm2 (4 h)",
+     "role": "intervention",
+     "light_condition": "as above",
+     "n": 2,
+     "n_quote": "50 mJ/cm2 (n = 2, UVC02 and UVC03)",
+     "location": "Methods",
+     "maps_to": "PRO-SUGIHARA2024-1",
+     "note": ""
+    },
+    {
+     "label": "75 mJ/cm2 (6 h)",
+     "role": "intervention",
+     "light_condition": "as above",
+     "n": 2,
+     "n_quote": null,
+     "location": "Methods",
+     "maps_to": "PRO-SUGIHARA2024-1",
+     "note": "UVC04, UVC05 (quote not captured verbatim)"
+    },
+    {
+     "label": "fellow (left) eye behind UV-cut filter",
+     "role": "control",
+     "light_condition": "~0.3% transmittance at 222 nm",
+     "n": 5,
+     "n_quote": "The filter cut wavelengths shorter than 400 nm, and the transmittance was around 0.3% at 222 nm.",
+     "location": "Methods",
+     "maps_to": null,
+     "note": "within-subject control eye"
+    }
+   ],
+   "hardware_used": {
+    "description": "Care222 U3-Z2 mercury-free KrCl excimer lamp unit (USHIO Inc.), cut-off filter >230 nm",
+    "quote": "A mercury‐free, KrCl excimer UVC lamp unit (Care222 model U3‐Z2, USHIO Inc., Tokyo, Japan)",
+    "location": "Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/"
+   },
+   "corrections": [
+    {
+     "field": "duration / energy_density",
+     "previous": "unavailable (values in notes)",
+     "updated": "2-6 h; 22-75 mJ/cm2 (discrete 22/50/75)",
+     "reason": "stated in source",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+     "location": "Methods/Abstract"
+    },
+    {
+     "field": "publication",
+     "previous": "journal/volume/PMID missing",
+     "updated": "Photochem Photobiol 101(2):517-526 (2025), PMID 39161063, e-pub 2024-08-19",
+     "reason": "Europe PMC record",
+     "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1111/php.14016%22&format=json&resultType=core",
+     "location": "Europe PMC"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "dose vs irradiance x time",
+     "values": [
+      "3.4 μW/cm2 x 6 h = 73.4 mJ/cm2 (max)",
+      "75 mJ/cm2 stated"
+     ],
+     "where": [
+      "Methods (irradiance)",
+      "Methods/Abstract (dose)"
+     ],
+     "kind": "arithmetic",
+     "note": "Stated 75 slightly exceeds max product; 4 h: 44.6-49.0 vs 50. Likely rounding or per-subject irradiance; not explained in text."
+    }
+   ],
+   "notes": "Deliberate ocular UV-C exposure in humans; ocular/high-risk, informational only. Funding: 'This study was conducted as contract research funded by Ushio Inc. to Shimane University.'; equipment provided by Ushio; author MS is an Ushio employee. Registration UMIN000042867."
+  },
+  {
+   "protocol_id": "PRO-SUGIHARA2025-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods, Results, Table 1 read; PMID 39659140, DOI 10.1111/php.14052, Photochem Photobiol 101(5):1343-1349 shown."
+    }
+   ],
+   "parameter_profile": "uv",
+   "exposure_basis": "observational_association",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 222,
+     "unit": "nm",
+     "original": "peak wavelength of 222 nm",
+     "location": "Methods",
+     "quote": "Each lamp emitted a peak wavelength of 222 nm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Filter blocks >230 nm; no FWHM.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "spd": {
+     "status": "reported",
+     "value": "KrCl excimer, peak 222 nm, filter blocking >230 nm (complete cutoff beyond 240 nm)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "was fitted with a filter to block wavelengths above 230 nm, ensuring a complete cutoff beyond 240 nm.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 0.002,
+     "unit": "mW/cm2",
+     "original": "approximately 0.002 mW/cm2",
+     "location": "Methods",
+     "quote": "the maximum irradiance at the eye level of the participant was calculated to be approximately 0.002 mW/cm2.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+     "measurement_location": "eye level of a participant seated at the slit lamp facing a patient",
+     "uncertainty": null,
+     "reason": "Calculated maximum from VUV-S172/UIT-250 measurements, not a measured eye-level value.",
+     "change": "unchanged",
+     "previous": "0.002 mW/cm2"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "UV-C room exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not a viewed source.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "UV-C room exposure.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "duration": {
+     "status": "reported",
+     "value": [
+      4.8,
+      7.3
+     ],
+     "unit": "h",
+     "original": "Stay in the room (h/week) 7.3 ± 2.6 (baseline) ... 5.5 ± 4.1 (36 months)",
+     "location": "Results, Table 1",
+     "quote": "Weekly room occupancy duration remained constant throughout the study (p = 0.38, mixed‐effects regression model).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Mean weekly occupancy per participant (h per week), range of visit means 4.8-7.3; not a per-session exposure time. Lamp on/off schedule not stated.",
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": [
+      13.2,
+      16.5
+     ],
+     "unit": "mJ/cm2",
+     "original": "13.2–16.5 mJ/cm2",
+     "location": "Discussion",
+     "quote": "(13.2–16.5 mJ/cm2 if a person of 170 cm tall stood and directly gazed at the lamp for the whole duration)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Authors' theoretical worst case, not measured; lamps were set to stay within 'the previous threshold limit of 22 mJ/cm2 over an 8‐h period' for a 170 cm person directly beneath. Actual individual doses not measured.",
+     "change": "unchanged",
+     "previous": "[13.2, 16.5] mJ/cm2"
+    },
+    "area": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Whole-room exposure; no defined exposed area.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Lamp-to-eye distance not stated; 240/230 cm are lamp heights above the floor (moved to orientation).",
+     "change": "corrected",
+     "previous": "[230, 240] cm (lamp mounting heights stored as distance)"
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "ceiling lamps mounted 240 cm (lamp 1) and 230 cm (lamp 2) above the floor",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "The units were mounted at heights of 240 cm (lamp 1) and 230 cm (lamp 2) above the floor.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "anatomical_location": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ambient whole-room occupational exposure; eyes examined as outcome.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Room/lamp operating hours not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "frequency": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Lamp on/off schedule not stated; occupancy summarised as h/week.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "period": {
+     "status": "reported",
+     "value": "36 months",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "at 1, 3, 6, 12, and 36 months after initiating work in the room",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Quote reconstructed via the reader; title gives 'A 36‐month clinical observation'.",
+     "change": "unchanged",
+     "previous": null
+    },
+    "population": {
+     "status": "reported",
+     "value": "4 male ophthalmologists working in the room (of 6 originally observed)",
+     "unit": null,
+     "original": null,
+     "location": "Methods",
+     "quote": "Of these six participants, four continued working in the same room.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "4 participants"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "spectral_irradiance": null,
+    "optical_power": null,
+    "total_energy": null,
+    "source_dimensions": null,
+    "pulsing": null,
+    "weighted_dose": {
+     "status": "not_reported",
+     "reason": "No effective/weighted dose; design target was the previous ACGIH TLV 22 mJ/cm2 per 8 h."
+    },
+    "thermal_condition": null,
+    "measurement_location": {
+     "status": "reported",
+     "value": "eye level of seated participant (calculated)",
+     "quote": "the maximum irradiance at the eye level of the participant was calculated to be approximately 0.002 mW/cm2.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/"
+    }
+   },
+   "arms": [
+    {
+     "label": "occupational room exposure",
+     "role": "intervention",
+     "light_condition": "two ceiling 222 nm KrCl lamps, ~0.002 mW/cm2 max at seated eye level (calculated)",
+     "n": 4,
+     "n_quote": "four participants underwent regular ocular examinations",
+     "location": "Abstract",
+     "maps_to": "PRO-SUGIHARA2025-1",
+     "note": "No control group."
+    }
+   ],
+   "hardware_used": {
+    "description": "Two USHIO mercury-free KrCl excimer units: Care222 TRT-104C11-UI-U3, replaced by Care222 iBT from December 2021; filter >230 nm",
+    "quote": "Care222 iBT, USHIO Inc. from December 2021 onward",
+    "location": "Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/"
+   },
+   "corrections": [
+    {
+     "field": "distance",
+     "previous": "[230, 240] cm",
+     "updated": "not_reported (moved to orientation as mounting heights)",
+     "reason": "Heights above floor are not source-to-eye distance",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+     "location": "Methods"
+    },
+    {
+     "field": "population",
+     "previous": "4 participants",
+     "updated": "4 male ophthalmologists of 6 originally observed",
+     "reason": "Methods",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [],
+   "notes": "Funding: 'This research was funded through an unrestricted donation from Ushio Inc.'; lamps are Ushio products. Record 'ocular': false although the eye is the outcome; integrator may want ocular true. Informational/high-risk."
+  }
+ ],
+ "effects": [
+  {
+   "effect_id": "EFF-KEMPER2022-1",
+   "population": "Newborn infants >= 35 weeks gestation with hyperbilirubinemia",
+   "sample_size": {
+    "value": null,
+    "quote": null,
+    "location": "not applicable (clinical practice guideline)"
+   },
+   "control": "Not applicable (guideline recommendation, not a trial)",
+   "endpoint": "Total serum bilirubin reduction; prevention of escalation of care / bilirubin neurotoxicity",
+   "direction": "beneficial",
+   "result": "Guideline recommends intensive phototherapy with narrow-spectrum LED blue light around 475 nm (460-490 nm) at thresholds by gestational age, hour-specific TSB and neurotoxicity risk factors; no numerical effect size extracted.",
+   "uncertainty": null,
+   "limitations": [
+    "Official AAP text could not be read this round (Cloudflare check at publications.aap.org; not in PMC/Europe PMC); content rests on a round-1 read of a third-party-hosted copy of the publisher PDF.",
+    "Spectral irradiance unit (mW vs µW per cm2 per nm) unresolved; do not use the value.",
+    "Per a peer commentary (Kair et al. 2022, not the guideline), thresholds rely largely on expert opinion."
+   ],
+   "adverse_findings": [
+    "Light outside 460-490 nm 'provides unnecessary heat and potentially harmful wavelengths' (guideline text, copy)."
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://renaissance.stonybrookmedicine.edu/system/files/Clinical%20Practice%20Guideline%202022%20Management%20of%20Hyperbilirubinemia%20in%20the%20Newborn.pdf",
+   "location": "Phototherapy section (copy of publisher PDF)",
+   "change": "unchanged",
+   "notes": "Clinical-only; the guideline's own grading of key action statements was not re-read, so no certainty is attributed."
+  },
+  {
+   "effect_id": "EFF-MACLEAN2009-1",
+   "population": "11 hospital-associated bacterial species in 2-ml liquid suspensions",
+   "sample_size": {
+    "value": null,
+    "quote": "at least two independent experiments ... a minimum of triplicate samples examined for each experiment",
+    "location": "Materials and Methods"
+   },
+   "control": "Non-exposed, continuously agitated control samples",
+   "endpoint": "log10 reduction in CFU/ml vs dose (J/cm2)",
+   "direction": "beneficial",
+   "result": "All species inactivated; S. aureus 5-log10 at 36 J/cm2 (60-90 min at 10 mW/cm2); MRSA 5-log at 45 J/cm2; E. coli 3.1-log at 180 J/cm2; E. faecalis 2.6-log at 216 J/cm2 (Table 2); 'inactivation levels corresponding to a 9-log10 reduction were achieved'; gram-positive generally more susceptible.",
+   "uncertainty": "Mean values with SD; one-way ANOVA at 95% confidence; no p values printed; Table 2 germicidal efficiency with % uncertainty.",
+   "limitations": [
+    "In vitro only; no clinical outcomes.",
+    "Mechanism (porphyrin photoexcitation) proposed, not tested.",
+    "Doses of 36-216 J/cm2 need 1-6 h at ~10 mW/cm2 and 2 cm."
+   ],
+   "adverse_findings": [
+    "E. faecalis: at 10 mW/cm2 initial exposures gave 'negligible inactivation' (least susceptible)."
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+   "location": "Results; Table 2",
+   "change": "corrected",
+   "notes": "Added the full Table 2 range and the weakest responder."
+  },
+  {
+   "effect_id": "EFF-MACLEAN2010-1",
+   "population": "Surfaces of a burns-unit isolation room (unoccupied; occupied by MRSA-infected burns patient)",
+   "sample_size": {
+    "value": 30,
+    "quote": "30 samples collected before the HINS-light EDS was switched on",
+    "location": "Methods preview, Study A (ScienceDirect)"
+   },
+   "control": "Same room with EDS off (before/after)",
+   "endpoint": "Surface staphylococcal counts (contact agar plates)",
+   "direction": "beneficial",
+   "result": "~90% reduction unoccupied; 56-86% reductions occupied; 62% reduction in on/off study, with levels returning to normal two days after switch-off.",
+   "uncertainty": "Not readable in abstract; the 2014 review (same group) describes the unoccupied-room result as 'a significant 90% reduction (P=0.000)'.",
+   "limitations": [
+    "Single room; environmental counts, not infection rates.",
+    "Non-randomised before/after design.",
+    "Irradiance and exposure hours not readable (paywall)."
+   ],
+   "adverse_findings": [],
+   "attributed_certainty": null,
+   "source_url": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+   "location": "Abstract",
+   "change": "corrected",
+   "notes": "Sample count from preview; p value attributed to the 2014 review's description of this trial."
+  },
+  {
+   "effect_id": "EFF-MACLEAN2014-1",
+   "population": "Narrative review of 405 nm inactivation studies and HINS-light hospital trials",
+   "sample_size": {
+    "value": null,
+    "quote": null,
+    "location": "not applicable (narrative review)"
+   },
+   "control": "Not applicable",
+   "endpoint": "Microbial inactivation; environmental contamination in hospital trials",
+   "direction": "beneficial",
+   "result": "Review reports hospital trial reductions of 56-86%, 62%, 60-70% (ICU) and 61% (outpatient clinic, P=0.02); lab inactivation needs joules/cm2 vs millijoules for UV; C. difficile spores need ~50 times higher doses than vegetative cells.",
+   "uncertainty": null,
+   "limitations": [
+    "Narrative review; largely the authors' own group's studies.",
+    "Read from the Strathprints accepted author manuscript, not the publisher version.",
+    "Authors: 'the full impact of this technology on reduction of HAI has yet to be determined.'"
+   ],
+   "adverse_findings": [],
+   "attributed_certainty": null,
+   "source_url": "https://strathprints.strath.ac.uk/48883/1/DOI_10.1016_j.jhin.2014.06.004_accepted_manuscript.pdf",
+   "location": "Clinical Assessment section; Summary",
+   "change": "corrected",
+   "notes": "No certainty rating stated by the review."
+  },
+  {
+   "effect_id": "EFF-ICNIRP2020UVC-1",
+   "population": "General public and workers exposed to germicidal UVC lamps",
+   "sample_size": {
+    "value": null,
+    "quote": null,
+    "location": "not applicable (statement)"
+   },
+   "control": "Not applicable",
+   "endpoint": "Skin erythema and photokeratitis hazard",
+   "direction": "harmful",
+   "result": "UVC can cause erythema and photokeratitis; skin and eye burns reported from improper installation; consumer lamps carry high risk of overexposure with injuries reported; ICNIRP does not recommend consumer use; 222 nm lamps 'hold promise to be less dangerous' but caution is needed.",
+   "uncertainty": null,
+   "limitations": [
+    "Short statement; gives no numeric exposure limits."
+   ],
+   "adverse_findings": [
+    "Skin and eye burns from improperly installed UVC lamps (reported cases).",
+    "Injuries from consumer UVC lamps."
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://www.icnirp.org/en/activities/news/news-article/sars-cov-2-and-uvc-lamps.html",
+   "location": "Note text (15 May 2020)",
+   "change": "corrected",
+   "notes": "Upper-room installation 'only recommended in rooms with high ceilings and installed by knowledgeable technicians'."
+  },
+  {
+   "effect_id": "EFF-SENGILLO2021-1",
+   "population": "Patients with acute ocular surface pain after exposure to UV-emitting germicidal lamps",
+   "sample_size": {
+    "value": 7,
+    "quote": "Seven patients presented with acute ocular surface pain after exposure to UV-emitting germicidal lamps.",
+    "location": "Abstract"
+   },
+   "control": "None (case series)",
+   "endpoint": "Ocular surface findings, visual acuity, symptom resolution",
+   "direction": "harmful",
+   "result": "Conjunctival injection and diffuse punctate epithelial erosions in every patient; visual acuity 20/30 or better in 13 of 14 eyes (93%); no intraocular inflammation; 5 of 6 followed reported complete resolution within 2-3 days (1 lost to follow-up).",
+   "uncertainty": null,
+   "limitations": [
+    "Case series, abstract only (no open full text; Europe PMC inPMC N).",
+    "No exposure dose or lamp wavelength in the abstract.",
+    "Treatment varied by provider; mostly telehealth follow-up."
+   ],
+   "adverse_findings": [
+    "Photokeratitis with punctate epithelial erosions in all 7 patients."
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/33215961/",
+   "location": "Abstract",
+   "change": "unchanged",
+   "notes": "Ocul Immunol Inflamm 2021;29(1):76-80."
+  },
+  {
+   "effect_id": "EFF-BUONANNO2020-1",
+   "population": "Aerosolised HCoV-229E and HCoV-OC43 in a benchtop chamber",
+   "sample_size": {
+    "value": null,
+    "quote": "n = 3 alpha HCoV-229E and n = 4 for beta HCoV-OC43",
+    "location": "Figure 1 legend"
+   },
+   "control": "Zero-dose (lamp off) runs",
+   "endpoint": "Fractional survival (TCID50-derived PFU) vs 222 nm dose",
+   "direction": "beneficial",
+   "result": "k = 4.1 cm2/mJ (229E) and 5.9 cm2/mJ (OC43); D90 0.56 and 0.39 mJ/cm2; D99.9 1.7 and 1.2 mJ/cm2 (Table 2). Authors' estimate at the regulatory limit: ~90% inactivation in ~8 min, 99.9% in ~25 min.",
+   "uncertainty": "k 95% CI 2.5-4.8 (229E), 3.8-7.1 (OC43); p 0.0003 and 0.0001; R2 0.86 and 0.78 (Table 1); bootstrapped CIs.",
+   "limitations": [
+    "Two endemic coronaviruses only; SARS-CoV-2 not tested.",
+    "Chamber, ~20 s exposure; real rooms not tested.",
+    "Tested doses 0.5-2 mJ/cm2; D99.9 values are fits.",
+    "Competing-interests statement revised, then under dispute (Editor's Note); correction published."
+   ],
+   "adverse_findings": [],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+   "location": "Results, Tables 1-2, Discussion",
+   "change": "corrected",
+   "notes": "Uncertainties added from Table 1."
+  },
+  {
+   "effect_id": "EFF-EADIE2021-1",
+   "population": "One 37-year-old male, Fitzpatrick skin type II (author self-exposure)",
+   "sample_size": {
+    "value": 1,
+    "quote": "A 37‐year‐old male, Fitzpatrick Skin Type II, performed multiple self‐exposures",
+    "location": "Methods"
+   },
+   "control": "None (dose levels within one subject)",
+   "endpoint": "Erythema and skin colour (visual, reflectance spectrophotometry), hourly 0-12 h and 24 h",
+   "direction": "context_dependent",
+   "result": "No erythema at any time point up to 18 000 mJ cm−2; no visible change at 1500 mJ cm−2; yellow discoloration at 6000 mJ cm−2 and above, larger and longer-lasting with dose, resolving within 24 h; tape stripping reduced it (stratum corneum).",
+   "uncertainty": null,
+   "limitations": [
+    "n = 1.",
+    "Eye not investigated.",
+    "Long-term effects not assessed.",
+    "Doses far above exposure limits."
+   ],
+   "adverse_findings": [
+    "Yellow skin discoloration at >= 6000 mJ cm−2 (transient)."
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+   "location": "Results; Abstract",
+   "change": "corrected",
+   "notes": ""
+  },
+  {
+   "effect_id": "EFF-FUKUI2020-1",
+   "population": "20 healthy men, mean age 33.7 (26-43)",
+   "sample_size": {
+    "value": 20,
+    "quote": "All 20 enrolled volunteers were men with a mean age of 33.7 (26–43) years.",
+    "location": "Results"
+   },
+   "control": "Pre-irradiation swab (bacteria); non-irradiated skin region (CPD)",
+   "endpoint": "Erythema at 24 h (MED); skin swab colony counts; CPD by ELISA",
+   "direction": "context_dependent",
+   "result": "No erythema in any participant at 50-500 mJ/cm2 (0%, 95% CI 0% to 16.8%); colonies 7.21 ± 7.48 pre, 0.05 ± 0.23 at 5 min, 0.79 ± 2.53 at 30 min (n = 19, both significantly lower); CPD absorbance 0.25 ± 0.05 irradiated vs 0.17 ± 0.04 non-irradiated, 'slightly but statistically significantly higher'.",
+   "uncertainty": "Means ± SD; 95% CI for erythema rate; no p values printed (5% two-sided level stated).",
+   "limitations": [
+    "Small single-arm phase I; all male.",
+    "Ushio Inc. affiliation (device maker).",
+    "Eye not assessed.",
+    "One colony sample set discarded (19 analysed)."
+   ],
+   "adverse_findings": [
+    "Higher CPD (DNA damage marker) in irradiated skin at 500 mJ/cm2.",
+    "No adverse event noted."
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+   "location": "Results",
+   "change": "corrected",
+   "notes": ""
+  },
+  {
+   "effect_id": "EFF-KOUSHA2023-1",
+   "population": "37 adult volunteers in a simulated office (38 recruited)",
+   "sample_size": {
+    "value": 37,
+    "quote": "A total of 38 participants were recruited for the study with one failing to attend the first study day.",
+    "location": "Methods"
+   },
+   "control": "No-lamp study day (within-participant)",
+   "endpoint": "SPEED and OSDI eye-discomfort scores; settle-plate CFU; adverse events",
+   "direction": "null_result",
+   "result": "No significant change in SPEED vs baseline and no evidence OSDI differed from baseline after any exposure day; table settle plates 52% fewer CFU with continuous lamps vs no lamps (14.5 vs 6.9 CFU), duty-cycle 22% reduction not significant; head exposures up to 50 mJ cm−2.",
+   "uncertainty": "SPEED p = 0.537 (end of day), 0.355 (next day); OSDI next-week p = 0.386; CFU difference significant (exact p not in text).",
+   "limitations": [
+    "Pilot study.",
+    "Not blinded; order randomised to study days.",
+    "Questionnaires only; no ophthalmic examination.",
+    "Eye dose not measured (authors: likely a few percent or less of head dose)."
+   ],
+   "adverse_findings": [
+    "One non-infected chalazion after a no-lamp day, judged unrelated by authors."
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+   "location": "Results",
+   "change": "corrected",
+   "notes": "Direction set to null_result for the eye outcome (primary); microbial reduction is a secondary favourable finding."
+  },
+  {
+   "effect_id": "EFF-SUGIHARA2024-1",
+   "population": "5 healthy adults, 29-47 years, 4 male",
+   "sample_size": {
+    "value": 5,
+    "quote": "This prospective, interventional study involved five subjects aged 29–47 years",
+    "location": "Abstract"
+   },
+   "control": "Fellow eye behind UV-cut filter (~0.3% at 222 nm)",
+   "endpoint": "Visual acuity, refraction, slit-lamp (corneal erosion, hyperemia), endothelial cell density, symptoms; to 6 months",
+   "direction": "context_dependent",
+   "result": "No 'clinically significant photokeratitis'; transient symptoms (epiphora/dry-eye sensation, eye discomfort, etc.) 'started 2–2.5 h after the start of irradiation and disappeared 4.5–11 h after the start'; corneal erosion scores 0-2 (incl. control eyes and baseline), none reached 3, all 0 at 3 months; hyperemia 0; endothelial density 2,487-3,050 cells.",
+   "uncertainty": "No statistics or p values reported (n = 5).",
+   "limitations": [
+    "n = 5; doses assigned without randomisation (1, 2, 2).",
+    "Erosion scores of 1-2 occurred in control eyes and at baseline; not discussed.",
+    "Doses above 75 mJ/cm2 not tested.",
+    "Funded by Ushio; Ushio employee co-author."
+   ],
+   "adverse_findings": [
+    "Transient ocular discomfort and tearing sensations in irradiated eyes, resolved within hours."
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913762/",
+   "location": "Results; Table 2; Conclusion",
+   "change": "corrected",
+   "notes": "Endothelial density unit printed as cells/cm2 by the reader (likely cells/mm2); check before use."
+  },
+  {
+   "effect_id": "EFF-SUGIHARA2025-1",
+   "population": "4 male ophthalmologists working in a room with ceiling 222 nm lamps (of 6 originally)",
+   "sample_size": {
+    "value": 4,
+    "quote": "four participants underwent regular ocular examinations",
+    "location": "Abstract"
+   },
+   "control": "None (baseline comparison only)",
+   "endpoint": "BCVA, refraction (SERE), corneal endothelial cell density, slit-lamp findings, symptoms; 36 months",
+   "direction": "null_result",
+   "result": "BCVA −0.08 to −0.06 LogMAR; SERE right −4.50 to −4.59 D, left −4.56 to −4.50 D; CECD right 2689 to 2671, left 2700 to 2687 cells/mm2; no erosion, hyperemia, pterygium, cataract or lid changes; none reported symptoms or adverse effects.",
+   "uncertainty": "Mixed-effects models: BCVA p = 0.45; SERE p = 0.62 (R), 0.71 (L); CECD p = 0.92 (R), 0.99 (L); occupancy p = 0.38.",
+   "limitations": [
+    "n = 4, no control group.",
+    "Dose not measured per person (calculated max ~0.002 mW/cm2 at seated eye level).",
+    "Occupancy about 5-7 h per week.",
+    "Funded by an unrestricted donation from Ushio Inc."
+   ],
+   "adverse_findings": [],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+   "location": "Results; Table 1",
+   "change": "corrected",
+   "notes": "Direction null_result (no change detected)."
+  }
+ ],
+ "publications": [
+  {
+   "id": "PUB-KEMPER2022",
+   "pmid": "35927462",
+   "pmid_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1542/peds.2022-058859%22%20OR%20DOI:%2210.1016/j.jhin.2010.07.010%22%20OR%20DOI:%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI:%2210.1080/09273948.2020.1834587%22%20OR%20DOI:%2210.1371/journal.pone.0235948%22%20OR%20DOI:%2210.1128/AEM.01892-08%22&format=json&resultType=lite&pageSize=10",
+   "doi": "10.1542/peds.2022-058859",
+   "doi_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1542/peds.2022-058859%22%20OR%20DOI:%2210.1016/j.jhin.2010.07.010%22%20OR%20DOI:%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI:%2210.1080/09273948.2020.1834587%22%20OR%20DOI:%2210.1371/journal.pone.0235948%22%20OR%20DOI:%2210.1128/AEM.01892-08%22&format=json&resultType=lite&pageSize=10",
+   "corrections": [
+    "PMID confirmed on Europe PMC record (pubType practice guideline); Pediatrics 150(3):e2022058859 matches."
+   ],
+   "access": "Official full text not readable: publications.aap.org Cloudflare check (untouched), not in PMC/Europe PMC, PubMed reCAPTCHA. AAP topic page read (no parameter text)."
+  },
+  {
+   "id": "PUB-MACLEAN2009",
+   "pmid": "19201962",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+   "doi": "10.1128/AEM.01892-08",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2663198",
+   "corrections": [],
+   "access": "PMC full text."
+  },
+  {
+   "id": "PUB-MACLEAN2010",
+   "pmid": "20864210",
+   "pmid_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1542/peds.2022-058859%22%20OR%20DOI:%2210.1016/j.jhin.2010.07.010%22%20OR%20DOI:%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI:%2210.1080/09273948.2020.1834587%22%20OR%20DOI:%2210.1371/journal.pone.0235948%22%20OR%20DOI:%2210.1128/AEM.01892-08%22&format=json&resultType=lite&pageSize=10",
+   "doi": "10.1016/j.jhin.2010.07.010",
+   "doi_confirmed_at": "https://www.sciencedirect.com/science/article/pii/S0195670110003312",
+   "corrections": [
+    "J Hosp Infect 76(3):247-251 confirmed on ScienceDirect preview and Europe PMC."
+   ],
+   "access": "Abstract and truncated preview only (paywall)."
+  },
+  {
+   "id": "PUB-MACLEAN2014",
+   "pmid": "25066049",
+   "pmid_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1542/peds.2022-058859%22%20OR%20DOI:%2210.1016/j.jhin.2010.07.010%22%20OR%20DOI:%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI:%2210.1080/09273948.2020.1834587%22%20OR%20DOI:%2210.1371/journal.pone.0235948%22%20OR%20DOI:%2210.1128/AEM.01892-08%22&format=json&resultType=lite&pageSize=10",
+   "doi": "10.1016/j.jhin.2014.06.004",
+   "doi_confirmed_at": "https://strathprints.strath.ac.uk/id/eprint/48883",
+   "corrections": [
+    "J Hosp Infect 88(1):1-11 confirmed on Europe PMC (pubType review)."
+   ],
+   "access": "Accepted author manuscript on Strathprints (institutional repository); publisher version not read."
+  },
+  {
+   "id": "PUB-BUONANNO2020",
+   "pmid": "32581288",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+   "doi": "10.1038/s41598-020-67211-2",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314750/",
+   "corrections": [
+    "Methods now read (cloud browser); correction 10.1038/s41598-021-97508-9 (Sci Rep 2021;11:19569, PMC8475889) linked from the PMC page."
+   ],
+   "access": "PMC full text."
+  },
+  {
+   "id": "PUB-EADIE2021",
+   "pmid": "33471372",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+   "doi": "10.1111/php.13385",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8638665",
+   "corrections": [],
+   "access": "PMC full text."
+  },
+  {
+   "id": "PUB-FUKUI2020",
+   "pmid": "32785216",
+   "pmid_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1542/peds.2022-058859%22%20OR%20DOI:%2210.1016/j.jhin.2010.07.010%22%20OR%20DOI:%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI:%2210.1080/09273948.2020.1834587%22%20OR%20DOI:%2210.1371/journal.pone.0235948%22%20OR%20DOI:%2210.1128/AEM.01892-08%22&format=json&resultType=lite&pageSize=10",
+   "doi": "10.1371/journal.pone.0235948",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7423062",
+   "corrections": [
+    "Registration UMIN000027449 (from article text)."
+   ],
+   "access": "PMC full text."
+  },
+  {
+   "id": "PUB-KOUSHA2023",
+   "pmid": "37029739",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+   "doi": "10.1111/php.13805",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952573",
+   "corrections": [],
+   "access": "PMC full text; Figure S1 not read."
+  },
+  {
+   "id": "PUB-SUGIHARA2024",
+   "pmid": "39161063",
+   "pmid_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1111/php.14016%22&format=json&resultType=core",
+   "doi": "10.1111/php.14016",
+   "doi_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1111/php.14016%22&format=json&resultType=core",
+   "corrections": [
+    "journal: Photochemistry and Photobiology, vol 101, issue 2, pp 517-526, print 2025-03-01 (first published online 2024-08-19); PMID 39161063, PMC11913762 - all from Europe PMC record. Record key year 2024 = e-pub year."
+   ],
+   "access": "PMC full text."
+  },
+  {
+   "id": "PUB-SUGIHARA2025",
+   "pmid": "39659140",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+   "doi": "10.1111/php.14052",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466086/",
+   "corrections": [],
+   "access": "PMC full text (e-pub 2024-12-10, issue 2025)."
+  },
+  {
+   "id": "PUB-ICNIRP2020UVC",
+   "pmid": null,
+   "pmid_confirmed_at": null,
+   "doi": null,
+   "doi_confirmed_at": null,
+   "corrections": [],
+   "access": "ICNIRP note page read (dated 15 May 2020); no PMID/DOI (web statement)."
+  },
+  {
+   "id": "PUB-SENGILLO2021",
+   "pmid": "33215961",
+   "pmid_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1542/peds.2022-058859%22%20OR%20DOI:%2210.1016/j.jhin.2010.07.010%22%20OR%20DOI:%2210.1016/j.jhin.2014.06.004%22%20OR%20DOI:%2210.1080/09273948.2020.1834587%22%20OR%20DOI:%2210.1371/journal.pone.0235948%22%20OR%20DOI:%2210.1128/AEM.01892-08%22&format=json&resultType=lite&pageSize=10",
+   "doi": "10.1080/09273948.2020.1834587",
+   "doi_confirmed_at": "https://pubmed.ncbi.nlm.nih.gov/33215961/",
+   "corrections": [],
+   "access": "Abstract only (PubMed page loaded without check this time; Europe PMC inPMC N)."
+  }
+ ]
+}

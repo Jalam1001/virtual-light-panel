@@ -1,0 +1,3912 @@
+{
+ "group": "g4-red-vision-systemic",
+ "worker_note": "Full texts read (PMC or repository): Shinhmar 2021, Powner 2024 (City repository PDF), Jeffery 2025, Weinrich 2019, Sivapathasuntharam 2017, Eells 2003, Moro 2013, Ostrin 2024, Hamblin 2017, Huang 2009. Abstract/summary only: Shinhmar 2020 (OUP paywall), Weinrich 2017 (ScienceDirect paywall), Jiang 2022 (abstract via PubMed; full text unreachable), Liu 2023 (JAMA paywall), Karu 1999, Zimmerman 2019 (abstract page). ClinicalTrials.gov NCT04073238 showed a reCAPTCHA in the browser (not worked around; window closed). PubMed showed a reCAPTCHA for 38378043. Europe PMC was rate-limited by the fetch service except one PMID check (Moro). Shell network access to ebi.ac.uk is blocked. Many quotes come from the fetch tool's extraction, which limits quotes to ~125 characters; quotes marked 'fetch-tool paraphrase' are not verbatim.",
+ "protocols": [
+  {
+   "protocol_id": "PRO-MORO2013-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods, Results, Discussion read"
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23531041&resultType=lite&format=json",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "PMID/DOI/PMCID confirmed"
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 670,
+     "unit": "nm",
+     "original": "670 nm",
+     "location": "Methods, Experimental design",
+     "quote": "treated to one cycle of NIr (670 nm) of 90 seconds from a light-emitting device (LED; Quantum Devices WARP 10)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Methods read; no bandwidth stated for the WARP 10 device.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "No spectrum given; only the nominal 670 nm wavelength.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Methods read; no power or irradiance given, only an estimated energy density reaching the brain.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Photometric quantity not applicable to a red/NIR tissue-irradiation protocol; dose is radiometric (irradiance, energy density).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Photometric quantity not applicable to a red/NIR tissue-irradiation protocol; dose is radiometric (irradiance, energy density).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Not an eye-directed circadian protocol; transcranial red light.",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 90,
+     "unit": "s",
+     "original": "90 seconds",
+     "location": "Methods, Experimental design",
+     "quote": "one cycle of NIr (670 nm) of 90 seconds",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": 0.5,
+     "unit": "J/cm2",
+     "original": "~0.5 Joule/cm2",
+     "location": "Methods, Experimental design",
+     "quote": "This treatment equated to ~0.5 Joule/cm2 to the brain",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "measurement_location": "brain (estimated, not measured in this study)",
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": "The paper bases this estimate on an earlier study, not on a measurement made here; ~2 J/cm2 cumulative over 4 treatments ('equalling ~2 joules/cm2 reaching the brain'). Not a skin-surface dose."
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "No exposed area or beam size given.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "reported",
+     "value": [
+      1,
+      2
+     ],
+     "unit": "cm",
+     "original": "1–2 cm",
+     "location": "Methods, Experimental design",
+     "quote": "the mouse was restrained by hand and the LED was held 1–2 cm above the head",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "LED held above the head; mouse restrained by hand",
+     "unit": null,
+     "original": "held 1–2 cm above the head",
+     "location": "Methods, Experimental design",
+     "quote": "For each treatment, the mouse was restrained by hand and the LED was held 1–2 cm above the head",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "note": null
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "head (transcranial)",
+     "unit": null,
+     "original": "above the head",
+     "location": "Methods, Experimental design",
+     "quote": "the LED was held 1–2 cm above the head",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "No clock time given for treatments.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "immediately after each of two MPTP injections and again ~6 h after each (4 treatments in 24 h)",
+     "unit": null,
+     "original": "four NIr treatments",
+     "location": "Methods, Experimental design",
+     "quote": "Approximately 6 hours after each injection and first NIr treatment, mice in these groups received a second NIr treatment",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "period": {
+     "status": "reported",
+     "value": "treatments over the 24 h MPTP period; survival 6 days after the last treatment",
+     "unit": null,
+     "original": "six days",
+     "location": "Methods, Experimental design",
+     "quote": "After the last treatment, mice were allowed to survive for six days",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "reported '6 days survival after treatments' with no quote",
+     "note": null
+    },
+    "population": {
+     "status": "reported",
+     "value": "male BALB/c and C57BL/6 mice, 8–10 weeks old, MPTP model",
+     "unit": null,
+     "original": "8–10 weeks old",
+     "location": "Methods, Subjects",
+     "quote": "Animals were 8–10 weeks old.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "note": null
+    }
+   },
+   "channels": [],
+   "extra": {
+    "optical_power": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not given.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "change": "added",
+     "previous": "absent"
+    },
+    "total_energy": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not given (only J/cm2 estimates).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "change": "added",
+     "previous": "absent"
+    },
+    "source_dimensions": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "WARP 10 head size not given.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "change": "added",
+     "previous": "absent"
+    },
+    "pulsing": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated (continuous assumed, not stated).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "change": "added",
+     "previous": "absent"
+    },
+    "thermal_condition": {
+     "status": "reported",
+     "value": "no heat generated",
+     "unit": null,
+     "original": "The LED generated no heat",
+     "location": "Methods",
+     "quote": "The LED generated no heat.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent",
+     "note": null
+    },
+    "measurement_location": {
+     "status": "reported",
+     "value": "brain (estimated); ex vivo skin penetration measured separately",
+     "unit": null,
+     "original": null,
+     "location": "Methods/Results",
+     "quote": "In the Balb/c mice, we found that NIr penetration in the unshaved cases was 16% while in the shaved cases, it was 28%.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent",
+     "note": null
+    }
+   },
+   "arms": [
+    {
+     "label": "BALB/c Saline",
+     "role": "control",
+     "light_condition": "no light, saline injections",
+     "n": 10,
+     "n_quote": "Each experimental group comprised ten mice of each strain.",
+     "location": "Methods, Experimental design",
+     "maps_to": null,
+     "note": ""
+    },
+    {
+     "label": "BALB/c Saline-NIr",
+     "role": "control",
+     "light_condition": "670 nm as above, saline injections",
+     "n": 10,
+     "n_quote": "Each experimental group comprised ten mice of each strain.",
+     "location": "Methods",
+     "maps_to": "PRO-MORO2013-1",
+     "note": "light-only control"
+    },
+    {
+     "label": "BALB/c MPTP",
+     "role": "control",
+     "light_condition": "no light, MPTP 2 x 25 mg/kg i.p.",
+     "n": 10,
+     "n_quote": "Each experimental group comprised ten mice of each strain.",
+     "location": "Methods",
+     "maps_to": null,
+     "note": "disease control"
+    },
+    {
+     "label": "BALB/c MPTP-NIr",
+     "role": "intervention",
+     "light_condition": "670 nm, 90 s x 4, LED 1-2 cm above head",
+     "n": 10,
+     "n_quote": "Each experimental group comprised ten mice of each strain.",
+     "location": "Methods",
+     "maps_to": "PRO-MORO2013-1",
+     "note": ""
+    },
+    {
+     "label": "C57BL/6 Saline",
+     "role": "control",
+     "light_condition": "no light, saline",
+     "n": 10,
+     "n_quote": "Each experimental group comprised ten mice of each strain.",
+     "location": "Methods",
+     "maps_to": null,
+     "note": ""
+    },
+    {
+     "label": "C57BL/6 Saline-NIr",
+     "role": "control",
+     "light_condition": "670 nm, saline",
+     "n": 10,
+     "n_quote": "Each experimental group comprised ten mice of each strain.",
+     "location": "Methods",
+     "maps_to": "PRO-MORO2013-1",
+     "note": "light-only control"
+    },
+    {
+     "label": "C57BL/6 MPTP",
+     "role": "control",
+     "light_condition": "no light, MPTP",
+     "n": 10,
+     "n_quote": "Each experimental group comprised ten mice of each strain.",
+     "location": "Methods",
+     "maps_to": null,
+     "note": "disease control"
+    },
+    {
+     "label": "C57BL/6 MPTP-NIr",
+     "role": "intervention",
+     "light_condition": "670 nm, 90 s x 4",
+     "n": 10,
+     "n_quote": "Each experimental group comprised ten mice of each strain.",
+     "location": "Methods",
+     "maps_to": "PRO-MORO2013-1",
+     "note": ""
+    }
+   ],
+   "hardware_used": {
+    "description": "LED device, Quantum Devices WARP 10, 670 nm, hand-held 1-2 cm above the head",
+    "quote": "from a light-emitting device (LED; Quantum Devices WARP 10)",
+    "location": "Methods, Experimental design",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/"
+   },
+   "corrections": [
+    {
+     "field": "period",
+     "previous": "'6 days survival' without quote",
+     "updated": "survival 6 days after last treatment, with quote",
+     "reason": "quote added",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "location": "Methods"
+    },
+    {
+     "field": "population",
+     "previous": "unavailable",
+     "updated": "male BALB/c and C57BL/6, 8-10 weeks",
+     "reason": "stated in Methods",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+     "location": "Methods, Subjects"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "C57BL/6 unshaved skin NIr penetration",
+     "values": [
+      "0.2% (Methods/Results)",
+      "'very little NIr penetration (>1%)' (Discussion)"
+     ],
+     "where": [
+      "Methods/Results",
+      "Discussion"
+     ],
+     "kind": "substantive",
+     "note": "Internal inconsistency in the paper; '>1%' likely a typo for '<1%' but not confirmed."
+    }
+   ],
+   "notes": "Energy density to the brain is an estimate taken from earlier work; no irradiance or bandwidth reported, so the protocol cannot be reproduced quantitatively at the skin. Outcomes strain-dependent (C57BL/6 not significant)."
+  },
+  {
+   "protocol_id": "PRO-SHINHMAR2021-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods, Results, figure legends, Table 1 read"
+    },
+    {
+     "url": "https://discovery-pp.ucl.ac.uk/id/eprint/10139376",
+     "what": "abstract",
+     "via": "repository",
+     "ok": true,
+     "note": "UCL repository record (published version listed); bibliographic confirmation only"
+    }
+   ],
+   "parameter_profile": "narrowband_visible",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 670,
+     "unit": "nm",
+     "original": "670 nm",
+     "location": "Methods",
+     "quote": "based on commercial DC torches with nine 670 nm LEDs mounted behind a light diffuser",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Methods read; no bandwidth or spectrum given.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "No spectral distribution given. Previous 'spd' entry was a device description, moved to hardware_used.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "change": "reclassified",
+     "previous": "status reported with description 'LED, diffused, delivered down a white internally reflecting tube over the eye' (a device description, not an SPD)"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 8,
+     "unit": "mW/cm2",
+     "original": "approximately 8 mW/cm2",
+     "location": "Methods",
+     "quote": "so that energies at the cornea were approximately 8 mW/cm2",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "measurement_location": "cornea",
+     "uncertainty": {
+      "kind": "other",
+      "note": "stated as approximate; measurement method not given"
+     },
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "illuminance": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not given.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not given.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not given (670 nm narrowband; melanopic contribution would be negligible but no value is reported).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 3,
+     "unit": "min",
+     "original": "3 min",
+     "location": "Methods",
+     "quote": "All exposures to 670 nm were for 3 min to the subjects' dominant eye",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "energy_density": {
+     "status": "derived",
+     "value": 1.44,
+     "unit": "J/cm2",
+     "derivation": "8 mW/cm2 (approx., Methods) x 180 s (3 min, Methods) = 1440 mJ/cm2 = 1.44 J/cm2 at the cornea",
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "measurement_location": "cornea",
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "area": {
+     "status": "derived",
+     "value": 8.04,
+     "unit": "cm2",
+     "derivation": "pi x (3.2 cm / 2)^2 = 8.04 cm2: cross-section of the delivery tube's internal diameter (Methods 'internal diameter of 3.2 cm'); aperture at the eye, not a measured irradiated area",
+     "location": "Methods",
+     "quote": "delivered down a white internally reflecting tube that fitted over the eye with an internal diameter of 3.2 cm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "measurement_location": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable; tube diameter kept as text",
+     "note": null
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Distance from LEDs to eye (tube length) not given.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "tube fitted over the eye",
+     "unit": null,
+     "original": "fitted over the eye",
+     "location": "Methods",
+     "quote": "delivered down a white internally reflecting tube that fitted over the eye with an internal diameter of 3.2 cm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "note": null
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "dominant eye (cornea)",
+     "unit": null,
+     "original": "dominant eye",
+     "location": "Methods",
+     "quote": "All exposures to 670 nm were for 3 min to the subjects' dominant eye",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "time_of_day": {
+     "status": "reported",
+     "value": "morning 08:00-09:00 (effective arm); afternoon 12:00-13:00 (separate arm, no effect)",
+     "unit": null,
+     "original": "between 8 and 9 AM ... between 12 and 1 PM",
+     "location": "Methods",
+     "quote": "either in the morning between 8 and 9 AM or the afternoon between 12 and 1 PM",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": "Two different arms; the morning condition is the one with an effect. The afternoon arm should be its own arm/condition."
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "single exposure",
+     "unit": null,
+     "original": "single 3 min 670 nm exposures",
+     "location": "Abstract",
+     "quote": "single 3 min 670 nm exposures",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "period": {
+     "status": "reported",
+     "value": "outcomes at 3 h and 1 week after the exposure",
+     "unit": null,
+     "original": "3 h later; 1 week later",
+     "location": "Methods",
+     "quote": "For morning exposures measured 1 week later there were ten subjects (seven Females and three Males).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "population": {
+     "status": "conflicting",
+     "value": "34–70 years",
+     "unit": null,
+     "values": [
+      "34–70 years (Methods: 'with an age range of 34–70 years')",
+      "37–70 years (Abstract)",
+      "'≥ 35 years' (Discussion)"
+     ],
+     "conflict_kind": "substantive",
+     "reason": "Age range differs between Methods and Abstract; Methods value kept as primary.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "change": "reclassified",
+     "previous": "reported '34–70 years'"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "source_dimensions": {
+     "status": "reported",
+     "value": "delivery tube internal diameter 3.2 cm; nine 670 nm LEDs behind a diffuser",
+     "unit": null,
+     "original": "internal diameter of 3.2 cm",
+     "location": "Methods",
+     "quote": "delivered down a white internally reflecting tube that fitted over the eye with an internal diameter of 3.2 cm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "kept as text in notes",
+     "note": null
+    },
+    "measurement_location": {
+     "status": "reported",
+     "value": "cornea",
+     "unit": null,
+     "original": "at the cornea",
+     "location": "Methods",
+     "quote": "so that energies at the cornea were approximately 8 mW/cm2",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent",
+     "note": null
+    },
+    "optical_power": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not given.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "change": "added",
+     "previous": "absent"
+    },
+    "pulsing": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated; DC torches.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "change": "added",
+     "previous": "absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "Morning 670 nm, tested 3 h later",
+     "role": "intervention",
+     "light_condition": "670 nm ~8 mW/cm2 at cornea, 3 min, dominant eye, 08:00-09:00",
+     "n": 20,
+     "n_quote": "Morning exposures measured 3 h later comprised 20 subjects (13 Females and 7 Males).",
+     "location": "Methods",
+     "maps_to": "PRO-SHINHMAR2021-1",
+     "note": "within-subject pre/post"
+    },
+    {
+     "label": "Morning 670 nm, tested 1 week later",
+     "role": "intervention",
+     "light_condition": "same as morning arm",
+     "n": 10,
+     "n_quote": "For morning exposures measured 1 week later there were ten subjects (seven Females and three Males).",
+     "location": "Methods",
+     "maps_to": "PRO-SHINHMAR2021-1",
+     "note": ""
+    },
+    {
+     "label": "Afternoon 670 nm, tested 3 h later",
+     "role": "comparator",
+     "light_condition": "670 nm, 3 min, 12:00-13:00",
+     "n": 6,
+     "n_quote": "Afternoon exposures measured 3 h later comprised of six subjects (three Females and three Males).",
+     "location": "Methods",
+     "maps_to": null,
+     "note": "null result; currently folded into PRO-SHINHMAR2021-1 time_of_day; should be a separate condition"
+    },
+    {
+     "label": "No-light control",
+     "role": "control",
+     "light_condition": "no exposure, re-measured 3 h later",
+     "n": 10,
+     "n_quote": "This comprised of ten subjects (six Females and four males).",
+     "location": "Methods",
+     "maps_to": null,
+     "note": "no sham light device"
+    }
+   ],
+   "hardware_used": {
+    "description": "Commercial DC torches with nine 670 nm LEDs behind a diffuser, light delivered down a white internally reflecting tube (3.2 cm internal diameter) fitted over the eye",
+    "quote": "based on commercial DC torches with nine 670 nm LEDs mounted behind a light diffuser",
+    "location": "Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/"
+   },
+   "corrections": [
+    {
+     "field": "spd",
+     "previous": "reported (device description)",
+     "updated": "not_reported",
+     "reason": "no spectrum in source; description moved to hardware_used",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "location": "Methods"
+    },
+    {
+     "field": "area",
+     "previous": "unavailable (text)",
+     "updated": "derived 8.04 cm2 tube aperture",
+     "reason": "from reported 3.2 cm internal diameter",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "location": "Methods"
+    },
+    {
+     "field": "population",
+     "previous": "reported 34–70",
+     "updated": "conflicting 34–70 (Methods) vs 37–70 (Abstract)",
+     "reason": "internal discrepancy",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+     "location": "Methods/Abstract"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "age range",
+     "values": [
+      "34–70 years",
+      "37–70 years",
+      "≥ 35 years"
+     ],
+     "where": [
+      "Methods",
+      "Abstract",
+      "Discussion"
+     ],
+     "kind": "substantive",
+     "note": ""
+    },
+    {
+     "what": "1-week tritan p value",
+     "values": [
+      "P < 0.001 (Results text)",
+      "p = 0.0001 (Figure 5 legend)"
+     ],
+     "where": [
+      "Results",
+      "Figure 5 legend"
+     ],
+     "kind": "substantive",
+     "note": "minor reporting inconsistency"
+    },
+    {
+     "what": "total subjects",
+     "values": [
+      "20+10+6+10 = 46 group memberships",
+      "24 subjects listed in Table 1"
+     ],
+     "where": [
+      "Methods",
+      "Table 1"
+     ],
+     "kind": "sample_count",
+     "note": "Subjects appear in more than one group; Table 1 marks 7 of the 24 as also in the 2020 study. Unique total 24 (fetch-tool count of Table 1, not stated in text)."
+    }
+   ],
+   "notes": "Ocular exposure: research-only in the app. Bandwidth and irradiance-measurement method not given; irradiance approximate."
+  },
+  {
+   "protocol_id": "PRO-SHINHMAR2020-1",
+   "sources_read": [
+    {
+     "url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "what": "abstract",
+     "via": "publisher",
+     "ok": true,
+     "note": "abstract and figure alt text only; full text and PDF subscriber-only"
+    },
+    {
+     "url": "https://openaccess.city.ac.uk/28605/8/aging%20of%20visual%20mechansms%20preprint.pdf",
+     "what": "full text",
+     "via": "repository",
+     "ok": false,
+     "note": "search hit was a different paper (Shinomori et al. 2022); not used"
+    }
+   ],
+   "parameter_profile": "narrowband_visible",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 670,
+     "unit": "nm",
+     "original": "670-nm light",
+     "location": "Abstract",
+     "quote": "Here, we use 670-nm light to improve photoreceptor performance and measure this psychophysically in those aged 28–72 years.",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "bandwidth": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text paywalled ('You do not currently have access to this article'); abstract and figure alt text only. Tried OUP article page, UCL Discovery and City repository searches (no copy of this 2020 paper found).",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text paywalled ('You do not currently have access to this article'); abstract and figure alt text only. Tried OUP article page, UCL Discovery and City repository searches (no copy of this 2020 paper found).",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "irradiance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text paywalled ('You do not currently have access to this article'); abstract and figure alt text only. Tried OUP article page, UCL Discovery and City repository searches (no copy of this 2020 paper found).",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "illuminance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text paywalled ('You do not currently have access to this article'); abstract and figure alt text only. Tried OUP article page, UCL Discovery and City repository searches (no copy of this 2020 paper found).",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text paywalled ('You do not currently have access to this article'); abstract and figure alt text only. Tried OUP article page, UCL Discovery and City repository searches (no copy of this 2020 paper found).",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text paywalled ('You do not currently have access to this article'); abstract and figure alt text only. Tried OUP article page, UCL Discovery and City repository searches (no copy of this 2020 paper found).",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "duration": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text paywalled ('You do not currently have access to this article'); abstract and figure alt text only. Tried OUP article page, UCL Discovery and City repository searches (no copy of this 2020 paper found).",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "energy_density": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text paywalled ('You do not currently have access to this article'); abstract and figure alt text only. Tried OUP article page, UCL Discovery and City repository searches (no copy of this 2020 paper found).",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "area": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text paywalled ('You do not currently have access to this article'); abstract and figure alt text only. Tried OUP article page, UCL Discovery and City repository searches (no copy of this 2020 paper found).",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text paywalled ('You do not currently have access to this article'); abstract and figure alt text only. Tried OUP article page, UCL Discovery and City repository searches (no copy of this 2020 paper found).",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "orientation": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text paywalled ('You do not currently have access to this article'); abstract and figure alt text only. Tried OUP article page, UCL Discovery and City repository searches (no copy of this 2020 paper found).",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text paywalled ('You do not currently have access to this article'); abstract and figure alt text only. Tried OUP article page, UCL Discovery and City repository searches (no copy of this 2020 paper found).",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "time_of_day": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text paywalled ('You do not currently have access to this article'); abstract and figure alt text only. Tried OUP article page, UCL Discovery and City repository searches (no copy of this 2020 paper found).",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text paywalled ('You do not currently have access to this article'); abstract and figure alt text only. Tried OUP article page, UCL Discovery and City repository searches (no copy of this 2020 paper found).",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "period": {
+     "status": "reported",
+     "value": "2 weeks",
+     "unit": null,
+     "original": "2 weeks",
+     "location": "Figure 1 (alt text)",
+     "quote": "after 2 weeks 670-nm exposure",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": "from figure alt text only; daily frequency not verifiable"
+    },
+    "population": {
+     "status": "reported",
+     "value": "adults 28–72 years (rod tests), 28–68 years (tritan tests)",
+     "unit": null,
+     "original": "aged 28–72 years",
+     "location": "Abstract; Figure 1 alt text",
+     "quote": "Here, we use 670-nm light to improve photoreceptor performance and measure this psychophysically in those aged 28–72 years.",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "reported '28–72 years' (colour-test range 28–68 omitted)",
+     "note": null
+    }
+   },
+   "channels": [],
+   "extra": {},
+   "arms": [
+    {
+     "label": "670 nm exposure, baseline vs after 2 weeks (within-subject)",
+     "role": "intervention",
+     "light_condition": "670 nm; dose, session length, frequency not accessible",
+     "n": null,
+     "n_quote": "Black circles represent baseline measurements and red boxes are those in the same individuals",
+     "location": "Figure 1 alt text",
+     "maps_to": "PRO-SHINHMAR2020-1",
+     "note": "n not accessible; no separate control arm visible in accessible text"
+    }
+   ],
+   "hardware_used": {
+    "description": "not accessible",
+    "quote": null,
+    "location": null,
+    "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431"
+   },
+   "corrections": [
+    {
+     "field": "(all unavailable fields)",
+     "previous": "unavailable (unclassified)",
+     "updated": "source_inaccessible",
+     "reason": "Full text paywalled ('You do not currently have access to this article'); abstract and figure alt text only. Tried OUP article page, UCL Discovery and City repository searches (no copy of this 2020 paper found).",
+     "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [],
+   "notes": "Do not fill dose from Shinhmar 2021 (different experiment; 2021 Table 1 says 7 subjects overlapped, but nothing states the same device or dose). Ocular; research-only."
+  },
+  {
+   "protocol_id": "PRO-POWNER2024-1",
+   "sources_read": [
+    {
+     "url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "what": "full text",
+     "via": "repository",
+     "ok": true,
+     "note": "City St George's open access repository, publisher's version (CC BY); Sections 2.1-2.5, results, discussion read"
+    },
+    {
+     "url": "https://openaccess.city.ac.uk/id/eprint/32337/",
+     "what": "abstract",
+     "via": "repository",
+     "ok": false,
+     "note": "record page returned an Anubis access-denied page this time"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38378043/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": false,
+     "note": "reCAPTCHA browser check; not worked around"
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 670,
+     "unit": "nm",
+     "original": "670 nm peak wavelength",
+     "location": "Section 2.5",
+     "quote": "670 nm peak wavelength with a half power band of 10 nm",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "bandwidth": {
+     "status": "reported",
+     "value": 10,
+     "unit": "nm",
+     "original": "half power band of 10 nm",
+     "location": "Section 2.5",
+     "quote": "670 nm peak wavelength with a half power band of 10 nm",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "spd": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "No spectrum shown; peak and half-power band only. Previous entry 'LED array' is a device description (moved to hardware_used).",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "change": "reclassified",
+     "previous": "status reported with description 'LED array'"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 40,
+     "unit": "mW/cm2",
+     "original": "40 mW cm2",
+     "location": "Section 2.5",
+     "quote": "participants exposed an 800 cm2 region of upper back to 670 nm light for 15 min at an intensity of 40 mW cm2 (28 800 J)",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "measurement_location": "not stated (nominal; no meter or plane of measurement given)",
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": "Paper does not say the value was measured at the skin."
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Photometric quantity not applicable to a red/NIR tissue-irradiation protocol; dose is radiometric (irradiance, energy density).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Photometric quantity not applicable to a red/NIR tissue-irradiation protocol; dose is radiometric (irradiance, energy density).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Back exposure, not eye-directed.",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 15,
+     "unit": "min",
+     "original": "15 min",
+     "location": "Section 2.5",
+     "quote": "participants exposed an 800 cm2 region of upper back to 670 nm light for 15 min",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "energy_density": {
+     "status": "derived",
+     "value": 36,
+     "unit": "J/cm2",
+     "derivation": "40 mW/cm2 x 900 s = 36 J/cm2 (Section 2.5); cross-check: stated total 28 800 J / 800 cm2 = 36 J/cm2",
+     "location": null,
+     "quote": null,
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "measurement_location": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "area": {
+     "status": "reported",
+     "value": 800,
+     "unit": "cm2",
+     "original": "800 cm2",
+     "location": "Section 2.5",
+     "quote": "participants exposed an 800 cm2 region of upper back",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "distance": {
+     "status": "reported",
+     "value": 400,
+     "unit": "mm",
+     "original": "400 mm",
+     "location": "Section 2.5",
+     "quote": "The LED array was positioned 400 mm from the participants back, surrounded by a shield",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": "A shield around the array rested on the participant's skin."
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "LED array facing the upper back, enclosed by a shield resting on the skin",
+     "unit": null,
+     "original": "surrounded by a shield that rested on the participant's skin",
+     "location": "Section 2.5",
+     "quote": "surrounded by a shield that rested on the participant's skin",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "note": null
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "upper back",
+     "unit": null,
+     "original": "upper back",
+     "location": "Section 2.5",
+     "quote": "participants exposed an 800 cm2 region of upper back",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Clock time not stated (overnight fast before the OGTT implies morning, but not stated).",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "single exposure, 45 min before 75 g glucose",
+     "unit": null,
+     "original": "45 min prior to consuming glucose",
+     "location": "Section 2.2",
+     "quote": "a 15 min 670 nm light exposure 45 min prior to consuming glucose",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "period": {
+     "status": "reported",
+     "value": "two OGTTs within 7 days: control OGTT first, light (or placebo) before the second",
+     "unit": null,
+     "original": "over a 7-day period",
+     "location": "Section 2.2",
+     "quote": "All individuals undertook two fasting oral glucose tolerance tests (OGTT) over a 7-day period",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "note": null
+    },
+    "population": {
+     "status": "reported",
+     "value": "healthy adults with no known metabolic conditions and no medication; PBM group mean age 41.1 ± 13.1, placebo 38.3; sex not reported; not diabetic",
+     "unit": null,
+     "original": "mean age 41.1 ± 13.1 years",
+     "location": "Section 2.1",
+     "quote": "They had no known metabolic conditions and were not taking medication.",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "'healthy adults, mean age 41.1 +/- 13.1 (PBM group)'",
+     "note": null
+    }
+   },
+   "channels": [],
+   "extra": {
+    "total_energy": {
+     "status": "reported",
+     "value": 28800,
+     "unit": "J",
+     "original": "28 800 J",
+     "location": "Section 2.5",
+     "quote": "at an intensity of 40 mW cm2 (28 800 J)",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "mentioned in derivation note only",
+     "note": null
+    },
+    "optical_power": {
+     "status": "derived",
+     "value": 32,
+     "unit": "W",
+     "derivation": "40 mW/cm2 x 800 cm2 = 32 000 mW = 32 W; cross-check 28 800 J / 900 s = 32 W",
+     "location": null,
+     "quote": null,
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "measurement_location": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent",
+     "note": null
+    },
+    "source_dimensions": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "LED array size not stated.",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "change": "added",
+     "previous": "absent"
+    },
+    "measurement_location": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated whether 40 mW/cm2 is at the skin; no meter named.",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "change": "added",
+     "previous": "absent"
+    },
+    "pulsing": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated.",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "change": "added",
+     "previous": "absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "670 nm PBM group",
+     "role": "intervention",
+     "light_condition": "control OGTT, then within 7 days 670 nm 40 mW/cm2 15 min on 800 cm2 upper back at 400 mm, 45 min before 75 g glucose",
+     "n": 15,
+     "n_quote": "Thirty healthy participants were recruited: 15 in the 670 nm PBM group (mean age 41.1 ± 13.1 years)",
+     "location": "Section 2.1",
+     "maps_to": "PRO-POWNER2024-1",
+     "note": "paired within-subject comparison also reported"
+    },
+    {
+     "label": "Placebo group",
+     "role": "placebo",
+     "light_condition": "control OGTT, then positioned identically for 15 min with the 670 nm light not turned on",
+     "n": 15,
+     "n_quote": "15 in the placebo group (no light; mean age 38.3",
+     "location": "Section 2.1",
+     "maps_to": null,
+     "note": "not crossover; parallel groups"
+    }
+   ],
+   "hardware_used": {
+    "description": "670 nm LED array (Light Power Health, UK), peak 670 nm, half-power band 10 nm, 40 mW/cm2 nominal, 400 mm from the back with a shield resting on the skin; 800 cm2 exposed",
+    "quote": "670 nm peak wavelength with a half power band of 10 nm",
+    "location": "Section 2.5",
+    "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf"
+   },
+   "corrections": [
+    {
+     "field": "spd",
+     "previous": "reported 'LED array'",
+     "updated": "not_reported",
+     "reason": "device description, not a spectrum",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "location": "Section 2.5"
+    },
+    {
+     "field": "period",
+     "previous": "unavailable",
+     "updated": "two OGTTs within 7 days",
+     "reason": "stated",
+     "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+     "location": "Section 2.2"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "paired peak reduction",
+     "values": [
+      "7.5% (stated)",
+      "10.3 -> 9.5 mmol/L = 7.8% (arithmetic)"
+     ],
+     "where": [
+      "Results",
+      "Results"
+     ],
+     "kind": "arithmetic",
+     "note": "small arithmetic inconsistency in the paper"
+    }
+   ],
+   "notes": "This is the only 670 nm study condition in REC-APP-RED-BODY. It uses only a 670 nm LED array; no NIR (850 nm) source was used. Healthy, non-diabetic adults; the authors state the link to diabetic subjects is not made. No adverse-event statement in the paper."
+  },
+  {
+   "protocol_id": "PRO-JEFFERY2025-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods, Results, figure legends, Discussion read"
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 850,
+     "unit": "nm",
+     "original": "850 nm",
+     "location": "Methods, 'LED 850 nm light'",
+     "quote": "a standard 60 cm X 60 cm ceiling panel containing an array of 3024 850 nm LEDs",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "bandwidth": {
+     "status": "reported",
+     "value": 35,
+     "unit": "nm",
+     "original": "approximately 35 nm",
+     "location": "Results, 'Sunlight transmission through the body'",
+     "quote": "a large LED panel source illuminating at a peak of 850 nm with half-power bandwidth of approximately 35 nm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable; text '830-865 (Methods) or about 35 (Results)' recorded as inconsistent",
+     "note": "Methods gives the half-power band edges: '850 nm LEDs had a half power band width of 830 nm and 865 nm in a slightly positively skewed asymmetric distribution' = 35 nm wide. The two statements agree (edges vs width); no conflict."
+    },
+    "spd": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "No LED emission spectrum given; only peak, half-power band edges and 'slightly positively skewed asymmetric distribution'.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "change": "reclassified",
+     "previous": "status reported with description '60 x 60 cm LED ceiling panel, 3024 LEDs' (a device description)"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 9.18,
+     "unit": "mW/cm2",
+     "original": "9.18mW/cm2 at 50 cm",
+     "location": "Methods, 'LED 850 nm light'",
+     "quote": "giving an energy of 9.18mW/cm2 at 50 cm, which was the distance at which subjects were exposed",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "measurement_location": "50 cm from the panel (instrument not stated)",
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": "Same section also says 'for 15 min at 9 mW/cm2' (rounding). Valid at 50 cm only; Results states exposure 'from 1.5 m' (see distance conflict)."
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "NIR 850 nm source; photometric quantity not applicable.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "NIR 850 nm source; photometric quantity not applicable.",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Back exposure with 850 nm, not eye-directed.",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 15,
+     "unit": "min",
+     "original": "15 min",
+     "location": "Methods, 'LED 850 nm light'",
+     "quote": "participants were exposed to the 850 nm light or a sham exposure (control) for 15 min",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "energy_density": {
+     "status": "derived",
+     "value": 8.26,
+     "unit": "J/cm2",
+     "derivation": "9.18 mW/cm2 at 50 cm (Methods) x 900 s = 8.26 J/cm2; using the rounded 9 mW/cm2 also in Methods gives 8.1 J/cm2. Valid only if exposure was at 50 cm; if at 1.5 m (Results) the skin dose is not known.",
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "measurement_location": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "derived 8.1 J/cm2 from rounded 9 mW/cm2, conflict not flagged",
+     "note": null
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Exposed skin area not stated. The 60 x 60 cm figure is the panel size (source dimension), not the irradiated area.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "change": "reclassified",
+     "previous": "unavailable; panel size kept as text 'area'"
+    },
+    "distance": {
+     "status": "conflicting",
+     "value": 50,
+     "unit": "cm",
+     "values": [
+      "50 cm (Methods: 'giving an energy of 9.18mW/cm2 at 50 cm, which was the distance at which subjects were exposed')",
+      "1.5 m (Results: '850 nm light was initially directed at subjects backs from 1.5 m with their eyes closed for 15 min.')"
+     ],
+     "conflict_kind": "substantive",
+     "reason": "Methods and Results give different exposure distances for the same exposure; 1.5 m in Methods is the colour-test viewing distance. Irradiance 9.18 mW/cm2 is given at 50 cm only.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "change": "reclassified",
+     "previous": "reported 50 cm"
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "panel directed at the subject's bare back, eyes closed, dark room",
+     "unit": null,
+     "original": "directed at subjects backs ... with their eyes closed",
+     "location": "Results; Methods",
+     "quote": "Exposure was to their back with no clothing on their upper body, in a dark room.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "note": "Results: '850 nm light was initially directed at subjects backs from 1.5 m with their eyes closed'. Room about 3 lx."
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "back, upper body unclothed",
+     "unit": null,
+     "original": "to their back",
+     "location": "Methods",
+     "quote": "Exposure was to their back with no clothing on their upper body, in a dark room.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "No clock time for LED exposure or testing (11am-1pm applies only to sunlight transmission measurements).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "single exposure",
+     "unit": null,
+     "original": "for 15 min",
+     "location": "Methods",
+     "quote": "participants were exposed to the 850 nm light or a sham exposure (control) for 15 min",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "period": {
+     "status": "reported",
+     "value": "colour contrast retested 24 h later",
+     "unit": null,
+     "original": "24 h later",
+     "location": "Methods",
+     "quote": "24 h later the participants returned",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "population": {
+     "status": "reported",
+     "value": "vision experiment: 13 adults exposed (8 M, 5 F, mean 48 ± 20 y), 5 males head-shielded (36 ± 9 y), 7 female sham controls (35 ± 8 y); all Caucasian, whole paper 40 subjects aged 25–63",
+     "unit": null,
+     "original": "Mean age 48 ± 20",
+     "location": "Methods",
+     "quote": "A further group 13 subjects (8 male, 5 female. Mean age 48 ± 20) were also exposed to the panel",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "'25–63 years' (range of all 40 subjects across all experiments, including sunlight and transmission groups)",
+     "note": null
+    }
+   },
+   "channels": [],
+   "extra": {
+    "source_dimensions": {
+     "status": "reported",
+     "value": "60 cm x 60 cm ceiling panel, 3024 LEDs",
+     "unit": null,
+     "original": "60 cm X 60 cm",
+     "location": "Methods",
+     "quote": "a standard 60 cm X 60 cm ceiling panel containing an array of 3024 850 nm LEDs",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "kept as text under 'area'",
+     "note": null
+    },
+    "measurement_location": {
+     "status": "reported",
+     "value": "50 cm from panel (instrument not stated)",
+     "unit": null,
+     "original": "at 50 cm",
+     "location": "Methods",
+     "quote": "giving an energy of 9.18mW/cm2 at 50 cm, which was the distance at which subjects were exposed",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent",
+     "note": null
+    },
+    "spectral_irradiance": {
+     "status": "conflicting",
+     "value": null,
+     "unit": null,
+     "values": [
+      "sunlight 'approximately 17mW/cm2' 'At 850 nm' (Results) - a value at a single wavelength printed in mW/cm2 (not per nm); band and instrument not stated",
+      "transmitted through chest 'approximately 5.6µW/cm2' (Results); band and instrument not stated"
+     ],
+     "conflict_kind": "units",
+     "reason": "Sunlight values printed at a single wavelength without a per-nm unit or band; cannot be stored as spectral irradiance or irradiance. Not part of the LED protocol (sunlight transmission experiment, EFF-JEFFERY2025-1).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "change": "added",
+     "previous": "not recorded (units uncertain)"
+    },
+    "pulsing": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "change": "added",
+     "previous": "absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "850 nm back exposure",
+     "role": "intervention",
+     "light_condition": "850 nm panel, 9.18 mW/cm2 at 50 cm (distance conflicting: 1.5 m in Results), 15 min, bare back, eyes closed, dark room",
+     "n": 13,
+     "n_quote": "A further group 13 subjects (8 male, 5 female. Mean age 48 ± 20) were also exposed to the panel",
+     "location": "Methods",
+     "maps_to": "PRO-JEFFERY2025-1",
+     "note": "protan -9% (p = 0.0053), tritan -16% (p = 0.0003)"
+    },
+    {
+     "label": "850 nm back exposure, head shielded (body only)",
+     "role": "intervention",
+     "light_condition": "same exposure with head wrapped in aluminium foil",
+     "n": 5,
+     "n_quote": "head wrapped in aluminium foil to differentiate between eye mediated, and body surface mediated effects",
+     "location": "Methods",
+     "maps_to": "PRO-JEFFERY2025-1",
+     "note": "5 male subjects; tritan -7% (p = 0.0351), protan n.s. (p = 0.1856)"
+    },
+    {
+     "label": "Sham",
+     "role": "placebo",
+     "light_condition": "same position in the room, panel not turned on, 15 min",
+     "n": 7,
+     "n_quote": "Additionally, 7 control subjects (Female. Mean age 35 ± 8) were placed in the same position in the room",
+     "location": "Methods",
+     "maps_to": null,
+     "note": "all female; no sham result reported"
+    },
+    {
+     "label": "Sunlight transmission measurement",
+     "role": "comparator",
+     "light_condition": "mid-June sunlight on bare chest, spectrometer/radiometer behind the body",
+     "n": 7,
+     "n_quote": "Male subjects (N = 7. Mean age 37 ± 17)",
+     "location": "Methods",
+     "maps_to": null,
+     "note": "measurement experiment for EFF-JEFFERY2025-1, not a vision arm"
+    },
+    {
+     "label": "LED transmission measurement",
+     "role": "comparator",
+     "light_condition": "850 nm panel transmission through the body",
+     "n": 8,
+     "n_quote": "Transmission group N = 8, mean age 46 ± 15 (fetch-tool paraphrase)",
+     "location": "Methods",
+     "maps_to": null,
+     "note": "measurement only; n quote not verbatim"
+    }
+   ],
+   "hardware_used": {
+    "description": "60 x 60 cm ceiling panel with 3024 LEDs at 850 nm (half-power band 830-865 nm), manufactured to the authors' specifications by Light Power Health UK; 9.18 mW/cm2 at 50 cm. No 670 nm source used in this experiment.",
+    "quote": "a standard 60 cm X 60 cm ceiling panel containing an array of 3024 850 nm LEDs",
+    "location": "Methods, 'LED 850 nm light'",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/"
+   },
+   "corrections": [
+    {
+     "field": "bandwidth",
+     "previous": "unavailable, recorded as inconsistent",
+     "updated": "35 nm (half-power band 830-865 nm)",
+     "reason": "Methods edges and Results width agree",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "location": "Methods; Results"
+    },
+    {
+     "field": "distance",
+     "previous": "reported 50 cm",
+     "updated": "conflicting 50 cm vs 1.5 m",
+     "reason": "Results gives 1.5 m",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "location": "Methods; Results"
+    },
+    {
+     "field": "energy_density",
+     "previous": "8.1 J/cm2",
+     "updated": "8.26 J/cm2 (at 50 cm)",
+     "reason": "use 9.18 mW/cm2; flag distance dependence",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "location": "Methods"
+    },
+    {
+     "field": "population",
+     "previous": "25–63 years",
+     "updated": "arm-specific groups",
+     "reason": "25–63 covers all 40 subjects in all experiments",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "location": "Methods"
+    },
+    {
+     "field": "spd",
+     "previous": "reported (device description)",
+     "updated": "not_reported",
+     "reason": "no spectrum",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "exposure distance",
+     "values": [
+      "50 cm",
+      "1.5 m"
+     ],
+     "where": [
+      "Methods",
+      "Results"
+     ],
+     "kind": "substantive",
+     "note": "Irradiance at the skin is uncertain if 1.5 m was used."
+    },
+    {
+     "what": "irradiance",
+     "values": [
+      "9.18 mW/cm2",
+      "9 mW/cm2"
+     ],
+     "where": [
+      "Methods",
+      "Methods"
+     ],
+     "kind": "rounding",
+     "note": ""
+    },
+    {
+     "what": "sunlight values",
+     "values": [
+      "~17 mW/cm2 'at 850 nm'",
+      "~5.6 µW/cm2 transmitted"
+     ],
+     "where": [
+      "Results",
+      "Results"
+     ],
+     "kind": "units",
+     "note": "single-wavelength values without per-nm unit; band/instrument unstated"
+    },
+    {
+     "what": "sample size of vision experiment vs headline n",
+     "values": [
+      "40 subjects (whole paper)",
+      "13 exposed + 5 shielded + 7 sham = 25 in vision experiment"
+     ],
+     "where": [
+      "Methods intro",
+      "Methods"
+     ],
+     "kind": "sample_count",
+     "note": "7 sunlight + 8 transmission + 13 + 5 + 7 = 40"
+    }
+   ],
+   "notes": "850 nm NIR only. A related experimental modality to Powner 2024 (670 nm), not equivalent: different wavelength, irradiance (9.18 vs 40 mW/cm2), endpoint (colour contrast vs glucose) and population. Sham group all female and younger than exposed group (confounded). Authors note 670 and 850 nm 'have not been tested under identical conditions'. No adverse-event statement."
+  },
+  {
+   "protocol_id": "PRO-WEINRICH2019-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods, Fig. 2 legend, Discussion"
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 670,
+     "unit": "nm",
+     "original": "670 nm",
+     "location": "Methods, '670 nm treatment'",
+     "quote": "Flies were treated with 670 nm (40 mW cm2) for 20 min daily for 7 days, either at 0ZT or 8ZT.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 40,
+     "unit": "mW/cm2",
+     "original": "40 mW cm2",
+     "location": "Methods, '670 nm treatment'",
+     "quote": "Flies were treated with 670 nm (40 mW cm2) for 20 min daily for 7 days, either at 0ZT or 8ZT.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "measurement_location": "not stated",
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Photometric quantity not applicable to a red/NIR tissue-irradiation protocol; dose is radiometric (irradiance, energy density).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Photometric quantity not applicable to a red/NIR tissue-irradiation protocol; dose is radiometric (irradiance, energy density).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Whole-animal red light in insects; not a human circadian protocol.",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 20,
+     "unit": "min",
+     "original": "20 min",
+     "location": "Methods, '670 nm treatment'",
+     "quote": "for 20 min daily for 7 days",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "energy_density": {
+     "status": "derived",
+     "value": 48,
+     "unit": "J/cm2",
+     "derivation": "40 mW/cm2 x 1200 s = 48 J/cm2 per session (Methods)",
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "measurement_location": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Irradiated area not stated (source: 50 LEDs over 20 cm2, see source_dimensions).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "How flies were housed/irradiated is not stated; 'whole animal' was an assumption.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "change": "reclassified",
+     "previous": "reported 'whole animal' (quote did not state it)"
+    },
+    "time_of_day": {
+     "status": "reported",
+     "value": "ZT0 (lights on) vs ZT8",
+     "unit": null,
+     "original": "0ZT or 8ZT",
+     "location": "Methods, '670 nm treatment'",
+     "quote": "either at 0ZT or 8ZT",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": "Two arms; effect only at ZT0. 12/12 light/dark cycle."
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "daily",
+     "unit": null,
+     "original": "daily",
+     "location": "Methods",
+     "quote": "for 20 min daily for 7 days",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "period": {
+     "status": "reported",
+     "value": "7 days",
+     "unit": null,
+     "original": "7 days",
+     "location": "Methods",
+     "quote": "for 20 min daily for 7 days",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "population": {
+     "status": "reported",
+     "value": "male Drosophila melanogaster Dahomey, collected at 6 weeks old",
+     "unit": null,
+     "original": "6 weeks old",
+     "location": "Methods, 'Fly husbandry'",
+     "quote": "Male Drosophila melanogaster Dahomey were used throughout",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "note": null
+    }
+   },
+   "channels": [],
+   "extra": {
+    "source_dimensions": {
+     "status": "reported",
+     "value": "50 LEDs over 20 cm2",
+     "unit": null,
+     "original": "50 670 nm LEDs ... over 20 cm2",
+     "location": "Methods, '670 nm treatment'",
+     "quote": "Light devices were built by C. H. Electronics UK and contained 50 670 nm LEDs (light emitting diode) over 20 cm2.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent",
+     "note": null
+    }
+   },
+   "arms": [
+    {
+     "label": "670 nm at ZT0",
+     "role": "intervention",
+     "light_condition": "670 nm 40 mW/cm2, 20 min daily x 7 days at ZT0",
+     "n": null,
+     "n_quote": "6 replicates containing 5 flies each",
+     "location": "Fig. 2 legend",
+     "maps_to": "PRO-WEINRICH2019-1",
+     "note": "replicate structure; whether it applies to Fig. 2F not confirmed"
+    },
+    {
+     "label": "670 nm at ZT8",
+     "role": "comparator",
+     "light_condition": "same at ZT8",
+     "n": null,
+     "n_quote": "6 replicates containing 5 flies each",
+     "location": "Fig. 2 legend",
+     "maps_to": null,
+     "note": "null result; folded into the same protocol record"
+    },
+    {
+     "label": "Untreated",
+     "role": "control",
+     "light_condition": "no 670 nm",
+     "n": null,
+     "n_quote": null,
+     "location": "Fig. 2F",
+     "maps_to": null,
+     "note": "n not confirmed"
+    }
+   ],
+   "hardware_used": {
+    "description": "Light devices built by C. H. Electronics UK, 50 x 670 nm LEDs over 20 cm2",
+    "quote": "Light devices were built by C. H. Electronics UK and contained 50 670 nm LEDs (light emitting diode) over 20 cm2.",
+    "location": "Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/"
+   },
+   "corrections": [
+    {
+     "field": "anatomical_location",
+     "previous": "reported 'whole animal'",
+     "updated": "not_reported",
+     "reason": "not stated in source",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [],
+   "notes": "Insect model. No numerical size of the respiration increase reported (p only)."
+  },
+  {
+   "protocol_id": "PRO-WEINRICH2017-1",
+   "sources_read": [
+    {
+     "url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "what": "abstract",
+     "via": "publisher",
+     "ok": true,
+     "note": "abstract and truncated Methods snippet only"
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 670,
+     "unit": "nm",
+     "original": "670 nm",
+     "location": "Abstract",
+     "quote": "670 nm daily for 1 week",
+     "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "bandwidth": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "ScienceDirect full text paywalled ('Access through your organization'/'Purchase PDF'); only abstract and truncated Methods snippet visible. Europe PMC earlier: not open access.",
+     "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "ScienceDirect full text paywalled ('Access through your organization'/'Purchase PDF'); only abstract and truncated Methods snippet visible. Europe PMC earlier: not open access.",
+     "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "irradiance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "ScienceDirect full text paywalled ('Access through your organization'/'Purchase PDF'); only abstract and truncated Methods snippet visible. Europe PMC earlier: not open access.",
+     "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Photometric quantity not applicable to a red/NIR tissue-irradiation protocol; dose is radiometric (irradiance, energy density).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Photometric quantity not applicable to a red/NIR tissue-irradiation protocol; dose is radiometric (irradiance, energy density).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Insect whole-animal red light.",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "duration": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "ScienceDirect full text paywalled ('Access through your organization'/'Purchase PDF'); only abstract and truncated Methods snippet visible. Europe PMC earlier: not open access.",
+     "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "energy_density": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "ScienceDirect full text paywalled ('Access through your organization'/'Purchase PDF'); only abstract and truncated Methods snippet visible. Europe PMC earlier: not open access.",
+     "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "area": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "ScienceDirect full text paywalled ('Access through your organization'/'Purchase PDF'); only abstract and truncated Methods snippet visible. Europe PMC earlier: not open access.",
+     "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "ScienceDirect full text paywalled ('Access through your organization'/'Purchase PDF'); only abstract and truncated Methods snippet visible. Europe PMC earlier: not open access.",
+     "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "orientation": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "ScienceDirect full text paywalled ('Access through your organization'/'Purchase PDF'); only abstract and truncated Methods snippet visible. Europe PMC earlier: not open access.",
+     "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "ScienceDirect full text paywalled ('Access through your organization'/'Purchase PDF'); only abstract and truncated Methods snippet visible. Europe PMC earlier: not open access.",
+     "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "time_of_day": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "ScienceDirect full text paywalled ('Access through your organization'/'Purchase PDF'); only abstract and truncated Methods snippet visible. Europe PMC earlier: not open access.",
+     "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "daily",
+     "unit": null,
+     "original": "daily",
+     "location": "Abstract",
+     "quote": "670 nm daily for 1 week",
+     "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "period": {
+     "status": "reported",
+     "value": "1 week",
+     "unit": null,
+     "original": "1 week",
+     "location": "Abstract",
+     "quote": "670 nm daily for 1 week",
+     "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "population": {
+     "status": "reported",
+     "value": "old (aged) Drosophila melanogaster",
+     "unit": null,
+     "original": "old flies",
+     "location": "Abstract",
+     "quote": "daily for 1 week",
+     "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "note": "Strain/sex not verified from the accessible text."
+    }
+   },
+   "channels": [],
+   "extra": {},
+   "arms": [
+    {
+     "label": "670 nm daily 1 week, old flies",
+     "role": "intervention",
+     "light_condition": "670 nm, dose inaccessible",
+     "n": null,
+     "n_quote": null,
+     "location": null,
+     "maps_to": "PRO-WEINRICH2017-1",
+     "note": "controls not accessible"
+    }
+   ],
+   "hardware_used": {
+    "description": "C.H. Electronics light devices (snippet only)",
+    "quote": "similar to our previous fly and bee studies using the same light devices (C.H. Electronics,",
+    "location": "Methods (truncated snippet)",
+    "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725"
+   },
+   "corrections": [
+    {
+     "field": "(unavailable fields)",
+     "previous": "unavailable",
+     "updated": "source_inaccessible",
+     "reason": "ScienceDirect full text paywalled ('Access through your organization'/'Purchase PDF'); only abstract and truncated Methods snippet visible. Europe PMC earlier: not open access.",
+     "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [],
+   "notes": "Do not copy 40 mW/cm2 / 20 min from Weinrich 2019: a different experiment; Weinrich 2017 snippet only says 'the same light devices', not the same dose."
+  },
+  {
+   "protocol_id": "PRO-SIVAPATHASUNTHARAM2017-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods 2.1-2.3, Results, Discussion"
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 670,
+     "unit": "nm",
+     "original": "670 nm",
+     "location": "Methods 2.1",
+     "quote": "Experimental mice were exposed for 15 min/d to 670 nm light (40 mW/cm2, 36 J in total)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "location Abstract",
+     "note": null
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 40,
+     "unit": "mW/cm2",
+     "original": "40 mW/cm2",
+     "location": "Methods 2.1",
+     "quote": "Experimental mice were exposed for 15 min/d to 670 nm light (40 mW/cm2, 36 J in total)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "measurement_location": "not stated",
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Photometric quantity not applicable to a red/NIR tissue-irradiation protocol; dose is radiometric (irradiance, energy density).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Photometric quantity not applicable to a red/NIR tissue-irradiation protocol; dose is radiometric (irradiance, energy density).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Red-light PBM in mice; not a circadian protocol.",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 15,
+     "unit": "min",
+     "original": "15 min/d",
+     "location": "Methods 2.1",
+     "quote": "Experimental mice were exposed for 15 min/d to 670 nm light",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "energy_density": {
+     "status": "derived",
+     "value": 36,
+     "unit": "J/cm2",
+     "derivation": "40 mW/cm2 x 900 s = 36 J/cm2 per session (Methods 2.1). Paper prints '36 J in total', which matches the per-session J/cm2 figure numerically but has unit J and says 'in total' (a month of daily sessions would be ~1080 J/cm2).",
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "measurement_location": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable; '36 J' kept as text",
+     "note": "see conflicts (units)"
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated; restraint/eye exposure not described.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Whether eyes or whole body were exposed is not stated.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "time_of_day": {
+     "status": "reported",
+     "value": "approximately 10:00",
+     "unit": null,
+     "original": "approximately 10 AM",
+     "location": "Methods 2.1",
+     "quote": "via LEDs (CH Electronics, UK) at approximately 10 AM.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "note": null
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "daily",
+     "unit": null,
+     "original": "15 min/d",
+     "location": "Methods 2.1",
+     "quote": "exposed for 15 min/d",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "period": {
+     "status": "reported",
+     "value": "1 month",
+     "unit": null,
+     "original": "1 month",
+     "location": "Abstract",
+     "quote": "exposed to 670 nm for 15 minutes daily over 1 month",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "population": {
+     "status": "reported",
+     "value": "female C57BL/6 mice aged 2, 7 and 12 months",
+     "unit": null,
+     "original": "Thirty-five female C57BL/6 mice",
+     "location": "Methods 2.1",
+     "quote": "Thirty-five female C57BL/6 mice were used at 3 different ages",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "note": null
+    }
+   },
+   "channels": [],
+   "extra": {
+    "total_energy": {
+     "status": "conflicting",
+     "value": null,
+     "unit": null,
+     "values": [
+      "'36 J in total' (Methods 2.1)",
+      "36 J/cm2 per session derived from 40 mW/cm2 x 15 min"
+     ],
+     "conflict_kind": "units",
+     "reason": "Printed unit J with 'in total' conflicts with the per-session per-area value; not storable as total energy without the area.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "change": "added",
+     "previous": "kept as text"
+    },
+    "thermal_condition": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "change": "added",
+     "previous": "absent"
+    },
+    "measurement_location": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "change": "added",
+     "previous": "absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "2 months, untreated reference",
+     "role": "control",
+     "light_condition": "no 670 nm",
+     "n": 4,
+     "n_quote": "2 months: n = 4 (fetch-tool paraphrase of Methods 2.1)",
+     "location": "Methods 2.1",
+     "maps_to": null,
+     "note": "young reference"
+    },
+    {
+     "label": "7 months treated",
+     "role": "intervention",
+     "light_condition": "670 nm 40 mW/cm2 15 min/d ~10 AM, 1 month",
+     "n": 8,
+     "n_quote": "7 months: n = 18 total, 8 treated (fetch-tool paraphrase)",
+     "location": "Methods 2.1",
+     "maps_to": "PRO-SIVAPATHASUNTHARAM2017-1",
+     "note": ""
+    },
+    {
+     "label": "7 months untreated",
+     "role": "control",
+     "light_condition": "no 670 nm",
+     "n": 10,
+     "n_quote": "10 untreated (fetch-tool paraphrase)",
+     "location": "Methods 2.1",
+     "maps_to": null,
+     "note": ""
+    },
+    {
+     "label": "12 months treated",
+     "role": "intervention",
+     "light_condition": "as 7-month treated",
+     "n": 7,
+     "n_quote": "12 months: n = 13 total, 7 treated (fetch-tool paraphrase)",
+     "location": "Methods 2.1",
+     "maps_to": "PRO-SIVAPATHASUNTHARAM2017-1",
+     "note": ""
+    },
+    {
+     "label": "12 months untreated",
+     "role": "control",
+     "light_condition": "no 670 nm",
+     "n": 6,
+     "n_quote": "6 untreated (fetch-tool paraphrase)",
+     "location": "Methods 2.1",
+     "maps_to": null,
+     "note": ""
+    }
+   ],
+   "hardware_used": {
+    "description": "670 nm LEDs, CH Electronics UK",
+    "quote": "via LEDs (CH Electronics, UK) at approximately 10 AM.",
+    "location": "Methods 2.1",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/"
+   },
+   "corrections": [
+    {
+     "field": "time_of_day",
+     "previous": "unavailable",
+     "updated": "approx. 10 AM",
+     "reason": "stated",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "location": "Methods 2.1"
+    },
+    {
+     "field": "energy_density",
+     "previous": "unavailable",
+     "updated": "derived 36 J/cm2 per session",
+     "reason": "irradiance x duration",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+     "location": "Methods 2.1"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "dose",
+     "values": [
+      "'36 J in total'",
+      "36 J/cm2 per session (derived)"
+     ],
+     "where": [
+      "Methods 2.1",
+      "derived"
+     ],
+     "kind": "units",
+     "note": "likely J/cm2 per session; not confirmed by the paper"
+    }
+   ],
+   "notes": "Background room lighting 'approximately 2.256 × 10−2 W/m2' (Methods 2.1). Group sizes are a fetch-tool reading of Methods 2.1 (totals 4+18+13 = 35 match the quoted 'Thirty-five')."
+  },
+  {
+   "protocol_id": "PRO-EELLS2003-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Methods, Results, figure legends"
+    }
+   ],
+   "parameter_profile": "tissue_pbm",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 670,
+     "unit": "nm",
+     "original": "670-nm",
+     "location": "Methods, LED Treatment",
+     "quote": "GaAlAs LED arrays of 670-nm wavelength (LED bandwidth 25–30 nm at 50% power)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "bandwidth": {
+     "status": "reported",
+     "value": [
+      25,
+      30
+     ],
+     "unit": "nm",
+     "original": "25–30 nm at 50% power",
+     "location": "Methods, LED Treatment",
+     "quote": "LED bandwidth 25–30 nm at 50% power",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "spd": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "No spectrum given; 'GaAlAs LED arrays' is the device type (moved to hardware_used).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "change": "reclassified",
+     "previous": "status reported with description 'GaAlAs LED arrays'"
+    },
+    "irradiance": {
+     "status": "reported",
+     "value": 28,
+     "unit": "mW/cm2",
+     "original": "28 mW/cm2",
+     "location": "Methods, LED Treatment",
+     "quote": "resulting in a power intensity of 28 mW/cm2 and an energy density of 4 J/cm2",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "measurement_location": "not stated (array 1 inch above the animal)",
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Photometric quantity not applicable to a red/NIR tissue-irradiation protocol; dose is radiometric (irradiance, energy density).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Photometric quantity not applicable to a red/NIR tissue-irradiation protocol; dose is radiometric (irradiance, energy density).",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "reason": "Rat whole-body red light; not a circadian protocol.",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 144,
+     "unit": "s",
+     "original": "2 min and 24 s",
+     "location": "Methods, LED Treatment",
+     "quote": "Treatment consisted of irradiation at 670 nm for 2 min and 24 s, resulting in a power intensity of 28 mW/cm2",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "reclassified",
+     "previous": "derived 144 s",
+     "note": "Unit conversion only (2 min 24 s = 144 s). Check: 28 mW/cm2 x 144 s = 4.03 J/cm2, consistent with stated 4 J/cm2."
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": 4,
+     "unit": "J/cm2",
+     "original": "4 J/cm2",
+     "location": "Methods, LED Treatment",
+     "quote": "resulting in a power intensity of 28 mW/cm2 and an energy density of 4 J/cm2",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Irradiated area not stated (array 8 x 10 cm, see source_dimensions; 'exposing the entire body').",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "derived",
+     "value": 2.54,
+     "unit": "cm",
+     "derivation": "1 inch (Methods, LED Treatment) x 2.54 cm/inch = 2.54 cm (unit conversion)",
+     "location": "Methods, LED Treatment",
+     "quote": "The LED array was positioned directly over the animal at a distance of 1 inch, exposing the entire body.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "measurement_location": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": "original '1 inch'"
+    },
+    "orientation": {
+     "status": "reported",
+     "value": "array directly over the animal; rat in a Plexiglas restraint (12.7 x 9 x 7.6 cm)",
+     "unit": null,
+     "original": "directly over the animal",
+     "location": "Methods, LED Treatment",
+     "quote": "The LED array was positioned directly over the animal at a distance of 1 inch, exposing the entire body.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "'array directly over the animal' (restraint not recorded)",
+     "note": null
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": "entire body",
+     "unit": null,
+     "original": "exposing the entire body",
+     "location": "Methods, LED Treatment",
+     "quote": "exposing the entire body",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": "Whether eyes were open or covered is not stated."
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated; animals on a 12-h light/dark schedule.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "3 treatments at 5, 25 and 50 h after the first methanol dose",
+     "unit": null,
+     "original": "at 5, 25, and 50 h",
+     "location": "Methods, LED Treatment",
+     "quote": "at 5, 25, and 50 h after the initial dose of methanol",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "period": {
+     "status": "reported",
+     "value": "ERG at 72 h after methanol intoxication",
+     "unit": null,
+     "original": "After 72 h",
+     "location": "Results",
+     "quote": "After 72 h of methanol intoxication, the function of rods and M-cones was assessed",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "note": null
+    },
+    "population": {
+     "status": "reported",
+     "value": "male Long-Evans rats (250-350 g), methanol intoxication model",
+     "unit": null,
+     "original": "Long-Evans rats",
+     "location": "Methods",
+     "quote": "Rats were placed in a Plexiglas restraint device (12.7 × 9 × 7.6 cm).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "note": "Strain/sex/weight from the publication record and Methods; quote shown is the restraint sentence; strain sentence not captured verbatim."
+    }
+   },
+   "channels": [],
+   "extra": {
+    "source_dimensions": {
+     "status": "reported",
+     "value": "LED array 8 x 10 cm (80 cm2)",
+     "unit": null,
+     "original": "LED arrays (8 × 10 cm)",
+     "location": "Methods, Materials",
+     "quote": "LED arrays (8 × 10 cm)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "kept as text under area",
+     "note": null
+    },
+    "thermal_condition": {
+     "status": "not_reported",
+     "value": null,
+     "reason": "Not stated.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "change": "added",
+     "previous": "absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "Untreated control",
+     "role": "control",
+     "light_condition": "no methanol, no LED",
+     "n": 6,
+     "n_quote": "six rats per group (ERG figure legends; fetch-tool paraphrase)",
+     "location": "Figs. 2-3 legends",
+     "maps_to": null,
+     "note": ""
+    },
+    {
+     "label": "LED-treated control",
+     "role": "control",
+     "light_condition": "670 nm LED x 3, no methanol",
+     "n": 4,
+     "n_quote": "four in the LED control group (fetch-tool paraphrase)",
+     "location": "Figs. 2-3 legends",
+     "maps_to": "PRO-EELLS2003-1",
+     "note": "light-only safety control"
+    },
+    {
+     "label": "Methanol-intoxicated",
+     "role": "control",
+     "light_condition": "methanol, no LED",
+     "n": 6,
+     "n_quote": "six rats per group",
+     "location": "Figs. 2-3 legends",
+     "maps_to": null,
+     "note": "disease control"
+    },
+    {
+     "label": "LED-treated methanol-intoxicated",
+     "role": "intervention",
+     "light_condition": "methanol + 670 nm 28 mW/cm2, 144 s, 4 J/cm2 at 5, 25, 50 h",
+     "n": 6,
+     "n_quote": "six rats per group",
+     "location": "Figs. 2-3 legends",
+     "maps_to": "PRO-EELLS2003-1",
+     "note": ""
+    }
+   ],
+   "hardware_used": {
+    "description": "GaAlAs 670 nm LED arrays (8 x 10 cm), Quantum Devices (Barneveld, WI), bandwidth 25-30 nm FWHM, 1 inch above the restrained rat",
+    "quote": "GaAlAs LED arrays of 670-nm wavelength (LED bandwidth 25–30 nm at 50% power)",
+    "location": "Methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/"
+   },
+   "corrections": [
+    {
+     "field": "duration",
+     "previous": "derived",
+     "updated": "reported (2 min 24 s)",
+     "reason": "value printed in source",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "location": "Methods"
+    },
+    {
+     "field": "spd",
+     "previous": "reported device type",
+     "updated": "not_reported",
+     "reason": "no spectrum",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [],
+   "notes": "ERG n per group from figure legends; histology n not stated; total 22 inferred, not stated."
+  },
+  {
+   "protocol_id": "PRO-JIANG2022-1",
+   "sources_read": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": true,
+     "note": "abstract only (stored copy served by the fetch tool)"
+    },
+    {
+     "url": "https://clinicaltrials.gov/study/NCT04073238",
+     "what": "registry",
+     "via": "registry",
+     "ok": false,
+     "note": "reCAPTCHA check in browser; WebFetch got only site chrome; API robots-disallowed"
+    }
+   ],
+   "parameter_profile": "narrowband_visible",
+   "exposure_basis": "trial_arm",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 650,
+     "unit": "nm",
+     "original": "650-nm wavelength",
+     "location": "Abstract",
+     "quote": "The RLRL treatment was provided by a desktop light therapy device that emits red light of 650-nm wavelength",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "bandwidth": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text not reachable from allowed sources (aaojournal.org/sciencedirect refused earlier; Europe PMC not open access); trial registry NCT04073238 page showed a reCAPTCHA check in the browser and the API is robots-disallowed; not worked around. Abstract only.",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "spd": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text not reachable from allowed sources (aaojournal.org/sciencedirect refused earlier; Europe PMC not open access); trial registry NCT04073238 page showed a reCAPTCHA check in the browser and the API is robots-disallowed; not worked around. Abstract only.",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "change": "reclassified",
+     "previous": "status reported with description 'desktop device, red light' (device description, moved to hardware_used)"
+    },
+    "irradiance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text not reachable from allowed sources (aaojournal.org/sciencedirect refused earlier; Europe PMC not open access); trial registry NCT04073238 page showed a reCAPTCHA check in the browser and the API is robots-disallowed; not worked around. Abstract only.",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "illuminance": {
+     "status": "reported",
+     "value": 1600,
+     "unit": "lx",
+     "original": "approximately 1600 lux",
+     "location": "Abstract",
+     "quote": "at an illuminance level of approximately 1600 lux and a power of 0.29 mW for a 4-mm pupil (class I classification)",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "measurement_location": "not stated (presumably at the eye/pupil)",
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "note": null
+    },
+    "luminance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text not reachable from allowed sources (aaojournal.org/sciencedirect refused earlier; Europe PMC not open access); trial registry NCT04073238 page showed a reCAPTCHA check in the browser and the API is robots-disallowed; not worked around. Abstract only.",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "melanopic_edi": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text not reachable from allowed sources (aaojournal.org/sciencedirect refused earlier; Europe PMC not open access); trial registry NCT04073238 page showed a reCAPTCHA check in the browser and the API is robots-disallowed; not worked around. Abstract only.",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "change": "reclassified",
+     "previous": "absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 3,
+     "unit": "min",
+     "original": "3 minutes per session",
+     "location": "Abstract",
+     "quote": "was administered at home under supervision of parents for 3 minutes per session",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "energy_density": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text not reachable from allowed sources (aaojournal.org/sciencedirect refused earlier; Europe PMC not open access); trial registry NCT04073238 page showed a reCAPTCHA check in the browser and the API is robots-disallowed; not worked around. Abstract only.",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "area": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text not reachable from allowed sources (aaojournal.org/sciencedirect refused earlier; Europe PMC not open access); trial registry NCT04073238 page showed a reCAPTCHA check in the browser and the API is robots-disallowed; not worked around. Abstract only.",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "distance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text not reachable from allowed sources (aaojournal.org/sciencedirect refused earlier; Europe PMC not open access); trial registry NCT04073238 page showed a reCAPTCHA check in the browser and the API is robots-disallowed; not worked around. Abstract only.",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "orientation": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text not reachable from allowed sources (aaojournal.org/sciencedirect refused earlier; Europe PMC not open access); trial registry NCT04073238 page showed a reCAPTCHA check in the browser and the API is robots-disallowed; not worked around. Abstract only.",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "anatomical_location": {
+     "status": "derived",
+     "value": "eyes (device viewed; power specified at a 4-mm pupil)",
+     "unit": null,
+     "derivation": "Inferred from 'a power of 0.29 mW for a 4-mm pupil' (Abstract); the abstract has no sentence naming the eye",
+     "location": null,
+     "quote": null,
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "measurement_location": null,
+     "reason": null,
+     "change": "reclassified",
+     "previous": "reported 'eyes' with a quote that did not state it",
+     "note": null
+    },
+    "time_of_day": {
+     "status": "source_inaccessible",
+     "value": null,
+     "reason": "Full text not reachable from allowed sources (aaojournal.org/sciencedirect refused earlier; Europe PMC not open access); trial registry NCT04073238 page showed a reCAPTCHA check in the browser and the API is robots-disallowed; not worked around. Abstract only.",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "change": "reclassified",
+     "previous": "unavailable (unclassified)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": "twice daily, at least 4 h apart, 5 days per week, at home under parental supervision",
+     "unit": null,
+     "original": "twice daily with a minimum interval of 4 hours, 5 days per week",
+     "location": "Abstract",
+     "quote": "twice daily with a minimum interval of 4 hours, 5 days per week.",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": null,
+     "note": null
+    },
+    "period": {
+     "status": "reported",
+     "value": "12 months (visits at 1, 3, 6, 12 months)",
+     "unit": null,
+     "original": "12-month",
+     "location": "Abstract",
+     "quote": "Adjusted 12-month axial elongation and SER progression were 0.13 mm (95% confidence interval [CI], 0.09-0.17mm)",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "12 months with an unrelated CI quote",
+     "note": null
+    },
+    "population": {
+     "status": "reported",
+     "value": "children 8-13 years with myopia, cycloplegic SER -1.00 to -5.00 D",
+     "unit": null,
+     "original": "8 to 13 years of age",
+     "location": "Abstract",
+     "quote": "Two hundred sixty-four eligible children 8 to 13 years of age with myopia",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "'8–13 years' with quote lacking the age",
+     "note": null
+    }
+   },
+   "channels": [],
+   "extra": {
+    "optical_power": {
+     "status": "reported",
+     "value": 0.29,
+     "unit": "mW",
+     "original": "0.29 mW for a 4-mm pupil",
+     "location": "Abstract",
+     "quote": "a power of 0.29 mW for a 4-mm pupil (class I classification)",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "measurement_location": "through a 4-mm pupil aperture",
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "kept as text under irradiance",
+     "note": "Power, not irradiance; not converted (aperture is a nominal pupil, not a measured irradiated area)."
+    },
+    "measurement_location": {
+     "status": "reported",
+     "value": "4-mm pupil",
+     "unit": null,
+     "original": "for a 4-mm pupil",
+     "location": "Abstract",
+     "quote": "a power of 0.29 mW for a 4-mm pupil",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "absent",
+     "note": null
+    }
+   },
+   "arms": [
+    {
+     "label": "RLRL + single-vision spectacles",
+     "role": "intervention",
+     "light_condition": "650 nm desktop device, ~1600 lx, 0.29 mW at 4-mm pupil, 3 min twice daily, 5 d/wk, 12 months",
+     "n": 117,
+     "n_quote": "(117 in the RLRL group and 129 in the SVS group)",
+     "location": "Abstract (analysed n)",
+     "maps_to": "PRO-JIANG2022-1",
+     "note": "n analysed; n randomised per arm not in abstract (264 randomised overall)"
+    },
+    {
+     "label": "Single-vision spectacles (SVS)",
+     "role": "control",
+     "light_condition": "no red light",
+     "n": 129,
+     "n_quote": "(117 in the RLRL group and 129 in the SVS group)",
+     "location": "Abstract",
+     "maps_to": null,
+     "note": "no sham device"
+    }
+   ],
+   "hardware_used": {
+    "description": "desktop light therapy device, 650 nm, ~1600 lx, 0.29 mW for a 4-mm pupil, class I (device brand not named in the abstract; Ostrin 2024 Table 1 lists the Eyerising device with 0.29 mW data)",
+    "quote": "a desktop light therapy device that emits red light of 650-nm wavelength",
+    "location": "Abstract",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/"
+   },
+   "corrections": [
+    {
+     "field": "illuminance",
+     "previous": "unavailable",
+     "updated": "~1600 lx",
+     "reason": "stated in abstract",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "location": "Abstract"
+    },
+    {
+     "field": "anatomical_location",
+     "previous": "reported 'eyes'",
+     "updated": "derived",
+     "reason": "abstract does not name the eye",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "location": "Abstract"
+    },
+    {
+     "field": "(unavailable fields)",
+     "previous": "unavailable",
+     "updated": "source_inaccessible",
+     "reason": "Full text not reachable from allowed sources (aaojournal.org/sciencedirect refused earlier; Europe PMC not open access); trial registry NCT04073238 page showed a reCAPTCHA check in the browser and the API is robots-disallowed; not worked around. Abstract only.",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+     "location": "full text"
+    }
+   ],
+   "conflicts": [],
+   "notes": "Ocular; research-only. Ostrin 2024 states that for Eyerising 'claims of Class 1 do not appear to be supported by their published measurement data' (based on the 0.29 mW figure); that device was not measured by Ostrin."
+  }
+ ],
+ "effects": [
+  {
+   "effect_id": "EFF-MORO2013-1",
+   "population": "male BALB/c and C57BL/6 mice (8-10 weeks), acute MPTP (2 x 25 mg/kg i.p.)",
+   "sample_size": {
+    "value": 80,
+    "quote": "Each experimental group comprised ten mice of each strain.",
+    "location": "Methods, Experimental design",
+    "note": "4 groups x 2 strains x 10 = 80; 20 per strain in the MPTP vs MPTP-NIr comparison"
+   },
+   "control": "MPTP without NIr (disease control); saline and saline-NIr groups",
+   "endpoint": "TH+ (dopaminergic) cell number in SNc; locomotor activity (velocity, mobility)",
+   "direction": "beneficial",
+   "result": "MPTP-NIr vs MPTP: ~30% more TH+ cells in BALB/c (p<0.05); ~20% more in C57BL/6 (not significant). Locomotion improved at T3/T4 in BALB/c only (Bonferroni p<0.05); no light effect in C57BL/6 (p>0.05).",
+   "uncertainty": "ANOVA BALB/c F=4.9, p<0.001; C57BL/6 F=3.8, p<0.01; post hoc p<0.05 as stated",
+   "limitations": [
+    "Acute MPTP model with simultaneous light; not the clinical situation",
+    "Strain-dependent: C57BL/6 cell protection not significant and no locomotor effect",
+    "Irradiance/bandwidth not reported; brain dose estimated from earlier work",
+    "Male mice only",
+    "Skin penetration values inconsistent between Results and Discussion"
+   ],
+   "adverse_findings": [
+    "None reported; authors state 'The LED generated no heat'"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+   "location": "Results; Abstract",
+   "change": "added",
+   "notes": "Null result in C57BL/6 should be shown alongside the BALB/c benefit; direction kept 'beneficial' but strain-dependent."
+  },
+  {
+   "effect_id": "EFF-HAMBLIN2017-1",
+   "population": "review of cell, animal and clinical studies (no own sample)",
+   "sample_size": {
+    "value": null,
+    "quote": null,
+    "location": null,
+    "note": "narrative review"
+   },
+   "control": "not applicable (review)",
+   "endpoint": "anti-inflammatory signalling; mechanisms (CCO, NO photodissociation, ROS)",
+   "direction": "context_dependent",
+   "result": "Red (600-700 nm) and NIR (770-1200 nm) reported positive; 700-770 nm 'likely to be disappointing'. Brief modest ROS increase in normal cells; reduced ROS in oxidatively stressed cells; reduced M1 markers and TNF-a, IL-1b, IL-8.",
+   "uncertainty": "not applicable",
+   "limitations": [
+    "Narrative review without systematic search or risk-of-bias assessment",
+    "Signalling pathways 'not yet completely understood'",
+    "Water as chromophore 'may still be considered hypothetical'"
+   ],
+   "adverse_findings": [],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5523874/",
+   "location": "Sections 1-3",
+   "change": "added",
+   "notes": "Review cites Cochrane reviews ('good evidence' RA, 'some evidence' OA) but gives no own certainty rating."
+  },
+  {
+   "effect_id": "EFF-HUANG2009-1",
+   "population": "review of cell, animal and clinical LLLT studies",
+   "sample_size": {
+    "value": null,
+    "quote": null,
+    "location": null,
+    "note": "narrative review with some of the authors' own data"
+   },
+   "control": "not applicable (review)",
+   "endpoint": "biphasic dose response (stimulation vs inhibition)",
+   "direction": "context_dependent",
+   "result": "Examples: NF-kB activation maximal at 0.3 J/cm2, lower at 3 and 30 J/cm2 (mouse embryonic fibroblasts); 50 J/cm2 worsened mouse wound healing; rat arthritis: 3 J/cm2 at 5 mW/cm2 effective, 3 J/cm2 at 50 mW/cm2 the only ineffective regimen; 'a large dose like 50 or 100 J/cm2 will lose the beneficial effect'.",
+   "uncertainty": "not applicable",
+   "limitations": [
+    "Narrative review; no single threshold",
+    "Mechanisms 'incompletely understood'",
+    "LLLT 'remains controversial in mainstream medicine'"
+   ],
+   "adverse_findings": [
+    "High doses inhibitory (bioinhibition) in cited studies"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2790317/",
+   "location": "Sections 3-5",
+   "change": "corrected",
+   "notes": "Correction: the 3 J/cm2 at 5 vs 50 mW/cm2 example is a rat zymosan arthritis study (Castano 2007), not a mouse study as in the current publication findings."
+  },
+  {
+   "effect_id": "EFF-SHINHMAR2021-1",
+   "population": "adults 34-70 years (Methods; Abstract 37-70), dominant eye",
+   "sample_size": {
+    "value": 20,
+    "quote": "Morning exposures measured 3 h later comprised 20 subjects (13 Females and 7 Males).",
+    "location": "Methods",
+    "note": "morning 3 h n=20; 1 week n=10; afternoon n=6; no-light control n=10"
+   },
+   "control": "within-subject pre/post; no-light control group (n=10) re-measured 3 h later; afternoon exposure (n=6) as comparator; no sham light",
+   "endpoint": "tritan and protan colour contrast thresholds",
+   "direction": "beneficial",
+   "result": "Morning, 3 h: tritan -17% (P<0.0001), protan -12% (P<0.0001). 1 week: tritan -10% (P<0.001; Fig. 5 legend p=0.0001), protan -8% (P<0.0001). Afternoon: no change (tritan p=0.3047, protan p=0.2577). No-light control: no change (tritan p=0.4648, protan p=0.9658).",
+   "uncertainty": "Wilcoxon matched-pairs signed rank; p values as stated; no CI",
+   "limitations": [
+    "Small samples; 'some of the data are noisy'",
+    "No sham light",
+    "Cannot rule out adaptive mechanisms",
+    "Subgroup analysis not realistic",
+    "Subjects overlap between groups"
+   ],
+   "adverse_findings": [
+    "No adverse-effect statement; ~10% reported a subjective colour difference"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+   "location": "Results; Figs. 3-5",
+   "change": "added",
+   "notes": "Afternoon null result must be shown with the morning effect."
+  },
+  {
+   "effect_id": "EFF-SHINHMAR2020-1",
+   "population": "adults 28-72 years (rods), 28-68 years (tritan)",
+   "sample_size": {
+    "value": null,
+    "quote": null,
+    "location": null,
+    "note": "source_inaccessible (full text paywalled)"
+   },
+   "control": "within-subject baseline vs post-exposure (figure alt text); younger participants as internal comparison",
+   "endpoint": "rod (scotopic) thresholds; tritan and protan colour contrast",
+   "direction": "beneficial",
+   "result": "Abstract: no impact in younger individuals; in those around 40 and older, significant tritan improvement; protan 'improved but not significantly'; rod thresholds improved significantly in those >40. No numbers accessible.",
+   "uncertainty": "not accessible",
+   "limitations": [
+    "Full text inaccessible: n, dose, statistics unverified",
+    "No percentages or p values accessible"
+   ],
+   "adverse_findings": [
+    "not accessible"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+   "location": "Abstract",
+   "change": "added",
+   "notes": "Null protan and null in younger adults are part of the result."
+  },
+  {
+   "effect_id": "EFF-POWNER2024-1",
+   "population": "healthy adults with no known metabolic conditions, not on medication (not diabetic)",
+   "sample_size": {
+    "value": 30,
+    "quote": "Thirty healthy participants were recruited: 15 in the 670 nm PBM group (mean age 41.1 ± 13.1 years)",
+    "location": "Section 2.1",
+    "note": "15 PBM, 15 placebo"
+   },
+   "control": "placebo group positioned identically for 15 min with the 670 nm light not turned on (n=15); plus each person's own control OGTT",
+   "endpoint": "blood glucose during 75 g OGTT (AUC, post-load rise, peak); end-tidal CO2",
+   "direction": "beneficial",
+   "result": "Between groups: post-glucose rise -27.7% (p=0.0002); total AUC -7.3% (p=0.0061); peak -12.1%, 10.8 to 9.5 mmol/L (p=0.0102). Paired: AUC -7.9% (p=0.0012), rise -26.3% (p=0.0008), peak -7.5% (10.3 to 9.5 mmol/L, p=0.0054). EtCO2: no between-group difference (p=0.21); paired difference reported (MANOVA p=0.03).",
+   "uncertainty": "p values as stated; repeated-measures MANOVA, Mann-Whitney U (between), Wilcoxon (paired); no CI",
+   "limitations": [
+    "Healthy non-diabetic subjects only; 'A bridge between our data and diabetic subjects has yet to be made'",
+    "BMI/adiposity not recorded",
+    "Single exposure, 2 h follow-up",
+    "Not crossover; small groups",
+    "Irradiance not stated as measured at the skin"
+   ],
+   "adverse_findings": [
+    "No adverse-event statement in the paper"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+   "location": "Results; Discussion",
+   "change": "added",
+   "notes": "No diabetes treatment implication. EtCO2 null between groups."
+  },
+  {
+   "effect_id": "EFF-JEFFERY2025-1",
+   "population": "adult males in mid-June sunlight (n=7); 850 nm panel transmission group (n=8)",
+   "sample_size": {
+    "value": 7,
+    "quote": "Male subjects (N = 7. Mean age 37 ± 17)",
+    "location": "Methods",
+    "note": "sunlight transmission measurements"
+   },
+   "control": "none (measurement study); hand over 850 nm LED as illustration",
+   "endpoint": "spectrum of light transmitted through the thorax",
+   "direction": "context_dependent",
+   "result": "Transmitted light ~600 to ~1000 nm, peak ~800-875 nm; 'At 850 nm sunlight has a strength of approximately 17mW/cm2'; transmitted through chest average 'approximately 5.6µW/cm2' (units/band not specified).",
+   "uncertainty": "three ~3 min measurements per device; no SD given in what was read",
+   "limitations": [
+    "Field measurements 'likely suffer from a degree of noise'",
+    "Instrument instability above 930 nm",
+    "Instrument for each value and band not stated; single-wavelength values printed without per-nm unit"
+   ],
+   "adverse_findings": [],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+   "location": "Results, 'Sunlight transmission through the body'; Figs. 2-3",
+   "change": "added",
+   "notes": ""
+  },
+  {
+   "effect_id": "EFF-JEFFERY2025-2",
+   "population": "Caucasian adults: 13 exposed (8 M, 5 F, 48 ± 20 y), 5 males head-shielded (36 ± 9 y), 7 female sham (35 ± 8 y)",
+   "sample_size": {
+    "value": 25,
+    "quote": "A further group 13 subjects (8 male, 5 female. Mean age 48 ± 20) were also exposed to the panel",
+    "location": "Methods",
+    "note": "13 + 5 + 7 = 25 in the vision experiment; the headline 40 includes measurement groups"
+   },
+   "control": "sham (panel not turned on, n=7); head-shielded subgroup (n=5) to exclude ocular route",
+   "endpoint": "protan and tritan colour contrast thresholds 24 h after exposure (Chroma test)",
+   "direction": "beneficial",
+   "result": "Back exposure: protan -9% (p=0.0053), tritan -16% (p=0.0003). Head shielded: tritan -7% (p=0.0351), protan not significant (p=0.1856). Sham: no result reported.",
+   "uncertainty": "p values as stated; Fig. 7 legend gives no n or test",
+   "limitations": [
+    "Very small shielded group (n=5) and sham (n=7)",
+    "Sham all female and younger than exposed group",
+    "Sham outcome not reported",
+    "Exposure distance inconsistent (50 cm Methods vs 1.5 m Results)",
+    "670 and 850 nm 'have not been tested under identical conditions'",
+    "Mechanism of systemic signal unknown"
+   ],
+   "adverse_findings": [
+    "No adverse-effect statement"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+   "location": "Results, Fig. 7",
+   "change": "corrected",
+   "notes": "850 nm only; not evidence for 670 nm body exposure."
+  },
+  {
+   "effect_id": "EFF-WEINRICH2019-1",
+   "population": "male Drosophila melanogaster Dahomey, 6 weeks old",
+   "sample_size": {
+    "value": null,
+    "quote": "6 replicates containing 5 flies each",
+    "location": "Fig. 2 legend",
+    "note": "replicate structure; not confirmed for Fig. 2F"
+   },
+   "control": "same 670 nm treatment at ZT8; untreated flies",
+   "endpoint": "whole-fly respiration after 1 week of treatment",
+   "direction": "context_dependent",
+   "result": "Respiration increased after morning (ZT0) exposure (p=0.0022, 'One-way Mann Whitney-U test'); no increase after ZT8 exposure. Effect size not reported.",
+   "uncertainty": "p only",
+   "limitations": [
+    "Insect model",
+    "No effect size",
+    "No ATP measure after light",
+    "Inbreeding of fly lines may qualify results (authors)"
+   ],
+   "adverse_findings": [],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+   "location": "Fig. 2F legend",
+   "change": "added",
+   "notes": ""
+  },
+  {
+   "effect_id": "EFF-WEINRICH2017-1",
+   "population": "old Drosophila melanogaster",
+   "sample_size": {
+    "value": null,
+    "quote": null,
+    "location": null,
+    "note": "source_inaccessible"
+   },
+   "control": "not accessible (abstract compares with 2-week-old flies)",
+   "endpoint": "COX activity, ATP, mtDNA, ROS, mobility, memory, retinal function",
+   "direction": "beneficial",
+   "result": "Abstract: 'Mobility improved by 60%'; retinal function and memory 'significantly improved to levels found in 2-week-old flies'.",
+   "uncertainty": "not accessible",
+   "limitations": [
+    "Abstract only; dose and n not verified",
+    "Insect model"
+   ],
+   "adverse_findings": [
+    "not accessible"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+   "location": "Abstract",
+   "change": "added",
+   "notes": ""
+  },
+  {
+   "effect_id": "EFF-SIVAPATHASUNTHARAM2017-1",
+   "population": "female C57BL/6 mice aged 7 and 12 months (2-month reference)",
+   "sample_size": {
+    "value": 35,
+    "quote": "Thirty-five female C57BL/6 mice were used at 3 different ages",
+    "location": "Methods 2.1",
+    "note": "7 mo: 8 treated/10 untreated; 12 mo: 7 treated/6 untreated; 2 mo: 4"
+   },
+   "control": "untreated age-matched mice",
+   "endpoint": "scotopic a- and b-wave, photopic b-wave ERG; retinal COX immunostaining",
+   "direction": "beneficial",
+   "result": "Scotopic a-wave ~+20% at 7 mo (p<0.05) and 12 mo (p<0.01); scotopic b-wave ~+30% at 7 mo and ~+20% at 12 mo (p<0.001); photopic b-wave ~+20% at 12 mo only (p<0.05), no change at 7 mo; COX higher at 7 mo (p<0.01) and 12 mo (p<0.05). Not restored to 2-month levels.",
+   "uncertainty": "2-way and 1-way ANOVA; 1-tailed Mann-Whitney U (IHC); p as stated",
+   "limitations": [
+    "Mouse model; female only; small groups",
+    "ERG 'relatively crude'",
+    "Dose unit '36 J in total' ambiguous",
+    "Function not restored to young levels"
+   ],
+   "adverse_findings": [
+    "Authors: 'without adverse effects' (no formal safety assessment)"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+   "location": "Results; Figs. 1-2",
+   "change": "added",
+   "notes": "Null photopic effect at 7 months."
+  },
+  {
+   "effect_id": "EFF-EELLS2003-1",
+   "population": "male Long-Evans rats, methanol intoxication",
+   "sample_size": {
+    "value": 22,
+    "quote": "six rats in each group except the LED control group, which had four (fetch-tool paraphrase of figure legends)",
+    "location": "Figs. 2-3 legends",
+    "note": "total inferred, not stated"
+   },
+   "control": "untreated control, LED-only control, methanol-intoxicated untreated",
+   "endpoint": "rod/M-cone and UV-cone ERG at 72 h; retinal histology",
+   "direction": "beneficial",
+   "result": "Rod/M-cone max: control 65 ± 5 µV; methanol 18 ± 5 µV (~28%); methanol+LED 47 ± 8 µV (~72%), P<0.001 vs methanol. UV-cone: control 56 ± 3; methanol 18 ± 6 (30%); methanol+LED 37 ± 7 µV (61%), P<0.05.",
+   "uncertainty": "mean ± SEM; two-way ANOVA",
+   "limitations": [
+    "Rat model, single toxicity paradigm",
+    "Not restored to control levels; no benefit at lower luminance intensities",
+    "Mechanism inferred"
+   ],
+   "adverse_findings": [
+    "No evidence of damage to normal retina after 670 nm LED (LED-only control)"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+   "location": "Results; Figs. 2-3",
+   "change": "added",
+   "notes": ""
+  },
+  {
+   "effect_id": "EFF-KARU1999-1",
+   "population": "review of cell studies",
+   "sample_size": {
+    "value": null,
+    "quote": null,
+    "location": null,
+    "note": "invited review"
+   },
+   "control": "not applicable (review)",
+   "endpoint": "photoacceptor and primary/secondary mechanisms",
+   "direction": "context_dependent",
+   "result": "Cytochrome c oxidase 'discussed as a possible photoacceptor'; four primary mechanisms reviewed, including altered redox state, singlet oxygen generation and localized transient heating of chromophores (fourth not read verbatim).",
+   "uncertainty": "not applicable",
+   "limitations": [
+    "Abstract only read; full text not open access",
+    "Mechanistic proposal from cell studies"
+   ],
+   "adverse_findings": [],
+   "attributed_certainty": null,
+   "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S101113449800219X",
+   "location": "Abstract",
+   "change": "added",
+   "notes": ""
+  },
+  {
+   "effect_id": "EFF-ZIMMERMAN2019-1",
+   "population": "none (review and optical modelling)",
+   "sample_size": {
+    "value": null,
+    "quote": null,
+    "location": null,
+    "note": "no experimental sample"
+   },
+   "control": "not applicable",
+   "endpoint": "hypothesised NIR-stimulated subcellular melatonin",
+   "direction": "context_dependent",
+   "result": "Hypothesis only: NIR in sunlight proposed as 'the primary stimulus' for subcellular melatonin; ray-tracing models of skin, eye and brain. No new experimental data.",
+   "uncertainty": "not applicable",
+   "limitations": [
+    "No experimental data; modelling assumptions",
+    "Claims framed as hypotheses; no limitations stated by authors"
+   ],
+   "adverse_findings": [],
+   "attributed_certainty": null,
+   "source_url": "https://melatonin-research.net/index.php/MR/article/view/19",
+   "location": "Abstract",
+   "change": "added",
+   "notes": ""
+  },
+  {
+   "effect_id": "EFF-JIANG2022-1",
+   "population": "children 8-13 years with myopia (cycloplegic SER -1.00 to -5.00 D)",
+   "sample_size": {
+    "value": 264,
+    "quote": "Two hundred sixty-four eligible children 8 to 13 years of age with myopia",
+    "location": "Abstract",
+    "note": "246 analysed (117 RLRL, 129 SVS)"
+   },
+   "control": "single-vision spectacles alone",
+   "endpoint": "12-month axial length change and cycloplegic SER progression",
+   "direction": "context_dependent",
+   "result": "Adjusted 12-month axial elongation 0.13 mm RLRL vs 0.38 mm SVS; SER -0.20 D vs -0.79 D; differences 0.26 mm (95% CI 0.20-0.31) and -0.59 D (95% CI -0.72 to -0.46).",
+   "uncertainty": "RLRL axial 0.09-0.17 mm, SVS 0.34-0.42 mm; SER RLRL -0.29 to -0.11 D, SVS -0.88 to -0.69 D (95% CI)",
+   "limitations": [
+    "Full text not read",
+    "No sham device; unmasked home treatment",
+    "12 months only; long-term retinal safety unknown",
+    "Device outputs exceed MPE in bench work (Ostrin 2024) and a case of retinal damage (Liu 2023)"
+   ],
+   "adverse_findings": [
+    "No severe adverse events (sudden vision loss >=2 lines or scotoma), no BCVA loss or OCT structural damage observed (abstract)"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+   "location": "Abstract",
+   "change": "added",
+   "notes": "Benefit on eye growth; kept context_dependent because of ocular safety concerns elsewhere."
+  },
+  {
+   "effect_id": "EFF-LIU2023-1",
+   "population": "one 12-year-old girl with bilateral moderate myopia",
+   "sample_size": {
+    "value": 1,
+    "quote": "A 12-year-old female individual presented with bilateral vision loss for 2 weeks after 5-month application",
+    "location": "Summary (publisher page)",
+    "note": ""
+   },
+   "control": "none (case report; normal OCT before therapy)",
+   "endpoint": "BCVA, OCT outer retina, autofluorescence, mfERG",
+   "direction": "harmful",
+   "result": "BCVA declined from 20/20 to 20/30 OU; bilateral foveal ellipsoid zone disruption and interdigitation zone discontinuity; after 3 months off therapy partial recovery, BCVA 20/25 OU.",
+   "uncertainty": "not applicable",
+   "limitations": [
+    "Single case",
+    "Device dose, session use and compliance not accessible (full text paywalled)"
+   ],
+   "adverse_findings": [
+    "Foveal outer retinal damage, reduced acuity, bright-light sensitivity, prolonged afterimages; partly reversible"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://jamanetwork.com/journals/jamaophthalmology/article-abstract/2805391",
+   "location": "Summary",
+   "change": "added",
+   "notes": "Device: Eyerising (Suzhou Xuanjia Optoelectronics Technology)."
+  },
+  {
+   "effect_id": "EFF-OSTRIN2024-1",
+   "population": "two commercial RLRL devices (bench measurement)",
+   "sample_size": {
+    "value": 2,
+    "quote": "Both devices were confirmed to be Class 1 laser products.",
+    "location": "Abstract",
+    "note": "devices, not people"
+   },
+   "control": "ANSI Z136.1-2014 maximum permissible exposure",
+   "endpoint": "time to exceed photochemical and thermal MPE",
+   "direction": "harmful",
+   "result": "Sky-n1201a (654 nm, 0.2 mW, 1.17 mW/cm2 at cornea): photochemical MPE reached in 0.55-7 s (2-7 mm pupils), thermal 0.41-10 s (pupils >=4.25 mm). Future Vision (652 nm, 0.06 mW, 0.624 mW/cm2): photochemical MPE 50-625 s; no thermal risk. 'Three minutes of continuous viewing of either device surpasses the luminance dose MPE.'",
+   "uncertainty": "ranges by pupil size as stated",
+   "limitations": [
+    "Two devices only",
+    "Assumes steady foveation; fixational eye movements may lessen hazard",
+    "Model eye, not in vivo",
+    "Eyerising (Jiang 2022 device) not measured, only published specs assessed"
+   ],
+   "adverse_findings": [
+    "Exposure exceeds MPE within the prescribed 3 min session"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922340/",
+   "location": "Results; Table 1",
+   "change": "added",
+   "notes": "Wavelength stored as derived [652, 654]: these are two separate device peaks (654 and 652 nm), not a band; integrator should store as two channels/devices."
+  }
+ ],
+ "publications": [
+  {
+   "id": "PUB-SHINHMAR2020",
+   "pmid": "32596723",
+   "pmid_confirmed_at": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+   "doi": "10.1093/gerona/glaa155",
+   "doi_confirmed_at": "https://academic.oup.com/biomedgerontology/article/75/9/e49/5863431",
+   "corrections": [
+    "population: add colour-test range 28-68 (rods 28-72)"
+   ],
+   "access": "abstract and figure alt text only (paywall)"
+  },
+  {
+   "id": "PUB-SHINHMAR2021",
+   "pmid": "34819619",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+   "doi": "10.1038/s41598-021-02311-1",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613193/",
+   "corrections": [
+    "population: Methods 34-70 vs Abstract 37-70 (conflict)",
+    "sample_size 20 is the morning 3 h group only; groups 20/10/6/10, Table 1 lists 24 subjects"
+   ],
+   "access": "full text (PMC)"
+  },
+  {
+   "id": "PUB-POWNER2024",
+   "pmid": "38378043",
+   "pmid_confirmed_at": null,
+   "doi": "10.1002/jbio.202300521",
+   "doi_confirmed_at": "https://openaccess.city.ac.uk/id/eprint/32337/1/Journal%20of%20Biophotonics%20-%202024%20-%20Powner%20-%20Light%20stimulation%20of%20mitochondria%20reduces%20blood%20glucose%20levels.pdf",
+   "corrections": [
+    "PMID not confirmed this round: PubMed showed a reCAPTCHA check, Europe PMC fetch was rate-limited twice; publisher PDF does not show a PMID"
+   ],
+   "access": "full text (City repository PDF, CC BY)"
+  },
+  {
+   "id": "PUB-JEFFERY2025",
+   "pmid": "40628952",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+   "doi": "10.1038/s41598-025-09785-3",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238558/",
+   "corrections": [
+    "sample_size 40 is all experiments; vision experiment 13 exposed + 5 shielded + 7 sham",
+    "population 25-63 covers all 40 subjects"
+   ],
+   "access": "full text (PMC)"
+  },
+  {
+   "id": "PUB-WEINRICH2017",
+   "pmid": "28917665",
+   "pmid_confirmed_at": null,
+   "doi": "10.1016/j.neurobiolaging.2017.08.016",
+   "doi_confirmed_at": "https://www.sciencedirect.com/science/article/abs/pii/S0197458017302725",
+   "corrections": [
+    "PMID not shown on ScienceDirect page; not confirmed this round",
+    "population 'male Dahomey' not verifiable from abstract"
+   ],
+   "access": "abstract only (paywall)"
+  },
+  {
+   "id": "PUB-WEINRICH2019",
+   "pmid": "31554906",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+   "doi": "10.1038/s41598-019-48383-y",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761129/",
+   "corrections": [],
+   "access": "full text (PMC)"
+  },
+  {
+   "id": "PUB-SIVAPATHASUNTHARAM2017",
+   "pmid": "28129566",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+   "doi": "10.1016/j.neurobiolaging.2017.01.001",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364001/",
+   "corrections": [
+    "time of day ~10 AM stated"
+   ],
+   "access": "full text (PMC)"
+  },
+  {
+   "id": "PUB-EELLS2003",
+   "pmid": "12626762",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+   "doi": "10.1073/pnas.0534746100",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC152311/",
+   "corrections": [
+    "sample size: ERG n 6/4/6/6 per group (total 22 inferred, not stated)"
+   ],
+   "access": "full text (PMC)"
+  },
+  {
+   "id": "PUB-JIANG2022",
+   "pmid": "34863776",
+   "pmid_confirmed_at": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+   "doi": "10.1016/j.ophtha.2021.11.023",
+   "doi_confirmed_at": "https://pubmed.ncbi.nlm.nih.gov/34863776/",
+   "corrections": [
+    "abstract gives illuminance ~1600 lux (not recorded before)",
+    "analysed n 117 RLRL / 129 SVS"
+   ],
+   "access": "abstract only; registry NCT04073238 blocked by bot check"
+  },
+  {
+   "id": "PUB-MORO2013",
+   "pmid": "23531041",
+   "pmid_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23531041&resultType=lite&format=json",
+   "doi": "10.1186/1471-2202-14-40",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616839/",
+   "corrections": [],
+   "access": "full text (PMC); PMID confirmed on Europe PMC"
+  },
+  {
+   "id": "PUB-LIU2023",
+   "pmid": "37227712",
+   "pmid_confirmed_at": "https://jamanetwork.com/journals/jamaophthalmology/article-abstract/2805391",
+   "doi": "10.1001/jamaophthalmol.2023.1548",
+   "doi_confirmed_at": "https://jamanetwork.com/journals/jamaophthalmology/article-abstract/2805391",
+   "corrections": [
+    "device named: Eyerising (Suzhou Xuanjia Optoelectronics Technology)"
+   ],
+   "access": "publisher summary only (paywall)"
+  },
+  {
+   "id": "PUB-OSTRIN2024",
+   "pmid": "38180093",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922340/",
+   "doi": "10.1111/opo.13272",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922340/",
+   "corrections": [
+    "sample_size 2 = devices measured, not people"
+   ],
+   "access": "full text (PMC)"
+  },
+  {
+   "id": "PUB-KARU1999",
+   "pmid": "10365442",
+   "pmid_confirmed_at": null,
+   "doi": "10.1016/S1011-1344(98)00219-X",
+   "doi_confirmed_at": "https://www.sciencedirect.com/science/article/abs/pii/S101113449800219X",
+   "corrections": [
+    "PMID not shown on ScienceDirect; not confirmed (Europe PMC rate-limited)"
+   ],
+   "access": "abstract only"
+  },
+  {
+   "id": "PUB-ZIMMERMAN2019",
+   "pmid": null,
+   "pmid_confirmed_at": null,
+   "doi": "10.32794/mr11250016",
+   "doi_confirmed_at": null,
+   "corrections": [
+    "DOI not shown in what the fetch returned this round; not re-confirmed"
+   ],
+   "access": "abstract page"
+  },
+  {
+   "id": "PUB-HAMBLIN2017",
+   "pmid": "28748217",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5523874/",
+   "doi": "10.3934/biophy.2017.3.337",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5523874/",
+   "corrections": [],
+   "access": "full text (PMC), first 100k chars"
+  },
+  {
+   "id": "PUB-HUANG2009",
+   "pmid": "20011653",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2790317/",
+   "doi": "10.2203/dose-response.09-027.Hamblin",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2790317/",
+   "corrections": [
+    "finding: the 3 J/cm2 at 5 vs 50 mW/cm2 example is a rat arthritis study (Castano 2007), not mouse"
+   ],
+   "access": "full text (PMC), first 100k chars"
+  }
+ ],
+ "integrator_notes": {
+  "REC-APP-RED-BODY": "Hardware must be linked per study condition: PRO-POWNER2024-1 used only a 670 nm LED array (Light Power Health UK; peak 670 nm, 10 nm half-power band, 40 mW/cm2 nominal, 800 cm2 upper back, 400 mm). PRO-JEFFERY2025-1 used only an 850 nm 60x60 cm panel (Light Power Health UK; 830-865 nm half-power band, 9.18 mW/cm2 at 50 cm; distance conflicting 50 cm vs 1.5 m). HW-NIR-LED belongs to Jeffery 2025 only; HW-RED-LED to Powner 2024 (and Weinrich 2019 flies). 850 nm is a related modality, not equivalent to the 670 nm protocol. Powner population is healthy non-diabetic adults; endpoint is post-OGTT glucose rise; no diabetes treatment implication."
+ }
+}

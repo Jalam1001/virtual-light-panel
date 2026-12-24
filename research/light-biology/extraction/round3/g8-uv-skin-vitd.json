@@ -1,0 +1,3206 @@
+{
+ "group": "g8-uv-skin-vitd",
+ "worker_note": "Read: Liu 2014 full text (Southampton ePrints), Felton 2016 full text (PMC), Minh 2024 full text (PMC), Goulden 2022 full guideline (OUP), ICNIRP 2004 PDF text layer, IARC Vol 55 summary page, IARC Vol 100D landing page and IARC 2009 news articles, Webb 2018 review (PMC), abstracts of MacLaughlin 1982, Rhodes 2010, Elmets 2019, Holick 2007 (no abstract), Fisher 2002 via Europe PMC REST (read in the cloud browser because WebFetch to ebi.ac.uk was rate limited). Not readable: Rhodes 2010 full text (Elsevier/JID/ScienceDirect fetch failures; Manchester repository behind Cloudflare check, not worked), MacLaughlin 1982 full text (science.org failed), Elmets 2019 full text (jaad.org failed), IARC 100D chapter text, NEJM. ICNIRP exponents checked by internal consistency only, not visually. Fields changed (status or value or quote) across 7 protocols: 93 of 119.",
+ "protocols": [
+  {
+   "protocol_id": "PRO-MACLAUGHLIN1982-1",
+   "sources_read": [
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "Europe PMC REST core record (read in cloud browser because WebFetch was rate limited): abstract, PMID, DOI, MeSH; isOpenAccess N"
+    },
+    {
+     "url": "https://www.osti.gov/biblio/7056507",
+     "what": "abstract",
+     "via": "repository",
+     "ok": true,
+     "note": "OSTI bibliographic record: abstract only, no full text"
+    },
+    {
+     "url": "https://www.science.org/doi/10.1126/science.6281884",
+     "what": "full text",
+     "via": "publisher",
+     "ok": false,
+     "note": "fetch failed (client_error); not retried by other routes"
+    }
+   ],
+   "parameter_profile": "uv",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 295,
+     "unit": "nm",
+     "original": "295-nanometer radiation",
+     "location": "Abstract",
+     "quote": "When human skin was exposed to 295-nanometer radiation, up to 65 percent of the original 7-dehydrocholesterol content was converted to previtamin D3.",
+     "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported 295 nm (Abstract)",
+     "note": "Value belongs to the narrow-band arm only; the simulated-solar arm is broadband. Abstract also gives the optimum range: 'between 295 and 300 nanometers'."
+    },
+    "bandwidth": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Bandwidth of the narrow-band source not in abstract. Only the abstract is readable (Europe PMC core record, OSTI record). Europe PMC lists isOpenAccess N / inPMC N; science.org article page failed to fetch (client_error). Methods with doses, sources and specimen details not read.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "spd": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "narrow-band radiation or simulated solar radiation",
+     "location": "Abstract",
+     "quote": "...was determined after exposure to narrow-band radiation or simulated solar radiation.",
+     "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported (description)",
+     "note": "Two different spectra (two arms) described together; no measured SPD read."
+    },
+    "irradiance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Only the abstract is readable (Europe PMC core record, OSTI record). Europe PMC lists isOpenAccess N / inPMC N; science.org article page failed to fetch (client_error). Methods with doses, sources and specimen details not read.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet source; photometric illuminance (lx) is not a meaningful exposure quantity for UV skin irradiation.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet source; luminance (cd/m2) is not a meaningful exposure quantity for UV skin irradiation.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet exposure of skin; melanopic EDI (visible light at the eye) does not apply.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Only the abstract is readable (Europe PMC core record, OSTI record). Europe PMC lists isOpenAccess N / inPMC N; science.org article page failed to fetch (client_error). Methods with doses, sources and specimen details not read.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "energy_density": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Only the abstract is readable (Europe PMC core record, OSTI record). Europe PMC lists isOpenAccess N / inPMC N; science.org article page failed to fetch (client_error). Methods with doses, sources and specimen details not read.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "area": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Only the abstract is readable (Europe PMC core record, OSTI record). Europe PMC lists isOpenAccess N / inPMC N; science.org article page failed to fetch (client_error). Methods with doses, sources and specimen details not read.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "distance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Only the abstract is readable (Europe PMC core record, OSTI record). Europe PMC lists isOpenAccess N / inPMC N; science.org article page failed to fetch (client_error). Methods with doses, sources and specimen details not read.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "orientation": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Laboratory irradiation of excised human skin specimens (MeSH: In Vitro Techniques); body orientation does not apply.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "anatomical_location": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Body site the skin specimens came from is not given in the abstract. Only the abstract is readable (Europe PMC core record, OSTI record). Europe PMC lists isOpenAccess N / inPMC N; science.org article page failed to fetch (client_error). Methods with doses, sources and specimen details not read.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "time_of_day": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Laboratory irradiation of skin specimens; time of day does not apply.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "frequency": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Only the abstract is readable (Europe PMC core record, OSTI record). Europe PMC lists isOpenAccess N / inPMC N; science.org article page failed to fetch (client_error). Methods with doses, sources and specimen details not read.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "period": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Only the abstract is readable (Europe PMC core record, OSTI record). Europe PMC lists isOpenAccess N / inPMC N; science.org article page failed to fetch (client_error). Methods with doses, sources and specimen details not read.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "population": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "human skin",
+     "location": "Abstract; MeSH headings",
+     "quote": "The photosynthesis of previtamin D3 from 7-dehydrocholesterol in human skin was determined after exposure...",
+     "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "value_text": "human skin samples irradiated in the laboratory (Europe PMC MeSH: In Vitro Techniques); number of specimens not in abstract"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "weighted_dose": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Only the abstract is readable (Europe PMC core record, OSTI record). Europe PMC lists isOpenAccess N / inPMC N; science.org article page failed to fetch (client_error). Methods with doses, sources and specimen details not read.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "measurement_location": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Only the abstract is readable (Europe PMC core record, OSTI record). Europe PMC lists isOpenAccess N / inPMC N; science.org article page failed to fetch (client_error). Methods with doses, sources and specimen details not read.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "spectral_irradiance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Only the abstract is readable (Europe PMC core record, OSTI record). Europe PMC lists isOpenAccess N / inPMC N; science.org article page failed to fetch (client_error). Methods with doses, sources and specimen details not read.",
+     "change": "added",
+     "previous": "field absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "narrow-band UV (295 nm reported; optimum 295-300 nm)",
+     "role": "intervention",
+     "light_condition": "narrow-band radiation; 295 nm gave up to 65% conversion",
+     "n": null,
+     "n_quote": null,
+     "location": "Abstract",
+     "maps_to": "PRO-MACLAUGHLIN1982-1",
+     "note": "number of specimens/wavelengths tested not in abstract"
+    },
+    {
+     "label": "simulated solar radiation on adjacent skin",
+     "role": "comparator",
+     "light_condition": "simulated solar radiation; maximum previtamin D3 formation about 20%",
+     "n": null,
+     "n_quote": null,
+     "location": "Abstract",
+     "maps_to": null,
+     "note": "Comparator spectrum is stored only as text in the same record; current record mixes both arms (wavelength 295 nm is the narrow-band arm's)."
+    }
+   ],
+   "hardware_used": {
+    "description": "not readable (Methods inaccessible)",
+    "quote": null,
+    "location": null,
+    "source_url": null
+   },
+   "corrections": [
+    {
+     "field": "population",
+     "previous": "unavailable",
+     "updated": "human skin samples (laboratory)",
+     "reason": "stated in abstract and MeSH",
+     "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+     "location": "Abstract"
+    }
+   ],
+   "conflicts": [],
+   "notes": "In-vitro photochemistry (previtamin D3 yield), not a human exposure protocol. Read-only UV record. Effect is a yield percentage, not a serum vitamin D outcome."
+  },
+  {
+   "protocol_id": "PRO-LIU2014-1",
+   "sources_read": [
+    {
+     "url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "what": "full text",
+     "via": "repository",
+     "ok": true,
+     "note": "University of Southampton ePrints accepted article preview with supplement; PDF citation line shows doi:10.1038/jid.2014.27"
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24445737%20OR%20EXT_ID:27411377%20OR%20EXT_ID:35604545%20OR%20EXT_ID:38572050&format=json&resultType=lite",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "identifiers only; pubType includes 'randomized controlled trial'"
+    }
+   ],
+   "parameter_profile": "uv",
+   "exposure_basis": "trial_arm",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": [
+      320,
+      410
+     ],
+     "unit": "nm",
+     "original": "320-410 nm; maximum 351 nm",
+     "location": "Materials and Methods",
+     "quote": "containing 8 F851 100W UVA bulbs (320-410 nm; maximum 351 nm)",
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported [320,410] nm"
+    },
+    "bandwidth": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Broadband fluorescent UVA lamp (320-410 nm emission range with peak 351 nm); no FWHM stated and a single bandwidth value does not describe this source.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "spd": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "320-410 nm; maximum 351 nm",
+     "location": "Materials and Methods",
+     "quote": "8 F851 100W UVA bulbs (320-410 nm; maximum 351 nm)",
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported (description)",
+     "note": "Only range and peak; no measured spectral distribution in the text read. Range extends past 400 nm into violet."
+    },
+    "irradiance": {
+     "status": "derived",
+     "value": 15.2,
+     "unit": "mW/cm2",
+     "original": "20 J/cm2 over 22 min",
+     "location": "Materials and Methods",
+     "quote": null,
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": "20 cm from the lamps",
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "derived 15.2 mW/cm2 (same formula)",
+     "derivation": "20 J/cm2 (Methods, 'producing 20 J/cm2 at 20cm') / (22 min x 60 s = 1320 s, Methods) = 0.01515 W/cm2 = 15.2 mW/cm2; mean unweighted UVA irradiance at 20 cm over the exposure. No measured irradiance or meter is reported."
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet source; photometric illuminance (lx) is not a meaningful exposure quantity for UV skin irradiation.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet source; luminance (cd/m2) is not a meaningful exposure quantity for UV skin irradiation.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet exposure of skin; melanopic EDI (visible light at the eye) does not apply.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 22,
+     "unit": "min",
+     "original": "22 min",
+     "location": "Materials and Methods",
+     "quote": "20 J/cm2 over 22 min",
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported 22 min"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": 20,
+     "unit": "J/cm2",
+     "original": "20 J/cm2",
+     "location": "Materials and Methods",
+     "quote": "producing 20 J/cm2 at 20cm (two SEDs)",
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": "at 20 cm from the lamps",
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported 20 J/cm2",
+     "note": "Unweighted UVA radiant exposure. The authors equate it to 'two SEDs'; that erythemally weighted figure is stored separately in extra.weighted_dose and must not be interchanged with 20 J/cm2."
+    },
+    "area": {
+     "status": "conflicting",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Discussion vs Results heading",
+     "quote": null,
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No area in cm2 stated; the text describes the BP-study exposed area inconsistently (substantive wording conflict).",
+     "change": "reclassified",
+     "previous": "unavailable",
+     "values": [
+      {
+       "value": "one side of the body",
+       "quote": "UVA exposure with two standard erythemal doses (SEDs) to one side of the body",
+       "location": "Discussion"
+      },
+      {
+       "value": "whole body",
+       "quote": "Whole-Body UVA Irradiation Lowers Blood Pressure",
+       "location": "Results heading"
+      },
+      {
+       "value": "cannulated forearm (forearm blood-flow study)",
+       "quote": "the much smaller skin area exposed to light compared to the whole-body protocol",
+       "location": "Forearm study"
+      }
+     ]
+    },
+    "distance": {
+     "status": "reported",
+     "value": 20,
+     "unit": "cm",
+     "original": "20cm",
+     "location": "Materials and Methods",
+     "quote": "producing 20 J/cm2 at 20cm (two SEDs)",
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported 20 cm"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Materials and Methods",
+     "quote": null,
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Subjects rested supine for 30 min before measurements in comfortable clothing and wore underwear during irradiation; body orientation relative to the lamps during irradiation is not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "one side of the body (BP study); cannulated forearm (forearm study)",
+     "location": "Discussion; forearm study Methods",
+     "quote": "UVA exposure with two standard erythemal doses (SEDs) to one side of the body",
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported, same text",
+     "value_text": "one side of the body, underwear worn (BP study); cannulated forearm (blood-flow study)",
+     "note": "See area conflict with the 'Whole-Body' Results heading."
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Materials and Methods",
+     "quote": null,
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated; only 'Studies were conducted in a quiet, temperature-controlled room (22-24 °C).'",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "acute",
+     "location": "Discussion (limitations)",
+     "quote": "all interventions were acute and carried out in healthy normotensive young individuals",
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "reported 'single exposure' with an unrelated quote ('20 J/cm2 over 22 min')",
+     "value_text": "single acute exposure per study visit"
+    },
+    "period": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Acute single-session study (forearm study: two visits in random sequence; low-nitrate group: follow-up visit one week later); no treatment course.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "population": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "24 healthy volunteers (18 M, 6 F, mean age 22); forearm study 12 male volunteers",
+     "location": "Abstract; Methods",
+     "quote": "In 24 healthy volunteers, irradiation of the skin with two standard erythemal doses of UVA lowered blood pressure (BP)",
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "reported '24 healthy volunteers (12 in forearm substudy)'",
+     "value_text": "healthy normotensive young adults: 24 (18 M, 6 F, mean age 22) in BP/diet study; 12 males in forearm study"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "weighted_dose": {
+     "status": "reported",
+     "value": 2,
+     "unit": null,
+     "original": "two SEDs",
+     "location": "Materials and Methods",
+     "quote": "producing 20 J/cm2 at 20cm (two SEDs)",
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "only in title text",
+     "note": "Erythemally weighted dose in standard erythemal doses (SED) as stated by the authors; the paper does not give the J/m2 erythemally weighted value or how the SED equivalence was computed."
+    },
+    "spectral_irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No spectral irradiance given.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "optical_power": {
+     "status": "reported",
+     "value": 100,
+     "unit": "W",
+     "original": "8 F851 100W UVA bulbs",
+     "location": "Materials and Methods",
+     "quote": "containing 8 F851 100W UVA bulbs",
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "field absent",
+     "note": "Electrical lamp rating per bulb (8 bulbs), not emitted optical power."
+    },
+    "thermal_condition": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "room 22-24 °C; skin surface temperature rose 1.53±0.05 °C (sham) and 1.76±0.06 °C (active)",
+     "location": "Methods; Results",
+     "quote": "Skin surface temperature rose by 1.53±0.05 °C and 1.76±0.06 °C in sham and active irradiation groups",
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "field absent",
+     "note": "Core temperature rise <0.5 °C in both; sham allowed heat while blocking UVA."
+    },
+    "measurement_location": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "at 20cm",
+     "location": "Materials and Methods",
+     "quote": "producing 20 J/cm2 at 20cm (two SEDs)",
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "field absent"
+    },
+    "pulsing": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Continuous fluorescent lamp exposure.",
+     "change": "added",
+     "previous": "field absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "BP study: active UVA 20 J/cm2 (2 SED)",
+     "role": "intervention",
+     "light_condition": "Waldmann GH-8 ST, 320-410 nm, 20 J/cm2 at 20 cm over 22 min",
+     "n": 24,
+     "n_quote": "In 24 healthy volunteers",
+     "location": "Abstract; Methods",
+     "maps_to": "PRO-LIU2014-1",
+     "note": "Methods describe sham irradiation followed by active irradiation in one session; whether every subject received both is not stated clearly."
+    },
+    {
+     "label": "BP study: sham (aluminium foil)",
+     "role": "placebo",
+     "light_condition": "same unit, foil blocking UVA but allowing temperature rise",
+     "n": 24,
+     "n_quote": "Aluminium foil blocked incident UVA radiation reaching the skin while allowing surface and body temperature rises.",
+     "location": "Methods",
+     "maps_to": null,
+     "note": "n assumed equal to the BP cohort; allocation per subject not clearly stated."
+    },
+    {
+     "label": "Diet group: low nitrite/nitrate diet",
+     "role": "comparator",
+     "light_condition": "same UVA/sham exposures",
+     "n": 12,
+     "n_quote": "randomly assigned to two groups of 12",
+     "location": "Methods",
+     "maps_to": null,
+     "note": "Follow-up one week later with 500 mg potassium nitrate."
+    },
+    {
+     "label": "Diet group: unrestricted diet",
+     "role": "comparator",
+     "light_condition": "same UVA/sham exposures",
+     "n": 12,
+     "n_quote": "randomly assigned to two groups of 12",
+     "location": "Methods",
+     "maps_to": null,
+     "note": null
+    },
+    {
+     "label": "Forearm study: active UVA 20 J/cm2 to cannulated forearm under L-NMMA",
+     "role": "intervention",
+     "light_condition": "20 J/cm2 UVA to forearm",
+     "n": 12,
+     "n_quote": "12 male volunteers",
+     "location": "Methods (forearm study)",
+     "maps_to": null,
+     "note": "Crossover with sham; 'The sequence was randomly allocated.' Different exposure geometry from the BP study; currently merged into PRO-LIU2014-1."
+    },
+    {
+     "label": "Forearm study: sham",
+     "role": "placebo",
+     "light_condition": "foil sham to forearm",
+     "n": 12,
+     "n_quote": "The sequence was randomly allocated.",
+     "location": "Methods (forearm study)",
+     "maps_to": null,
+     "note": "same 12 subjects (crossover)"
+    }
+   ],
+   "hardware_used": {
+    "description": "Waldmann GH-8 ST unit with 8 F851 100 W UVA bulbs",
+    "quote": "containing 8 F851 100W UVA bulbs (320-410 nm; maximum 351 nm)",
+    "location": "Materials and Methods",
+    "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf"
+   },
+   "corrections": [
+    {
+     "field": "frequency",
+     "previous": "'single exposure' quoted from '20 J/cm2 over 22 min'",
+     "updated": "single acute exposure per visit, quote from limitations",
+     "reason": "quote did not support the value",
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "location": "Discussion"
+    },
+    {
+     "field": "area",
+     "previous": "unavailable",
+     "updated": "conflicting: one side of body vs whole-body heading; forearm in substudy",
+     "reason": "text inconsistent",
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "location": "Discussion; Results heading"
+    },
+    {
+     "field": "population",
+     "previous": "24 healthy volunteers (12 in forearm substudy)",
+     "updated": "24 (18 M, 6 F, mean age 22); forearm 12 male",
+     "reason": "detail from Methods",
+     "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+     "location": "Methods"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "exposed skin area in BP study",
+     "values": [
+      "one side of the body",
+      "whole body"
+     ],
+     "where": [
+      "Discussion",
+      "Results heading 'Whole-Body UVA Irradiation Lowers Blood Pressure'"
+     ],
+     "kind": "substantive",
+     "note": "No cm2 or body-surface fraction stated."
+    }
+   ],
+   "notes": "The record merges two sub-studies (whole-body/one-side BP study and cannulated-forearm blood-flow crossover) and a diet randomisation; consider splitting the forearm study. Two quantities must stay distinct: unweighted UVA radiant exposure 20 J/cm2 and the authors' erythemal equivalence 'two SEDs'. No eye protection or adverse events reported. Read-only UV record."
+  },
+  {
+   "protocol_id": "PRO-RHODES2010-1",
+   "sources_read": [
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "full abstract, PMID, DOI, authors; read in cloud browser (WebFetch rate-limited)"
+    },
+    {
+     "url": "https://www.pubmed.gov/20072137/",
+     "what": "abstract",
+     "via": "PubMed",
+     "ok": true,
+     "note": "abstract text; page text showed no PMID/DOI"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5946282/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "Webb et al. 2018 Nutrients review by the same group describing this study (ref. 17)"
+    },
+    {
+     "url": "https://linkinghub.elsevier.com/retrieve/pii/S0022202X15348259",
+     "what": "full text",
+     "via": "publisher",
+     "ok": false,
+     "note": "redirect page only"
+    },
+    {
+     "url": "https://www.sciencedirect.com/science/article/pii/S0022202X15348259",
+     "what": "full text",
+     "via": "publisher",
+     "ok": false,
+     "note": "client_error"
+    },
+    {
+     "url": "https://www.jidonline.org/article/S0022-202X(15)34825-9/fulltext",
+     "what": "full text",
+     "via": "publisher",
+     "ok": false,
+     "note": "client_error"
+    },
+    {
+     "url": "https://research.manchester.ac.uk/en/publications/?search=Recommended%20summer%20sunlight%20exposure%20levels%20can%20produce%20sufficient",
+     "what": "repository search",
+     "via": "repository",
+     "ok": false,
+     "note": "Cloudflare security verification page; not worked"
+    }
+   ],
+   "parameter_profile": "uv",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Lamp spectrum not in abstract. Full text not readable: doi.org redirects to Elsevier linkinghub (no content), jidonline.org and sciencedirect.com fetch failed (client_error), PubMed (pubmed.ncbi.nlm.nih.gov) failed; Europe PMC lists isOpenAccess N / inPMC N; University of Manchester research portal showed a Cloudflare security verification page (not worked). Only the abstract (Europe PMC, pubmed.gov) and the later Webb 2018 review were read.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "bandwidth": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full text not readable: doi.org redirects to Elsevier linkinghub (no content), jidonline.org and sciencedirect.com fetch failed (client_error), PubMed (pubmed.ncbi.nlm.nih.gov) failed; Europe PMC lists isOpenAccess N / inPMC N; University of Manchester research portal showed a Cloudflare security verification page (not worked). Only the abstract (Europe PMC, pubmed.gov) and the later Webb 2018 review were read.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "spd": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Abstract says only 'a simulated summer's sunlight exposures'. Full text not readable: doi.org redirects to Elsevier linkinghub (no content), jidonline.org and sciencedirect.com fetch failed (client_error), PubMed (pubmed.ncbi.nlm.nih.gov) failed; Europe PMC lists isOpenAccess N / inPMC N; University of Manchester research portal showed a Cloudflare security verification page (not worked). Only the abstract (Europe PMC, pubmed.gov) and the later Webb 2018 review were read.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "irradiance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full text not readable: doi.org redirects to Elsevier linkinghub (no content), jidonline.org and sciencedirect.com fetch failed (client_error), PubMed (pubmed.ncbi.nlm.nih.gov) failed; Europe PMC lists isOpenAccess N / inPMC N; University of Manchester research portal showed a Cloudflare security verification page (not worked). Only the abstract (Europe PMC, pubmed.gov) and the later Webb 2018 review were read.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet source; photometric illuminance (lx) is not a meaningful exposure quantity for UV skin irradiation.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet source; luminance (cd/m2) is not a meaningful exposure quantity for UV skin irradiation.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet exposure of skin; melanopic EDI (visible light at the eye) does not apply.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Session duration not in abstract (13 minutes is the authors' modelled outdoor midday equivalent, not the cabinet time). Full text not readable: doi.org redirects to Elsevier linkinghub (no content), jidonline.org and sciencedirect.com fetch failed (client_error), PubMed (pubmed.ncbi.nlm.nih.gov) failed; Europe PMC lists isOpenAccess N / inPMC N; University of Manchester research portal showed a Cloudflare security verification page (not worked). Only the abstract (Europe PMC, pubmed.gov) and the later Webb 2018 review were read.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "energy_density": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Only an erythemally weighted dose (SED) is in the abstract; no unweighted radiant exposure. Full text not readable: doi.org redirects to Elsevier linkinghub (no content), jidonline.org and sciencedirect.com fetch failed (client_error), PubMed (pubmed.ncbi.nlm.nih.gov) failed; Europe PMC lists isOpenAccess N / inPMC N; University of Manchester research portal showed a Cloudflare security verification page (not worked). Only the abstract (Europe PMC, pubmed.gov) and the later Webb 2018 review were read.",
+     "change": "reclassified",
+     "previous": "unavailable; '1.3 SED' kept in notes"
+    },
+    "area": {
+     "status": "reported",
+     "value": 35,
+     "unit": null,
+     "original": "35% skin surface area",
+     "location": "Abstract (concluding sentence)",
+     "quote": "sufficient but suboptimal vitamin D status is attained after a summer's short (13 minutes) sunlight exposures to 35% skin surface area",
+     "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable; text kept in notes",
+     "note": "Percent of body surface (unit not in allowed list). Abstract states it for the outdoor equivalence; Webb 2018 (same group, same study) states the cabinet exposure: 'volunteers wearing modest shorts and T-shirt to expose ~35% of skin area' (Section 2.3)."
+    },
+    "distance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full text not readable: doi.org redirects to Elsevier linkinghub (no content), jidonline.org and sciencedirect.com fetch failed (client_error), PubMed (pubmed.ncbi.nlm.nih.gov) failed; Europe PMC lists isOpenAccess N / inPMC N; University of Manchester research portal showed a Cloudflare security verification page (not worked). Only the abstract (Europe PMC, pubmed.gov) and the later Webb 2018 review were read.",
+     "change": "reclassified",
+     "previous": "unavailable"
+    },
+    "orientation": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "lay horizontally and were irradiated from above and below at the same time",
+     "location": "Webb et al. 2018 Nutrients, Section 2.5 (describes the Rhodes 2010 study, ref. 17)",
+     "quote": "volunteers lay horizontally and were irradiated from above and below at the same time, three times per week.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5946282/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "note": "Value from a later paper by the same group that explicitly describes this experiment (Rhodes 2010 Methods unreadable)."
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "T-shirt and shorts",
+     "location": "Abstract",
+     "quote": "...three times weekly for 6 weeks, while wearing T-shirt and shorts.",
+     "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported 'body skin, T-shirt and shorts'",
+     "value_text": "skin not covered by T-shirt and shorts (~35% of skin area)"
+    },
+    "time_of_day": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Clock time of cabinet sessions not in abstract. Full text not readable: doi.org redirects to Elsevier linkinghub (no content), jidonline.org and sciencedirect.com fetch failed (client_error), PubMed (pubmed.ncbi.nlm.nih.gov) failed; Europe PMC lists isOpenAccess N / inPMC N; University of Manchester research portal showed a Cloudflare security verification page (not worked). Only the abstract (Europe PMC, pubmed.gov) and the later Webb 2018 review were read.",
+     "change": "reclassified",
+     "previous": "reported 'equivalent to midday summer exposure' (that is the modelled outdoor equivalence, not when sessions were given)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "three times weekly",
+     "location": "Abstract",
+     "quote": "specifically 1.3 standard erythemal dose, three times weekly for 6 weeks",
+     "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported 'three times weekly'"
+    },
+    "period": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "6 weeks, during wintertime",
+     "location": "Abstract",
+     "quote": "During wintertime, when ambient UVB is negligible, 120 white Caucasians...",
+     "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "reported '6 weeks'",
+     "value_text": "6 weeks in winter (January and February per Webb 2018 Section 2.3)"
+    },
+    "population": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "120 white Caucasians, aged 20-60 years, from Greater Manchester, UK (53.5 degrees N)",
+     "location": "Abstract",
+     "quote": "120 white Caucasians, aged 20-60 years, from Greater Manchester, UK (53.5 degrees N)",
+     "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported 'white adults 20-60 y'",
+     "value_text": "white Caucasian adults 20-60 y, Greater Manchester UK (53.5°N)",
+     "note": "Sample count conflict with Webb 2018 Table 1 (n = 109); see conflicts."
+    }
+   },
+   "channels": [],
+   "extra": {
+    "weighted_dose": {
+     "status": "conflicting",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not resolvable from Rhodes 2010 itself (Methods inaccessible). Webb 2018 explicitly labels 1.1 SED as the sunlight-equivalent value and computes a course total of 18 x 1.1 = 19.8 SED; the abstract's 1.3 SED is not labelled. A cabinet-SED vs sunlight-equivalent basis is a plausible explanation but is NOT stated in either text read. Store 1.3 SED (abstract) as the study's stated dose and 1.1 SED as the later sunlight-equivalent statement; do not merge.",
+     "change": "added",
+     "previous": "'1.3 SED' kept as text in notes",
+     "values": [
+      {
+       "value": 1.3,
+       "original": "1.3 standard erythemal dose",
+       "location": "Rhodes 2010 Abstract",
+       "quote": "specifically 1.3 standard erythemal dose, three times weekly for 6 weeks",
+       "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core"
+      },
+      {
+       "value": 1.1,
+       "original": "equivalent to 1.1 Standard Erythemal Dose (SED) in sunlight",
+       "location": "Webb et al. 2018 Nutrients, Section 2.3",
+       "quote": "given sub-sunburn UVR doses (equivalent to 1.1 Standard Erythemal Dose (SED) in sunlight)",
+       "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5946282/"
+      }
+     ]
+    },
+    "measurement_location": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full text not readable: doi.org redirects to Elsevier linkinghub (no content), jidonline.org and sciencedirect.com fetch failed (client_error), PubMed (pubmed.ncbi.nlm.nih.gov) failed; Europe PMC lists isOpenAccess N / inPMC N; University of Manchester research portal showed a Cloudflare security verification page (not worked). Only the abstract (Europe PMC, pubmed.gov) and the later Webb 2018 review were read.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "spectral_irradiance": {
+     "status": "source_inaccessible",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Full text not readable: doi.org redirects to Elsevier linkinghub (no content), jidonline.org and sciencedirect.com fetch failed (client_error), PubMed (pubmed.ncbi.nlm.nih.gov) failed; Europe PMC lists isOpenAccess N / inPMC N; University of Manchester research portal showed a Cloudflare security verification page (not worked). Only the abstract (Europe PMC, pubmed.gov) and the later Webb 2018 review were read.",
+     "change": "added",
+     "previous": "field absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "simulated summer sunlight, 1.3 SED (abstract) x3/week x6 weeks",
+     "role": "intervention",
+     "light_condition": "simulated summer sunlight cabinet, T-shirt and shorts",
+     "n": 120,
+     "n_quote": "120 white Caucasians, aged 20-60 years",
+     "location": "Abstract",
+     "maps_to": "PRO-RHODES2010-1",
+     "note": "Single-arm pre-post study; no unexposed control group. Webb 2018 Table 1 lists n = 109 (possibly completers; not stated)."
+    }
+   ],
+   "hardware_used": {
+    "description": "simulated summer sunlight irradiation cabinet; model and tubes not readable",
+    "quote": "which resulted from exposure in the radiation cabinet to a total of 18 × 1.1 = 19.8 SED.",
+    "location": "Webb 2018 Section 2.3",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5946282/"
+   },
+   "corrections": [
+    {
+     "field": "time_of_day",
+     "previous": "'equivalent to midday summer exposure'",
+     "updated": "source_inaccessible (session clock time unknown)",
+     "reason": "midday is the modelled outdoor equivalence, not the time sessions were given",
+     "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+     "location": "Abstract"
+    },
+    {
+     "field": "area",
+     "previous": "text in notes",
+     "updated": "35 (% skin surface, original '35% skin surface area')",
+     "reason": "stated in abstract; cabinet exposure confirmed by Webb 2018",
+     "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+     "location": "Abstract"
+    },
+    {
+     "field": "orientation",
+     "previous": "unavailable",
+     "updated": "lay horizontally, irradiated from above and below simultaneously",
+     "reason": "Webb 2018 describes the same experiment",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5946282/",
+     "location": "Section 2.5"
+    },
+    {
+     "field": "weighted_dose",
+     "previous": "1.3 SED in notes",
+     "updated": "conflicting 1.3 SED (abstract) vs 1.1 SED sunlight-equivalent (Webb 2018)",
+     "reason": "two values for the same regimen",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5946282/",
+     "location": "Section 2.3"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "dose per exposure",
+     "values": [
+      "1.3 standard erythemal dose",
+      "equivalent to 1.1 SED in sunlight"
+     ],
+     "where": [
+      "Rhodes 2010 Abstract (Europe PMC / pubmed.gov)",
+      "Webb 2018 Nutrients Section 2.3 (PMC5946282)"
+     ],
+     "kind": "substantive",
+     "note": "Likely a different basis (cabinet vs sunlight-equivalent) but not confirmed from Rhodes 2010 text."
+    },
+    {
+     "what": "sample size",
+     "values": [
+      "120",
+      "109"
+     ],
+     "where": [
+      "Rhodes 2010 Abstract",
+      "Webb 2018 Table 1"
+     ],
+     "kind": "sample_count",
+     "note": "Possibly enrolled vs analysed; not stated in either text read."
+    }
+   ],
+   "notes": "Experimental public-health study, not a recommendation to self-expose; UV records stay read-only. Webb 2018 Section 2.4 reports 'No erythema was experienced during the intervention study'. Outdoor equivalence (13 min midday, 35% skin) is a model statement in the abstract, not the cabinet session time."
+  },
+  {
+   "protocol_id": "PRO-FELTON2016-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "PMC page shows PMID 27411377 and DOI 10.1111/bjd.14863"
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24445737%20OR%20EXT_ID:27411377%20OR%20EXT_ID:35604545%20OR%20EXT_ID:38572050&format=json&resultType=lite",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "identifiers"
+    }
+   ],
+   "parameter_profile": "uv",
+   "exposure_basis": "experimental_condition",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": [
+      290,
+      400
+     ],
+     "unit": "nm",
+     "original": "95% UVA: 320–400 nm, 5% UVB: 290–320 nm",
+     "location": "Materials and methods",
+     "quote": "providing UVR emission close to U.K. summer sunlight (95% UVA: 320–400 nm, 5% UVB: 290–320 nm)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported [290,400] nm"
+    },
+    "bandwidth": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Broadband solar-simulating fluorescent tube mix; a single bandwidth does not apply (range stored in wavelength).",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "spd": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "95% UVA: 320–400 nm, 5% UVB: 290–320 nm",
+     "location": "Materials and methods",
+     "quote": "95% UVA: 320–400 nm, 5% UVB: 290–320 nm",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported (description)",
+     "note": "Spectrum characterised with a Bentham DTM300 spectroradiometer and monitored with an Ocean Optics S2000, but no spectral values are printed in the text read."
+    },
+    "irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Materials and methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Spectroradiometers named but no irradiance value reported.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet source; photometric illuminance (lx) is not a meaningful exposure quantity for UV skin irradiation.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet source; luminance (cd/m2) is not a meaningful exposure quantity for UV skin irradiation.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet exposure of skin; melanopic EDI (visible light at the eye) does not apply.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "reported",
+     "value": 6.5,
+     "unit": "min",
+     "original": "~6·5 min",
+     "location": "Materials and methods",
+     "quote": "Doses took ~6·5 min to administer",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported 6.5 min",
+     "uncertainty_note": "approximate ('~')"
+    },
+    "energy_density": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Materials and methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Only the erythemally weighted dose (1·3 SED) is given; no unweighted J/cm2 and no J/m2 definition of SED.",
+     "change": "reclassified",
+     "previous": "unavailable; '1.3 SED' in notes"
+    },
+    "area": {
+     "status": "reported",
+     "value": 35,
+     "unit": null,
+     "original": "~35% skin surface in total",
+     "location": "Materials and methods",
+     "quote": "volunteers lay prone, exposing ~35% skin surface in total",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable; text in notes",
+     "note": "Percent of body surface; unit not in allowed list."
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Materials and methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Cabinet dimensions, tube count and distance not given.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "orientation": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "volunteers lay prone",
+     "location": "Materials and methods; Discussion",
+     "quote": "volunteers lay prone, exposing ~35% skin surface in total",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "note": "Discussion: 'ventral and dorsal surfaces are exposed sequentially in sunlight, not simultaneously as in the cabinet'."
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "standardized T‐shirts and knee‐length shorts",
+     "location": "Materials and methods",
+     "quote": "standardized T‐shirts and knee‐length shorts",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "value_text": "skin not covered by standardized T-shirt and knee-length shorts (~35%); DNA-damage control: 10 x 10 cm aperture over one buttock, contralateral buttock covered with UVR-opaque material; eyes protected by goggles"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "Materials and methods",
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Clock time of sessions not stated.",
+     "change": "reclassified",
+     "previous": "reported 'January and February (winter) exposures' (a season, not a time of day)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "three times weekly",
+     "location": "Materials and methods",
+     "quote": "UVR exposures of 1·3 SED were given three times weekly.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported 'three times weekly'"
+    },
+    "period": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "6-week course, January and February",
+     "location": "Materials and methods",
+     "quote": "a 6‐week course of UVR exposures",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "reported '6 weeks'",
+     "value_text": "6 weeks (18 exposures) in January and February",
+     "season_quote": "in January and February, when ambient UVB is negligible at U.K. latitudes"
+    },
+    "population": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "Ten white (phototype II) and six South Asian volunteers, aged 23–59 years",
+     "location": "Abstract",
+     "quote": "Ten white (phototype II) and six South Asian volunteers, aged 23–59 years",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "reported 'phototype II and V adults'",
+     "value_text": "healthy adults: 10 white phototype II, 6 South Asian phototype V; 23-59 y (eligibility 18-60 y)"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "weighted_dose": {
+     "status": "reported",
+     "value": 1.3,
+     "unit": null,
+     "original": "1·3 SED",
+     "location": "Materials and methods",
+     "quote": "UVR exposures of 1·3 SED were given three times weekly.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "text in notes",
+     "note": "Standard erythemal dose; the article gives no J/m2 definition. Authors state the doses 'were equivalent to 13–17 min of U.K. June midday exposure'. Course total 18 x 1·3 SED (derived count)."
+    },
+    "spectral_irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not printed.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "measurement_location": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Spectroradiometer measurement plane not stated in text read.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "pulsing": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Continuous fluorescent exposure.",
+     "change": "added",
+     "previous": "field absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "phototype II (white)",
+     "role": "intervention",
+     "light_condition": "1·3 SED x3/week x6 weeks, ~35% skin",
+     "n": 10,
+     "n_quote": "Ten white (phototype II)",
+     "location": "Abstract",
+     "maps_to": "PRO-FELTON2016-1",
+     "note": null
+    },
+    {
+     "label": "phototype V (South Asian)",
+     "role": "comparator",
+     "light_condition": "same exposure",
+     "n": 6,
+     "n_quote": "six South Asian volunteers",
+     "location": "Abstract",
+     "maps_to": "PRO-FELTON2016-1",
+     "note": "between-phototype comparison, same regimen"
+    },
+    {
+     "label": "UVR-protected contralateral buttock skin",
+     "role": "control",
+     "light_condition": "covered with UVR-opaque material",
+     "n": 16,
+     "n_quote": "the contralateral buttock was covered with UVR‐opaque material",
+     "location": "Materials and methods",
+     "maps_to": null,
+     "note": "within-subject control site for DNA damage; no unexposed control group of people"
+    }
+   ],
+   "hardware_used": {
+    "description": "Philips HB588 Sunstudio irradiation cabinet with alternating Arimed B (Cosmedico) and Cleo Natural (Philips) fluorescent tubes; Bentham DTM300 and Ocean Optics S2000 spectroradiometers",
+    "quote": "A Philips HB588 Sunstudio irradiation cabinet",
+    "location": "Materials and methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/"
+   },
+   "corrections": [
+    {
+     "field": "time_of_day",
+     "previous": "'January and February (winter)'",
+     "updated": "not_reported; season moved to period",
+     "reason": "season is not time of day",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "location": "Materials and methods"
+    },
+    {
+     "field": "orientation",
+     "previous": "unavailable",
+     "updated": "lay prone (both surfaces exposed simultaneously in cabinet)",
+     "reason": "stated",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "location": "Methods; Discussion"
+    },
+    {
+     "field": "anatomical_location",
+     "previous": "unavailable",
+     "updated": "T-shirt and knee-length shorts; buttock control site",
+     "reason": "stated",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "location": "Methods"
+    },
+    {
+     "field": "area",
+     "previous": "text in notes",
+     "updated": "~35% skin surface",
+     "reason": "stated",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "location": "Methods"
+    },
+    {
+     "field": "population",
+     "previous": "phototype II and V adults",
+     "updated": "10 phototype II, 6 phototype V, 23-59 y",
+     "reason": "stated",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+     "location": "Abstract"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "urinary 8-oxo-dG baseline between-group p",
+     "values": [
+      "P < 0.001",
+      "P = 0.002"
+     ],
+     "where": [
+      "Results text",
+      "Abstract"
+     ],
+     "kind": "substantive",
+     "note": "small reporting inconsistency; direction the same"
+    }
+   ],
+   "notes": "Minimal erythemal doses were assessed pre-course; eye goggles worn. Exclusions included sunbed/sunbathing within 3 months, photoactive medication and vitamin D supplements. Read-only UV record; the study itself reports concurrent DNA damage."
+  },
+  {
+   "protocol_id": "PRO-GOULDEN2022-1",
+   "sources_read": [
+    {
+     "url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "what": "guideline",
+     "via": "publisher",
+     "ok": true,
+     "note": "full text incl. final 20 000 characters (reference list); page shows DOI 10.1111/bjd.21669 and PMID 35604545"
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24445737%20OR%20EXT_ID:27411377%20OR%20EXT_ID:35604545%20OR%20EXT_ID:38572050&format=json&resultType=lite",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "identifiers; pages 295-308"
+    }
+   ],
+   "parameter_profile": "uv",
+   "exposure_basis": "clinical_guideline_protocol",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": [
+      310,
+      311
+     ],
+     "unit": "nm",
+     "original": "peaks between 310 nm and 311 nm",
+     "location": "Introduction (light sources)",
+     "quote": "with an emission spectrum that peaks between 310 nm and 311 nm",
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported [310,311] nm",
+     "note": "This is the lamp emission peak, not the emission range."
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No emission bandwidth stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "spd": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "fluorescent NB-UVB phototherapy lamps, emission peak 310-311 nm",
+     "location": "Introduction",
+     "quote": "with an emission spectrum that peaks between 310 nm and 311 nm",
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable"
+    },
+    "irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "R4",
+     "quote": null,
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No value; R4 (GPP) requires medical-physics evaluation and irradiance measurement at regular intervals.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet source; photometric illuminance (lx) is not a meaningful exposure quantity for UV skin irradiation.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet source; luminance (cd/m2) is not a meaningful exposure quantity for UV skin irradiation.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet exposure of skin; melanopic EDI (visible light at the eye) does not apply.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Dosing is by radiant exposure from MED/test-area results; no session duration given.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "energy_density": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "R3; evidence statements",
+     "quote": null,
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No fixed mJ/cm2 starting dose, increment or maximum in the guideline text (all 120 000 characters read; the final part is references). Starting dose rule is R3: MED testing or a small-area test.",
+     "change": "reclassified",
+     "previous": "unavailable; MED/increment text in notes"
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": "R6",
+     "quote": null,
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "No body area in cm2 or percent; R6 refers to 'whole-body NB-UVB treatments'.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated in text read.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "anatomical_location": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "whole-body NB-UVB treatments",
+     "location": "R6",
+     "quote": "Offer skin cancer surveillance at appropriate intervals to people identified as having received more than 500 whole‐body NB‐UVB treatments",
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported 'whole body in cabinet'",
+     "value_text": "whole body; UV-protective goggles recommended; cover male genitalia"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "two to three sessions weekly (vitiligo, R13 GPP); 3x weekly not significantly less effective than 5x; 2x weekly as effective as 3x but longer",
+     "location": "R13; evidence statements",
+     "quote": "Treatment three times weekly is not significantly less effective than five times weekly",
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported (same content)",
+     "note": "No graded frequency recommendation for psoriasis; R13 is a good practice point about counselling."
+    },
+    "period": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "up to 1 year (vitiligo)",
+     "location": "R13 (GPP)",
+     "quote": "two to three sessions weekly possible for up to 1 year",
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "population": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "adults, young people and children",
+     "location": "Scope",
+     "quote": "provide up‐to‐date, evidence‐based recommendations for the use of narrowband ultraviolet B phototherapy in adults, young people and children",
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "unavailable",
+     "value_text": "adults, young people and children with NB-UVB-responsive skin diseases and photodermatoses"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "weighted_dose": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "Carry out minimal erythema dose (MED) testing or test a small area before starting treatment",
+     "location": "R3 (strong, ↑↑)",
+     "quote": "Carry out minimal erythema dose (MED) testing or test a small area before starting treatment",
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "text in notes",
+     "value_text": "starting dose set individually from MED or small-area test; increments 20% vs 40% compared (20% slightly less effective, fewer symptomatic erythema episodes); no numeric dose",
+     "note": "Rule, not a numeric weighted dose."
+    },
+    "measurement_location": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "added",
+     "previous": "field absent"
+    }
+   },
+   "arms": [],
+   "hardware_used": {
+    "description": "fluorescent NB-UVB phototherapy devices, evaluated and safety checked by medical physics (R4)",
+    "quote": "All phototherapy devices (including handheld devices) should be evaluated and safety checked by medical physics",
+    "location": "R4 (GPP)",
+    "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564"
+   },
+   "corrections": [
+    {
+     "field": "spd",
+     "previous": "unavailable",
+     "updated": "fluorescent NB-UVB, peak 310-311 nm",
+     "reason": "stated",
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "location": "Introduction"
+    },
+    {
+     "field": "population",
+     "previous": "unavailable",
+     "updated": "adults, young people and children",
+     "reason": "scope statement",
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "location": "Scope"
+    },
+    {
+     "field": "energy_density",
+     "previous": "unavailable",
+     "updated": "not_reported (no numeric dose anywhere in guideline text)",
+     "reason": "whole page read incl. final part",
+     "source_url": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+     "location": "whole text"
+    }
+   ],
+   "conflicts": [],
+   "notes": "Clinical guideline: supervised medical phototherapy only; read-only. Erythema: 'develops within 3–5 h following exposure to UVB, peaks between 12 and 24 h and resolves by 72 h'. R6 (GPP): skin cancer surveillance for >500 whole-body NB-UVB treatments. Absolute contraindications exist (listed in guideline). Strength labels: R3 ↑↑ strong; R4, R6, R13 GPP. GRADE used overall; no per-comparison certainty found; GDG notes 'lack of high-quality evidence for some of these recommendations'. A cited systematic review of four studies was 'unable to identify an increased risk of skin cancer following NB‐UVB'."
+  },
+  {
+   "protocol_id": "PRO-MINH2024-1",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "methods, Table 2, results, adverse-effect table; page text shows no PMID/DOI for the article itself"
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:38572050%20AND%20SRC:MED&format=json&resultType=core",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "Europe PMC REST record shows pmid 38572050, pmcid PMC10986872, doi 10.4103/ijd.ijd_134_23"
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24445737%20OR%20EXT_ID:27411377%20OR%20EXT_ID:35604545%20OR%20EXT_ID:38572050&format=json&resultType=lite",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "same identifiers, read in cloud browser"
+    }
+   ],
+   "parameter_profile": "uv",
+   "exposure_basis": "trial_arm",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 311,
+     "unit": "nm",
+     "original": "NBUVB 311 nm",
+     "location": "Materials and methods",
+     "quote": "comparing the effectiveness and safety of NBUVB 311 nm therapy",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported 311 nm"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "spd": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated beyond '311 nm'.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Device irradiance not reported.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet source; photometric illuminance (lx) is not a meaningful exposure quantity for UV skin irradiation.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet source; luminance (cd/m2) is not a meaningful exposure quantity for UV skin irradiation.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet exposure of skin; melanopic EDI (visible light at the eye) does not apply.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Exposure time per session not reported.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": null,
+     "unit": "mJ/cm2",
+     "original": "starting dose 50% of the MED; +10% of the initial dose per session; not exceeding 5000 mJ/cm2 or three times of MED",
+     "location": "Materials and methods",
+     "quote": "the dose was 10% incremental of the initial dose as long as it did not exceed 5000 mJ/cm2 or three times of MED.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "reclassified",
+     "previous": "unavailable; rule in notes",
+     "value_text": "individualised schedule rule; only the cap (5000 mJ/cm2) is a fixed number",
+     "note": "No single per-session value; integrator should store as schedule text, not as a dose value."
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Treated body area not stated; MED tests used six 1 cm2 sites (back or buttocks).",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "anatomical_location": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Treated sites not stated; 'All the patients had their eyes and genitalia shielded during the treatment.'",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "three times every week on nonconsecutive days",
+     "location": "Materials and methods",
+     "quote": "Each patient was irradiated three times every week on nonconsecutive days until they got 36 treatment sessions.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "period": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "36 treatment sessions",
+     "location": "Materials and methods",
+     "quote": "until they got 36 treatment sessions",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported '36 sessions'",
+     "note": "Study ran October 2016 to December 2019 at NHDV, Vietnam."
+    },
+    "population": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "62 patients (group 1)",
+     "location": "Materials and methods",
+     "quote": "The study randomly recruited 62 patients for group 1 and 60 patients for group 2.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "reported 'group 1, n=62 [as read]'",
+     "value_text": "62 Vietnamese patients with biopsy-confirmed moderate (PASI 10-20) to severe (PASI >20) psoriasis vulgaris"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "weighted_dose": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "The starting dose was 50% of the MED.",
+     "location": "Materials and methods",
+     "quote": "The starting dose was 50% of the MED.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "added",
+     "previous": "text in notes",
+     "value_text": "start 50% MED; increments 10% of initial dose; cap 3x MED"
+    },
+    "measurement_location": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "added",
+     "previous": "field absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "Group 1: MED-based dosing",
+     "role": "intervention",
+     "light_condition": "NB-UVB 311 nm; start 50% MED, +10% of initial per session, cap 5000 mJ/cm2 or 3x MED",
+     "n": 62,
+     "n_quote": "The study randomly recruited 62 patients for group 1 and 60 patients for group 2.",
+     "location": "Materials and methods",
+     "maps_to": "PRO-MINH2024-1",
+     "note": null
+    },
+    {
+     "label": "Group 2: fixed skin-type dosing",
+     "role": "comparator",
+     "light_condition": "NB-UVB 311 nm; Table 2 first dose/increment/max by skin type",
+     "n": 60,
+     "n_quote": "The study randomly recruited 62 patients for group 1 and 60 patients for group 2.",
+     "location": "Materials and methods",
+     "maps_to": "PRO-MINH2024-2",
+     "note": "Active comparator; no untreated control."
+    }
+   ],
+   "hardware_used": {
+    "description": "UVB Medisun 2800 device (Schulze and Bohm GmbH); MED testing with Medisun Gigatest UVB-311",
+    "quote": "UVB Medisun 2800 device (Schulze and Bohm GmbH)",
+    "location": "Materials and methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/"
+   },
+   "corrections": [
+    {
+     "field": "population",
+     "previous": "'[as read]' n",
+     "updated": "confirmed n with quote and inclusion criteria",
+     "reason": "Methods",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "location": "Materials and methods"
+    },
+    {
+     "field": "energy_density",
+     "previous": "unavailable",
+     "updated": "reported as schedule rule (no single value)",
+     "reason": "dose is stated, but as a rule/table",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "location": "Methods / Table 2"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "severe adverse effects",
+     "values": [
+      "'There was no patient in our study suffering from severe adverse effects'",
+      "pruritus table: 'Severe | 1 (0.82) | 0 (0) | 1 (1.67)'"
+     ],
+     "where": [
+      "Discussion/Results text",
+      "adverse-effect table"
+     ],
+     "kind": "substantive",
+     "note": "one severe pruritus case in group 2 per table"
+    },
+    {
+     "what": "overall PASI75 proportion",
+     "values": [
+      "68.03% of patients getting PASI75 by 36 sessions",
+      "68.03% male proportion of sample"
+     ],
+     "where": [
+      "Results",
+      "patient characteristics"
+     ],
+     "kind": "arithmetic",
+     "note": "identical figures; possible reporting error; per-group PASI75 counts not reported"
+    }
+   ],
+   "notes": "Labelled 'a randomized controlled trial' but allocation was by visit-day parity ('patients who had the first visit on even days for group 1'), i.e. quasi-random alternation. MED tests at six 1 cm2 sites on back or buttocks; MED test doses and reading time not described. Hyperpigmentation at session 2: 3% (group 1) vs 15% (group 2), P = 0.023. Dropouts not reported. Supervised hospital phototherapy; read-only UV record."
+  },
+  {
+   "protocol_id": "PRO-MINH2024-2",
+   "sources_read": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "what": "full text",
+     "via": "PMC",
+     "ok": true,
+     "note": "methods, Table 2, results, adverse-effect table; page text shows no PMID/DOI for the article itself"
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:38572050%20AND%20SRC:MED&format=json&resultType=core",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "Europe PMC REST record shows pmid 38572050, pmcid PMC10986872, doi 10.4103/ijd.ijd_134_23"
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24445737%20OR%20EXT_ID:27411377%20OR%20EXT_ID:35604545%20OR%20EXT_ID:38572050&format=json&resultType=lite",
+     "what": "abstract",
+     "via": "EuropePMC",
+     "ok": true,
+     "note": "same identifiers, read in cloud browser"
+    }
+   ],
+   "parameter_profile": "uv",
+   "exposure_basis": "trial_arm",
+   "fields": {
+    "wavelength": {
+     "status": "reported",
+     "value": 311,
+     "unit": "nm",
+     "original": "NBUVB 311 nm",
+     "location": "Materials and methods",
+     "quote": "comparing the effectiveness and safety of NBUVB 311 nm therapy",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported 311 nm"
+    },
+    "bandwidth": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "spd": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated beyond '311 nm'.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "irradiance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Device irradiance not reported.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "illuminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet source; photometric illuminance (lx) is not a meaningful exposure quantity for UV skin irradiation.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "luminance": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet source; luminance (cd/m2) is not a meaningful exposure quantity for UV skin irradiation.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "melanopic_edi": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Ultraviolet exposure of skin; melanopic EDI (visible light at the eye) does not apply.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "duration": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Exposure time per session not reported.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "energy_density": {
+     "status": "reported",
+     "value": null,
+     "unit": "mJ/cm2",
+     "original": "Table 2: Skin type | First dose mJ/cm2 | Increasing dose each session mJ/cm2 | Maximum dose mJ/cm2; I | 130 | 15 | 2000",
+     "location": "Table 2",
+     "quote": "I | 130 | 15 | 2000",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "reclassified",
+     "previous": "unavailable; table in notes",
+     "value_text": "per skin type (first / increment / max, mJ/cm2): I 130/15/2000; II 220/25/2000; III 260/40/3000; IV 330/45/3000; V 350/60/5000; VI 400/65/5000; adjusted by clinical response",
+     "note": "Only the header and type I row were confirmed verbatim; rows II-VI as read from the table by the fetch tool and matching the existing record."
+    },
+    "area": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Treated body area not stated; MED tests used six 1 cm2 sites (back or buttocks).",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "distance": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "orientation": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "anatomical_location": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Treated sites not stated; 'All the patients had their eyes and genitalia shielded during the treatment.'",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "time_of_day": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "reclassified",
+     "previous": "unavailable (no reason)"
+    },
+    "frequency": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "three times every week on nonconsecutive days",
+     "location": "Materials and methods",
+     "quote": "Each patient was irradiated three times every week on nonconsecutive days until they got 36 treatment sessions.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported"
+    },
+    "period": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "36 treatment sessions",
+     "location": "Materials and methods",
+     "quote": "until they got 36 treatment sessions",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "unchanged",
+     "previous": "reported '36 sessions'",
+     "note": "Study ran October 2016 to December 2019 at NHDV, Vietnam."
+    },
+    "population": {
+     "status": "reported",
+     "value": null,
+     "unit": null,
+     "original": "60 patients (group 2)",
+     "location": "Materials and methods",
+     "quote": "The study randomly recruited 62 patients for group 1 and 60 patients for group 2.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": null,
+     "change": "corrected",
+     "previous": "reported 'group 2, n=60 [as read]'",
+     "value_text": "60 Vietnamese patients with biopsy-confirmed moderate (PASI 10-20) to severe (PASI >20) psoriasis vulgaris"
+    }
+   },
+   "channels": [],
+   "extra": {
+    "weighted_dose": {
+     "status": "not_applicable",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": null,
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Fixed skin-type dosing in mJ/cm2 (Table 2), not MED-weighted; MED tests were still performed.",
+     "change": "added",
+     "previous": "field absent"
+    },
+    "measurement_location": {
+     "status": "not_reported",
+     "value": null,
+     "unit": null,
+     "original": null,
+     "location": null,
+     "quote": null,
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "measurement_location": null,
+     "uncertainty": null,
+     "reason": "Not stated.",
+     "change": "added",
+     "previous": "field absent"
+    }
+   },
+   "arms": [
+    {
+     "label": "Group 1: MED-based dosing",
+     "role": "intervention",
+     "light_condition": "NB-UVB 311 nm; start 50% MED, +10% of initial per session, cap 5000 mJ/cm2 or 3x MED",
+     "n": 62,
+     "n_quote": "The study randomly recruited 62 patients for group 1 and 60 patients for group 2.",
+     "location": "Materials and methods",
+     "maps_to": "PRO-MINH2024-1",
+     "note": null
+    },
+    {
+     "label": "Group 2: fixed skin-type dosing",
+     "role": "comparator",
+     "light_condition": "NB-UVB 311 nm; Table 2 first dose/increment/max by skin type",
+     "n": 60,
+     "n_quote": "The study randomly recruited 62 patients for group 1 and 60 patients for group 2.",
+     "location": "Materials and methods",
+     "maps_to": "PRO-MINH2024-2",
+     "note": "Active comparator; no untreated control."
+    }
+   ],
+   "hardware_used": {
+    "description": "UVB Medisun 2800 device (Schulze and Bohm GmbH); MED testing with Medisun Gigatest UVB-311",
+    "quote": "UVB Medisun 2800 device (Schulze and Bohm GmbH)",
+    "location": "Materials and methods",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/"
+   },
+   "corrections": [
+    {
+     "field": "population",
+     "previous": "'[as read]' n",
+     "updated": "confirmed n with quote and inclusion criteria",
+     "reason": "Methods",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "location": "Materials and methods"
+    },
+    {
+     "field": "energy_density",
+     "previous": "unavailable",
+     "updated": "reported as schedule rule (no single value)",
+     "reason": "dose is stated, but as a rule/table",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10986872/",
+     "location": "Methods / Table 2"
+    }
+   ],
+   "conflicts": [
+    {
+     "what": "severe adverse effects",
+     "values": [
+      "'There was no patient in our study suffering from severe adverse effects'",
+      "pruritus table: 'Severe | 1 (0.82) | 0 (0) | 1 (1.67)'"
+     ],
+     "where": [
+      "Discussion/Results text",
+      "adverse-effect table"
+     ],
+     "kind": "substantive",
+     "note": "one severe pruritus case in group 2 per table"
+    },
+    {
+     "what": "overall PASI75 proportion",
+     "values": [
+      "68.03% of patients getting PASI75 by 36 sessions",
+      "68.03% male proportion of sample"
+     ],
+     "where": [
+      "Results",
+      "patient characteristics"
+     ],
+     "kind": "arithmetic",
+     "note": "identical figures; possible reporting error; per-group PASI75 counts not reported"
+    }
+   ],
+   "notes": "Labelled 'a randomized controlled trial' but allocation was by visit-day parity ('patients who had the first visit on even days for group 1'), i.e. quasi-random alternation. MED tests at six 1 cm2 sites on back or buttocks; MED test doses and reading time not described. Hyperpigmentation at session 2: 3% (group 1) vs 15% (group 2), P = 0.023. Dropouts not reported. Supervised hospital phototherapy; read-only UV record."
+  }
+ ],
+ "effects": [
+  {
+   "effect_id": "EFF-MACLAUGHLIN1982-1",
+   "population": "human skin samples irradiated in the laboratory",
+   "sample_size": {
+    "value": null,
+    "quote": null,
+    "location": "not in abstract; Methods inaccessible"
+   },
+   "control": "adjacent skin exposed to simulated solar radiation",
+   "endpoint": "percent conversion of 7-dehydrocholesterol to previtamin D3; photoisomer (lumisterol3, tachysterol3) formation",
+   "direction": "beneficial",
+   "result": "optimum 295-300 nm; up to 65 percent conversion at 295 nm vs maximum about 20 percent under simulated solar radiation; major differences in lumisterol3 and tachysterol3 formation",
+   "uncertainty": "not stated in abstract",
+   "limitations": [
+    "abstract only; doses, irradiances and specimen numbers not readable",
+    "in-vitro photochemical yield, not a serum vitamin D outcome",
+    "action spectrum later questioned by other authors (not evaluated here)"
+   ],
+   "adverse_findings": [
+    "not applicable (excised skin); no safety endpoints"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+   "location": "Abstract",
+   "change": "corrected",
+   "notes": "Effect attributes added; values unchanged."
+  },
+  {
+   "effect_id": "EFF-IARC55-1992-1",
+   "population": "humans (epidemiological evidence) and experimental animals",
+   "sample_size": {
+    "value": null,
+    "quote": null,
+    "location": "not applicable (evaluation monograph)"
+   },
+   "control": null,
+   "endpoint": "carcinogenicity classification",
+   "direction": "harmful",
+   "result": "solar radiation carcinogenic to humans, causing cutaneous malignant melanoma and nonmelanocytic skin cancer; UVA, UVB and UVC each 'probably carcinogenic to humans'; sunlamps and sunbeds 'probably carcinogenic to humans' (1992)",
+   "uncertainty": "evidence for UVA, UVB and UVC judged sufficient in experimental animals",
+   "limitations": [
+    "read from the IARC volume summary page, not the monograph PDF",
+    "1992 classifications of UV bands and sunbeds were later upgraded in Vol 100D"
+   ],
+   "adverse_findings": [
+    "cutaneous malignant melanoma",
+    "nonmelanocytic skin cancer"
+   ],
+   "attributed_certainty": "IARC 1992: solar radiation 'carcinogenic to humans'; UVA/UVB/UVC and sunlamps/sunbeds 'probably carcinogenic to humans' (IARC's own evaluation wording)",
+   "source_url": "https://publications.iarc.who.int/73",
+   "location": "Volume 55 summary",
+   "change": "corrected",
+   "notes": "Resolves the earlier 'cancer sites not read' uncertainty. Quote: 'solar radiation is carcino-genic to humans, causing cutaneous malignant melanoma and nonmelanocytic skin cancer'."
+  },
+  {
+   "effect_id": "EFF-IARC100D-2012-1",
+   "population": "humans; pooled analysis of over 20 epidemiological studies",
+   "sample_size": {
+    "value": null,
+    "quote": "Combined analysis of over 20 epidemiological studies",
+    "location": "IARC News 29/07/2009"
+   },
+   "control": "never users of tanning devices (pooled analysis)",
+   "endpoint": "cutaneous and ocular melanoma; carcinogenicity classification",
+   "direction": "harmful",
+   "result": "UV-emitting tanning devices classified Group 1, carcinogenic to humans; risk of cutaneous melanoma increased by 75% when use of tanning devices starts before age 30; sufficient evidence of increased risk of ocular melanoma; UVA, UVB and UVC radiation carcinogenic to humans",
+   "uncertainty": "CI for the 75% increase not stated on the pages read",
+   "limitations": [
+    "Vol 100D chapter text not read (earlier attempts: signed-URL PDF, NCBI Bookshelf behind reCAPTCHA); numbers from IARC's own 2009 news article",
+    "the 75% figure is a pooled relative increase, not an absolute risk"
+   ],
+   "adverse_findings": [
+    "cutaneous melanoma",
+    "ocular melanoma"
+   ],
+   "attributed_certainty": "IARC Group 1 'carcinogenic to humans' (IARC Working Group 2009)",
+   "source_url": "https://www.iarc.who.int/en/media-centre/iarcnews/2009/sunbeds_uvradiation.php",
+   "location": "IARC News article 29/07/2009",
+   "change": "corrected",
+   "notes": "Spectrum question resolved: IARC news states UVA, UVB and UVC radiation is carcinogenic to humans. Vol 100D landing page (publications.iarc.who.int/121) gives only volume contents and ISBNs."
+  },
+  {
+   "effect_id": "EFF-ICNIRP2004-1",
+   "population": "general public and workers; not photosensitive individuals, patients or laser exposure",
+   "sample_size": {
+    "value": null,
+    "quote": null,
+    "location": "not applicable (exposure limit guideline)"
+   },
+   "control": null,
+   "endpoint": "acute UV effects on eye (photokeratitis, conjunctivitis) and skin (erythema); exposure limits",
+   "direction": "harmful",
+   "result": "EL within an 8-h period: 30 J m-2 effective (S(λ)-weighted, Table 1) for unprotected skin and eye; total unweighted UVA (315-400 nm) radiant exposure on the unprotected eye not to exceed 10^4 J m-2; S(λ) peak 1.0 at 270 nm; permissible time = 30 J m-2 / Eeff (W m-2); dose rate also limited to 10 kW m-2 (1 W cm-2) (Table 1 note d)",
+   "uncertainty": "not applicable",
+   "limitations": [
+    "PDF text layer loses superscripts: '30 J m2' read as 30 J m^-2 and '104 J m2' as 10^4 J m^-2; consistent with the guideline's own '1 J cm' UVA statement (1 J cm^-2 = 10^4 J m^-2) and '10 kW m2 (1 W cm2)'; no visual check of the typeset page done",
+    "not for lasers; 'photosensitive individuals exist who may react adversely to exposure at these levels'; ELs are below levels used for patients",
+    "applies to exposure durations not less than 1 s"
+   ],
+   "adverse_findings": [
+    "photokeratitis/erythema above limits"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://www.icnirp.org/cms/upload/publications/ICNIRPUV2004.pdf",
+   "location": "EXPOSURE LIMITS (p. 174); Table 1 (p. 172)",
+   "change": "corrected",
+   "notes": "No '<1000 s / >1000 s' split for the UVA eye limit appears in the 2004 text; the limit is stated for an 8-h period. Quotes: 'should not exceed 30 J m2 effective spectrally weighted'; 'the total (unweighted) ultraviolet radiant exposure in the spectral region 315 to 400 nm should not exceed 104 J m2.'"
+  },
+  {
+   "effect_id": "EFF-LIU2014-1",
+   "population": "healthy normotensive young volunteers: 24 (18 M, 6 F, mean age 22) in BP study; 12 males in forearm study",
+   "sample_size": {
+    "value": 24,
+    "quote": "In 24 healthy volunteers",
+    "location": "Abstract"
+   },
+   "control": "sham irradiation with aluminium foil blocking UVA but allowing heat; forearm study randomised crossover",
+   "endpoint": "mean arterial, diastolic, systolic BP; heart rate; forearm blood flow; plasma nitrite/nitrate",
+   "direction": "beneficial",
+   "result": "MAP fell 3.50±0.73 mmHg (P=0.0004) during and 20 min after active irradiation; sham MAP fell 2.80±0.98 mmHg during irradiation only; DBP fell 4.90±0.70 mmHg vs sham 2.79±1.02 (n.s.), between-group p=0.0071; SBP unchanged; heart rate rose 3.57±1.08 bpm (p=0.0012); forearm blood flow +23.7±6.5% over baseline at 30 min under L-NMMA, active vs sham p=0.0002; nitrite 0.50±0.04 to 0.72±0.04 µM; nitrate 11.79±0.64 to 8.99±0.40 µM",
+   "uncertainty": "means ± SEM ('expressed as means ± standard error of the mean (SEM) unless otherwise stated')",
+   "limitations": [
+    "'all interventions were acute and carried out in healthy normotensive young individuals'",
+    "'do not know whether UVA maintains its efficiency on repeated exposure'",
+    "exposed area described inconsistently (one side of body vs whole-body heading)",
+    "only biochemical analyses stated as blinded",
+    "sham allocation per subject in the BP study not clearly stated"
+   ],
+   "adverse_findings": [
+    "none reported",
+    "heart rate increase of 3.57±1.08 bpm after active irradiation",
+    "2 SED is an erythemal-scale UV dose; skin damage and cancer risk not assessed"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+   "location": "Results; Statistics",
+   "change": "corrected",
+   "notes": "Effect is independent of NO synthase per the title; sham DBP value 2.79±1.02 added."
+  },
+  {
+   "effect_id": "EFF-ELMETS2019-1",
+   "population": "patients with psoriasis",
+   "sample_size": {
+    "value": null,
+    "quote": null,
+    "location": "guideline; not applicable"
+   },
+   "control": null,
+   "endpoint": "efficacy and safety of UV-based therapies (NB-UVB, BB-UVB, PUVA, excimer, others)",
+   "direction": "beneficial",
+   "result": "abstract gives no numerical results; states it provides 'an in-depth, evidence-based discussion of efficacy and safety for each treatment modality'",
+   "uncertainty": "not readable",
+   "limitations": [
+    "full text inaccessible: jaad.org fetch failed (client_error); earlier attempts showed a Cloudflare verification page; Europe PMC isOpenAccess N; only secondary news summaries found, which may not be used",
+    "NB-UVB dosing, recommendation strengths and evidence levels not read",
+    "an erratum exists (J Am Acad Dermatol 2020;82(3):780, PMID 31948783), content not read"
+   ],
+   "adverse_findings": [
+    "not readable"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31351884%20OR%20EXT_ID:12437452%20OR%20EXT_ID:17634462&format=json&resultType=core",
+   "location": "Abstract",
+   "change": "corrected",
+   "notes": "No dosing protocol can be recorded from this source."
+  },
+  {
+   "effect_id": "EFF-FISHER2002-1",
+   "population": "human skin (narrative review presenting new data)",
+   "sample_size": {
+    "value": null,
+    "quote": null,
+    "location": "not in abstract"
+   },
+   "control": "chronological (intrinsic) aging",
+   "endpoint": "photoaging mechanisms",
+   "direction": "harmful",
+   "result": "'The primary environmental factor that causes human skin aging is UV irradiation from the sun'; photoaging is cumulative and 'depends primarily on the degree of sun exposure and skin pigment'; lightly pigmented people with outdoor lifestyles in sunny climates experience the greatest photoaging",
+   "uncertainty": "not stated in abstract",
+   "limitations": [
+    "abstract only; full text subscription (Europe PMC isOpenAccess N); no dose-response numbers",
+    "abstract does not separate UVA from UVB"
+   ],
+   "adverse_findings": [
+    "cumulative premature skin aging (photoaging)"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31351884%20OR%20EXT_ID:12437452%20OR%20EXT_ID:17634462&format=json&resultType=core",
+   "location": "Abstract",
+   "change": "corrected",
+   "notes": null
+  },
+  {
+   "effect_id": "EFF-RHODES2010-1",
+   "population": "white Caucasian adults aged 20-60 years, Greater Manchester UK (53.5°N), exposed in wintertime",
+   "sample_size": {
+    "value": 120,
+    "quote": "120 white Caucasians, aged 20-60 years",
+    "location": "Abstract"
+   },
+   "control": "none (single-arm pre-post; baseline winter levels)",
+   "endpoint": "serum 25(OH)D thresholds 20 and 32 ng/ml",
+   "direction": "beneficial",
+   "result": "after the simulated summer exposures, 90% (CI 84.9-93.7) reached 20 ng/ml and 26.2% (CI 20.1-33.2) reached 32 ng/ml 25(OH)D; baseline predicted 5% deficient, 62.5% insufficient, 2.9% optimal; Webb 2018 reports a mean rise of 26 nmol/L",
+   "uncertainty": "95% CIs as stated in abstract; mean rise without CI (Webb 2018)",
+   "limitations": [
+    "Rhodes 2010 full text inaccessible; regimen details partly from Webb 2018",
+    "white skin types only",
+    "no unexposed control group",
+    "dose conflict 1.3 SED (abstract) vs 1.1 SED sunlight-equivalent (Webb 2018)",
+    "sample count conflict 120 vs 109 (Webb 2018 Table 1)"
+   ],
+   "adverse_findings": [
+    "'No erythema was experienced during the intervention study' (Webb 2018, Section 2.4, about this study)",
+    "DNA damage not measured in the abstract read; companion study (Felton 2016) found CPD formation with the same 1.3 SED regimen"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20072137%20OR%20EXT_ID:6281884&format=json&resultType=core",
+   "location": "Abstract",
+   "change": "corrected",
+   "notes": "Experimental study under controlled conditions; outdoor equivalence (13 min midday, 35% skin) is the authors' model."
+  },
+  {
+   "effect_id": "EFF-FELTON2016-1",
+   "population": "10 white phototype II and 6 South Asian phototype V healthy adults, 23-59 y",
+   "sample_size": {
+    "value": 16,
+    "quote": "Ten white (phototype II) and six South Asian volunteers",
+    "location": "Abstract"
+   },
+   "control": "within-subject UVR-protected buttock skin; between-phototype comparison",
+   "endpoint": "serum 25(OH)D; skin CPD-positive nuclei; urinary CPD; urinary 8-oxo-dG",
+   "direction": "context_dependent",
+   "result": "25(OH)D phototype II 36.5±13.0 to 54.3±10.5 nmol/L (gain 17.8±4.8); phototype V 17.2±6.3 to 25.5±9.5 (gain 8.3±10.5), between-group gain P<0.05. Skin CPD after 1x1·3 SED phototype II median 200 (16.5-284) per mm2; after 18 exposures phototype II 234 (125-314) vs phototype V 12 (0-148), P<0.001; no significant accumulation vs single exposure; 24 h clearance 44% (27-84%) vs 97% (84-100%), P<0.001. Urinary CPDs undetectable; urinary 8-oxo-dG no UVR-related increase",
+   "uncertainty": "mean ± SD; medians with ranges; P values; no CIs",
+   "limitations": [
+    "small n (16)",
+    "no explicit limitations section; authors suggest 'a wider range of phototypes'",
+    "cabinet exposes ventral and dorsal surfaces simultaneously, unlike sunlight",
+    "8-oxo-dG baseline p reported as P<0.001 (text) vs P=0.002 (abstract)",
+    "long-term skin cancer risk not measured"
+   ],
+   "adverse_findings": [
+    "cutaneous DNA damage (CPD) after every exposure, notably in phototype II",
+    "incomplete CPD clearance at 24 h in phototype II (mean 44%)",
+    "no erythema events reported in the text read"
+   ],
+   "attributed_certainty": null,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+   "location": "Results",
+   "change": "corrected",
+   "notes": "Adverse DNA-damage finding is as prominent as the vitamin D gain."
+  }
+ ],
+ "publications": [
+  {
+   "id": "PUB-MACLAUGHLIN1982",
+   "pmid": "6281884",
+   "pmid_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:6281884%20OR%20EXT_ID:20072137%20OR%20EXT_ID:31351884%20OR%20EXT_ID:17634462%20OR%20EXT_ID:15257218%20OR%20EXT_ID:12437452&format=json&resultType=lite",
+   "doi": "10.1126/science.6281884",
+   "doi_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:6281884%20OR%20EXT_ID:20072137%20OR%20EXT_ID:31351884%20OR%20EXT_ID:17634462%20OR%20EXT_ID:15257218%20OR%20EXT_ID:12437452&format=json&resultType=lite",
+   "corrections": [
+    "pages 1001-1003 (Europe PMC)"
+   ],
+   "access": "abstract only (Europe PMC, OSTI); full text not open"
+  },
+  {
+   "id": "PUB-LIU2014",
+   "pmid": "24445737",
+   "pmid_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24445737%20OR%20EXT_ID:27411377%20OR%20EXT_ID:35604545%20OR%20EXT_ID:38572050&format=json&resultType=lite",
+   "doi": "10.1038/jid.2014.27",
+   "doi_confirmed_at": "https://eprints.soton.ac.uk/361502/1/2014_20Li_20-_20jid201427a_20with_20Suppl.pdf",
+   "corrections": [
+    "Europe PMC pubType includes 'randomized controlled trial'"
+   ],
+   "access": "full text accepted preview with supplement (Southampton ePrints)"
+  },
+  {
+   "id": "PUB-RHODES2010",
+   "pmid": "20072137",
+   "pmid_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:6281884%20OR%20EXT_ID:20072137%20OR%20EXT_ID:31351884%20OR%20EXT_ID:17634462%20OR%20EXT_ID:15257218%20OR%20EXT_ID:12437452&format=json&resultType=lite",
+   "doi": "10.1038/jid.2009.417",
+   "doi_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:6281884%20OR%20EXT_ID:20072137%20OR%20EXT_ID:31351884%20OR%20EXT_ID:17634462%20OR%20EXT_ID:15257218%20OR%20EXT_ID:12437452&format=json&resultType=lite",
+   "corrections": [
+    "author list confirmed on Europe PMC (Rhodes LE, Webb AR, Fraser HI, Kift R, Durkin MT, Allan D, O'Brien SJ, Vail A, Berry JL); no longer relies on a library catalogue record",
+    "limitation 'Only the abstract... and a secondary description were read' still true"
+   ],
+   "access": "abstract (Europe PMC, pubmed.gov) + Webb 2018 review; full text inaccessible"
+  },
+  {
+   "id": "PUB-FELTON2016",
+   "pmid": "27411377",
+   "pmid_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+   "doi": "10.1111/bjd.14863",
+   "doi_confirmed_at": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215649/",
+   "corrections": [
+    "pages 1320-1328, vol 175(6)"
+   ],
+   "access": "full text (PMC5215649)"
+  },
+  {
+   "id": "PUB-GOULDEN2022",
+   "pmid": "35604545",
+   "pmid_confirmed_at": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+   "doi": "10.1111/bjd.21669",
+   "doi_confirmed_at": "https://academic.oup.com/bjd/article/187/3/295/6966564",
+   "corrections": [
+    "pages 295-308 (Europe PMC); title 'British Association of Dermatologists and British Photodermatology Group guidelines for narrowband ultraviolet B phototherapy 2022'"
+   ],
+   "access": "full guideline text (OUP)"
+  },
+  {
+   "id": "PUB-MINH2024",
+   "pmid": "38572050",
+   "pmid_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:38572050%20AND%20SRC:MED&format=json&resultType=core",
+   "doi": "10.4103/ijd.ijd_134_23",
+   "doi_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:38572050%20AND%20SRC:MED&format=json&resultType=core",
+   "corrections": [
+    "add pmid 38572050 and doi 10.4103/ijd.ijd_134_23 (previously null); Indian J Dermatol 2024;69(1):32-37; PMCID PMC10986872; authors Minh PPT, Minh TT, Thi PH, Ha GQT, Thi TB, Tirant M, Huu DL"
+   ],
+   "access": "full text (PMC10986872)"
+  },
+  {
+   "id": "PUB-ELMETS2019",
+   "pmid": "31351884",
+   "pmid_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:6281884%20OR%20EXT_ID:20072137%20OR%20EXT_ID:31351884%20OR%20EXT_ID:17634462%20OR%20EXT_ID:15257218%20OR%20EXT_ID:12437452&format=json&resultType=lite",
+   "doi": "10.1016/j.jaad.2019.04.042",
+   "doi_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:6281884%20OR%20EXT_ID:20072137%20OR%20EXT_ID:31351884%20OR%20EXT_ID:17634462%20OR%20EXT_ID:15257218%20OR%20EXT_ID:12437452&format=json&resultType=lite",
+   "corrections": [
+    "J Am Acad Dermatol 2019;81(3):775-804; erratum PMID 31948783 (J Am Acad Dermatol 2020;82(3):780)"
+   ],
+   "access": "abstract only; full text inaccessible"
+  },
+  {
+   "id": "PUB-HOLICK2007",
+   "pmid": "17634462",
+   "pmid_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:6281884%20OR%20EXT_ID:20072137%20OR%20EXT_ID:31351884%20OR%20EXT_ID:17634462%20OR%20EXT_ID:15257218%20OR%20EXT_ID:12437452&format=json&resultType=lite",
+   "doi": "10.1056/NEJMra070553",
+   "doi_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:6281884%20OR%20EXT_ID:20072137%20OR%20EXT_ID:31351884%20OR%20EXT_ID:17634462%20OR%20EXT_ID:15257218%20OR%20EXT_ID:12437452&format=json&resultType=lite",
+   "corrections": [
+    "N Engl J Med 2007;357(3):266-281; Europe PMC record has no abstract"
+   ],
+   "access": "bibliographic record only; full text subscription (not attempted past earlier recorded bot check)"
+  },
+  {
+   "id": "PUB-IARC55-1992",
+   "pmid": null,
+   "pmid_confirmed_at": null,
+   "doi": null,
+   "doi_confirmed_at": null,
+   "corrections": [
+    "no PMID/DOI (IARC monograph); ISBN-13 978-92-832-1255-3 and 978-92-832-0255-4 shown on publications.iarc.who.int/73"
+   ],
+   "access": "volume summary page"
+  },
+  {
+   "id": "PUB-IARC100D-2012",
+   "pmid": null,
+   "pmid_confirmed_at": null,
+   "doi": null,
+   "doi_confirmed_at": null,
+   "corrections": [
+    "no PMID/DOI (IARC monograph); ISBN-13 978-92-832-1321-5 and 978-92-832-0136-6 shown on publications.iarc.who.int/121"
+   ],
+   "access": "volume landing page + IARC 2009 news articles; chapter text not read"
+  },
+  {
+   "id": "PUB-ICNIRP2004",
+   "pmid": "15257218",
+   "pmid_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:6281884%20OR%20EXT_ID:20072137%20OR%20EXT_ID:31351884%20OR%20EXT_ID:17634462%20OR%20EXT_ID:15257218%20OR%20EXT_ID:12437452&format=json&resultType=lite",
+   "doi": "10.1097/00004032-200408000-00006",
+   "doi_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:6281884%20OR%20EXT_ID:20072137%20OR%20EXT_ID:31351884%20OR%20EXT_ID:17634462%20OR%20EXT_ID:15257218%20OR%20EXT_ID:12437452&format=json&resultType=lite",
+   "corrections": [
+    "author: corporate 'International Commission on Non-Ionizing Radiation Protection (ICNIRP)' (Europe PMC); PDF lists Commission members incl. A.F. McKinlay (Chairman), J.H. Bernhardt (Vice-chairman), R. Matthes (Scientific Secretary); Standing Committee IV chaired by D.H. Sliney",
+    "Health Phys 2004;87(2):171-186"
+   ],
+   "access": "full text PDF from icnirp.org (text layer, superscripts lost)"
+  },
+  {
+   "id": "PUB-FISHER2002",
+   "pmid": "12437452",
+   "pmid_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:6281884%20OR%20EXT_ID:20072137%20OR%20EXT_ID:31351884%20OR%20EXT_ID:17634462%20OR%20EXT_ID:15257218%20OR%20EXT_ID:12437452&format=json&resultType=lite",
+   "doi": "10.1001/archderm.138.11.1462",
+   "doi_confirmed_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:6281884%20OR%20EXT_ID:20072137%20OR%20EXT_ID:31351884%20OR%20EXT_ID:17634462%20OR%20EXT_ID:15257218%20OR%20EXT_ID:12437452&format=json&resultType=lite",
+   "corrections": [
+    "Arch Dermatol 2002;138(11):1462-1470"
+   ],
+   "access": "abstract only"
+  }
+ ]
+}

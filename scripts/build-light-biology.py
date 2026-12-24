@@ -23,20 +23,23 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import light_biology_round3 as R3  # noqa: E402
+
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 EXT = os.path.join(ROOT, 'research', 'light-biology', 'extraction')
 OUT = os.path.join(ROOT, 'data', 'knowledge', 'datasets', 'light-biology.json')
 LOG = os.path.join(ROOT, 'research', 'light-biology', 'conversion-log.md')
 
-DATASET_VERSION = '1.0.0'
-TODAY = '2026-12-23'
+DATASET_VERSION = '1.1.0'
+TODAY = '2026-12-24'
 VIS = ['violet_blue', 'green', 'yellow_amber', 'red']
 REGIONS = ['UVC', 'UVB', 'UVA', 'violet_blue', 'green', 'yellow_amber', 'red', 'NIR_IRA', 'longwave_IR']
 
 VER_SOURCE = {'status': 'source_verified', 'reviewed_by': 'Literature extraction by Claude (AI assistant); not a scientific review',
               'reviewed_at': TODAY}
 VER_CURATED = {'status': 'unreviewed', 'note': 'Classification record written for this dataset from the cited sources; awaiting scientific review.'}
-PROV = {'prepared_by': 'Claude (AI assistant) for Virtual Light Panel v0.5.0', 'source': 'research/light-biology/extraction', 'method': 'Fetched source pages; values copied only where stated'}
+PROV = {'prepared_by': 'Claude (AI assistant) for Virtual Light Panel v0.5.0, audited for v0.5.1', 'source': 'research/light-biology/extraction', 'method': 'Fetched source pages; values copied only where stated'}
 
 log = []
 
@@ -471,7 +474,7 @@ APPS = [
     dict(id='REC-APP-BRIGHT-LIGHT', title='Application: bright light therapy for winter and nonseasonal depression', objective='OBJ-THERAPEUTIC',
          conditions=['CON-SAD', 'CON-MDD'], population='Adults with seasonal affective disorder or nonseasonal major depression, in the cited trials under clinical care.',
          pubs=['GOLDEN2005', 'LAM2016', 'TERMAN1998', 'TERMAN2001', 'TERMAN2006', 'AVERY2001', 'DANILENKO2015', 'TERMAN2005'], from_protocol='PRO-LAM2016-1',
-         summary='A meta-analysis (Golden 2005) found bright light effective for winter depression (effect size 0.84, eight studies) and for nonseasonal depression (0.53, three studies), but not as an add-on to antidepressants in nonseasonal depression. In a randomized trial (Lam 2016, n = 122) 10,000 lux white light for 30 minutes each morning gave response in 50% (light alone) and 75.9% (with fluoxetine) against 33.3% with placebo. Morning timing worked better than evening (Terman 1998, 2001). The parameters shown are those of the Lam 2016 trial.',
+         summary='A meta-analysis (Golden 2005) found bright light effective for winter depression (effect size 0.84, eight studies) and for nonseasonal depression (0.53, three studies), but not as an add-on to antidepressants in nonseasonal depression. In a randomized trial (Lam 2016, n = 122, four arms) 10,000 lux white light for 30 minutes each morning reduced the primary depression score (MADRS) by 13.4 points alone and 16.9 with fluoxetine, against 6.5 with sham light and placebo; fluoxetine alone (8.8) was not better than placebo. Secondary response rates were 50% (light), 75.9% (light with fluoxetine) and 33.3% (placebo). Morning timing worked better than evening (Terman 1998, 2001). The parameters shown are those of the Lam 2016 trial.',
          regions=VIS, hardware=['HW-LIGHT-BOX', 'HW-DAYLIGHT', 'HW-DISPLAY-TAB-A9-PLUS', 'HW-DISPLAY-ONEPLUS-8-PRO', 'HW-DISPLAY-MONITOR'], modes=['L.01'],
          precautions=['Clinical treatment in the trials, with screening; side effects include hypomania (CI-BRIGHT-LIGHT-THERAPY). Not a replacement for prescribed care.',
                       'Light boxes: the stated lux level holds only at the distance the device specifies.',
@@ -488,7 +491,7 @@ APPS = [
     dict(id='REC-APP-GREEN-PAIN', title='Application: low-level green light for migraine and fibromyalgia', objective='OBJ-THERAPEUTIC',
          conditions=['CON-MIGRAINE', 'CON-FIBROMYALGIA'], population='Adults with episodic or chronic migraine (n = 29) and fibromyalgia (n = 21) in preliminary one-way crossover studies.',
          pubs=['MARTIN2021CEPH', 'MARTIN2021PM', 'NOSEDA2016', 'IBRAHIM2017'], from_protocol='PRO-MARTIN2021CEPH-1',
-         summary='Home exposure to a 525 nm green LED strip at 4 to 100 lux for 1 to 2 hours a day in a dark room reduced headache days (chronic migraine 22.3 to 9.4 per month) and fibromyalgia pain (8.38 to 4.86 of 10) in small preliminary studies without a sham-green control. Green light also intensified migraine headache least of the colours tested (Noseda 2016), and reduced pain behaviour in rats through the eyes (Ibrahim 2017). The parameters shown are those of Martin 2021 (migraine).',
+         summary='Home exposure to a 525 nm green LED strip for 1 to 2 hours a day in a dark room (the papers print 4 to 100 lux for the white LED phase and describe the green phase as using similar parameters) reduced headache days (chronic migraine 22.3 to 9.4 per month) and fibromyalgia pain (8.38 to 4.86 of 10) in small preliminary one-way crossover studies without a sham-green control; the white LED phase changed little (fibromyalgia pain 8.71 to 8.14, not significant). The migraine paper gives 7 or 8 episodic patients in different sections. Green light also intensified migraine headache least of the colours tested (Noseda 2016), and reduced pain behaviour in rats through the eyes (Ibrahim 2017). The parameters shown are those of Martin 2021 (migraine).',
          regions=['green'], hardware=['HW-GREEN-LED-STRIP', 'HW-DISPLAY-TAB-A9-PLUS', 'HW-DISPLAY-ONEPLUS-8-PRO', 'HW-DISPLAY-MONITOR'], modes=['L.05'],
          precautions=['Preliminary evidence (small, no randomized sham control); keep prescribed treatment.',
                       'The studies used narrow green LEDs (525 plus or minus 10 nm). A display\'s green primary has its own spectrum, which has to be measured before comparing.',
@@ -497,7 +500,7 @@ APPS = [
     dict(id='REC-APP-RED-BODY', title='Application: red light on the body (non-ocular)', objective='OBJ-OPTIMIZATION',
          conditions=['CON-GLUCOSE', 'CON-AGEING-VISION'], population='Healthy adults in small preliminary studies (Powner 2024: 15 plus 15; Jeffery 2025: small groups).',
          pubs=['POWNER2024', 'JEFFERY2025', 'WEINRICH2019', 'HAMBLIN2017', 'HUANG2009'], from_protocol='PRO-POWNER2024-1',
-         summary='670 nm at 40 mW/cm2 for 15 minutes on 800 cm2 of the upper back at 400 mm, 45 minutes before a glucose drink, reduced the rise in blood glucose by 27.7% (Powner 2024). Near-infrared (850 nm) on the back lowered colour contrast thresholds, and the blue-yellow (tritan) change remained with the head shielded (Jeffery 2025). Mechanisms are proposed from cellular and animal work (cytochrome c oxidase); the dose response is biphasic (Huang 2009). The parameters shown are those of Powner 2024.',
+         summary='670 nm at 40 mW/cm2 for 15 minutes on 800 cm2 of the upper back at 400 mm, 45 minutes before a glucose drink, reduced the rise in blood glucose by 27.7% (Powner 2024). A separate study with a different wavelength, near-infrared at 850 nm on the back, lowered colour contrast thresholds, and the blue-yellow (tritan) change remained with the head shielded (Jeffery 2025, 13 exposed and 5 shielded; the sham result is not reported and the exposure distance is given as 50 cm in one section and 1.5 m in another). It is a related modality, not the 670 nm experiment. Mechanisms are proposed from cellular and animal work (cytochrome c oxidase); the dose response is biphasic (Huang 2009). The parameters shown are those of Powner 2024.',
          regions=['red'], hardware=['HW-RED-LED', 'HW-NIR-LED', 'HW-DISPLAY-TAB-A9-PLUS', 'HW-DISPLAY-ONEPLUS-8-PRO'], modes=['L.06'],
          precautions=['Small preliminary studies; not a treatment for diabetes.', 'Never shine red or near-infrared panels into the eyes (CI-NO-OCULAR-PBM).',
                       'Red panels: irradiance falls with distance; measure it at the stated distance and area.', DISPLAY_LIMIT + ' Near-infrared is not emitted by any display.'],
@@ -505,7 +508,7 @@ APPS = [
     dict(id='REC-APP-SKIN', title='Application: red, near-infrared and blue light for skin (appearance and acne)', objective='OBJ-THERAPEUTIC',
          conditions=['CON-PHOTOAGING', 'CON-ACNE'], population='Adults with skin ageing concerns (Wunsch 2014, n = 136) or mild to moderate acne (Papageorgiou 2000, n = 107).',
          pubs=['WUNSCH2014', 'PAPAGEORGIOU2000', 'JAGDEO2018'], from_protocol='PRO-PAPAGEORGIOU2000-1',
-         summary='Large-area red and near-infrared light twice a week for 30 sessions improved skin roughness and dermal collagen density against untreated controls (Wunsch 2014; controls not randomized, an author worked for the device maker). Daily 15-minute mixed blue (415 nm) and red (660 nm) light reduced inflammatory acne lesions by 76% at 12 weeks (Papageorgiou 2000). A systematic review of 31 LED trials gives grade B support for acne and acute wound healing and grade C for skin rejuvenation (Jagdeo 2018). The parameters shown are those of Papageorgiou 2000.',
+         summary='Large-area red and near-infrared light twice a week for 30 sessions improved skin roughness and dermal collagen density against untreated controls (Wunsch 2014; controls not randomized, an author worked for the device maker). Daily 15-minute mixed blue (415 nm) and red (660 nm) light reduced inflammatory acne lesions by 76% at 12 weeks (Papageorgiou 2000); it was no longer better than blue light alone at week 12, and comedone differences were not significant. The mixed light had two discrete peaks, 415 nm and 660 nm, not a continuous 415 to 660 nm band. A systematic review of 31 LED trials gives grade B support for acne and acute wound healing and grade C for skin rejuvenation (Jagdeo 2018). The parameters shown are those of Papageorgiou 2000.',
          regions=['violet_blue', 'red', 'NIR_IRA'], hardware=['HW-SKIN-LIGHT', 'HW-ACNE-LIGHT', 'HW-RED-LED'], modes=['L.06'],
          precautions=['Mild adverse events reported in LED trials (pigment changes, dryness, erythema, stinging) (Jagdeo 2018).', 'Protect the eyes from bright LED sources.',
                       DISPLAY_LIMIT + ' The skin studies used dedicated lamps close to the skin; no display was tested.'],
@@ -513,7 +516,7 @@ APPS = [
     dict(id='REC-APP-PBM-CLINICAL', title='Application: clinical photobiomodulation (oral mucositis, wounds, pain)', objective='OBJ-THERAPEUTIC',
          conditions=['CON-ORAL-MUCOSITIS', 'CON-DFU', 'CON-NECK-PAIN'], population='Patients under clinical care: cancer therapy (Zadik 2019), diabetic foot ulcers (Huang 2021), neck pain (Chow 2009).',
          pubs=['ZADIK2019', 'HUANG2021DFU', 'CHOW2009', 'ARANY2014'], from_protocol='PRO-ZADIK2019-1',
-         summary='The MASCC/ISOO guideline recommends intra-oral low-level laser protocols to prevent oral mucositis in stem cell transplant and head and neck radiotherapy (levels of evidence I and II). A meta-analysis of 13 trials found laser therapy doubled complete healing of diabetic foot ulcers (RR 2.10) at very low certainty. A meta-analysis supports low-level laser for neck pain (Chow 2009). The parameters shown are those of the first MASCC/ISOO protocol.',
+         summary='The MASCC/ISOO guideline recommends intra-oral low-level laser protocols to prevent oral mucositis in stem cell transplant and head and neck radiotherapy (levels of evidence I and II). A meta-analysis of 13 trials found laser therapy doubled complete healing of diabetic foot ulcers (RR 2.10) at very low certainty. A meta-analysis supports low-level laser for neck pain (Chow 2009). The parameters shown are those of the first MASCC/ISOO protocol; its printed fluence (1.0 J/cm2) does not equal its irradiance times time (31.25 mW/cm2 x 40 s = 1.25 J/cm2), a discrepancy in the source that is flagged, not corrected.',
          regions=['red', 'NIR_IRA'], hardware=['HW-PBM-LASER'], modes=[],
          precautions=['Clinical use by trained staff; follow a published protocol exactly and do not mix its parameters (Zadik 2019).', 'Some protocols have a potential thermal effect (CI-PBM-THERMAL).',
                       'Not reproducible with a display: these protocols use lasers at tens to hundreds of mW/cm2 on small spots.'],
@@ -528,7 +531,7 @@ APPS = [
     dict(id='REC-APP-DISINFECTION', title='Application: 405 nm and far-UVC (222 nm) disinfection of rooms', objective='OBJ-PREVENTION',
          conditions=['CON-HOSPITAL-INFECTION', 'CON-PHOTOKERATITIS'], population='Occupied rooms: hospital isolation room (MacLean 2010), office (Kousha 2023), eye clinic (Sugihara 2025).',
          pubs=['MACLEAN2009', 'MACLEAN2010', 'MACLEAN2014', 'BUONANNO2020', 'KOUSHA2023', 'SUGIHARA2024', 'SUGIHARA2025', 'ICNIRP2020UVC', 'SENGILLO2021'], from_protocol='PRO-MACLEAN2009-1',
-         summary='405 nm light kills bacteria in the laboratory and reduced surface bacteria by 56 to 86% in an occupied isolation room. Filtered 222 nm far-UVC inactivated airborne coronaviruses in the laboratory and, in occupied rooms, showed no measurable eye discomfort (Kousha 2023, n = 37) or eye changes over 36 months (Sugihara 2025, n = 4); deliberate eye exposure caused only transient symptoms (Sugihara 2024, n = 5). Conventional 254 nm germicidal lamps cause photokeratitis. The parameters shown are those of MacLean 2009 (laboratory).',
+         summary='405 nm light kills bacteria in the laboratory and reduced surface bacteria by 56 to 86% in an occupied isolation room. Filtered 222 nm far-UVC inactivated airborne coronaviruses in the laboratory (Buonanno 2020: about 90 uW/cm2 for about 20 s per pass) and, in occupied rooms, showed no measurable eye discomfort (Kousha 2023, n = 37) or eye changes over 36 months (Sugihara 2025, n = 4); deliberate eye exposure caused only transient symptoms (Sugihara 2024, n = 5). Conventional 254 nm germicidal lamps cause photokeratitis. The parameters shown are those of MacLean 2009 (laboratory).',
          regions=['violet_blue', 'UVC'], hardware=['HW-405-DECONTAMINATION', 'HW-FAR-UVC-222', 'HW-GERMICIDAL-254'], modes=[],
          precautions=['Germicidal 254 nm lamps must never expose people (CI-GERMICIDAL-UVC).', 'Human far-UVC eye data are small (4 to 37 people); exposure limits apply.', 'This app has no ultraviolet functions; displays do not emit 405 nm at germicidal levels as far as any measurement here shows.'],
          contra=['CI-GERMICIDAL-UVC', 'CI-NO-UV-SELF-TREATMENT'], tags=['application']),
@@ -561,6 +564,90 @@ APPS = [
          precautions=['Outdoors, sun protection and ICNIRP ultraviolet limits apply.', 'Eye-directed red light devices: research only, never from this app (CI-NO-OCULAR-PBM).', 'Not reproducible with a display: the studied exposure is daylight.'],
          contra=['CI-NO-OCULAR-PBM'], tags=['application', 'broadband']),
 ]
+
+# Study-specific hardware assessment (PRD v0.5.1 section 5). Classes: used_in_study (named by the study and linked to
+# that study's conditions only), candidate_unverified (a plausible device class whose output is unmeasured),
+# partial_or_incompatible (a required band or geometry is missing; the reason says which), clinical_only (kept
+# read-only whatever its optical output). No item is physically_compatible: no device here has been measured.
+UNCAL = 'Not calibrated: its output at the eye or skin has not been measured, so whether it meets the study condition is insufficient data, not a yes or no.'
+DISPLAYS = ['HW-DISPLAY-TAB-A9-PLUS', 'HW-DISPLAY-ONEPLUS-8-PRO', 'HW-DISPLAY-MONITOR']
+HW_ASSESS = {
+    'REC-APP-BRIGHT-LIGHT': [
+        ('HW-LIGHT-BOX', 'used_in_study', ['PRO-LAM2016-1', 'PRO-TERMAN1998-1', 'PRO-TERMAN2001-1', 'PRO-AVERY2001-2', 'PRO-TERMAN2006-3', 'PRO-DANILENKO2015-2'],
+         'Fluorescent white light boxes with diffusers were the light sources in these trial arms (for example a 10,000 lux Carex Day-Light Classic box in Lam 2016); the stated illuminance applies only at the distance each study used.'),
+        ('HW-DAYLIGHT', 'candidate_unverified', ['PRO-LAM2016-1'], 'No cited trial used daylight as the treatment; outdoor daylight can exceed 10,000 lux, but its timing, level and ultraviolet content are uncontrolled. Not equivalent to the trial light boxes.'),
+    ] + [(h, 'candidate_unverified', ['PRO-LAM2016-1'], 'A display is a candidate pending measurement, not equivalent to a dedicated light box: no cited study used a screen, and its illuminance at the trial distance (about 35 cm, 10,000 lux) is unmeasured. ' + UNCAL) for h in DISPLAYS],
+    'REC-APP-DAWN': [
+        ('HW-DAWN-SIMULATOR', 'used_in_study', ['PRO-AVERY2001-1', 'PRO-AVERY2001-3', 'PRO-TERMAN2006-1', 'PRO-TERMAN2006-2', 'PRO-GABEL2013-1', 'PRO-GABEL2015-1', 'PRO-DANILENKO2015-1'],
+         'Bedside dawn simulators were used in these arms (Avery 2001: rising to 250 lux over 1.5 h; dim red placebo dawn peaking at 0.5 lux; Gabel 2015: an LED prototype of a commercial wake-up light). Peak lux and ramp profile differ by study.'),
+    ] + [(h, 'candidate_unverified', ['PRO-AVERY2001-1', 'PRO-DANILENKO2015-1'], 'Candidate pending measurement: the app\'s Sunrise mode follows the idea of a rising light, but no study used a phone or tablet, and its illuminance at the eye from the bedside is unmeasured. ' + UNCAL) for h in DISPLAYS[:2]],
+    'REC-APP-GREEN-PAIN': [
+        ('HW-GREEN-LED-STRIP', 'used_in_study', ['PRO-MARTIN2021CEPH-1', 'PRO-MARTIN2021PM-1', 'PRO-IBRAHIM2017-1'],
+         'Green LED strips (525 nm, from a named supplier) were used at home in the two human studies and in the rat study; the papers print 4 to 100 lux for the white LED phase and describe the green phase as using similar exposure parameters.'),
+        ('HW-GANZFELD', 'used_in_study', ['PRO-NOSEDA2016-1'], 'A full-field ganzfeld stimulator was used for the brief colour tests in Noseda 2016; it is a laboratory instrument, not a home device.'),
+    ] + [(h, 'candidate_unverified', ['PRO-MARTIN2021CEPH-1'], 'Candidate pending measurement: before any equivalence claim, the display green primary\'s spectral peak and bandwidth must be measured and compared with the 525 nm LED strip, as must the illuminance at the studied 1 to 2 m. ' + UNCAL) for h in DISPLAYS],
+    'REC-APP-RED-BODY': [
+        ('HW-RED-LED', 'used_in_study', ['PRO-POWNER2024-1'], 'Powner 2024 used a 670 nm LED array (half-power band 10 nm, 40 mW/cm2 stated, 400 mm from about 800 cm2 of the upper back).'),
+        ('HW-RED-LED', 'used_in_study', ['PRO-WEINRICH2019-1'], 'Weinrich 2019 (flies) used a 670 nm LED device; an animal study, not a human condition.'),
+        ('HW-NIR-LED', 'used_in_study', ['PRO-JEFFERY2025-1'], 'Jeffery 2025 used an 850 nm LED ceiling panel (half-power band 830 to 865 nm). This is a related experimental modality, not the 670 nm experiment.'),
+        ('HW-NIR-LED', 'partial_or_incompatible', ['PRO-POWNER2024-1'], 'An 850 nm source cannot match the 670 nm requirement of Powner 2024: the required band is missing. A longer exposure does not make up for a different wavelength.'),
+        ('HW-RED-LED', 'partial_or_incompatible', ['PRO-JEFFERY2025-1'], 'A 670 nm red source does not provide the 850 nm band that Jeffery 2025 used.'),
+    ] + [(h, 'candidate_unverified', ['PRO-POWNER2024-1'], 'Candidate pending measurement for the 670 nm condition only: whether its red primary emits at 670 nm and reaches 40 mW/cm2 over the studied area is unmeasured. A display emits no 850 nm near-infrared, so it is incompatible with Jeffery 2025. ' + UNCAL) for h in DISPLAYS[:2]],
+    'REC-APP-SKIN': [
+        ('HW-SKIN-LIGHT', 'used_in_study', ['PRO-WUNSCH2014-1', 'PRO-WUNSCH2014-2', 'PRO-WUNSCH2014-3', 'PRO-WUNSCH2014-4'], 'Wunsch 2014 used four named full or partial body units (two medium-pressure lamps filtered to 570 to 850 nm, two fluorescent units with dominant 611 to 650 nm emission); the device maker funded the study.'),
+        ('HW-ACNE-LIGHT', 'used_in_study', ['PRO-PAPAGEORGIOU2000-1', 'PRO-PAPAGEORGIOU2000-2'], 'Papageorgiou 2000 used portable home lamps: one with two discrete peaks (415 nm blue and 660 nm red), one with blue light alone. Device details are in the full text, which could not be read.'),
+        ('HW-RED-LED', 'partial_or_incompatible', ['PRO-PAPAGEORGIOU2000-1'], 'A red-only source lacks the 415 nm blue channel, so it cannot reproduce the mixed blue and red arm.'),
+        ('HW-RED-LED', 'candidate_unverified', ['PRO-WUNSCH2014-3', 'PRO-WUNSCH2014-4'], 'A red LED panel may cover part of the 611 to 650 nm band of the fluorescent units, but its spectrum, irradiance (5.9 and 13.3 mW/cm2 in the 611 to 650 nm band for these two units) and exposed area are unmeasured; not equivalent to the studied units.'),
+    ],
+    'REC-APP-PBM-CLINICAL': [
+        ('HW-PBM-LASER', 'clinical_only', ['PRO-ZADIK2019-1', 'PRO-ZADIK2019-2', 'PRO-ZADIK2019-3', 'PRO-ZADIK2019-4', 'PRO-ZADIK2019-5', 'PRO-ARANY2014-1', 'PRO-ARANY2014-2'],
+         'Intra-oral and laboratory lasers used by trained staff; the guideline protocols stay read-only in the app whatever a device can emit, and their parameters must not be interchanged.'),
+    ],
+    'REC-APP-TRANSCRANIAL': [
+        ('HW-PBM-LASER', 'used_in_study', ['PRO-BARRETT2013-1', 'PRO-LIEBERT2021-1'], 'Barrett 2013 used a 1064 nm laser on the forehead; Liebert 2021 used 904 nm lasers on the neck and abdomen together with LEDs.'),
+        ('HW-TRANSCRANIAL-LED', 'used_in_study', ['PRO-NAESER2014-1', 'PRO-LIEBERT2021-1'], 'Naeser 2014 used LED cluster heads with 633 nm and 870 nm diodes; Liebert 2021 used 810 nm LED headsets. Each device belongs to its own study condition.'),
+        ('HW-RED-LED', 'used_in_study', ['PRO-MORO2013-1'], 'Moro 2013 (mice) used a hand-held 670 nm LED device held 1 to 2 cm above the head.'),
+    ],
+    'REC-APP-DISINFECTION': [
+        ('HW-405-DECONTAMINATION', 'used_in_study', ['PRO-MACLEAN2009-1', 'PRO-MACLEAN2010-1'], 'A 405 nm LED array in the laboratory (MacLean 2009) and a ceiling-mounted 405 nm room system (MacLean 2010).'),
+        ('HW-FAR-UVC-222', 'clinical_only', ['PRO-BUONANNO2020-1', 'PRO-KOUSHA2023-1', 'PRO-SUGIHARA2024-1', 'PRO-SUGIHARA2025-1'], 'Filtered 222 nm lamps used in these studies; ultraviolet records stay informational and are never run from the app.'),
+        ('HW-GERMICIDAL-254', 'clinical_only', [], 'Conventional 254 nm germicidal lamps cause photokeratitis on direct exposure; listed for risk context only.'),
+    ],
+    'REC-APP-VITAMIN-D': [
+        ('HW-SOLAR-SIMULATOR', 'clinical_only', ['PRO-RHODES2010-1', 'PRO-FELTON2016-1'], 'Research irradiation cabinets with ultraviolet tubes (Felton 2016 names the cabinet and tubes); ultraviolet exposure stays read-only science.'),
+        ('HW-DAYLIGHT', 'clinical_only', ['PRO-RHODES2010-1'], 'The studies set their cabinet doses to match summer sunlight; outdoor exposure carries skin-cancer risk, and the app has no ultraviolet functions.'),
+    ],
+    'REC-APP-PHOTOTHERAPY': [
+        ('HW-NEONATAL-PHOTOTHERAPY', 'clinical_only', ['PRO-KEMPER2022-1'], 'Medical blue LED phototherapy for newborns (about 475 nm, 460 to 490 nm), given under clinical care.'),
+        ('HW-PHOTOTHERAPY-UV', 'clinical_only', ['PRO-GOULDEN2022-1', 'PRO-MINH2024-1', 'PRO-MINH2024-2'], 'Narrowband UVB phototherapy units used by dermatology services (Minh 2024 names the device).'),
+    ],
+    'REC-APP-FAR-INFRARED': [
+        ('HW-FIR-EMITTER', 'clinical_only', ['PRO-CHEN2022FIR-1', 'PRO-WAN2017-1', 'PRO-VATANSEVER2012-1'], 'A named far-infrared emitter held 25 cm above the fistula during dialysis (Chen 2022), the device most of the pooled trials used (Wan 2017).'),
+        ('HW-FIR-SAUNA', 'clinical_only', ['PRO-TEI2016WAON-1'], 'A far-infrared dry sauna at 60 C (Waon therapy) under hospital supervision; the exposure is heat, not a defined optical dose.'),
+        ('HW-SAUNA', 'clinical_only', [], 'Traditional sauna from the observational cohort (Laukkanen 2015); an association, not a protocol.'),
+    ],
+    'REC-APP-OUTDOOR-MYOPIA': [
+        ('HW-DAYLIGHT', 'used_in_study', ['PRO-HE2015-1'], 'An extra outdoor class at school; light levels were not measured.'),
+        ('HW-RLRL-DEVICE', 'clinical_only', ['PRO-JIANG2022-1'], 'Eye-directed 650 nm desktop device from the Jiang 2022 trial; research only and never run from the app (outputs can exceed retinal exposure limits).'),
+    ],
+}
+
+
+def _wood_effect(out):
+    e = next(x for x in out['effects'] if x['id'] == 'EFF-WOOD2013-1')
+    if e.get('wavelength'):
+        e.pop('wavelength')
+        e['uncertainties'] = list(e.get('uncertainties') or []) + ['Corrected in v0.5.1: the 470 nm wavelength belonged to the blue-goggles arm (PRO-WOOD2013-2), not to the tablet-only result described here; it was removed from this effect.']
+        L('- EFF-WOOD2013-1: wavelength 470 nm removed (goggles arm, not the tablet-only arm)')
+
+
+def _jagdeo_adverse(out):
+    p = next(x for x in out['protocols'] if x['id'] == 'PRO-JAGDEO2018-2')
+    p['adverse_effects'] = ['No adverse events reported for this trial (Lee 2007, as tabulated by the review and in its abstract). The ocular symptoms listed earlier belonged to a different trial (Nam) and were removed.']
+    L('- PRO-JAGDEO2018-2: adverse effects corrected (ocular symptoms belonged to another trial)')
+
+
+EFFECT_FIXES = [_wood_effect, _jagdeo_adverse]
 
 CONTRA = [
     ('CI-NO-OCULAR-PBM', 'No direct eye-directed photobiomodulation from this app', 'Protocols that shine red or near-infrared light into the eyes (670 nm vision studies, myopia devices) are recorded as published research only. Device outputs can exceed retinal exposure limits (Ostrin 2024) and retinal damage is reported (Liu 2023).', ['CON-RETINAL-INJURY'], ['red', 'NIR_IRA'], ['OSTRIN2024', 'LIU2023']),
@@ -1002,6 +1089,11 @@ def main():
                 used_c.update(conds)
                 out['protocols'].append(rec)
 
+    # round 3 (v0.5.1): source audit of every protocol field, effect attributes and identifiers
+    audit_rows, audit_conflicts, audit_corrections = R3.apply(out, ROOT, L)
+    for fix in EFFECT_FIXES:
+        fix(out)
+
     # recommendations
     for (rid_, title, obj, conds, popn, rpubs, reffs, summary, rs, params, prec, ocular, hw, modes) in RECS:
         rec = {'id': rid_, 'verification': dict(VER_SOURCE, note='Wording and values checked against the cited guideline or consensus; not yet reviewed by a scientist, so not approved as guidance.'),
@@ -1051,14 +1143,25 @@ def main():
             sys.exit(1)
         for f in ['wavelength', 'irradiance', 'illuminance', 'duration', 'energy_density', 'distance']:
             q = src.get(f) if src else None
-            rec[f] = json.loads(json.dumps(q)) if q and q.get('status') != 'unavailable' else unavailable(f)
+            rec[f] = json.loads(json.dumps(q)) if q else unavailable(f)
         for f in ['time_of_day', 'frequency']:
             q = src.get(f) if src else None
-            rec[f] = json.loads(json.dumps(q)) if q and q.get('status') != 'unavailable' else {'status': 'unavailable', 'value': None}
+            rec[f] = json.loads(json.dumps(q)) if q else {'status': 'unavailable', 'value': None}
+        if src and src.get('channels') and rec['wavelength'].get('status') == 'unavailable':
+            rec['wavelength']['reason_note'] = 'The source protocol has discrete spectral channels (' + ', '.join(f"{c['label']} {c['wavelength'].get('value')} nm" for c in src['channels']) + f'); see {src["id"]}. They are not a continuous range.'
         if src and src.get('melanopic_edi'):
             rec['melanopic_edi'] = src['melanopic_edi']
         rec['hardware'] = a['hardware']
         used_h.update(a['hardware'])
+        ha = HW_ASSESS.get(a['id'])
+        if ha:
+            rec['hardware_assessment'] = [dict(hardware=h, **{'class': c}, protocols=ps, reason=r) for (h, c, ps, r) in ha]
+            for (h, c, ps, r) in ha:
+                used_h.add(h)
+                for x in ps:
+                    if x not in prot_by_id:
+                        print('hardware assessment: unknown protocol', x)
+                        sys.exit(1)
         rec['precautions'] = a['precautions']
         rec['contraindications'] = a['contra']
         rec['ocular'] = False
@@ -1144,6 +1247,10 @@ def main():
         fh.write('# Conversion log (generated by scripts/build-light-biology.py)\n\n')
         fh.write('Counts: ' + ', '.join(f'{k} {v}' for k, v in counts.items()) + '\n\n')
         fh.write('\n'.join(log) + '\n')
+    with open(os.path.join(ROOT, 'research', 'light-biology', 'round3-audit.json'), 'w', encoding='utf-8') as fh:
+        json.dump({'note': 'Generated by scripts/build-light-biology.py from extraction/round3; read by scripts/science-report.py for the audit matrix and conflict list.',
+                   'rows': audit_rows, 'conflicts': audit_conflicts, 'corrections': audit_corrections}, fh, ensure_ascii=False, indent=1)
+        fh.write('\n')
     print(json.dumps(counts))
 
 
