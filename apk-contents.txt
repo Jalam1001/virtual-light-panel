@@ -1,0 +1,53 @@
+     7045  1981-01-01 01:01   assets/dexopt/baseline.prof
+      386  1981-01-01 01:01   assets/dexopt/baseline.profm
+    10096  1981-01-01 01:01   lib/arm64-v8a/libandroidx.graphics.path.so
+   387280  1981-01-01 01:01   lib/arm64-v8a/libvlp_core.so
+    10760  1981-01-01 01:01   lib/x86_64/libandroidx.graphics.path.so
+   417128  1981-01-01 01:01   lib/x86_64/libvlp_core.so
+     2067  1981-01-01 01:01   assets/devices/generic-monitor.json
+     2035  1981-01-01 01:01   assets/devices/oneplus-8-pro.json
+     2045  1981-01-01 01:01   assets/devices/samsung-galaxy-s26.json
+     2084  1981-01-01 01:01   assets/devices/samsung-galaxy-tab-a9-plus.json
+    12552  1981-01-01 01:01   assets/fixtures/devices.synthetic.json
+    47254  1981-01-01 01:01   assets/fixtures/knowledge.synthetic.json
+    36685  1981-01-01 01:01   assets/fixtures/measurements.synthetic.json
+  2334756  1981-01-01 01:01   assets/sci/knowledge/datasets/light-biology.json
+      287  1981-01-01 01:01   assets/sci/knowledge/library.json
+     2804  1981-01-01 01:01   assets/sci/schemas/calc-status.json
+      690  1981-01-01 01:01   assets/sci/schemas/knowledge/backup.schema.json
+    67227  1981-01-01 01:01   assets/sci/schemas/knowledge/common.schema.json
+     1369  1981-01-01 01:01   assets/sci/schemas/knowledge/conditions.schema.json
+     1728  1981-01-01 01:01   assets/sci/schemas/knowledge/contraindications.schema.json
+     4053  1981-01-01 01:01   assets/sci/schemas/knowledge/dataset.schema.json
+     4321  1981-01-01 01:01   assets/sci/schemas/knowledge/effects.schema.json
+     1832  1981-01-01 01:01   assets/sci/schemas/knowledge/hardware.schema.json
+     2143  1981-01-01 01:01   assets/sci/schemas/knowledge/mechanisms.schema.json
+     3276  1981-01-01 01:01   assets/sci/schemas/knowledge/messages.json
+     1417  1981-01-01 01:01   assets/sci/schemas/knowledge/objectives.schema.json
+     6766  1981-01-01 01:01   assets/sci/schemas/knowledge/protocols.schema.json
+     2783  1981-01-01 01:01   assets/sci/schemas/knowledge/publications.schema.json
+     5018  1981-01-01 01:01   assets/sci/schemas/knowledge/recommendations.schema.json
+     1921  1981-01-01 01:01   assets/sci/schemas/knowledge/researchers.schema.json
+    27828  1981-01-01 01:01   assets/sci/schemas/knowledge/spec.json
+     1416  1981-01-01 01:01   assets/sci/schemas/knowledge/targets.schema.json
+     7389  1981-01-01 01:01   assets/sci/schemas/measurement.schema.json
+     3991  1981-01-01 01:01   assets/sci/schemas/record.schema.json
+     1635  1981-01-01 01:01   assets/sci/schemas/sensor-packet.schema.json
+      919  1981-01-01 01:01   assets/sci/templates/conditions.template.json
+      971  1981-01-01 01:01   assets/sci/templates/contraindications.template.json
+    16340  1981-01-01 01:01   assets/sci/templates/dataset.template.json
+     2033  1981-01-01 01:01   assets/sci/templates/effects.template.json
+     1004  1981-01-01 01:01   assets/sci/templates/hardware.template.json
+     1053  1981-01-01 01:01   assets/sci/templates/mechanisms.template.json
+      945  1981-01-01 01:01   assets/sci/templates/objectives.template.json
+      500  1981-01-01 01:01   assets/sci/templates/patch.template.json
+     6972  1981-01-01 01:01   assets/sci/templates/protocols.template.json
+     1470  1981-01-01 01:01   assets/sci/templates/publications.template.json
+     3286  1981-01-01 01:01   assets/sci/templates/recommendations.template.json
+     1016  1981-01-01 01:01   assets/sci/templates/researchers.template.json
+      940  1981-01-01 01:01   assets/sci/templates/targets.template.json
+package: name='io.github.jalam1001.vlp' versionCode='502' versionName='0.5.2' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+minSdkVersion:'33'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.BLUETOOTH_SCAN' usesPermissionFlags='neverForLocation'
+uses-permission: name='android.permission.BLUETOOTH_CONNECT'

@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Virtual Light Panel test key, O=virtual-light-panel, C=US
+V2 Signer: certificate SHA-256 digest: 497ce280a74ca5f4df2e23f01d81059b52f5afcb3bb3ec114ed0f768a68a8a3e
+V2 Signer: certificate SHA-1 digest: ede1febfab37d3db7153e759367220319010679d
+V2 Signer: certificate MD5 digest: 372091d20df02d3347d05841f6e2c73d
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 119d25436daccde65c3c6b2f64590c3449e15fede7a4e5752f0879936a494bbb
+V2 Signer: public key SHA-1 digest: 9d94657aa863bba38f85426fb5354903f7e8ae1b
+V2 Signer: public key MD5 digest: 57803863104787c1595351f51fca3359

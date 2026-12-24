@@ -1,0 +1,12 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=io.github.jalam1001.vlp/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.jalam1001.vlp/.ui.MainActivity
+TotalTime: 2484
+WaitTime: 2490
+Complete
+v0.5.1 installed: versionName=0.5.1 firstInstallTime=2026-12-2416:49:35
+after upgrade: versionName=0.5.2 firstInstallTime=2026-12-2416:49:35
+upgrade=PASS (installed over v0.5.1 without uninstalling; same first install time, so app data was kept)

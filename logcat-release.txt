@@ -1,0 +1,302 @@
+--------- beginning of main
+12-24 16:49:44.659  4322  4322 I abb     : StartCommandInProcess(73657474696e67730067657400676c6f settings.get.glo [truncated])
+12-24 16:49:44.656   438   438 W binder:438_F: type=1400 audit(0.0:61): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-24 16:49:44.666  4322  4322 I abb     : StartCommandInProcess(7061636b61676500696e7374616c6c00 package.install. [truncated])
+12-24 16:49:44.656   438   438 W binder:438_F: type=1400 audit(0.0:62): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-24 16:49:44.656   438   438 W binder:438_F: type=1400 audit(0.0:63): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-24 16:49:44.736   438   438 W binder:438_F: type=1400 audit(0.0:64): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+--------- beginning of system
+12-24 16:49:44.799   438   537 I PackageManager: Integrity check passed for file:///data/app/vmdl795475265.tmp
+12-24 16:49:44.802   438   514 I ActivityManager: Force stopping io.github.jalam1001.vlp appid=10176 user=-1: installPackageLI
+12-24 16:49:44.802   438   537 I PackageManager: Update package io.github.jalam1001.vlp code path from /data/app/~~MeX2HPdPpVgLUmg7L0G1dw==/io.github.jalam1001.vlp-EO3sKYw3vcKrQEriRLUd7A== to /data/app/~~rVU014kCBp_24f_y8y5rbw==/io.github.jalam1001.vlp-NLUyKXUxqWn0KAyXSHRFAw==; Retain data and using new
+12-24 16:49:44.803   438   537 I AppsFilter: interaction: PackageSetting{ffed786 io.github.jalam1001.vlp.debug/10174} -> PackageSetting{cd0c847 io.github.jalam1001.vlp/10176} BLOCKED
+12-24 16:49:44.803   438   537 I AppsFilter: interaction: PackageSetting{fd51874 io.github.jalam1001.vlp.debug.test/10175} -> PackageSetting{cd0c847 io.github.jalam1001.vlp/10176} BLOCKED
+12-24 16:49:44.803   438   537 I AppsFilter: interaction: PackageSetting{ffed786 io.github.jalam1001.vlp.debug/10174} -> PackageSetting{8e6f19d io.github.jalam1001.vlp/10176} BLOCKED
+12-24 16:49:44.803   438   537 I AppsFilter: interaction: PackageSetting{fd51874 io.github.jalam1001.vlp.debug.test/10175} -> PackageSetting{8e6f19d io.github.jalam1001.vlp/10176} BLOCKED
+12-24 16:49:44.806   438   537 I PackageManager: Permission ownership changed. Updating all permissions.
+12-24 16:49:44.828   438   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-24 16:49:44.828   438   537 D PackageManager: Clear ephemeral installer activity
+--------- beginning of kernel
+12-24 16:49:45.094     0     0 I logd    : start watching /data/system/packages.list ...
+12-24 16:49:45.096     0     0 I logd    : ReadPackageList, total packages: 184
+12-24 16:49:44.832   438   537 W ziparchive: Unable to open '/data/app/~~rVU014kCBp_24f_y8y5rbw==/io.github.jalam1001.vlp-NLUyKXUxqWn0KAyXSHRFAw==/base.dm': No such file or directory
+12-24 16:49:44.833   438   537 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~rVU014kCBp_24f_y8y5rbw==/io.github.jalam1001.vlp-NLUyKXUxqWn0KAyXSHRFAw==/base.apk pkg=io.github.jalam1001.vlp isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~rVU014kCBp_24f_y8y5rbw==/io.github.jalam1001.vlp-NLUyKXUxqWn0KAyXSHRFAw==/oat classLoaderContext=PCL[]{}
+12-24 16:49:44.833   436   562 V installd: DexInv: --- BEGIN '/data/app/~~rVU014kCBp_24f_y8y5rbw==/io.github.jalam1001.vlp-NLUyKXUxqWn0KAyXSHRFAw==/base.apk' ---
+12-24 16:49:44.833   436   562 V installd: Running /apex/com.android.art/bin/dex2oat64 in=base.apk out=/data/app/~~rVU014kCBp_24f_y8y5rbw==/io.github.jalam1001.vlp-NLUyKXUxqWn0KAyXSHRFAw==/oat/x86_64/base.odex
+12-24 16:49:44.872  7854  7854 W dex2oat64: Unexpected CPU variant for x86: x86_64.
+12-24 16:49:44.872  7854  7854 W dex2oat64: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-24 16:49:44.873  7854  7854 W dex2oat64: Mismatch between dex2oat instruction set features to use (ISA: X86_64 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those from CPP defines (ISA: X86_64 Feature string: ssse3,sse4.1,sse4.2,-avx,-avx2,popcnt) for the command line:
+12-24 16:49:44.873  7854  7854 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=8 --zip-location=base.apk --oat-fd=9 --oat-location=/data/app/~~rVU014kCBp_24f_y8y5rbw==/io.github.jalam1001.vlp-NLUyKXUxqWn0KAyXSHRFAw==/oat/x86_64/base.odex --input-vdex-fd=-1 --output-vdex-fd=10 --swap-fd=11 --classpath-dir=/data/app/~~rVU014kCBp_24f_y8y5rbw==/io.github.jalam1001.vlp-NLUyKXUxqWn0KAyXSHRFAw== --class-loader-context=PCL[]{} --compact-dex-level=none --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m
+12-24 16:49:44.873  7854  7854 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --input-vdex-fd=-1 --output-vdex-fd=10 --classpath-dir=/data/app/~~rVU014kCBp_24f_y8y5rbw==/io.github.jalam1001.vlp-NLUyKXUxqWn0KAyXSHRFAw== --class-loader-context=PCL[]{} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
+12-24 16:49:44.925  7854  7854 I dex2oat64: Using CollectorTypeCC GC.
+12-24 16:49:44.998  7854  7854 W dex2oat64: Accessing hidden method Landroid/window/BackEvent;-><init>(FFFI)V (blocked, linking, denied)
+12-24 16:49:44.998  7854  7854 W dex2oat64: Accessing hidden method Landroid/window/BackEvent;->getProgress()F (blocked, linking, denied)
+12-24 16:49:44.998  7854  7854 W dex2oat64: Accessing hidden method Landroid/window/BackEvent;->getSwipeEdge()I (blocked, linking, denied)
+12-24 16:49:44.998  7854  7854 W dex2oat64: Accessing hidden method Landroid/window/BackEvent;->getTouchX()F (blocked, linking, denied)
+12-24 16:49:44.998  7854  7854 W dex2oat64: Accessing hidden method Landroid/window/BackEvent;->getTouchY()F (blocked, linking, denied)
+12-24 16:49:45.111  7854  7856 W dex2oat64: Accessing hidden method Landroid/window/BackEvent;->getProgress()F (blocked, linking, denied)
+12-24 16:49:45.111  7854  7854 W dex2oat64: Accessing hidden method Landroid/window/BackEvent;->getProgress()F (blocked, linking, denied)
+12-24 16:49:45.150  7854  7854 W dex2oat64: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-24 16:49:45.150  7854  7854 W dex2oat64: Common causes for lock verification issues are non-optimized dex code
+12-24 16:49:45.150  7854  7854 W dex2oat64: and incorrect proguard optimizations.
+12-24 16:49:45.150  7854  7856 W dex2oat64: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateMap.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-24 16:49:45.150  7854  7856 W dex2oat64: Method void androidx.compose.runtime.snapshots.SnapshotStateMap.update(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-24 16:49:45.150  7854  7856 W dex2oat64: Method boolean androidx.compose.runtime.snapshots.SnapshotStateMap.removeIf$runtime_release(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-24 16:49:45.150  7854  7854 W dex2oat64: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-24 16:49:45.150  7854  7854 W dex2oat64: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-24 16:49:45.150  7854  7854 W dex2oat64: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-24 16:49:45.150  7854  7854 W dex2oat64: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-24 16:49:45.226  7854  7854 W dex2oat64: Accessing hidden method Landroid/service/quicksettings/TileService;->startActivityAndCollapse(Landroid/app/PendingIntent;)V (blocked, linking, denied)
+12-24 16:49:45.325  7854  7854 I dex2oat64: dex2oat took 453.593ms (581.979ms cpu) (threads: 2) arena alloc=0B (0B) java alloc=7506KB (7686144B) native alloc=2082KB (2132432B) free=1035KB (1060384B)
+12-24 16:49:45.330   436   562 V installd: DexInv: --- END '/data/app/~~rVU014kCBp_24f_y8y5rbw==/io.github.jalam1001.vlp-NLUyKXUxqWn0KAyXSHRFAw==/base.apk' (success) ---
+12-24 16:49:45.333   438   537 I AppsFilter: interaction: PackageSetting{ffed786 io.github.jalam1001.vlp.debug/10174} -> PackageSetting{8e6f19d io.github.jalam1001.vlp/10176} BLOCKED
+12-24 16:49:45.333   438   537 I AppsFilter: interaction: PackageSetting{fd51874 io.github.jalam1001.vlp.debug.test/10175} -> PackageSetting{8e6f19d io.github.jalam1001.vlp/10176} BLOCKED
+12-24 16:49:45.336   438   537 I ActivityManager: Force stopping io.github.jalam1001.vlp appid=10176 user=0: pkg removed
+12-24 16:49:45.365   998   998 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-24 16:49:45.366   438   593 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-24 16:49:45.366   438   514 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package: flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 16:49:45.366   438   514 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package: flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 16:49:45.366   438   514 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package: flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 16:49:45.368  1714  1714 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package: flg=0x4000010 (has extras) }
+12-24 16:49:45.373   438   537 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10176; state: DISABLED
+12-24 16:49:45.373   438   537 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10176; state: DISABLED
+12-24 16:49:45.375   438   767 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10176, mPackageName='io.github.jalam1001.vlp'}
+12-24 16:49:45.377   438   514 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-24 16:49:45.377   438   514 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 16:49:45.377   438   514 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 16:49:45.377   438   514 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 16:49:45.378   438   514 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 16:49:45.378   438   593 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-24 16:49:45.402   438   514 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package: flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 16:49:45.402   438   514 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package: flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 16:49:45.402   438   514 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package: flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 16:49:45.402   438   537 D PackageInstallerSession: Marking session 795475265 as applied
+12-24 16:49:45.402   436   562 E installd: Couldn't opendir /data/app/vmdl795475265.tmp: No such file or directory
+12-24 16:49:45.402   436   562 E installd: Failed to delete /data/app/vmdl795475265.tmp: No such file or directory
+12-24 16:49:45.403   438   767 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10176, mPackageName='io.github.jalam1001.vlp'}
+12-24 16:49:45.403   438   593 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-24 16:49:45.400   438   438 W binder:438_F: type=1400 audit(0.0:65): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-24 16:49:45.682     0     0 W audit   : audit_lost=6 audit_rate_limit=5 audit_backlog_limit=64
+12-24 16:49:45.685     0     0 E audit   : rate limit exceeded
+12-24 16:49:45.417  1714  1714 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 (has extras) }
+12-24 16:49:45.423   998   998 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-24 16:49:45.423   998   998 D MediaPlayerList: Name of package changed: io.github.jalam1001.vlp
+12-24 16:49:45.427   790   790 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-24 16:49:45.430  1714  1714 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REPLACED dat=package: flg=0x4000010 (has extras) }
+12-24 16:49:45.430  1684  1684 W MediaProvider: WorkProfileOwnerApps cache is empty
+12-24 16:49:45.408   438   438 W binder:438_F: type=1400 audit(0.0:66): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-24 16:49:45.441   790   790 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-24 16:49:45.446   438   438 I Telecom : CarModeTracker: Package io.github.jalam1001.vlp is not tracked.: SSH.oR@AgY
+12-24 16:49:45.447   438   438 I Telecom : InCallController: updateCarModeForConnections: car mode apps: : SSH.oR@AgY
+12-24 16:49:45.450   438   584 I RoleService: Granting default roles...
+12-24 16:49:45.459   790   790 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-24 16:49:45.461  1684  1684 W MediaProvider: WorkProfileOwnerApps cache is empty
+12-24 16:49:45.465   438   438 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.google.android.dialer: DDC.oR@Agc
+12-24 16:49:45.467  5248  5525 I PermissionControllerServiceImpl: Updating user sensitive for uid 10176
+12-24 16:49:45.475   438  1411 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.jalam1001.vlp/.ui.MainActivity} from uid 2000
+12-24 16:49:45.475   438  1411 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10176; state: DISABLED
+12-24 16:49:45.475   438  1411 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10176; state: DISABLED
+12-24 16:49:45.476   438  1411 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10176; state: DISABLED
+12-24 16:49:45.476   438  1411 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10176; state: DISABLED
+12-24 16:49:45.476   438  1411 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10176; state: DISABLED
+12-24 16:49:45.479   438  1411 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10176; state: DISABLED
+12-24 16:49:45.479   438  1411 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10176; state: DISABLED
+12-24 16:49:45.480   438  1411 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10176; state: DISABLED
+12-24 16:49:45.480   438  1411 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10176; state: DISABLED
+12-24 16:49:45.480   438  1411 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10176; state: DISABLED
+12-24 16:49:45.481   438  1411 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10176; state: DISABLED
+12-24 16:49:45.481   438  1411 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10176; state: DISABLED
+12-24 16:49:45.482   438  1411 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10176; state: DISABLED
+12-24 16:49:45.484  1021  1021 D CarrierSvcBindHelper: onPackageUpdateFinished: io.github.jalam1001.vlp
+12-24 16:49:45.484  1021  1021 D CarrierSvcBindHelper: No carrier app for: 0
+12-24 16:49:45.484  1021  1021 D CarrierSvcBindHelper: onPackageModified: io.github.jalam1001.vlp
+12-24 16:49:45.485  1021  1021 D CarrierSvcBindHelper: No carrier app for: 0
+12-24 16:49:45.485   438   438 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10176; state: ENABLED
+12-24 16:49:45.489  3878  7861 I ProvidersCache: Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-24 16:49:45.494  1021  1021 D ImsResolver: maybeAddedImsService, packageName: io.github.jalam1001.vlp
+12-24 16:49:45.513  5248  7758 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-24 16:49:45.513   438  1411 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10176; state: ENABLED
+12-24 16:49:45.514   438  1411 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10176; state: DISABLED
+12-24 16:49:45.515   438   438 D CompatibilityChangeReporter: Compat change id reported: 171306433; UID 10176; state: ENABLED
+12-24 16:49:45.519   438   438 W AlarmManager: Package io.github.jalam1001.vlp, uid 10176 lost permission to set exact alarms!
+12-24 16:49:45.526   438  1411 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10176; state: DISABLED
+12-24 16:49:45.526   438  1411 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10176; state: DISABLED
+12-24 16:49:45.526   438  1411 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10176; state: DISABLED
+12-24 16:49:45.526   438  1411 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10176; state: DISABLED
+12-24 16:49:45.527   438  1411 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10176; state: ENABLED
+12-24 16:49:45.529   438  1411 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10176; state: ENABLED
+12-24 16:49:45.534  2071  7871 W KeyChain: Creating new DB.
+12-24 16:49:45.550   790   860 W Parcel  : Expecting binder but got null!
+12-24 16:49:45.569   366   378 W TransactionTracing: Could not find layer id -1
+12-24 16:49:45.573  1044  1044 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+12-24 16:49:45.574   366   378 W TransactionTracing: Could not find layer id -1
+12-24 16:49:45.577   790   850 D SplashScreenView: Build android.window.SplashScreenView{51a21a1 V.E...... ......ID 0,0-0,0}
+12-24 16:49:45.577   790   850 D SplashScreenView: Icon: view: android.widget.ImageView{5e58fc6 V.ED..... ......I. 0,0-0,0 #10204dd android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@db0bb87 size: 504
+12-24 16:49:45.577   790   850 D SplashScreenView: Branding: view: android.view.View{ecd2ab4 G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-24 16:49:45.661  1044  1939 D EGL_emulation: app_time_stats: avg=444.17ms min=28.53ms max=1151.02ms count=3
+12-24 16:49:45.716   438   506 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10176; state: DISABLED
+12-24 16:49:45.742   438   515 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10176; state: ENABLED
+12-24 16:49:45.748   287   287 D Zygote  : Forked child process 7874
+12-24 16:49:45.750   790   836 W Looper  : Slow delivery took 32ms wmshell.main h=android.os.Handler c=null m=17
+12-24 16:49:45.751   790   836 W Looper  : Drained
+12-24 16:49:45.763  7874  7874 I b.jalam1001.vlp: Using CollectorTypeCC GC.
+12-24 16:49:45.763  7874  7874 W b.jalam1001.vlp: Unexpected CPU variant for x86: x86_64.
+12-24 16:49:45.763  7874  7874 W b.jalam1001.vlp: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-24 16:49:45.783  6048  6062 I .gms.persistent: Background concurrent copying GC freed 225394(11MB) AllocSpace objects, 50(2200KB) LOS objects, 49% free, 12MB/25MB, paused 36us,16us total 427.511ms
+12-24 16:49:45.792   366   378 W TransactionTracing: Could not find layer handle 0x74f223798590
+12-24 16:49:45.792   366   378 W TransactionTracing: Could not find layer handle 0x74f223796850
+12-24 16:49:45.800  1044  1044 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARING
+12-24 16:49:45.800  1044  1044 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARED
+12-24 16:49:45.826   398   405 I adbd    : jdwp connection from 7874
+12-24 16:49:45.849   438  1134 W ActivityManager: Slow operation: 133ms so far, now at startProcess: done updating battery stats
+12-24 16:49:45.849   438  1134 W ActivityManager: Slow operation: 134ms so far, now at startProcess: building log message
+12-24 16:49:45.849   438  1134 I ActivityManager: Start proc 7874:io.github.jalam1001.vlp/u0a176 for next-top-activity {io.github.jalam1001.vlp/io.github.jalam1001.vlp.ui.MainActivity}
+12-24 16:49:45.850   438  1134 W ActivityManager: Slow operation: 134ms so far, now at startProcess: starting to update pids map
+12-24 16:49:45.850   438  1134 W ActivityManager: Slow operation: 134ms so far, now at startProcess: done updating pids map
+12-24 16:49:45.865   438  1134 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10176; state: DISABLED
+12-24 16:49:45.865   438  1134 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10176; state: DISABLED
+12-24 16:49:45.883   790   836 W Looper  : Slow dispatch took 30ms wmshell.main h=android.os.Handler c=com.android.keyguard.CarrierTextManager$$ExternalSyntheticLambda0@3538923 m=0
+12-24 16:49:45.883   790   836 W Looper  : Slow delivery took 30ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@26c3e20 m=0
+12-24 16:49:45.885   790   836 W Looper  : Drained
+12-24 16:49:45.886  7874  7874 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10176; state: ENABLED
+12-24 16:49:45.900   366   378 W TransactionTracing: Could not find layer id -1
+12-24 16:49:45.900   366   378 W TransactionTracing: Could not find layer id -1
+12-24 16:49:45.909   366   378 W TransactionTracing: Could not find layer handle 0x74f223793970
+12-24 16:49:45.930  7874  7874 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~rVU014kCBp_24f_y8y5rbw==/io.github.jalam1001.vlp-NLUyKXUxqWn0KAyXSHRFAw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~rVU014kCBp_24f_y8y5rbw==/io.github.jalam1001.vlp-NLUyKXUxqWn0KAyXSHRFAw==/lib/x86_64:/data/app/~~rVU014kCBp_24f_y8y5rbw==/io.github.jalam1001.vlp-NLUyKXUxqWn0KAyXSHRFAw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jalam1001.vlp
+12-24 16:49:45.942  7874  7874 V GraphicsEnvironment: ANGLE Developer option for 'io.github.jalam1001.vlp' set to: 'default'
+12-24 16:49:45.943  7874  7874 V GraphicsEnvironment: ANGLE GameManagerService for io.github.jalam1001.vlp: false
+12-24 16:49:45.943  7874  7874 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-24 16:49:45.944  7874  7874 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-24 16:49:45.945  7874  7874 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-24 16:49:46.029  7874  7899 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-24 16:49:46.032  7874  7899 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-24 16:49:46.041  7874  7899 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-24 16:49:46.049  6048  7891 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) io.github.jalam1001.vlp
+12-24 16:49:46.056  6048  7906 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+12-24 16:49:46.064  6048  7892 I FontLog : Package io.github.jalam1001.vlp has no metadata [CONTEXT service_id=132 ]
+12-24 16:49:46.084   972   980 I rkstack.process: Background young concurrent copying GC freed 52906(4164KB) AllocSpace objects, 0(0B) LOS objects, 56% free, 3118KB/7244KB, paused 53us,11us total 267.438ms
+12-24 16:49:46.180   790   798 I ndroid.systemui: Background concurrent copying GC freed 83587(3660KB) AllocSpace objects, 5(100KB) LOS objects, 49% free, 16MB/33MB, paused 33us,27us total 821.292ms
+12-24 16:49:46.182  6119  6131 W gle.android.gms: Cleared Reference was only reachable from finalizer (only reported once)
+12-24 16:49:46.216  1660  1679 I ogle.android.as: Background concurrent copying GC freed 65823(2518KB) AllocSpace objects, 1(16KB) LOS objects, 49% free, 5755KB/11MB, paused 92.017ms,126us total 867.095ms
+12-24 16:49:46.258   366   378 W TransactionTracing: Could not find layer handle 0x74f223795530
+12-24 16:49:46.259   366   378 W TransactionTracing: Could not find layer id -1
+12-24 16:49:46.268   438   534 E VerityUtils: Failed to measure fs-verity, errno 1: /data/app/~~rVU014kCBp_24f_y8y5rbw==/io.github.jalam1001.vlp-NLUyKXUxqWn0KAyXSHRFAw==/base.apk
+12-24 16:49:46.284  6119  7888 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+12-24 16:49:46.301   438  1276 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10176; state: DISABLED
+12-24 16:49:46.337  6119  6119 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-24 16:49:46.337  6119  6119 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-24 16:49:46.338  1044  1044 D MainContentCaptureSession: Flushing 20 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARING
+12-24 16:49:46.338  1044  1044 D MainContentCaptureSession: Flushing 15 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARED
+12-24 16:49:46.377   438   464 I system_server: Background concurrent copying GC freed 465382(19MB) AllocSpace objects, 19(492KB) LOS objects, 50% free, 22MB/45MB, paused 59us,42us total 857.655ms
+12-24 16:49:46.382  6119  6131 I gle.android.gms: Background concurrent copying GC freed 485521(17MB) AllocSpace objects, 116(5080KB) LOS objects, 49% free, 12MB/25MB, paused 70.189ms,11us total 997.038ms
+12-24 16:49:46.407  6119  6119 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-24 16:49:46.421  6048  7263 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 16:49:46.421  6119  7929 W SQLiteLog: (28) double-quoted string literal: "io.github.jalam1001.vlp"
+12-24 16:49:46.423  6048  7263 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-24 16:49:46.453  6119  6169 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-24 16:49:46.458  6119  6169 I Icing   : Indexing done com.google.android.gms-apps
+12-24 16:49:46.481   438  1276 W Binder  : Caught a RuntimeException from the binder stub implementation.
+12-24 16:49:46.481   438  1276 W Binder  : java.lang.ArrayIndexOutOfBoundsException: Array index out of range: 0
+12-24 16:49:46.481   438  1276 W Binder  : 	at android.util.ArraySet.valueAt(ArraySet.java:422)
+12-24 16:49:46.481   438  1276 W Binder  : 	at com.android.server.contentcapture.ContentCapturePerUserService$ContentCaptureServiceRemoteCallback.updateContentCaptureOptions(ContentCapturePerUserService.java:733)
+12-24 16:49:46.481   438  1276 W Binder  : 	at com.android.server.contentcapture.ContentCapturePerUserService$ContentCaptureServiceRemoteCallback.setContentCaptureWhitelist(ContentCapturePerUserService.java:646)
+12-24 16:49:46.481   438  1276 W Binder  : 	at android.service.contentcapture.IContentCaptureServiceCallback$Stub.onTransact(IContentCaptureServiceCallback.java:115)
+12-24 16:49:46.481   438  1276 W Binder  : 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-24 16:49:46.481   438  1276 W Binder  : 	at android.os.Binder.execTransact(Binder.java:1244)
+12-24 16:49:46.499   438   534 E VerityUtils: Failed to measure fs-verity, errno 1: /data/app/~~rVU014kCBp_24f_y8y5rbw==/io.github.jalam1001.vlp-NLUyKXUxqWn0KAyXSHRFAw==/base.apk
+12-24 16:49:46.545   438   566 W Binder  : Caught a RuntimeException from the binder stub implementation.
+12-24 16:49:46.545   438   566 W Binder  : java.lang.ArrayIndexOutOfBoundsException: Array index out of range: 0
+12-24 16:49:46.545   438   566 W Binder  : 	at android.util.ArraySet.valueAt(ArraySet.java:422)
+12-24 16:49:46.545   438   566 W Binder  : 	at com.android.server.contentcapture.ContentCapturePerUserService$ContentCaptureServiceRemoteCallback.updateContentCaptureOptions(ContentCapturePerUserService.java:733)
+12-24 16:49:46.545   438   566 W Binder  : 	at com.android.server.contentcapture.ContentCapturePerUserService$ContentCaptureServiceRemoteCallback.setContentCaptureWhitelist(ContentCapturePerUserService.java:646)
+12-24 16:49:46.545   438   566 W Binder  : 	at android.service.contentcapture.IContentCaptureServiceCallback$Stub.onTransact(IContentCaptureServiceCallback.java:115)
+12-24 16:49:46.545   438   566 W Binder  : 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-24 16:49:46.545   438   566 W Binder  : 	at android.os.Binder.execTransact(Binder.java:1244)
+12-24 16:49:46.548   438   566 W Binder  : Caught a RuntimeException from the binder stub implementation.
+12-24 16:49:46.548   438   566 W Binder  : java.lang.ArrayIndexOutOfBoundsException: Array index out of range: 0
+12-24 16:49:46.548   438   566 W Binder  : 	at android.util.ArraySet.valueAt(ArraySet.java:422)
+12-24 16:49:46.548   438   566 W Binder  : 	at com.android.server.contentcapture.ContentCapturePerUserService$ContentCaptureServiceRemoteCallback.updateContentCaptureOptions(ContentCapturePerUserService.java:733)
+12-24 16:49:46.548   438   566 W Binder  : 	at com.android.server.contentcapture.ContentCapturePerUserService$ContentCaptureServiceRemoteCallback.setContentCaptureWhitelist(ContentCapturePerUserService.java:646)
+12-24 16:49:46.548   438   566 W Binder  : 	at android.service.contentcapture.IContentCaptureServiceCallback$Stub.onTransact(IContentCaptureServiceCallback.java:115)
+12-24 16:49:46.548   438   566 W Binder  : 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-24 16:49:46.548   438   566 W Binder  : 	at android.os.Binder.execTransact(Binder.java:1244)
+12-24 16:49:46.573  7874  7874 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10176; state: DISABLED
+12-24 16:49:46.577  7874  7898 W Parcel  : Expecting binder but got null!
+12-24 16:49:46.580  7874  7874 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-24 16:49:46.580   438   468 D CoreBackPreview: Window{8d9b561 u0 io.github.jalam1001.vlp/io.github.jalam1001.vlp.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5a5d547, mPriority=-1}
+12-24 16:49:46.645  7874  7874 W b.jalam1001.vlp: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-24 16:49:46.645  7874  7874 W b.jalam1001.vlp: Common causes for lock verification issues are non-optimized dex code
+12-24 16:49:46.645  7874  7874 W b.jalam1001.vlp: and incorrect proguard optimizations.
+12-24 16:49:46.645  7874  7874 W b.jalam1001.vlp: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-24 16:49:46.645  7874  7874 W b.jalam1001.vlp: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-24 16:49:46.645  7874  7874 W b.jalam1001.vlp: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-24 16:49:46.645  7874  7874 W b.jalam1001.vlp: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-24 16:49:46.770   366   378 W TransactionTracing: Could not find layer handle 0x74f223793250
+12-24 16:49:46.770   366   378 W TransactionTracing: Could not find layer handle 0x74f223794570
+12-24 16:49:46.777  7874  7898 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-24 16:49:46.779  7874  7898 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-24 16:49:46.779  7874  7898 D EGL_emulation: eglCreateContext: 0x768ec58135d0: maj 3 min 0 rcv 3
+12-24 16:49:46.781  7874  7898 D EGL_emulation: eglMakeCurrent: 0x768ec58135d0: ver 3 0 (tinfo 0x7690de12b080) (first time)
+12-24 16:49:46.793   123   123 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-24 16:49:46.793  7874  7898 I Gralloc4: mapper 4.x is not supported
+12-24 16:49:46.810   123   123 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+12-24 16:49:46.811   122   122 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-24 16:49:46.811  7874  7898 W Gralloc4: allocator 4.x is not supported
+12-24 16:49:46.820  7874  7898 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-24 16:49:47.206   438   503 I ActivityTaskManager: Displayed io.github.jalam1001.vlp/.ui.MainActivity: +1s730ms
+12-24 16:49:47.211  7874  7874 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+12-24 16:49:47.234   366   378 W TransactionTracing: Could not find layer id -1
+12-24 16:49:47.234   366   378 W TransactionTracing: Could not find layer id -1
+12-24 16:49:47.263  7874  7887 I OpenGLRenderer: Davey! duration=1249ms; Flags=1, FrameTimelineVsyncId=61256, IntendedVsync=293160058352, Vsync=293760058328, InputEventId=0, HandleInputStart=293771199508, AnimationStart=293771200089, PerformTraversalsStart=293771246938, DrawStart=294012072473, FrameDeadline=293176725018, FrameInterval=293771164384, FrameStartTime=16666666, SyncQueued=294023130783, SyncStart=294023375302, IssueDrawCommandsStart=294023473568, SwapBuffers=294266734787, FrameCompleted=294410189573, DequeueBufferDuration=4059, QueueBufferDuration=232826, GpuCompleted=294410189573, SwapBuffersCompleted=294389839383, DisplayPresentTime=0, CommandSubmissionCompleted=294266734787, 
+12-24 16:49:47.265  6048  6066 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-24 16:49:47.265  6048  6066 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-24 16:49:47.266  6048  6066 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-24 16:49:47.273  6048  6083 I FontLog : Pulling font file for id = 6, cache size = 6 [CONTEXT service_id=132 ]
+12-24 16:49:47.279   438  1276 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10176; state: ENABLED
+12-24 16:49:47.284   438   837 W InputManager-JNI: Input channel object 'e9f7148 Splash Screen io.github.jalam1001.vlp (client)' was disposed without first being removed with the input manager!
+12-24 16:49:47.306   366   378 W TransactionTracing: Could not find layer id -1
+12-24 16:49:47.315  6048  6083 I FontLog : Pulling font file for id = 6, cache size = 6 [CONTEXT service_id=132 ]
+12-24 16:49:47.317  1822  2911 I PBSessionCacheImpl: Deleted sessionId[8015038874011293] from persistence.
+12-24 16:49:47.323  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-24 16:49:47.324  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-24 16:49:47.324  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jalam1001.vlp fieldId=-1 fieldName=null extras=null}, false)
+12-24 16:49:47.324  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-24 16:49:47.324  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-24 16:49:47.339  1044  2164 D OneSearchSuggestProvider: Shut down the binder channel
+12-24 16:49:47.340  1044  2063 I s.nexuslauncher: oneway function results for code 2 on binder at 0x768e5587e350 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-24 16:49:47.349  1822  2404 W SearchServiceCore: Abort, client detached.
+12-24 16:49:47.364   366   378 W TransactionTracing: Could not find layer handle 0x74f223798b30
+12-24 16:49:47.364   366   378 W TransactionTracing: Could not find layer handle 0x74f223793df0
+12-24 16:49:47.364   366   378 W TransactionTracing: Could not find layer handle 0x74f223794f30
+12-24 16:49:47.364   366   378 W TransactionTracing: Could not find layer handle 0x74f223790c70
+12-24 16:49:47.364   366   378 W TransactionTracing: Could not find layer handle 0x74f223797a50
+12-24 16:49:47.364   366   378 W TransactionTracing: Could not find layer handle 0x74f2237928f0
+12-24 16:49:47.364   366   378 W TransactionTracing: Could not find layer handle 0x74f2237928f0
+12-24 16:49:47.364   366   378 W TransactionTracing: Could not find layer handle 0x74f223797a50
+12-24 16:49:47.364   366   378 W TransactionTracing: Could not find layer handle 0x74f2237928f0
+12-24 16:49:47.494   366   378 W TransactionTracing: Could not find layer id -1
+12-24 16:49:48.346  1044  1044 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=TEXT_CHANGE
+12-24 16:49:49.031   438   514 D OomAdjuster: Not killing cached processes
+12-24 16:49:49.044  6048  7830 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.indexapi.OneoffRebuildIndexService started execution. cause:4 exec_start_elapsed_seconds: 296 [CONTEXT service_id=218 ]
+12-24 16:49:49.050  6048  7578 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.indexapi.OneoffRebuildIndexService finished executing. cause:4 result: 1 elapsed_millis: 10 uptime_millis: 10 exec_start_elapsed_seconds: 296 [CONTEXT service_id=218 ]
+12-24 16:49:49.056  1946  1946 I BugleAction: IcingIndexingUpdateReceiver: schedule the job to update index due to icing event: rebuild
+12-24 16:49:50.255  1517  3831 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-24 16:49:50.261  1517  1517 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:118 discarding deferred status [CONTEXT enable_persistent_logger=true ]
+12-24 16:49:50.263  1517  1517 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-24 16:49:50.265  1517  1517 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_AUTO_RETRY_ACTIVATION
+12-24 16:49:50.266  1517  1517 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:68 task received [CONTEXT enable_persistent_logger=true ]
+12-24 16:49:50.268  1517  1517 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:73 TaskExecutor already running [CONTEXT enable_persistent_logger=true ]
+12-24 16:49:50.268  1517  1517 I DialerTasks: com.android.voicemail.impl.scheduling.Tasks.createTask:59 Task.createTask create task:com.android.voicemail.impl.ActivationTask [CONTEXT enable_persistent_logger=true ]
+12-24 16:49:50.268  1517  1517 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCreate:81 retry #3 for com.android.voicemail.impl.ActivationTask@5530930 queued, executing in 5000 [CONTEXT enable_persistent_logger=true ]
+12-24 16:49:50.271  1517  1517 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.addTask:299 com.android.voicemail.impl.ActivationTask@5530930 added [CONTEXT enable_persistent_logger=true ]
+12-24 16:49:50.271  1517  1517 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.runNextTask:345 minimal wait time:4996 [CONTEXT enable_persistent_logger=true ]
+12-24 16:49:50.272  1517  1517 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.sleep:355 sleep for 4996 millis [CONTEXT enable_persistent_logger=true ]
+12-24 16:49:51.578  6048  6048 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.nearby.exposurenotification.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
+12-24 16:49:52.110  7874  7950 D ProfileInstaller: Installing profile for io.github.jalam1001.vlp
+12-24 16:49:53.370   998  1314 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-24 16:49:53.370   998  1314 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-24 16:49:53.402  7955  7955 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-24 16:49:53.416   123   123 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-24 16:49:53.417  7955  7956 I Gralloc4: mapper 4.x is not supported
+12-24 16:49:53.446  7955  7956 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-24 16:49:53.862     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7958 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
