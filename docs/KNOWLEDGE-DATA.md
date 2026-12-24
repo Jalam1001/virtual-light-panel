@@ -1,4 +1,4 @@
-# Preparing and importing knowledge datasets (v0.4.0, updated for v0.5.0)
+# Preparing and importing knowledge datasets (v0.4.0, updated for v0.5.0 and v0.5.1)
 
 The Knowledge Base and the protocol explorer read **datasets**: JSON files in
 the `vlp-knowledge/1` format. Since v0.5.0 the apps bundle one scientific
@@ -106,6 +106,122 @@ Every physical parameter is a quantity object:
   value with the same status rules.
 - A spectral power distribution (`spd`) is `reported` with `value` as
   `[[nm, value], ...]` pairs and a unit, or with a `description` only.
+
+### v0.5.1: why a value is missing, where it was measured, and more
+
+Every key below is optional, so v0.5.0 datasets stay valid unchanged.
+
+```json
+"illuminance": { "status": "unavailable", "value": null, "unit": "lx",
+                 "reason": "source_inaccessible", "reason_note": "Table 2 behind a paywall",
+                 "provenance": { "publication": "PUB-0001", "source_url": "https://..." } }
+"spectral_irradiance": { "status": "reported", "value": 30, "unit": "uW/cm2/nm",
+                 "original": "30 µW/cm²/nm", "measurement_location": "infant skin surface",
+                 "provenance": { "publication": "PUB-0002", "location": "Table 3", "source_url": "https://..." } }
+"energy_density": { "status": "reported", "value": 6, "unit": "J/cm2", "reason": "conflicting",
+                 "reason_note": "Table 2: 6 J/cm2; 50 mW/cm2 for 60 s gives 3 J/cm2",
+                 "uncertainty": { "kind": "range", "value": [3, 6], "note": "as printed" },
+                 "provenance": { "publication": "PUB-0003", "location": "Table 2", "derivation": null } }
+```
+
+- `reason`: `not_reported` (the source was read and does not give it),
+  `source_inaccessible` (the part that would give it could not be read),
+  `not_applicable` (it does not apply to this kind of study, such as a single
+  wavelength for broadband white light) and `conflicting` (sources or
+  sections disagree, or the numbers do not add up). The first three go only
+  with status `unavailable`; `conflicting` goes with any status, and a
+  reported value stays visible with the conflict noted. Never use zero.
+- `original` keeps the notation as printed; `measurement_location` says where
+  it was measured; `uncertainty` is `{ kind: sd | sem | ci95 | range |
+  tolerance | other, value, note }`.
+- Provenance can also carry `source_url` (a stable address of the source),
+  `derivation` (the formula and its inputs) and `checked_at`.
+- New quantities: `spectral_irradiance` (uW/cm2/nm, mW/cm2/nm, W/m2/nm), kept
+  apart from broadband `irradiance`; `optical_power` (mW, W) and
+  `total_energy` (J, mJ, kJ). Text quantities `source_dimensions`,
+  `measurement_location`, `pulsing`, `weighted_dose` (for example a UV dose
+  in standard erythema doses) and `thermal_condition` (for example a sauna
+  temperature, which is not an infrared dose).
+- Conversions the apps never make: lux to irradiance without a spectrum,
+  spectral irradiance to irradiance without the band, optical power to
+  irradiance without the illuminated area.
+
+### v0.5.1: channels, arms and split records
+
+```json
+"channels": [
+  { "label": "blue", "wavelength": { "status": "reported", "value": 415, "unit": "nm", "provenance": { ... } } },
+  { "label": "red",  "wavelength": { "status": "reported", "value": 660, "unit": "nm", "provenance": { ... } } } ],
+"arms": [
+  { "label": "Light alone", "role": "intervention", "n": 32, "description": "10,000 lux, 30 min" },
+  { "label": "Placebo", "role": "placebo", "n": 30, "protocol": "PRO-0043" } ],
+"split_from": "PRO-0042"
+```
+
+- `channels` are discrete spectral channels. A source with two peaks is two
+  channels, never a `[415, 660]` wavelength range (a pair in `wavelength` is
+  always a continuous band). Feasibility judges every channel: a device that
+  lacks one channel cannot reproduce the protocol.
+- `arms` lists the arms of a study with their role (`intervention`,
+  `control`, `placebo`, `comparator`), size and, when an arm has a record of
+  its own, its protocol id. `split_from` links a record split out of an older
+  one; the older id stays valid.
+- `parameter_profile` says what kind of study it is, and with it which
+  parameters a complete record needs (next section). `exposure_basis` says
+  what the record is: `experimental_condition`, `trial_arm`,
+  `clinical_guideline_protocol`, `evidence_synthesis`,
+  `observational_association` or `exposure_limit`.
+
+### v0.5.1: completeness by kind of study
+
+Scientific completeness is separate from device reproducibility, evidence
+quality and safety. A requirement is met by any one of its fields that is
+reported, derived or not applicable.
+
+| Profile | Requirements |
+|---|---|
+| `broadband_circadian` | spectrum or spectral metric (spd or melanopic EDI); light at the eye (illuminance or melanopic EDI); timing (time of day); duration; frequency or study period. A single wavelength can be not applicable |
+| `narrowband_visible` | peak wavelength or channels; a measured amount (irradiance, illuminance, energy density or spectral irradiance); geometry (distance, area or measurement location); duration; timing (time of day or frequency) |
+| `tissue_pbm` | wavelength or channels; irradiance or fluence; duration; area, distance or source dimensions; anatomical site; frequency or period |
+| `uv` | waveband (wavelength, spd or channels); the stated exposure quantity (energy density, irradiance, weighted dose or spectral irradiance); duration or weighted dose; site; frequency or period |
+| `thermal_ir` | thermal condition; duration; frequency or period |
+| `observational_or_review` | none: a study-level summary, shown as such and never as one reproducible protocol |
+
+A record without a profile keeps the v0.5.0 rule (a wavelength or region, an
+amount and a duration). Protocols shown as "Unverified or incomplete" are
+unreviewed, superseded, or incomplete for their profile; reviews and
+observational studies are "Study-level summary (not a protocol)".
+Clinical and high-risk (eye-targeted or ultraviolet) records stay read-only
+however complete they are.
+
+### v0.5.1: study-specific hardware assessment
+
+A recommendation (an application) can carry `hardware_assessment`:
+
+```json
+"hardware_assessment": [
+  { "hardware": "HW-0001", "class": "used_in_study", "protocols": ["PRO-0042"], "reason": "the LED array used in the trial" },
+  { "hardware": "HW-0002", "class": "candidate_unverified", "protocols": ["PRO-0042"], "reason": "red primary plausible, output unmeasured" },
+  { "hardware": "HW-0003", "class": "partial_or_incompatible", "protocols": ["PRO-0042"], "reason": "850 nm only; the study used 670 nm" },
+  { "hardware": "HW-0004", "class": "clinical_only", "protocols": ["PRO-0050"], "reason": "ultraviolet phototherapy" } ]
+```
+
+Classes: `used_in_study`, `candidate_unverified`, `physically_compatible`,
+`partial_or_incompatible`, `clinical_only`. `physically_compatible` needs a
+`measurement` (an error otherwise), and even then a display is shown as
+physically compatible only when its validated calibration meets every linked
+protocol; otherwise it is shown as a candidate with the measurement pending.
+Compatibility is optical only: it is not efficacy, safety or clinical
+equivalence.
+
+### v0.5.1: study details on effects
+
+Effects can carry `population`, `sample_size`, `control`, `endpoint`,
+`result` (numbers as stated), `result_uncertainty` (CI, SD or p as stated),
+`result_type` (`positive`, `null`, `adverse`, `mixed`, `not_applicable`),
+`limitations`, `adverse_findings` and `attributed_certainty` (a review's own
+certainty rating, attributed to it; the record's own `certainty` stays
+`not_assessed` unless a review establishes it).
 
 ## 4. Classification
 
@@ -216,6 +332,13 @@ do (v0.3.0 calibration data):
   duration never makes up for too little irradiance. A single reported
   wavelength without a bandwidth is compared at ±10 nm (a comparison setting).
 - Feasibility is not efficacy.
+- v0.5.1: every spectral channel is judged on its own, so a red-only device
+  cannot reproduce a blue plus red protocol. A record with reported melanopic
+  EDI is never shown as achievable (no device holds a measured melanopic EDI
+  yet; photopic illuminance alone does not establish melanopic equivalence).
+  Study-level summaries (reviews, observational associations, exposure
+  limits) are never reproducible protocols. Clinical and high-risk records
+  are marked read-only.
 
 Fill in `consumer_display_feasibility` in a protocol only with what the
 source or a reviewer states; the app's own comparison is computed, not stored.

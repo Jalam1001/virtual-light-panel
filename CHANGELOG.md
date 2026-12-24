@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.1 (in preparation, not released): scientific database improvement
+
+- Format (all new keys optional; v0.5.0 datasets validate unchanged): why a value is missing (`reason`: not reported, source inaccessible, not applicable, conflicting) with `reason_note`, the source's own notation (`original`), `measurement_location`, structured `uncertainty`, provenance `source_url` and `derivation`; spectral irradiance, optical power and total energy as their own quantities; discrete spectral `channels`; study `arms`; `split_from`; source dimensions, pulsing, weighted UV dose and thermal condition; `parameter_profile` and `exposure_basis`; study details on effects; a study-specific `hardware_assessment` on applications. See docs/KNOWLEDGE-DATA.md.
+- Completeness by kind of study (broadband circadian, narrowband visible, tissue photobiomodulation, ultraviolet, thermal infrared, observational or review), kept apart from device reproducibility, evidence and safety. Reviews and observational studies are study-level summaries, not protocols.
+- Feasibility judges each spectral channel; melanopic EDI and study-level summaries are never shown as achievable; clinical and high-risk records are marked read-only.
+- Record details in both apps show each parameter's state, notation, measurement place, uncertainty, reason and source link, a completeness panel, channels and arms, and the study-specific hardware assessment (a display counts as physically compatible only with validated measurements). Phone layout without sideways scrolling.
+- Tests: SYNTHETIC feature fixtures, PRD acceptance tests (web, Android unit), web/Android parity on the new rules.
+
 ## v0.5.0 (2026-12-23): light and human biology scientific dataset
 
 Release: https://github.com/Jalam1001/virtual-light-panel/releases/tag/v0.5.0 · APK: https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk
