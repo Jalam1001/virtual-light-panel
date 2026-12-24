@@ -1,4 +1,4 @@
-# Preparing and importing knowledge datasets (v0.4.0, updated for v0.5.0 and v0.5.1)
+# Preparing and importing knowledge datasets (v0.4.0, updated for v0.5.0, v0.5.1 and v0.5.2)
 
 The Knowledge Base and the protocol explorer read **datasets**: JSON files in
 the `vlp-knowledge/1` format. Since v0.5.0 the apps bundle one scientific
@@ -222,6 +222,33 @@ Effects can carry `population`, `sample_size`, `control`, `endpoint`,
 `limitations`, `adverse_findings` and `attributed_certainty` (a review's own
 certainty rating, attributed to it; the record's own `certainty` stays
 `not_assessed` unless a review establishes it).
+
+### v0.5.2: spectral interactions, exposure sources and how settled a mechanism is
+
+An effect can point at another effect, as a relationship of its own:
+`complementary_with` (one exposure supports or limits the damage of the
+other), `antagonistic_to` (opposite directions) and `additive_with` (together
+larger than either alone). Each entry needs `effect`, at least one
+`publications` entry, an `evidence` class and a `context` (the model, species
+and conditions the relationship was seen in), and may carry a `finding`. An
+interaction is never a human outcome: it carries the evidence class of the
+work it rests on.
+
+Every effect and protocol should say what each kind of source can deliver, in
+`exposure_sources`: one entry per `exposure_source` (`electronic_display`,
+`dedicated_red_device`, `dedicated_nir_device`, `natural_daylight`,
+`specialized_equipment`) with an `applicability` (`used_in_study`,
+`emits_the_band`, `partial`, `cannot_emit_the_band`, `not_assessed`), a
+`reason` and, for a display, the `calibration` state. `emits_the_band` is
+about the spectrum only: it never says the dose, the safety or the effect is
+reproduced. Infrared and ultraviolet records say that a screen cannot emit the
+band, so that no such study can be read as a screen protocol.
+
+A mechanism can carry `status` (`established`, `proposed`, `contested`,
+`hypothesis`), `alternatives` (other mechanism records that explain the same
+observations), `contested_by` (publications that question it) and an
+`evidence_note` that says who disagrees and about what. A proposed mechanism
+is never presented as settled science.
 
 ## 4. Classification
 

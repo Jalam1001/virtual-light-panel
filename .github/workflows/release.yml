@@ -61,7 +61,7 @@ jobs:
           # v0.5.0: the bundled scientific dataset, alone and with its reports and source files.
           if [ -f data/knowledge/datasets/light-biology.json ]; then
             cp data/knowledge/datasets/light-biology.json "dist/light-biology-dataset-${V}.json"
-            zip -qr "dist/light-biology-science-${V}.zip" data/knowledge/datasets/light-biology.json docs/science research/light-biology scripts/build-light-biology.py scripts/science-report.py data/schemas/knowledge
+            zip -qr "dist/light-biology-science-${V}.zip" data/knowledge/datasets/light-biology.json docs/science research/light-biology scripts/build-light-biology.py scripts/light_biology_round3.py scripts/light_biology_round4.py scripts/science-report.py scripts/check-references.mjs data/schemas/knowledge
           fi
           (cd dist && sha256sum * > SHA256SUMS.txt)
           ls -la dist

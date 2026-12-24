@@ -1,6 +1,21 @@
 # Changelog
 
-## v0.5.1 (in preparation, not released): scientific database improvement
+## v0.5.2 (in preparation, not released): scientific knowledge base expansion (Veto 2020 and its references)
+
+- Dataset `light-biology` 1.2.0: Peter Veto, "Daylighting: why infra-red should be explored" (Lighting Res Technol 2020;52(3):443-447) and all 53 of its references audited. 41 publications added, 2 already in the dataset and enriched, 10 excluded with a reason (7 with no light-exposure content, 1 retracted in 2020, 1 ecological correlation only, 1 unverifiable from allowed sources). Now 136 publications, 135 effects, 101 protocols, 40 targets, 28 mechanisms, 44 conditions, 32 researchers, 31 hardware records.
+- Wavelength-specific mitochondrial modulation (Sanderson et al. 2018): 750 nm, 810 nm and 950 nm are separate records with their own direction and evidence class, with the additive 750 + 950 nm result and the rat outcome as their own records. Laboratory and animal work stays labelled as such.
+- Spectral interactions as their own relationships: `complementary_with` (670 nm light against bright-white-light retinal damage in rats), `antagonistic_to` (750/950 nm versus 810 nm on cytochrome c oxidase; red versus flickering blue on eye growth in tree shrews) and `additive_with` (750 + 950 nm), each with its sources, evidence class and experimental context.
+- Competing mechanism views: cytochrome c oxidase as the primary photoacceptor is marked `contested`, with Quirk and Whelan (2020) as the contesting source and nitric oxide photorelease and wavelength-specific modulation as alternatives. Mechanism records carry `status`, `alternatives`, `contested_by` and `evidence_note`.
+- Device applicability on every effect and protocol (`exposure_sources`): what an electronic display, a dedicated red device, a dedicated near-infrared device, natural daylight and specialised equipment can deliver, each with a reason, and a note that no bundled display profile is calibrated. No infrared study became a screen protocol: a screen is marked as unable to emit the band.
+- Radiant exposure H = E × t is recorded as a mechanism with its reciprocity caveat (Chung 2012, Rojas and Gonzalez-Lima 2011): equal J/cm² at a different irradiance need not give the same effect.
+- Reference check in CI (`scripts/check-references.mjs`, `.github/workflows/refcheck.yml`): every DOI resolved at doi.org and compared with Crossref, every PubMed id checked at NCBI, every source page requested. 138 of 138 DOIs registered; 19 PubMed ids confirmed by DOI lookup and added.
+- Reports: [docs/science/REFERENCE-AUDIT.md](docs/science/REFERENCE-AUDIT.md) (one row per reference) and [docs/science/INTERACTIONS.md](docs/science/INTERACTIONS.md).
+- No new application features, no interface redesign, no new dependencies; web/PWA and Android show the new fields identically and the service worker updates the cached dataset.
+- Verification: [docs/VERIFICATION-0.5.2.md](docs/VERIFICATION-0.5.2.md) (submitted for review; not released).
+
+## v0.5.1 (2026-12-24): scientific database improvement
+
+Release: https://github.com/Jalam1001/virtual-light-panel/releases/tag/v0.5.1 · APK: https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk
 
 - Format (all new keys optional; v0.5.0 datasets validate unchanged): why a value is missing (`reason`: not reported, source inaccessible, not applicable, conflicting) with `reason_note`, the source's own notation (`original`), `measurement_location`, structured `uncertainty`, provenance `source_url` and `derivation`; spectral irradiance, optical power and total energy as their own quantities; discrete spectral `channels`; study `arms`; `split_from`; source dimensions, pulsing, weighted UV dose and thermal condition; `parameter_profile` and `exposure_basis`; study details on effects; a study-specific `hardware_assessment` on applications. See docs/KNOWLEDGE-DATA.md.
 - Completeness by kind of study (broadband circadian, narrowband visible, tissue photobiomodulation, ultraviolet, thermal infrared, observational or review), kept apart from device reproducibility, evidence and safety. Reviews and observational studies are study-level summaries, not protocols.
@@ -8,7 +23,7 @@
 - Record details in both apps show each parameter's state, notation, measurement place, uncertainty, reason and source link, a completeness panel, channels and arms, and the study-specific hardware assessment (a display counts as physically compatible only with validated measurements). Phone layout without sideways scrolling.
 - Tests: SYNTHETIC feature fixtures, PRD acceptance tests (web, Android unit), web/Android parity on the new rules.
 - Dataset `light-biology` 1.1.0: every one of the 82 protocols re-checked against its sources, 17 parameters each, with a reason for each gap; discrete channels (Papageorgiou 2000, Naeser 2014, Liebert 2021 and others), study arms, effect details, the Zadik 2019 fluence discrepancy and other conflicts flagged, study-specific hardware assessment for the 12 applications. v0.5.0 dataset kept in research/light-biology/baseline/. Reports: docs/science/AUDIT-MATRIX.md, CONFLICTS.md.
-- Verification: [docs/VERIFICATION-0.5.1.md](docs/VERIFICATION-0.5.1.md) (submitted for review; not released).
+- Verification: [docs/VERIFICATION-0.5.1.md](docs/VERIFICATION-0.5.1.md).
 
 ## v0.5.0 (2026-12-23): light and human biology scientific dataset
 

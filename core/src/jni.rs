@@ -110,7 +110,7 @@ mod tests {
 
     #[test]
     fn wrappers_match_the_c_abi() {
-        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_version(E, C), 0x000501);
+        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_version(E, C), 0x000502);
         assert_eq!(
             Java_io_github_jalam1001_vlp_core_VlpCore_modeColor(E, C, 6, 255.0, 0.0, 0.0, 1.0),
             0xff0000
