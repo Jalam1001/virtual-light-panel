@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.jalam1001.vlp.MeasurementsTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-24T16:42:49" hostname="ip-10-0-130-163" time="0.183">
+  <properties/>
+  <testcase name="csvAndJsonRoundTripAndMatchTheWebRowCount" classname="io.github.jalam1001.vlp.MeasurementsTest" time="0.048"/>
+  <testcase name="referenceValuesWorkedOutByHand" classname="io.github.jalam1001.vlp.MeasurementsTest" time="0.03"/>
+  <testcase name="importNeverInventsValues" classname="io.github.jalam1001.vlp.MeasurementsTest" time="0.009"/>
+  <testcase name="flagsCalculationsAndStatisticsMatchTheWebModel" classname="io.github.jalam1001.vlp.MeasurementsTest" time="0.023"/>
+  <testcase name="deviceFilesStayPendingWithNothingInvented" classname="io.github.jalam1001.vlp.MeasurementsTest" time="0.008"/>
+  <testcase name="fixturesAreSyntheticOnAFictionalDevice" classname="io.github.jalam1001.vlp.MeasurementsTest" time="0.012"/>
+  <testcase name="seriesAndFitsMatch" classname="io.github.jalam1001.vlp.MeasurementsTest" time="0.015"/>
+  <testcase name="webCsvImportsIntoAndroid" classname="io.github.jalam1001.vlp.MeasurementsTest" time="0.006"/>
+  <testcase name="profileStatusAndMissingMatch" classname="io.github.jalam1001.vlp.MeasurementsTest" time="0.006"/>
+  <testcase name="sensorPacketsAndSpectrumFiles" classname="io.github.jalam1001.vlp.MeasurementsTest" time="0.012"/>
+  <testcase name="runPlanUsesTheDefaultDistances" classname="io.github.jalam1001.vlp.MeasurementsTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

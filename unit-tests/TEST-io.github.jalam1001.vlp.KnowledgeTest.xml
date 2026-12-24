@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.jalam1001.vlp.KnowledgeTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T16:42:49" hostname="ip-10-0-130-163" time="0.105">
+  <properties/>
+  <testcase name="validationMatchesTheWebModel" classname="io.github.jalam1001.vlp.KnowledgeTest" time="0.051"/>
+  <testcase name="feasibilityMatchesTheWebModel" classname="io.github.jalam1001.vlp.KnowledgeTest" time="0.016"/>
+  <testcase name="bundledLibraryIsListedAndSyntheticRecordsAreLabelled" classname="io.github.jalam1001.vlp.KnowledgeTest" time="0.011"/>
+  <testcase name="searchRelationsAndGraphMatchTheWebModel" classname="io.github.jalam1001.vlp.KnowledgeTest" time="0.013"/>
+  <testcase name="exportsMatchTheWebModel" classname="io.github.jalam1001.vlp.KnowledgeTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
