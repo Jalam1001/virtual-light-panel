@@ -7,6 +7,8 @@
 - Feasibility judges each spectral channel; melanopic EDI and study-level summaries are never shown as achievable; clinical and high-risk records are marked read-only.
 - Record details in both apps show each parameter's state, notation, measurement place, uncertainty, reason and source link, a completeness panel, channels and arms, and the study-specific hardware assessment (a display counts as physically compatible only with validated measurements). Phone layout without sideways scrolling.
 - Tests: SYNTHETIC feature fixtures, PRD acceptance tests (web, Android unit), web/Android parity on the new rules.
+- Dataset `light-biology` 1.1.0: every one of the 82 protocols re-checked against its sources, 17 parameters each, with a reason for each gap; discrete channels (Papageorgiou 2000, Naeser 2014, Liebert 2021 and others), study arms, effect details, the Zadik 2019 fluence discrepancy and other conflicts flagged, study-specific hardware assessment for the 12 applications. v0.5.0 dataset kept in research/light-biology/baseline/. Reports: docs/science/AUDIT-MATRIX.md, CONFLICTS.md.
+- Verification: [docs/VERIFICATION-0.5.1.md](docs/VERIFICATION-0.5.1.md) (submitted for review; not released).
 
 ## v0.5.0 (2026-12-23): light and human biology scientific dataset
 
