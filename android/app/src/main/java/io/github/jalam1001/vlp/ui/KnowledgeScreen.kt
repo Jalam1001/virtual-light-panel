@@ -65,7 +65,7 @@ val EVI_LABEL = mapOf(
     "controlled_human" to "Controlled human study", "preliminary_or_observational_human" to "Preliminary or observational human study", "animal" to "Animal study",
     "cellular_or_laboratory" to "Cellular or laboratory study", "hypothesis_or_theoretical" to "Hypothesis or theoretical proposal",
 )
-val CAT_LABEL = mapOf("clinical" to "Established clinical protocol", "experimental" to "Published experimental conditions", "unverified" to "Unverified or incomplete", "reviewed" to "Reviewed practical recommendation", "not_approved" to "Not approved as guidance")
+val CAT_LABEL = mapOf("clinical" to "Established clinical protocol", "experimental" to "Published experimental conditions", "unverified" to "Unverified or incomplete", "summary" to "Study-level summary (not a protocol)", "reviewed" to "Reviewed practical recommendation", "not_approved" to "Not approved as guidance")
 val OVERALL_LABEL = mapOf("achievable" to "Physically achievable based on validated measurements", "partial" to "Partially achievable", "not_achievable" to "Not achievable with the selected device", "insufficient" to "Insufficient measurement data")
 val OUTCOME_LABEL = listOf("Met", "Not met", "Not possible with a display", "No device measurement", "Measured but not validated", "Not reported by the protocol", "Protocol incomplete", "Needs expert spectral comparison")
 private val MISSING_TEXT = mapOf(
@@ -230,15 +230,27 @@ private fun Filters(kb: KbState) {
     Choice("Light mode", listOf("" to "Any mode") + (kb.spec.enums["mode"] ?: emptyList()).map { it to it }, f.mode ?: "", "kb-mode") { kb.filters = f.copy(mode = it.ifEmpty { null }) }
 }
 
+/** Where a value comes from, as text (publication, place, derivation, note). */
+private fun provText(kb: KbState, v: Any?): String {
+    val p = (v as? JSONObject)?.optJSONObject("provenance") ?: return ""
+    return listOfNotNull(p.o("publication")?.let { label(kb, it.toString()) }, p.o("location")?.toString(), p.o("derivation")?.let { "derived: $it" }, p.o("note")?.toString()).filter { it.isNotEmpty() }.joinToString(", ")
+}
+
+/** A short state-aware text for tables (comparison), as on the web. */
+private fun cellText(q: Any?): String {
+    val st = Kb.fieldState(q)
+    if (st == "reported" || st == "derived") return Kb.formatQuantity(q)
+    val o = q as? JSONObject
+    if (st == "conflicting" && o != null && (o.optString("status") == "reported" || o.optString("status") == "derived")) return "${Kb.formatQuantity(q)} · ${Kb.FIELD_STATE_LABEL.getValue("conflicting")}"
+    return Kb.FIELD_STATE_LABEL.getValue(st)
+}
+
+private fun stateColor(st: String) = when (st) { "reported", "derived" -> Ok; "conflicting" -> Warn; "not_applicable" -> Muted; else -> Accent }
+
 private fun fieldValue(kb: KbState, f: Kb.Field, v: Any?): String? {
     if (v == null || v == JSONObject.NULL) return null
-    if (f.type in listOf("quantity", "tquantity", "spd")) {
-        val q = v as? JSONObject
-        val p = q?.optJSONObject("provenance")
-        val src = if (p != null && q.optString("status") != "unavailable")
-            listOfNotNull(p.o("publication")?.let { label(kb, it.toString()) }, p.o("location")?.toString(), p.o("note")?.toString()).filter { it.isNotEmpty() }.joinToString(", ") else ""
-        return Kb.formatQuantity(v) + if (src.isNotEmpty()) " — $src" else ""
-    }
+    if (f.type in listOf("quantity", "tquantity", "spd")) return Kb.describeQuantity(v)
+    if (f.type == "objects") return null
     if (f.type == "enum") return if (f.enum == "evidence") EVI_LABEL[v.toString()] ?: v.toString() else human(v.toString())
     if (v is JSONArray) {
         if (v.length() == 0) return null
@@ -263,10 +275,37 @@ fun RecordDetail(act: MainActivity, id: String) {
             TextButton(onClick = { runCatching { act.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(l.url))) } }) { Text(l.label) }
         }
         if (r.type == "protocols") Hint("A record of published conditions, not a recommendation. It is not started from here.")
+        if (r.type == "protocols") CompletenessPanel(r.rec)
         val t = kb.spec.types.getValue(r.type)
         for (f in t.fields) {
             if (f.name == t.titleField) continue
             val raw = r.rec.o(f.name)
+            if (f.type in listOf("quantity", "tquantity", "spd")) {
+                if (raw == null) continue
+                val st = Kb.fieldState(raw)
+                val text = Kb.describeQuantity(raw)
+                val stLabel = Kb.FIELD_STATE_LABEL.getValue(st)
+                val shown = if (text.startsWith(stLabel)) text.removePrefix(stLabel).removePrefix(" (").removeSuffix(")") else text
+                val src = provText(kb, raw)
+                val url = (raw as? JSONObject)?.optJSONObject("provenance")?.o("source_url") as? String
+                Column(Modifier.testTag("kb-field-${f.name}-$st")) {
+                    Text(human(f.name), style = MaterialTheme.typography.bodySmall, color = Muted)
+                    Badge(stLabel, stateColor(st))
+                    if (shown.isNotEmpty()) Text(shown, style = MaterialTheme.typography.bodyMedium)
+                    if (src.isNotEmpty()) Hint(src)
+                    if (url != null) TextButton(onClick = { runCatching { act.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) } }) { Text("Source page") }
+                }
+                continue
+            }
+            if (f.type == "objects") {
+                val items = (raw as? JSONArray)?.let { a -> (0 until a.length()).mapNotNull { a.opt(it) as? JSONObject } } ?: emptyList()
+                if (items.isEmpty() || (r.type == "recommendations" && f.name == "hardware_assessment")) continue
+                Column(Modifier.testTag("kb-struct-${f.name}")) {
+                    Text(human(f.name), style = MaterialTheme.typography.bodySmall, color = Muted)
+                    items.forEach { Text("• ${Kb.structText(kb.index, f.struct!!, it)}", style = MaterialTheme.typography.bodyMedium) }
+                }
+                continue
+            }
             if (f.type == "ref" || f.type == "refs") {
                 val ids = when (raw) { is JSONArray -> (0 until raw.length()).map { raw.optString(it) }; is String -> listOf(raw); else -> emptyList() }
                 if (ids.isEmpty()) continue
@@ -279,6 +318,7 @@ fun RecordDetail(act: MainActivity, id: String) {
             val v = fieldValue(kb, f, raw) ?: continue
             Column { Text(human(f.name), style = MaterialTheme.typography.bodySmall, color = Muted); Text(v, style = MaterialTheme.typography.bodyMedium) }
         }
+        if (r.type == "recommendations") HardwarePanel(act, r.rec)
         (r.rec.o("verification") as? JSONObject)?.let { v ->
             val s = v.optString("status")
             Column {
@@ -308,6 +348,55 @@ fun RecordDetail(act: MainActivity, id: String) {
                 Column(Modifier.weight(1f)) {
                     Text(n?.title ?: x.id, style = MaterialTheme.typography.bodyMedium, color = if (open) Accent else MaterialTheme.colorScheme.onSurface)
                     Hint("${if (x.dir == "out") human(x.rel) else "${human(x.rel)} of"} · ${x.id}")
+                }
+            }
+        }
+    }
+}
+
+/** v0.5.1: completeness of a protocol for its kind of study, with the missing fields and why. */
+@Composable
+private fun CompletenessPanel(rec: JSONObject) {
+    val c = Kb.recordCompleteness(rec)
+    Column(Modifier.fillMaxWidth().background(Panel2, RoundedCornerShape(10.dp)).padding(10.dp).testTag("kb-completeness-${c.kind}"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text("Completeness for this kind of study", style = MaterialTheme.typography.titleSmall)
+        if (c.kind == "legacy") { Hint("No study profile recorded; judged by the earlier rule (wavelength or region, an amount and a duration): ${if (c.complete) "complete" else "incomplete"}."); return@Column }
+        val prof = c.profile?.let { Kb.PROFILE_LABEL[it] ?: it } ?: ""
+        Text("$prof: ${if (c.kind == "summary") "study-level summary, not a reproducible protocol." else if (c.complete) "complete for this kind of study." else "${c.missing.size} requirement${if (c.missing.size == 1) "" else "s"} missing."}", style = MaterialTheme.typography.bodyMedium)
+        if (c.kind == "summary") return@Column
+        c.groups.forEach { g ->
+            Column(Modifier.testTag("kb-req-${g.key}-${g.satisfied}")) {
+                Badge(if (g.satisfied) (if (g.notApplicable) "Not applicable" else "Present") else "Missing", if (g.satisfied) (if (g.notApplicable) Muted else Ok) else Warn)
+                Text(g.label, style = MaterialTheme.typography.bodyMedium)
+                Hint(g.states.joinToString(" · ") { x -> "${human(x.field)}: ${Kb.FIELD_STATE_LABEL.getValue(x.state)}${((rec.o(x.field) as? JSONObject)?.o("reason_note") as? String)?.let { " ($it)" } ?: ""}" })
+            }
+        }
+    }
+}
+
+/** v0.5.1: the study-specific hardware assessment of a recommendation (application). */
+@Composable
+private fun HardwarePanel(act: MainActivity, rec: JSONObject) {
+    val kb = act.kb
+    val devs = act.mstate.profiles + kb.extraProfiles.filter { p -> act.mstate.profiles.none { it.id == p.id } }
+    val meas = act.mstate.measurements + kb.extraMeasurements
+    val judge = { pid: String, r: JSONObject -> devs.firstOrNull { it.id == pid }?.let { p -> Kb.feasibility(VlpCore.feas, kb.spec, r, Kb.deviceCapabilities(p, meas), kb.index).overall } }
+    val groups = Kb.hardwareAssessment(kb.index, rec, judge)
+    if (groups.isEmpty()) return
+    Column(Modifier.fillMaxWidth().testTag("kb-hw-assessment"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(Kb.HW_HEADING, style = MaterialTheme.typography.titleMedium)
+        Hint("Compatibility here is about optics only. It is not efficacy, safety or clinical equivalence. A display counts as physically compatible only when validated measurements meet the published requirements.")
+        groups.forEach { g ->
+            Column(Modifier.testTag("kb-hw-${g.cls}"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(g.label, style = MaterialTheme.typography.titleSmall)
+                g.items.forEach {
+                    Column(Modifier.fillMaxWidth().background(Panel2, RoundedCornerShape(10.dp)).padding(10.dp).testTag("kb-hw-${g.cls}-${idTag(it.hardware)}")) {
+                        Text(it.name, color = Accent, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.clickable(enabled = kb.index.records.containsKey(it.hardware)) { kb.selected = it.hardware })
+                        if (it.protocols.isNotEmpty()) Hint("Study conditions: ${it.protocols.joinToString("; ") { p -> p.title }}")
+                        Hint(it.reason)
+                        it.measurement?.let { m -> Hint("Measurement: $m") }
+                        it.note?.let { n -> Note(n, Warn) }
+                    }
                 }
             }
         }
@@ -590,7 +679,7 @@ private fun ProtocolsView(act: MainActivity) {
         left = {
             NoStart()
             VCard("Filters") {
-                Choice("Kind", listOf("" to "All kinds", "clinical" to CAT_LABEL.getValue("clinical"), "experimental" to CAT_LABEL.getValue("experimental"), "unverified" to CAT_LABEL.getValue("unverified")), cat, "p-category") { cat = it }
+                Choice("Kind", listOf("" to "All kinds", "clinical" to CAT_LABEL.getValue("clinical"), "experimental" to CAT_LABEL.getValue("experimental"), "unverified" to CAT_LABEL.getValue("unverified"), "summary" to CAT_LABEL.getValue("summary")), cat, "p-category") { cat = it }
                 Filters(kb)
             }
         },
@@ -620,7 +709,7 @@ private fun RecommendationsView(act: MainActivity) {
             val reviewed = ids.count { Kb.recommendationCategory(kb.index.records.getValue(it).rec) == "reviewed" }
             val apps = ids.filter { id -> (kb.index.records.getValue(id).rec.optJSONArray("tags")?.let { a -> (0 until a.length()).any { a.optString(it) == "application" } }) == true }
             Text("Real applications", style = MaterialTheme.typography.titleMedium, modifier = Modifier.testTag("ra-head"))
-            Hint("Each application sums up what the cited studies and guidelines found, which hardware can deliver it and its limits. The parameters are copied unchanged from one published protocol. Not reviewed by a scientist yet, so none is shown as guidance.")
+            Hint("Each application sums up what the cited studies and guidelines found, a study-specific hardware assessment (hardware used in the studies, unverified candidates, compatibility established by measurement, partial or incompatible, clinical only) and its limits. The parameters are copied unchanged from one published protocol. Not reviewed by a scientist yet, so none is shown as guidance.")
             if (apps.isEmpty()) Hint("No application records in the installed datasets.")
             apps.forEach { id -> ItemRow(kb, id) { openRecord(act, id) } }
             Text("Other recommendation records", style = MaterialTheme.typography.titleMedium)
@@ -645,7 +734,8 @@ private fun CompareView(act: MainActivity) {
             "evidence" -> (r.o("evidence") as? String)?.let { EVI_LABEL[it] } ?: ""
             "equipment" -> (r.o("equipment") as? JSONArray)?.let { a -> (0 until a.length()).joinToString("; ") { label(kb, a.optString(it)) } } ?: ""
             "category" -> CAT_LABEL.getValue(Kb.protocolCategory(r))
-            else -> Kb.formatQuantity(r.o(key))
+            "wavelength" -> (r.o("channels") as? JSONArray)?.takeIf { it.length() > 0 }?.let { a -> (0 until a.length()).mapNotNull { a.opt(it) as? JSONObject }.joinToString(" + ") { c -> "${c.optString("label")} ${Kb.formatQuantity(c.o("wavelength"))}" } } ?: cellText(r.o(key))
+            else -> cellText(r.o(key))
         }
     }
     fun num(id: String, key: String): Double? = if (key in listOf("wavelength", "irradiance", "duration", "energy_density")) Kb.canonicalRange(kb.spec, kb.index.records.getValue(id).rec.o(key), key)?.lo else null
@@ -664,7 +754,7 @@ private fun CompareView(act: MainActivity) {
 @Composable
 private fun CompareTable(kb: KbState, ids: List<String>, rows: List<String>, sort: () -> String?, setSort: (String) -> Unit, value: (String, String) -> String) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Hint("Values as reported, with units; \"Unavailable\" means the source did not report it. Sorting uses each value converted to one unit.")
+        Hint("Values as reported, with units. A missing value shows why: not reported, source inaccessible, not applicable, or conflicting. Sorting uses each value converted to one unit.")
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             COMPARE_COLS.forEach { (k, n) -> FilterChip(sort() == k, { setSort(k) }, { Text("Sort: $n") }, modifier = Modifier.testTag("c-sort-$k")) }
         }
@@ -719,7 +809,7 @@ private fun FeasibilityView(act: MainActivity) {
                 if (f.synthetic) Note("SYNTHETIC: this comparison uses invented test data (protocol or device). It says nothing about any real device or study.", SYNTH_COLOR)
                 Badge(OVERALL_LABEL.getValue(f.overall), when (f.overall) { "achievable" -> Ok; "partial" -> Accent; "not_achievable" -> Warn; else -> Muted }, tag = "f-overall-${f.overall}")
                 f.rows.forEach { r ->
-                    Column(Modifier.fillMaxWidth().background(Panel2, RoundedCornerShape(10.dp)).padding(10.dp).testTag("f-row-${r.kind}-${r.outcome}")) {
+                    Column(Modifier.fillMaxWidth().background(Panel2, RoundedCornerShape(10.dp)).padding(10.dp).testTag("f-row-${r.kind}-${r.outcome}${r.channel?.let { "-ch-${idTag(it)}" } ?: ""}")) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(r.label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                             Text(OUTCOME_LABEL[r.outcome], style = MaterialTheme.typography.labelMedium, color = when (r.outcome) { Kb.MET -> Ok; Kb.NOT_REQUIRED -> Muted; Kb.NOT_MET, Kb.NOT_PHYSICAL -> Warn; else -> Accent })
@@ -737,6 +827,7 @@ private fun FeasibilityView(act: MainActivity) {
                     Text("Additional hardware", style = MaterialTheme.typography.titleMedium)
                     f.hardware.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
                 }
+                f.notes.forEach { Hint(it, Modifier.testTag("f-note")) }
                 if (Kb.highRisk(rec)) Note("High-risk protocol (eye-targeted or ultraviolet). It is never run from this app, whatever the device can do.", Warn)
             }
         },
