@@ -47,16 +47,22 @@ Runs on commit `0e15e4d` (CI and Android workflows on branch `v0.5.2`). Earlier 
 | Core | Rust unit tests (jni-host), golden file current (version 0x000502) | all pass | 87 + 1 passed | PASS |
 | Data | Bundled dataset validates in the web model, no errors or warnings; committed file equals the builder's output; every v0.5.1 record id kept | as stated | 0 errors, 0 warnings, 574 records; equal; all kept | PASS |
 | Web model | WASM, data, model, knowledge, estimate, field-state, v0.5.1 acceptance and v0.5.2 acceptance (new) tests | all pass | 99 passed, 0 failed | PASS |
-| Android model | JVM unit tests, including BundledKnowledgeTest and FieldStatesTest extended with the v0.5.2 parity checks (interaction groups, exposure-source rows, labels, mechanism status) | all pass | see "Android runs" below | |
+| Android model | JVM unit tests, including BundledKnowledgeTest and FieldStatesTest extended with the v0.5.2 parity checks (interaction groups, exposure-source rows, labels, mechanism status) | all pass | all passed (CI "Build and unit-test the app") | PASS |
 | Web | Browser tests, 41 per size × 4 sizes, including 3 new v0.5.2 tests (interactions and exposure sources on SYNTHETIC fixtures; the wavelength-specific records and the contested mechanism on the bundled data; the letter searchable and in the graph) | all pass | 164 passed | PASS |
-| Android | Instrumented tests AppFlowTest t01 to t14 and CoreGoldenTest; t13 now also opens EFF-SANDERSON2018-1 (interactions, exposure sources, "Cannot emit this spectral region"), EFF-ALBARRACIN2011-1 (complementary) and MEC-CCO-PHOTOACCEPTOR (contested); screenshots 52 and 53 | all pass | see "Android runs" below | |
-| Android | Release APK installs over the published v0.5.1 APK without uninstalling, launches, keeps data | versionName 0.5.2, same first install time | see "Android runs" below | |
+| Android | Instrumented tests AppFlowTest t01 to t14 and CoreGoldenTest; t13 now also opens EFF-SANDERSON2018-1 (interactions, exposure sources, "Cannot emit this spectral region"), EFF-ALBARRACIN2011-1 (complementary) and MEC-CCO-PHOTOACCEPTOR (contested); screenshots 52 and 53 | all pass | 16 of 16 on each of the 3 emulators; 42 screenshots each | PASS (emulator) |
+| Android | Release APK installs over the published v0.5.1 APK without uninstalling, launches, keeps data | versionName 0.5.2, same first install time | as expected on all 3; certificate SHA-256 `497ce280…8a3e` unchanged; release APK SHA-256 `c850e526…3707` (CI build of `961f675`); cold launch 1.6 s | PASS (emulator) |
 | Deployment | v0.5.1 site and release untouched | no deploy from `v0.5.2` | Pages deploy and live check run only on `main`; neither ran | PASS |
 | Hardware | Any physical phone or tablet | | | NOT TESTED |
 
-### Android runs
+### Runs
 
-(Filled in when the emulator jobs finish; see the table at the end of this section.)
+| Workflow | Commit | Result |
+|---|---|---|
+| CI and Pages (core, data, web model, browser) | `961f675` | success; 164 browser checks, 99 model checks, 88 core checks |
+| Android (build, unit tests, 3 emulators) | `961f675` | success; `result=PASS` on api33-phone, api36-phone and api36-tablet |
+| Reference check (DOI, PubMed, links) | `1879ccf` | success; report on `evidence/refcheck` |
+
+An earlier run on `0e15e4d` failed one assertion only: `CoreGoldenTest` still expected core version 0.5.1. The dataset, model, interaction and exposure-source checks and the upgrade test passed in that run too.
 
 ## Results: the PRD acceptance criteria (section 10)
 
@@ -73,8 +79,8 @@ Runs on commit `0e15e4d` (CI and Android workflows on branch `v0.5.2`). Earlier 
 | Experimental evidence classified appropriately | animal, cellular and hypothesis work never presented as human | of the 44 new publications: 21 animal, 13 preliminary or observational human, 5 hypothesis or theoretical, 4 cellular or laboratory, 1 systematic review | PASS |
 | Screen-based and external-device applications distinguished | every record says what each source can deliver | all 135 effects and 101 protocols carry the five source rows; near-infrared and ultraviolet records say a screen cannot emit the band | PASS |
 | Scientific claims linked to verified sources | every reported or derived value with its publication, place and quote | as stated; 138 of 138 DOIs registered at doi.org, titles match Crossref, no PubMed id contradicts its DOI | PASS |
-| Web/PWA and Android database consistency | identical model results | parity fixtures regenerated and checked in both apps | PASS (Android: see Android runs) |
-| Existing functionality passes regression testing | import, export, backup, restore, deep links, offline, feasibility, calibration unchanged | existing web and Android tests pass | PASS (Android: see Android runs) |
+| Web/PWA and Android database consistency | identical model results | parity fixtures regenerated and checked in both apps; Android unit and instrumented tests pass | PASS (Android: emulator) |
+| Existing functionality passes regression testing | import, export, backup, restore, deep links, offline, feasibility, calibration unchanged | existing web and Android tests pass; the service worker cache version moved to 0.5.2, so the cached dataset updates | PASS (Android: emulator) |
 | Updated application deployed and release documented | after approval | not deployed; release notes and changelog written | PENDING (needs Javed's approval) |
 | No infrared research turned into a screen protocol | no display reaches any protocol; no new recommendation | four device profiles never "achievable" on any of the 101 protocols and 20 recommendations; the 12 applications are unchanged and still not approved as guidance | PASS |
 
