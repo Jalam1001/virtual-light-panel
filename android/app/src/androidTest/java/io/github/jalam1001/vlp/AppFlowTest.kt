@@ -11,6 +11,7 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -517,6 +518,32 @@ class AppFlowTest {
         compose.waitForIdle()
         compose.onNodeWithTag("kb-detail-title").performScrollTo().assertTextContains("Recommendations for daytime", substring = true)
         shot("40b-kb-bundled-publication")
+        // v0.5.1: field states, completeness by kind of study, channels and the study-specific hardware assessment on bundled records.
+        onMain { ma.kb.selected = "PRO-PAPAGEORGIOU2000-1" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("kb-completeness-insufficient").performScrollTo().assertExists()
+        compose.onNodeWithTag("kb-field-wavelength-not_applicable").performScrollTo().assertExists()
+        compose.onNodeWithTag("kb-field-irradiance-source_inaccessible").performScrollTo().assertExists()
+        compose.onNodeWithTag("kb-struct-channels").performScrollTo().assertExists()
+        assertTrue(compose.onAllNodesWithText("415 nm", substring = true).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodesWithText("660 nm", substring = true).fetchSemanticsNodes().isNotEmpty())
+        shot("50-kb-v051-channels")
+        onMain { ma.kb.selected = "PRO-LAM2016-1" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("kb-completeness-complete").performScrollTo().assertExists()
+        compose.onNodeWithTag("kb-struct-arms").performScrollTo().assertExists()
+        assertTrue(compose.onAllNodesWithText("fluoxetine", substring = true).fetchSemanticsNodes().isNotEmpty())
+        onMain { ma.kb.selected = "PRO-ZADIK2019-1" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("kb-field-energy_density-conflicting").performScrollTo().assertExists()
+        onMain { ma.kb.selected = "REC-APP-RED-BODY" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("kb-hw-assessment").performScrollTo().assertExists()
+        assertTrue(compose.onAllNodesWithText("Study-specific hardware assessment", substring = true).fetchSemanticsNodes().isNotEmpty())
+        compose.onNodeWithTag("kb-hw-partial_or_incompatible-HW-NIR-LED").performScrollTo().assertExists()
+        assertTrue(compose.onAllNodesWithTag("kb-hw-used_in_study-HW-RED-LED").fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodesWithTag("kb-hw-physically_compatible").fetchSemanticsNodes().isEmpty())
+        shot("51-kb-v051-hardware")
         onMain { ma.kb.selected = null }
         val bundledProtocols = onMain { io.github.jalam1001.vlp.data.Kb.search(ma.kb.index, "", io.github.jalam1001.vlp.data.Kb.Filters(types = listOf("protocols"))).size }
         val bundledRecs = onMain { io.github.jalam1001.vlp.data.Kb.search(ma.kb.index, "", io.github.jalam1001.vlp.data.Kb.Filters(types = listOf("recommendations"))).size }
