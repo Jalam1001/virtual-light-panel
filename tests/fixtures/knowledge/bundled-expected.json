@@ -68825,7 +68825,7 @@
     "melanopic_edi": "not_applicable",
     "luminance": "not_applicable",
     "duration": "reported",
-    "energy_density": "reported",
+    "energy_density": "conflicting",
     "area": "not_reported",
     "distance": "reported",
     "orientation": "not_reported",
@@ -68852,7 +68852,7 @@
     "melanopic_edi": "Not applicable (Melanopic EDI does not apply to red or near-infrared photobiomodulation.)",
     "luminance": "Not applicable (Luminance does not describe a red or near-infrared tissue exposure.)",
     "duration": "3 min",
-    "energy_density": "9 J/cm2",
+    "energy_density": "9 J/cm2 (conflicting or unresolved; The printed fluence does not follow from the printed irradiance and time: 60 mW/cm2 x 180 s = 10.8 J/cm2, not 9 J/cm2. The paper's own figure is kept; the difference is recorded, not corrected.)",
     "area": "Not reported (Not stated in the full text that was read (round 4).)",
     "distance": "2.5 cm",
     "orientation": "Not reported (Not stated in the full text that was read (round 4).)",
@@ -68896,7 +68896,7 @@
        ],
        [
         "energy_density",
-        "reported",
+        "conflicting",
         true
        ]
       ]

@@ -48688,7 +48688,9 @@
      "source_url": "https://researchportalplus.anu.edu.au/en/publications/photobiomodulation-protects-the-retina-from-light-induced-photore/",
      "note": "Source text: \"This treatment protocol produced an energy fluence of 9J/cm2 at eye level.\"",
      "checked_at": "2026-12-24 (round 4 source extraction)"
-    }
+    },
+    "reason": "conflicting",
+    "reason_note": "The printed fluence does not follow from the printed irradiance and time: 60 mW/cm2 x 180 s = 10.8 J/cm2, not 9 J/cm2. The paper's own figure is kept; the difference is recorded, not corrected."
    },
    "area": {
     "status": "unavailable",

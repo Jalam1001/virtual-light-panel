@@ -289,6 +289,10 @@ OVERRIDE = {
                      'bandwidth': {'status': 'reported', 'value': 20, 'unit': 'nm', 'quote': 'short-wavelength (blue, 464 ± 10 nm) light-emitting diodes', 'location': 'Abstract', 'derivation': 'Printed as 464 +/- 10 nm: a 20 nm band (10 nm either side of the peak)'}},
     'LIMA2014:P0': {'irradiance': {'status': 'derived', 'value': 31, 'unit': 'mW/cm2', 'quote': 'semiconductor diode AsGaAl, continuous emission, 9 mW, 670 nm, 0.031 W/cm(2)', 'location': 'Abstract',
                                    'derivation': '0.031 W/cm2 as printed = 31 mW/cm2 (unit scaling only)', 'original': '0.031 W/cm2'}},
+    'ALBARRACIN2011:P0': {
+        'energy_density': {'status': 'conflicting', 'value': 9, 'unit': 'J/cm2', 'location': 'Methods (author manuscript)', 'quote': 'This treatment protocol produced an energy fluence of 9J/cm2 at eye level.',
+                           'reason': 'The printed fluence does not follow from the printed irradiance and time: 60 mW/cm2 x 180 s = 10.8 J/cm2, not 9 J/cm2. The paper\'s own figure is kept; the difference is recorded, not corrected.'},
+    },
     'SANDERSON2018:P1': {'duration': {'status': 'reported', 'value': [2, 3], 'unit': 'min', 'location': 'Methods', 'quote': 'over a 3-min interval of irradiation',
                                       'note': '3 min for the COX assay, 2 min for respiration and membrane potential (Methods).'}},
 }
@@ -313,6 +317,16 @@ CHANNELS = {
         {'label': '790 nm channel (Gentlewaves, pulsed 2.5 Hz)', 'wavelength': {'status': 'reported', 'value': 790, 'unit': 'nm', 'location': 'Methods', 'quote': 'wavelengths of 590 ±8 nm at 4 mW and 790 ± 60 nm at 0.6 mW'},
          'optical_power': {'status': 'reported', 'value': 0.6, 'unit': 'mW', 'location': 'Methods', 'quote': 'wavelengths of 590 ±8 nm at 4 mW and 790 ± 60 nm at 0.6 mW'}},
     ],
+}
+CONFLICTS = {
+    'ALBARRACIN2011:P0': [{'what': 'radiant exposure of the 670 nm treatment', 'values': ['9 J/cm2 (printed)', '10.8 J/cm2 (60 mW/cm2 x 180 s)'],
+                           'where': ['Methods (author manuscript)', 'computed from the same sentence'], 'kind': 'arithmetic',
+                           'note': 'The printed fluence is kept; the arithmetic difference is flagged, not corrected.'}],
+    'SANDERSON2018:P0': [{'what': 'irradiance of the transcranial near-infrared treatment', 'values': ['200 mW/cm2 (LED arrays)', '50 mW/cm2 (at the scalp surface)'],
+                          'where': ['Methods, light-emitting diodes', 'Methods, administration of NIR treatment'], 'kind': 'substantive',
+                          'note': 'The paper gives both without explaining the difference, and does not say whether a value is per wavelength or for both arrays. The scalp-surface value is stored; the array value is in the reason.'}],
+    'MERRY2017:P0': [{'what': 'publication year', 'values': ['2017 (as cited in the letter and the journal issue)', '2016 Dec 18 (online, as PubMed Central shows)'],
+                      'where': ['Acta Ophthalmol 95(4)', 'PMC record'], 'kind': 'rounding', 'note': 'Online ahead of the issue; the issue year is stored.'}],
 }
 ARMS = {
     'SANDERSON2018:P0': [
@@ -439,6 +453,8 @@ def protocol_audit(mk, prid, pr, pub, profile):
         entry['arms'] = ARMS[mk]
     if pr.get('hardware'):
         entry['hardware_used'] = {'description': pr['hardware'], 'source_url': src}
+    if mk in CONFLICTS:
+        entry['conflicts'] = CONFLICTS[mk]
     return entry
 
 
