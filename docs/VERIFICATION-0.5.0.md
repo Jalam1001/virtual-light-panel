@@ -107,5 +107,9 @@ Evidence: branch `ci-evidence` (core, WASM and browser logs, Playwright JSON, sc
 | `2e56334` on `v0.5.0`: Android build, unit tests, 3 emulators (16 of 16 each), upgrade over v0.4.0 on all 3, certificate `497ce280…8a3e` | PASS (emulator) |
 | Earlier Android run on `e9310f8`: the tablet job's tests passed, but its "Publish evidence" step failed (pushing the evidence branch); the rerun on `9aeb998` published all three | Not a test failure |
 | `main` at `9aeb998`: deploy to GitHub Pages; live-site check (browser tests against https://jalam1001.github.io/virtual-light-panel/, version.json 0.5.0) | PASS, 128 of 128 |
-| `main` at `2e56334` and the report commit after it: deploy and live-site check | see the CI run for the report commit |
-| Release v0.5.0 published, assets and checksums checked | waits on Javed publishing |
+| `main` at `2e56334` and the report commit `68ead8a`: deploy and live-site check (version.json 0.5.0) | PASS, 132 of 132 |
+| Release v0.5.0 published by Javed (2026-12-24 01:15 UTC), tag at `68ead8a`; release workflow attached 9 assets | PASS |
+| All 8 files match SHA256SUMS.txt; the dataset asset is identical to `data/knowledge/datasets/light-biology.json`; the science zip holds the dataset and the five reports including APPLICATIONS.md; the web zip reports 0.5.0 and holds the estimate screen | PASS |
+| APK signed with the same certificate (SHA-256 `497ce280…8a3e`, CN=Virtual Light Panel test key); both APK names identical | PASS |
+| `releases/latest` is v0.5.0, so the site's APK link (`releases/latest/download/virtual-light-panel.apk`) serves this APK; the release wasm equals the web zip's wasm (`46d81bbe…`) | PASS |
+| Live site's wasm byte-compared with the release | NOT TESTED (github.io is blocked from this environment; the site was deployed from the same commit `68ead8a` and passed its live check) |
