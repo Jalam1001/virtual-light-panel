@@ -210,6 +210,55 @@
       "items": {
         "$ref": "common.schema.json#/$defs/enum_mode"
       }
+    },
+    "parameter_profile": {
+      "$ref": "common.schema.json#/$defs/enum_parameter_profile"
+    },
+    "exposure_basis": {
+      "$ref": "common.schema.json#/$defs/enum_exposure_basis"
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/struct_channel"
+      },
+      "minItems": 1
+    },
+    "spectral_irradiance": {
+      "$ref": "common.schema.json#/$defs/q_spectral_irradiance"
+    },
+    "optical_power": {
+      "$ref": "common.schema.json#/$defs/q_power"
+    },
+    "total_energy": {
+      "$ref": "common.schema.json#/$defs/q_energy"
+    },
+    "source_dimensions": {
+      "$ref": "common.schema.json#/$defs/tquantity"
+    },
+    "measurement_location": {
+      "$ref": "common.schema.json#/$defs/tquantity"
+    },
+    "pulsing": {
+      "$ref": "common.schema.json#/$defs/tquantity"
+    },
+    "weighted_dose": {
+      "$ref": "common.schema.json#/$defs/tquantity"
+    },
+    "thermal_condition": {
+      "$ref": "common.schema.json#/$defs/tquantity"
+    },
+    "arms": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/struct_arm"
+      },
+      "minItems": 1
+    },
+    "split_from": {
+      "type": "string",
+      "pattern": "^PRO-",
+      "description": "Id of a exposure protocol record"
     }
   },
   "not": {

@@ -43,5 +43,8 @@
   "E_SPEC": "Unknown field type in the specification",
   "W_UNKNOWN_FIELD": "Unknown field (kept, not used)",
   "W_DUP_TITLE": "Possible duplicate publication: same title and year as another record",
-  "W_DEVICE_UNKNOWN": "Device profile not found on this device"
+  "W_DEVICE_UNKNOWN": "Device profile not found on this device",
+  "E_Q_REASON": "Reason not allowed here: not_reported, source_inaccessible and not_applicable go only with status unavailable",
+  "E_Q_UNCERTAINTY": "Uncertainty must be { kind, value, note } with a known kind and a number or [low, high] value",
+  "E_HW_CLAIM": "Physically compatible hardware needs the measurement that establishes it"
 }

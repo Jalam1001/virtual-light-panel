@@ -56,7 +56,26 @@
       "evidence": "established_clinical_or_guideline",
       "certainty": "not_assessed",
       "uncertainties": [],
-      "related_modes": []
+      "related_modes": [],
+      "population": null,
+      "sample_size": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "count",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "control": null,
+      "endpoint": null,
+      "result": null,
+      "result_uncertainty": null,
+      "result_type": null,
+      "limitations": [],
+      "adverse_findings": [],
+      "attributed_certainty": null
     }
   ]
 }

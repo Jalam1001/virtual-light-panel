@@ -1,5 +1,7 @@
-// Scientific knowledge and protocol model (v0.4.0): validation, library,
-// search, relationships, graph, protocol categories, feasibility and exports.
+// Scientific knowledge and protocol model (v0.4.0; v0.5.1 adds field states,
+// spectral channels, study arms, completeness by kind of study and the
+// study-specific hardware assessment): validation, library, search,
+// relationships, graph, protocol categories, feasibility and exports.
 //
 // Everything is driven by data/schemas/knowledge/spec.json, the same file the
 // Android app reads. android/.../data/Knowledge.kt implements the same rules;
@@ -78,6 +80,7 @@ function checkQuantity(spec, q, f, path, id, errors, refs) {
   if (st === 'unavailable') {
     if (q.value !== undefined && q.value !== null) issue(errors, 'E_Q_UNKNOWN_VALUE', `${path}.value`, id, q.value === 0 ? 'zero' : 'value');
     if (q.unit !== undefined && q.unit !== null && !(q.unit in unitClass.units)) issue(errors, 'E_Q_UNIT', `${path}.unit`, id, q.unit);
+    checkQExtras(spec, q, st, path, id, errors, refs);
     return;
   }
   const v = q.value;
@@ -90,6 +93,37 @@ function checkQuantity(spec, q, f, path, id, errors, refs) {
   }
   if (!isStr(q.unit) || !(q.unit in unitClass.units)) issue(errors, 'E_Q_UNIT', `${path}.unit`, id, q.unit === undefined ? 'missing' : q.unit);
   checkQProvenance(q, st, path, id, errors, refs);
+  checkQExtras(spec, q, st, path, id, errors, refs);
+}
+
+const UNAVAILABLE_ONLY = ['not_reported', 'source_inaccessible', 'not_applicable'];
+/**
+ * v0.5.1 optional keys of a quantity, text quantity or spectrum: why it is
+ * missing (reason), the source's own notation, where it was measured,
+ * structured uncertainty, and a source address and derivation in provenance.
+ */
+function checkQExtras(spec, q, st, path, id, errors, refs) {
+  const has = (k) => q[k] !== undefined && q[k] !== null;
+  if (has('reason')) {
+    if (!spec.enums.field_reason.includes(q.reason)) issue(errors, 'E_ENUM', `${path}.reason`, id, q.reason);
+    else if (UNAVAILABLE_ONLY.includes(q.reason) && st !== 'unavailable') issue(errors, 'E_Q_REASON', `${path}.reason`, id, q.reason);
+  }
+  for (const k of ['reason_note', 'original', 'measurement_location']) if (has(k) && !isStr(q[k])) issue(errors, 'E_FIELD_TYPE', `${path}.${k}`, id, 'text');
+  if (has('uncertainty')) {
+    const u = q.uncertainty;
+    const val = isObj(u) ? u.value : undefined;
+    const okVal = val === undefined || val === null || (isNum(val) && val >= 0) || (Array.isArray(val) && val.length === 2 && isNum(val[0]) && isNum(val[1]) && val[0] <= val[1]);
+    if (!isObj(u) || !spec.enums.uncertainty_kind.includes(u.kind) || !okVal || (u.note !== undefined && u.note !== null && !isStr(u.note))) issue(errors, 'E_Q_UNCERTAINTY', `${path}.uncertainty`, id);
+  }
+  const p = q.provenance;
+  if (isObj(p)) {
+    if (p.source_url !== undefined && p.source_url !== null && !(isStr(p.source_url) && URL_RE.test(p.source_url))) issue(errors, 'E_URL', `${path}.provenance.source_url`, id);
+    for (const k of ['derivation', 'checked_at']) if (p[k] !== undefined && p[k] !== null && !isStr(p[k])) issue(errors, 'E_FIELD_TYPE', `${path}.provenance.${k}`, id, 'text');
+    if (st === 'unavailable' && p.publication !== undefined && p.publication !== null) {
+      if (!isStr(p.publication)) issue(errors, 'E_FIELD_TYPE', `${path}.provenance.publication`, id, 'id');
+      else refs.push({ path: `${path}.provenance.publication`, to: 'publications', target: p.publication });
+    }
+  }
 }
 
 function checkQProvenance(q, st, path, id, errors, refs) {
@@ -102,22 +136,25 @@ function checkQProvenance(q, st, path, id, errors, refs) {
   }
 }
 
-function checkTQuantity(q, path, id, errors, refs) {
+function checkTQuantity(spec, q, path, id, errors, refs) {
   if (!isObj(q)) { issue(errors, 'E_FIELD_TYPE', path, id, 'text quantity object'); return; }
   if (!['reported', 'unavailable'].includes(q.status)) { issue(errors, 'E_Q_STATUS', `${path}.status`, id); return; }
   if (q.status === 'unavailable') {
     if (q.value !== undefined && q.value !== null) issue(errors, 'E_Q_UNKNOWN_VALUE', `${path}.value`, id, q.value === 0 ? 'zero' : 'value');
+    checkQExtras(spec, q, 'unavailable', path, id, errors, refs);
     return;
   }
   if (!nonEmpty(q.value)) issue(errors, 'E_Q_VALUE', `${path}.value`, id);
   checkQProvenance(q, 'reported', path, id, errors, refs);
+  checkQExtras(spec, q, 'reported', path, id, errors, refs);
 }
 
-function checkSpd(q, path, id, errors, refs) {
+function checkSpd(spec, q, path, id, errors, refs) {
   if (!isObj(q)) { issue(errors, 'E_FIELD_TYPE', path, id, 'spectrum object'); return; }
   if (!['reported', 'unavailable'].includes(q.status)) { issue(errors, 'E_Q_STATUS', `${path}.status`, id); return; }
   if (q.status === 'unavailable') {
     if (q.value !== undefined && q.value !== null) issue(errors, 'E_Q_UNKNOWN_VALUE', `${path}.value`, id, 'value');
+    checkQExtras(spec, q, 'unavailable', path, id, errors, refs);
     return;
   }
   const v = q.value;
@@ -128,6 +165,7 @@ function checkSpd(q, path, id, errors, refs) {
     if (!nonEmpty(q.unit)) issue(errors, 'E_Q_UNIT', `${path}.unit`, id, 'missing');
   } else if (!nonEmpty(q.description)) issue(errors, 'E_Q_VALUE', `${path}.value`, id, 'value or description');
   checkQProvenance(q, 'reported', path, id, errors, refs);
+  checkQExtras(spec, q, 'reported', path, id, errors, refs);
 }
 
 function checkField(spec, f, v, path, id, errors, warnings, refs, devices) {
@@ -192,11 +230,26 @@ function checkField(spec, f, v, path, id, errors, warnings, refs, devices) {
       checkQuantity(spec, v, f, path, id, errors, refs);
       break;
     case 'tquantity':
-      checkTQuantity(v, path, id, errors, refs);
+      checkTQuantity(spec, v, path, id, errors, refs);
       break;
     case 'spd':
-      checkSpd(v, path, id, errors, refs);
+      checkSpd(spec, v, path, id, errors, refs);
       break;
+    case 'objects': {
+      // v0.5.1: a list of structured items (spec.structs), each checked field by field.
+      const st = spec.structs[f.struct];
+      if (!Array.isArray(v)) { issue(errors, 'E_FIELD_TYPE', path, id, 'list of objects'); break; }
+      if (f.min && v.length < f.min) issue(errors, 'E_EMPTY', path, id);
+      const names = new Set(st.fields.map((x) => x.name));
+      v.forEach((it, i) => {
+        const ip = `${path}[${i}]`;
+        if (!isObj(it)) { issue(errors, 'E_FIELD_TYPE', ip, id, 'object'); return; }
+        for (const sf of st.fields) checkField(spec, sf, it[sf.name], `${ip}.${sf.name}`, id, errors, warnings, refs, devices);
+        for (const k of Object.keys(it).sort()) if (!names.has(k)) issue(warnings, 'W_UNKNOWN_FIELD', `${ip}.${k}`, id);
+        if (f.struct === 'hardware_item' && it.class === 'physically_compatible' && !nonEmpty(it.measurement)) issue(errors, 'E_HW_CLAIM', `${ip}.measurement`, id);
+      });
+      break;
+    }
     case 'verification':
       if (!isObj(v)) issue(errors, 'E_FIELD_TYPE', path, id, 'object');
       else if (!spec.enums.verification.includes(v.status)) issue(errors, 'E_ENUM', `${path}.status`, id, v.status);
@@ -494,6 +547,9 @@ function textOf(spec, type, rec) {
     else if (f.type === 'strings' && Array.isArray(v)) parts.push(...v.filter(isStr));
     else if (f.type === 'int' && Number.isInteger(v)) parts.push(String(v));
     else if (f.type === 'tquantity' && isObj(v) && isStr(v.value)) parts.push(v.value);
+    else if (f.type === 'objects' && Array.isArray(v)) {
+      for (const it of v) if (isObj(it)) for (const sf of spec.structs[f.struct].fields) if (['string', 'text'].includes(sf.type) && isStr(it[sf.name])) parts.push(it[sf.name]);
+    }
   }
   return parts.join(' ');
 }
@@ -522,6 +578,24 @@ export function buildIndex(spec, library) {
         const n = wavelengthNode(v);
         if (n) addEdge(id, 'wavelength', n);
       } else if (f.type === 'device' && isStr(v)) addEdge(id, 'device_profile', `DEV-${v}`);
+      else if (f.type === 'objects' && Array.isArray(v)) {
+        // v0.5.1: links inside channels, arms and the hardware assessment; a
+        // channel's wavelength becomes a wavelength node (once per record).
+        for (const it of v) {
+          if (!isObj(it)) continue;
+          for (const sf of spec.structs[f.struct].fields) {
+            const x = it[sf.name];
+            const rel = `${f.name}_${sf.name}`;
+            const once = (to) => { if (!edges.some((e) => e.from === id && e.rel === rel && e.to === to)) addEdge(id, rel, to); };
+            if (sf.type === 'ref' && isStr(x) && records.has(x)) once(x);
+            else if (sf.type === 'refs' && Array.isArray(x)) x.forEach((y) => { if (isStr(y) && records.has(y)) once(y); });
+            else if (sf.type === 'quantity' && sf.unit === 'wavelength' && isObj(x) && x.status !== 'unavailable') {
+              const n = wavelengthNode(x);
+              if (n && !edges.some((e) => e.from === id && e.rel === 'wavelength' && e.to === n)) addEdge(id, 'wavelength', n);
+            }
+          }
+        }
+      }
     }
   }
   return { spec, records, order, edges };
@@ -674,11 +748,86 @@ const reported = (q) => isObj(q) && (q.status === 'reported' || q.status === 'de
  */
 export function protocolCategory(rec) {
   const v = verif(rec);
-  const complete = reported(rec.wavelength) || (Array.isArray(rec.regions) && rec.regions.length);
-  const amount = AMOUNT.some((k) => reported(rec[k]));
-  if (v === 'unreviewed' || v === 'superseded_or_withdrawn' || !complete || !amount || !reported(rec.duration)) return 'unverified';
+  if (v === 'unreviewed' || v === 'superseded_or_withdrawn') return 'unverified';
+  const c = recordCompleteness(rec);
+  if (c.kind === 'summary') return 'summary';
+  if (!c.complete) return 'unverified';
   if (rec.protocol_type === 'clinical' && rec.evidence === 'established_clinical_or_guideline' && (v === 'scientifically_reviewed' || v === 'approved_for_guidance')) return 'clinical';
   return 'experimental';
+}
+
+/** The v0.5.0 rule (kept for before/after reports): a wavelength or region, an amount and a duration. */
+export function legacyComplete(rec) {
+  const complete = reported(rec.wavelength) || (Array.isArray(rec.regions) && rec.regions.length > 0);
+  return !!complete && AMOUNT.some((k) => reported(rec[k])) && reported(rec.duration);
+}
+
+// ---------- field states and completeness (v0.5.1) ----------
+
+export const FIELD_STATES = ['reported', 'derived', 'conflicting', 'not_applicable', 'not_reported', 'source_inaccessible', 'unclassified', 'absent'];
+export const FIELD_STATE_LABEL = {
+  reported: 'Reported', derived: 'Derived', conflicting: 'Conflicting or unresolved', not_applicable: 'Not applicable', not_reported: 'Not reported',
+  source_inaccessible: 'Source inaccessible', unclassified: 'Not reported (unclassified)', absent: 'Not recorded',
+};
+
+/** What is known about one parameter: reported, derived, conflicting, not applicable, not reported, source inaccessible, unclassified (no reason given) or absent. */
+export function fieldState(q) {
+  if (!isObj(q) || !isStr(q.status)) return 'absent';
+  if (q.reason === 'conflicting') return 'conflicting';
+  if (q.status === 'reported' || q.status === 'derived') return q.status;
+  if (q.status === 'unavailable') return UNAVAILABLE_ONLY.includes(q.reason) ? q.reason : 'unclassified';
+  return 'absent';
+}
+const hasValue = (q) => isObj(q) && (q.status === 'reported' || q.status === 'derived');
+function channelsState(rec) {
+  return Array.isArray(rec.channels) && rec.channels.some((c) => isObj(c) && hasValue(c.wavelength)) ? 'reported' : 'absent';
+}
+
+export const PROFILE_LABEL = {
+  broadband_circadian: 'Broadband white light or daylight (circadian)', narrowband_visible: 'Narrowband visible light', tissue_pbm: 'Red or near-infrared on tissue (photobiomodulation)',
+  uv: 'Ultraviolet', thermal_ir: 'Far infrared or heat', observational_or_review: 'Observational study or review (study-level summary)',
+};
+/** Requirement groups per kind of study: any one field of a group satisfies it. */
+export const REQUIREMENTS = {
+  broadband_circadian: [['spectrum', 'Spectrum or spectral metric', ['spd', 'melanopic_edi']], ['amount', 'Light at the eye (illuminance or melanopic EDI)', ['illuminance', 'melanopic_edi']], ['timing', 'Timing relative to sleep or wake', ['time_of_day']], ['duration', 'Exposure duration', ['duration']], ['schedule', 'Frequency or study period', ['frequency', 'period']]],
+  narrowband_visible: [['wavelength', 'Peak wavelength or channels', ['wavelength', 'channels']], ['amount', 'Measured optical amount', ['irradiance', 'illuminance', 'energy_density', 'spectral_irradiance']], ['geometry', 'Geometry (distance, area or measurement plane)', ['distance', 'area', 'measurement_location']], ['duration', 'Exposure duration', ['duration']], ['timing', 'Timing (time of day or frequency)', ['time_of_day', 'frequency']]],
+  tissue_pbm: [['wavelength', 'Optical bands', ['wavelength', 'channels']], ['dose', 'Irradiance or fluence', ['irradiance', 'energy_density']], ['duration', 'Exposure duration', ['duration']], ['geometry', 'Area, spot or distance', ['area', 'distance', 'source_dimensions']], ['site', 'Anatomical site', ['anatomical_location']], ['schedule', 'Frequency or treatment period', ['frequency', 'period']]],
+  uv: [['spectrum', 'Waveband or spectrum', ['wavelength', 'spd', 'channels']], ['dose', 'Stated exposure quantity', ['energy_density', 'irradiance', 'weighted_dose', 'spectral_irradiance']], ['duration', 'Exposure duration or dose schedule', ['duration', 'weighted_dose']], ['site', 'Exposed site', ['anatomical_location']], ['schedule', 'Frequency or treatment period', ['frequency', 'period']]],
+  thermal_ir: [['thermal', 'Thermal condition', ['thermal_condition']], ['duration', 'Exposure duration', ['duration']], ['schedule', 'Frequency or treatment period', ['frequency', 'period']]],
+};
+const satisfies = (st) => ['reported', 'derived', 'not_applicable'].includes(st);
+
+/**
+ * Scientific completeness of a protocol for its kind of study (separate from
+ * device reproducibility, evidence quality and safety). kind: complete,
+ * insufficient, summary (observational study or review: not a reproducible
+ * protocol) or legacy (no profile: the v0.5.0 rule).
+ */
+export function recordCompleteness(rec) {
+  const profile = isStr(rec.parameter_profile) && (REQUIREMENTS[rec.parameter_profile] || rec.parameter_profile === 'observational_or_review') ? rec.parameter_profile : null;
+  if (!profile) return { profile: null, kind: 'legacy', complete: legacyComplete(rec), groups: [], missing: [] };
+  if (profile === 'observational_or_review') return { profile, kind: 'summary', complete: false, groups: [], missing: [] };
+  const groups = REQUIREMENTS[profile].map(([key, label, fields]) => {
+    const states = fields.map((f) => {
+      const st = f === 'channels' ? channelsState(rec) : fieldState(rec[f]);
+      return { field: f, state: st, value: f !== 'channels' && st === 'conflicting' ? hasValue(rec[f]) : satisfies(st) && st !== 'not_applicable' };
+    });
+    const ok = states.some((x) => satisfies(x.state) || (x.state === 'conflicting' && x.value));
+    return { key, label, fields, states, satisfied: ok, not_applicable: ok && !states.some((x) => x.value) };
+  });
+  const missing = groups.filter((g) => !g.satisfied).map((g) => ({ key: g.key, label: g.label, states: g.states }));
+  return { profile, kind: missing.length ? 'insufficient' : 'complete', complete: !missing.length, groups, missing };
+}
+
+/** Records the app treats as read-only science: high risk, or clinical. */
+export function readOnly(rec) {
+  return highRisk(rec) || rec.protocol_type === 'clinical';
+}
+
+const SUMMARY_BASIS = ['evidence_synthesis', 'observational_association', 'exposure_limit'];
+/** A study-level summary (observational, review, guideline limit): nothing to reproduce on a device. */
+export function isStudySummary(rec) {
+  return rec.parameter_profile === 'observational_or_review' || SUMMARY_BASIS.includes(rec.exposure_basis);
 }
 
 /** A recommendation counts as reviewed guidance only when approved on both counts. */
@@ -710,6 +859,24 @@ export function canonicalRange(spec, q, unitClass) {
   if (isNum(v)) return { lo: v * f, hi: v * f };
   if (Array.isArray(v) && v.length === 2 && isNum(v[0]) && isNum(v[1])) return { lo: v[0] * f, hi: v[1] * f };
   return null;
+}
+
+/** A quantity with its state, original notation, measurement place, uncertainty and reason (record details and summaries). */
+export function describeQuantity(q) {
+  const st = fieldState(q);
+  if (st === 'absent') return 'Not recorded';
+  const bits = [];
+  const base = hasValue(q) ? formatQuantity(q) : FIELD_STATE_LABEL[st];
+  if (st === 'conflicting' && hasValue(q)) bits.push('conflicting or unresolved');
+  if (isStr(q.original) && q.original.trim()) bits.push(`as printed: ${q.original}`);
+  if (isStr(q.measurement_location) && q.measurement_location.trim()) bits.push(`measured at ${q.measurement_location}`);
+  if (isObj(q.uncertainty) && isStr(q.uncertainty.kind)) {
+    const u = q.uncertainty; const v = u.value;
+    const uv = isNum(v) ? fmtNum(v) : Array.isArray(v) && v.length === 2 ? `${fmtNum(v[0])}–${fmtNum(v[1])}` : '';
+    bits.push(`${u.kind}${uv ? ` ${uv}` : ''}${isStr(u.note) && u.note ? ` (${u.note})` : ''}`);
+  }
+  if (isStr(q.reason_note) && q.reason_note.trim()) bits.push(q.reason_note);
+  return bits.length ? `${base} (${bits.join('; ')})` : base;
 }
 
 export function formatQuantity(q) {
@@ -816,12 +983,30 @@ export function feasibility(core, spec, rec, cap, index = null) {
     if (wl.lo === wl.hi) { const half = bw ? bw.hi / 2 : WAVELENGTH_TOL_NM; wlo = wl.lo - half; whi = wl.hi + half; } else { wlo = wl.lo; whi = wl.hi; }
   }
   core.fill(2, cap.wavelength.peaks);
-  let wOut;
-  if (dark.length) wOut = OUTCOME.notPhysical;
-  else if (wreq) wOut = core.feasWavelength(1, wlo, whi, cap.wavelength.status);
-  else wOut = regions.length ? OUTCOME.notRequired : OUTCOME.protocolIncomplete;
-  push('wavelength', wl ? formatQuantity(rec.wavelength) : (regions.length ? regions.map((r) => spec.regionByCode[r].name).join(', ') : 'Unavailable'), wlo, whi, wOut,
-    cap.wavelength.peaks.length ? `${cap.wavelength.peaks.join(', ')} nm` : 'Unavailable', { dark, tolerance: wl && wl.lo === wl.hi && !bw ? WAVELENGTH_TOL_NM : null });
+  const devPeaks = cap.wavelength.peaks.length ? `${cap.wavelength.peaks.join(', ')} nm` : 'Unavailable';
+  // v0.5.1: discrete channels (for example blue 415 nm + red 660 nm) are judged one by one, so every channel must be met.
+  const chans = Array.isArray(rec.channels) ? rec.channels.filter((c) => isObj(c) && canonicalRange(spec, c.wavelength, 'wavelength')) : [];
+  if (chans.length) {
+    let anyDark = false;
+    for (const c of chans) {
+      const cw = canonicalRange(spec, c.wavelength, 'wavelength');
+      const cb = canonicalRange(spec, c.bandwidth, 'bandwidth');
+      let lo = cw.lo; let hi = cw.hi;
+      if (cw.lo === cw.hi) { const half = cb ? cb.hi / 2 : WAVELENGTH_TOL_NM; lo = cw.lo - half; hi = cw.hi + half; }
+      const cDark = !core.feasEmitted(lo, hi);
+      if (cDark) anyDark = true;
+      const o = cDark ? OUTCOME.notPhysical : core.feasWavelength(1, lo, hi, cap.wavelength.status);
+      push('wavelength', formatQuantity(c.wavelength), lo, hi, o, devPeaks, { channel: String(c.label), label: `${KIND_LABEL.wavelength} (${c.label})`, dark: [], tolerance: cw.lo === cw.hi && !cb ? WAVELENGTH_TOL_NM : null });
+    }
+    if (dark.length && !anyDark) push('wavelength', regions.map((r) => spec.regionByCode[r].name).join(', '), null, null, OUTCOME.notPhysical, devPeaks, { dark, tolerance: null });
+  } else {
+    let wOut;
+    if (dark.length) wOut = OUTCOME.notPhysical;
+    else if (wreq) wOut = core.feasWavelength(1, wlo, whi, cap.wavelength.status);
+    else wOut = regions.length ? OUTCOME.notRequired : OUTCOME.protocolIncomplete;
+    push('wavelength', wl ? formatQuantity(rec.wavelength) : (regions.length ? regions.map((r) => spec.regionByCode[r].name).join(', ') : 'Unavailable'), wlo, whi, wOut,
+      devPeaks, { dark, tolerance: wl && wl.lo === wl.hi && !bw ? WAVELENGTH_TOL_NM : null });
+  }
   // Bandwidth (upper bound) and spectral power distribution.
   if (rec.bandwidth !== undefined) push('bandwidth', formatQuantity(rec.bandwidth), bw ? 0 : null, bw ? bw.hi : null, core.feasParam(2, bw ? 1 : 0, bw ? 0 : 0, bw ? bw.hi : 0, cap.bandwidth.status, cap.bandwidth.min ?? 0, cap.bandwidth.min ?? 0), 'Unavailable');
   if (rec.spd !== undefined) { const r = isObj(rec.spd) && rec.spd.status === 'reported' ? 1 : 0; push('spd', r ? (rec.spd.description || 'Reported') : 'Unavailable', null, null, core.feasParam(3, r, 0, 0, cap.spd.status, 0, 0), cap.spd.status ? 'Measured spectrum' : 'Unavailable'); }
@@ -864,14 +1049,55 @@ export function feasibility(core, spec, rec, cap, index = null) {
   }
   core.fill(2, rows.map((x) => FEAS_KIND[x.kind]));
   core.fill(3, rows.map((x) => x.outcome));
-  const overall = OVERALL[core.feasOverall()];
+  let overall = OVERALL[core.feasOverall()];
+  const notes = [];
+  if (isStudySummary(rec)) { overall = 'insufficient'; notes.push('Study-level summary, not a reproducible protocol: nothing to reproduce on a device.'); }
+  if (hasValue(rec.melanopic_edi)) {
+    notes.push('Melanopic EDI is reported; no device profile holds a measured melanopic EDI, so this cannot be judged. Photopic illuminance alone does not establish melanopic equivalence.');
+    if (overall === 'achievable') overall = 'insufficient';
+  }
+  if (readOnly(rec)) notes.push('Read-only: clinical or high-risk record. The app never runs it, whatever the device can do.');
   const missing = rows.filter((x) => x.outcome === OUTCOME.deviceUnavailable || x.outcome === OUTCOME.deviceNotValidated).map((x) => x.kind);
   const hardware = [];
   for (const r of dark) hardware.push(`A dedicated ${spec.regionByCode[r].name} source: consumer displays emit visible light (400 to 750 nm) only.`);
   if (index && Array.isArray(rec.equipment)) {
     for (const h of rec.equipment) { const n = index.records.get(h); if (n && n.rec.kind !== 'consumer_display') hardware.push(`${n.title} (${String(n.rec.kind).replace(/_/g, ' ')}), named by the protocol.`); }
   }
-  return { overall, rows, missing, hardware, synthetic: cap.synthetic || rec.synthetic === true };
+  return { overall, rows, missing, hardware, notes, synthetic: cap.synthetic || rec.synthetic === true };
+}
+
+// ---------- study-specific hardware assessment (v0.5.1) ----------
+
+export const HW_CLASS_ORDER = ['used_in_study', 'candidate_unverified', 'physically_compatible', 'partial_or_incompatible', 'clinical_only'];
+export const HW_CLASS_LABEL = {
+  used_in_study: 'Hardware used in the cited study', candidate_unverified: 'Candidate hardware, unverified', physically_compatible: 'Physical compatibility established by measurement',
+  partial_or_incompatible: 'Partial or incompatible', clinical_only: 'Clinical-only or high-risk',
+};
+export const HW_HEADING = 'Study-specific hardware assessment';
+
+/**
+ * The hardware assessment of a recommendation, grouped by class. A consumer
+ * display with a device profile is shown as physically compatible only when
+ * the stored class says so AND judge(profileId, protocolRecord) returns
+ * "achievable" for every linked protocol (validated measurements); otherwise
+ * it is shown as a candidate with measurement pending. Returns [] when the
+ * record has no assessment.
+ */
+export function hardwareAssessment(index, rec, judge = null) {
+  if (!Array.isArray(rec.hardware_assessment)) return [];
+  const items = rec.hardware_assessment.filter(isObj).map((it) => {
+    const h = index.records.get(it.hardware);
+    const hw = h ? h.rec : null;
+    const protos = (Array.isArray(it.protocols) ? it.protocols : []).filter((x) => index.records.has(x));
+    let shown = HW_CLASS_ORDER.includes(it.class) ? it.class : 'candidate_unverified';
+    let note = null;
+    if (shown === 'physically_compatible' && hw && hw.kind === 'consumer_display') {
+      const ok = !!(hw.device_profile && judge && protos.length && protos.every((p) => judge(hw.device_profile, index.records.get(p).rec) === 'achievable'));
+      if (!ok) { shown = 'candidate_unverified'; note = 'Measurement pending: the device\'s validated calibration does not show the published requirements met.'; }
+    }
+    return { hardware: it.hardware, name: h ? h.title : String(it.hardware), kind: hw ? hw.kind : null, stored_class: it.class, shown_class: shown, protocols: protos.map((p) => ({ id: p, title: index.records.get(p).title })), reason: isStr(it.reason) ? it.reason : '', measurement: isStr(it.measurement) ? it.measurement : null, note };
+  });
+  return HW_CLASS_ORDER.map((c) => ({ class: c, label: HW_CLASS_LABEL[c], items: items.filter((x) => x.shown_class === c) })).filter((g) => g.items.length);
 }
 
 // ---------- exports ----------
@@ -948,13 +1174,19 @@ export function summaryMarkdown(index, id) {
     const v = r.rec[f.name];
     if (v === undefined || v === null || f.name === spec.types[r.type].title_field) continue;
     let s;
-    if (['quantity', 'tquantity', 'spd'].includes(f.type)) s = formatQuantity(v);
+    if (['quantity', 'tquantity', 'spd'].includes(f.type)) s = isObj(v) && (v.reason || v.original || v.measurement_location || v.uncertainty || v.reason_note) ? describeQuantity(v) : formatQuantity(v);
+    else if (f.type === 'objects') s = Array.isArray(v) && v.length ? v.filter(isObj).map((it) => structText(index, f.struct, it)).join('; ') : null;
     else if (Array.isArray(v)) s = v.length ? v.join('; ') : null;
     else if (isObj(v)) s = null;
     else s = String(v);
     if (s) lines.push(`- ${f.name.replace(/_/g, ' ')}: ${s}`);
   }
   lines.push(`- verification: ${verif(r.rec)}`);
+  if (r.type === 'protocols') {
+    const c = recordCompleteness(r.rec);
+    if (c.kind === 'summary') lines.push(`- completeness: ${PROFILE_LABEL[c.profile]}: study-level summary, not a reproducible protocol`);
+    else if (c.kind !== 'legacy') lines.push(`- completeness: ${PROFILE_LABEL[c.profile]}: ${c.complete ? 'complete for this kind of study' : `missing ${c.missing.map((m) => `${m.label} (${m.states.map((x) => `${x.field.replace(/_/g, ' ')}: ${FIELD_STATE_LABEL[x.state]}`).join(', ')})`).join('; ')}`}`);
+  }
   const rel = related(index, id).filter((x) => index.records.has(x.id));
   if (rel.length) {
     lines.push('', 'Related records:');
@@ -964,6 +1196,18 @@ export function summaryMarkdown(index, id) {
   if (r.type === 'publications') pubs.unshift(id);
   if (pubs.length) lines.push('', 'References:', ...exportReferences(index, [...new Set(pubs)], 'text').split('\n').map((l) => `- ${l}`));
   return lines.join('\n');
+}
+
+/** One channel, arm or hardware item as one line of text. */
+export function structText(index, struct, it) {
+  const t = (x) => (index.records.has(x) ? index.records.get(x).title : String(x));
+  if (struct === 'channel') {
+    const extra = ['bandwidth', 'irradiance', 'spectral_irradiance', 'energy_density', 'optical_power'].filter((k) => isObj(it[k])).map((k) => `${k.replace(/_/g, ' ')} ${describeQuantity(it[k])}`);
+    return `${it.label}: ${describeQuantity(it.wavelength)}${extra.length ? `, ${extra.join(', ')}` : ''}`;
+  }
+  if (struct === 'arm') return `${it.label} (${String(it.role || '').replace(/_/g, ' ')}${Number.isInteger(it.n) ? `, n = ${it.n}` : ''})${isStr(it.description) && it.description ? `: ${it.description}` : ''}${isStr(it.protocol) ? ` [${it.protocol}]` : ''}`;
+  if (struct === 'hardware_item') return `${t(it.hardware)}: ${HW_CLASS_LABEL[it.class] || it.class}${isStr(it.reason) && it.reason ? ` (${it.reason})` : ''}`;
+  return '';
 }
 
 /** Error and warning text for a code (data/schemas/knowledge/messages.json). */

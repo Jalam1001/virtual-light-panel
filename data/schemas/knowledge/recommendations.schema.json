@@ -176,6 +176,13 @@
       "items": {
         "$ref": "common.schema.json#/$defs/enum_mode"
       }
+    },
+    "hardware_assessment": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/struct_hardware_item"
+      },
+      "minItems": 1
     }
   },
   "allOf": [

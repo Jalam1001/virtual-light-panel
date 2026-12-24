@@ -6,7 +6,7 @@
   "$defs": {
     "provenance_of_value": {
       "type": "object",
-      "description": "Where a value comes from: a publication id and the place in it (table, figure, page), or a note.",
+      "description": "Where a value comes from: a publication id and the place in it (table, figure, page), or a note. v0.5.1: source_url (a stable address of the source), derivation (formula and inputs) and checked_at.",
       "properties": {
         "publication": {
           "type": [
@@ -21,6 +21,25 @@
           ]
         },
         "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https?://"
+        },
+        "derivation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "checked_at": {
           "type": [
             "string",
             "null"
@@ -141,6 +160,82 @@
         },
         "provenance": {
           "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       },
       "allOf": [
@@ -210,6 +305,82 @@
         },
         "provenance": {
           "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       },
       "allOf": [
@@ -373,6 +544,70 @@
         "unknown"
       ]
     },
+    "enum_field_reason": {
+      "enum": [
+        "not_reported",
+        "source_inaccessible",
+        "not_applicable",
+        "conflicting"
+      ]
+    },
+    "enum_parameter_profile": {
+      "enum": [
+        "broadband_circadian",
+        "narrowband_visible",
+        "tissue_pbm",
+        "uv",
+        "thermal_ir",
+        "observational_or_review"
+      ]
+    },
+    "enum_exposure_basis": {
+      "enum": [
+        "experimental_condition",
+        "trial_arm",
+        "clinical_guideline_protocol",
+        "evidence_synthesis",
+        "observational_association",
+        "exposure_limit"
+      ]
+    },
+    "enum_arm_role": {
+      "enum": [
+        "intervention",
+        "control",
+        "placebo",
+        "comparator"
+      ]
+    },
+    "enum_hardware_class": {
+      "enum": [
+        "used_in_study",
+        "candidate_unverified",
+        "physically_compatible",
+        "partial_or_incompatible",
+        "clinical_only"
+      ]
+    },
+    "enum_result_type": {
+      "enum": [
+        "positive",
+        "null",
+        "adverse",
+        "mixed",
+        "not_applicable"
+      ]
+    },
+    "enum_uncertainty_kind": {
+      "enum": [
+        "sd",
+        "sem",
+        "ci95",
+        "range",
+        "tolerance",
+        "other"
+      ]
+    },
     "q_wavelength": {
       "type": "object",
       "required": [
@@ -415,6 +650,82 @@
         },
         "provenance": {
           "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       },
       "allOf": [
@@ -485,6 +796,82 @@
         },
         "provenance": {
           "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       },
       "allOf": [
@@ -557,6 +944,82 @@
         },
         "provenance": {
           "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       },
       "allOf": [
@@ -627,6 +1090,82 @@
         },
         "provenance": {
           "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       },
       "allOf": [
@@ -697,6 +1236,82 @@
         },
         "provenance": {
           "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       },
       "allOf": [
@@ -769,6 +1384,82 @@
         },
         "provenance": {
           "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       },
       "allOf": [
@@ -841,6 +1532,82 @@
         },
         "provenance": {
           "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       },
       "allOf": [
@@ -913,6 +1680,82 @@
         },
         "provenance": {
           "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       },
       "allOf": [
@@ -985,6 +1828,82 @@
         },
         "provenance": {
           "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       },
       "allOf": [
@@ -1055,6 +1974,82 @@
         },
         "provenance": {
           "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       },
       "allOf": [
@@ -1125,6 +2120,82 @@
         },
         "provenance": {
           "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       },
       "allOf": [
@@ -1152,6 +2223,550 @@
           }
         }
       ]
+    },
+    "q_spectral_irradiance": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A spectral irradiance quantity in uW/cm2/nm, mW/cm2/nm, W/m2/nm (canonical uW/cm2/nm): a value or [low, high] range with unit and provenance, or explicitly unavailable (value null, never zero).",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "derived",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "uW/cm2/nm",
+            "mW/cm2/nm",
+            "W/m2/nm",
+            null
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "unit",
+              "provenance"
+            ]
+          }
+        }
+      ]
+    },
+    "q_power": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A power quantity in mW, W (canonical mW): a value or [low, high] range with unit and provenance, or explicitly unavailable (value null, never zero).",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "derived",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "mW",
+            "W",
+            null
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "unit",
+              "provenance"
+            ]
+          }
+        }
+      ]
+    },
+    "q_energy": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "description": "A energy quantity in J, mJ, kJ (canonical J): a value or [low, high] range with unit and provenance, or explicitly unavailable (value null, never zero).",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "derived",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "J",
+            "mJ",
+            "kJ",
+            null
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance_of_value"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "source_inaccessible",
+            "not_applicable",
+            "conflicting",
+            null
+          ],
+          "description": "Why the value is missing or unresolved. not_reported, source_inaccessible and not_applicable only with status unavailable; conflicting with any status."
+        },
+        "reason_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The notation as printed in the source."
+        },
+        "measurement_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the value was measured (cornea, eye level vertical plane, skin surface)."
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "sd",
+                "sem",
+                "ci95",
+                "range",
+                "tolerance",
+                "other"
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "value",
+              "unit",
+              "provenance"
+            ]
+          }
+        }
+      ]
+    },
+    "struct_channel": {
+      "type": "object",
+      "description": "One discrete spectral channel of a source (for example blue 415 nm and red 660 nm as two channels). A wavelength [low, high] pair elsewhere is a continuous band.",
+      "required": [
+        "label",
+        "wavelength"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "wavelength": {
+          "$ref": "#/$defs/q_wavelength"
+        },
+        "bandwidth": {
+          "$ref": "#/$defs/q_bandwidth"
+        },
+        "irradiance": {
+          "$ref": "#/$defs/q_irradiance"
+        },
+        "spectral_irradiance": {
+          "$ref": "#/$defs/q_spectral_irradiance"
+        },
+        "energy_density": {
+          "$ref": "#/$defs/q_energy_density"
+        },
+        "optical_power": {
+          "$ref": "#/$defs/q_power"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "struct_arm": {
+      "type": "object",
+      "description": "One arm of the study (intervention, control, placebo or comparator), with its own light condition.",
+      "required": [
+        "label",
+        "role"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "role": {
+          "$ref": "#/$defs/enum_arm_role"
+        },
+        "description": {
+          "type": "string"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "protocol": {
+          "type": "string",
+          "pattern": "^PRO-",
+          "description": "Id of a exposure protocol record"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "struct_hardware_item": {
+      "type": "object",
+      "description": "How one piece of hardware relates to the cited study conditions. physically_compatible needs a measurement; it never means efficacy, safety or clinical equivalence.",
+      "required": [
+        "hardware",
+        "class",
+        "reason"
+      ],
+      "properties": {
+        "hardware": {
+          "type": "string",
+          "pattern": "^HW-",
+          "description": "Id of a lighting hardware record"
+        },
+        "class": {
+          "$ref": "#/$defs/enum_hardware_class"
+        },
+        "protocols": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^PRO-"
+          },
+          "description": "Ids of exposure protocol records"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "measurement": {
+          "type": "string"
+        }
+      }
     }
   }
 }

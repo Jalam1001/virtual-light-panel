@@ -164,19 +164,7 @@ class KnowledgeTest {
             for (id in res.keys()) {
                 val want = res.getJSONObject(id)
                 val got = synchronized(VlpCore) { Kb.feasibility(VlpCore.feas, spec, index.records.getValue(id).rec, cap, index) }
-                assertEquals("${p.id} $id overall", want.getString("overall"), got.overall)
-                assertEquals("${p.id} $id missing", strs(want.getJSONArray("missing")), got.missing)
-                assertEquals("${p.id} $id hardware", want.getInt("hardware"), got.hardware.size)
-                assertEquals(want.getBoolean("synthetic"), got.synthetic)
-                val rows = want.getJSONArray("rows")
-                assertEquals("${p.id} $id rows", rows.length(), got.rows.size)
-                for (i in 0 until rows.length()) {
-                    val w = rows.getJSONObject(i); val g = got.rows[i]
-                    assertEquals("${p.id} $id row $i", w.getString("kind"), g.kind)
-                    assertEquals("${p.id} $id ${g.kind} outcome", w.getInt("outcome"), g.outcome)
-                    near("${p.id} $id ${g.kind} lo", w.opt("lo"), g.lo)
-                    near("${p.id} $id ${g.kind} hi", w.opt("hi"), g.hi)
-                }
+                V051Parity.checkFeasibility("${p.id} $id", want, got)
             }
         }
     }

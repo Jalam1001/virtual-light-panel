@@ -15,6 +15,22 @@ const core = wrap(instance.exports);
 const spec = K.prepareSpec(JSON.parse(read('data/schemas/knowledge/spec.json')));
 const FX = 'tests/fixtures/knowledge/';
 const brief = (v) => ({ ok: v.ok, action: v.action, errors: v.errors, warnings: v.warnings });
+const feasOut = (f) => ({ overall: f.overall, rows: f.rows.map((x) => ({ kind: x.kind, label: x.label, outcome: x.outcome, lo: x.lo, hi: x.hi })), missing: f.missing, hardware: f.hardware.length, notes: f.notes, synthetic: f.synthetic });
+const QUANTITY_FIELDS = (type) => spec.types[type].fields.filter((f) => ['quantity', 'tquantity', 'spd'].includes(f.type)).map((f) => f.name);
+/** v0.5.1 per-record facts both apps must agree on. */
+const v051 = (index, id) => {
+  const r = index.records.get(id); const rec = r.rec;
+  const o = { states: Object.fromEntries(QUANTITY_FIELDS(r.type).map((k) => [k, K.fieldState(rec[k])])), described: Object.fromEntries(QUANTITY_FIELDS(r.type).filter((k) => rec[k] !== undefined).map((k) => [k, K.describeQuantity(rec[k])])) };
+  if (r.type === 'protocols') {
+    const c = K.recordCompleteness(rec);
+    o.completeness = { profile: c.profile, kind: c.kind, complete: c.complete, groups: c.groups.map((g) => ({ key: g.key, satisfied: g.satisfied, not_applicable: g.not_applicable, states: g.states.map((x) => [x.field, x.state, x.value]) })), missing: c.missing.map((m) => m.key) };
+    o.legacy_complete = K.legacyComplete(rec);
+    o.study_summary = K.isStudySummary(rec);
+  }
+  if (r.type === 'protocols' || r.type === 'recommendations') o.read_only = K.readOnly(rec);
+  for (const f of spec.types[r.type].fields) if (f.type === 'objects' && Array.isArray(rec[f.name])) o[`text_${f.name}`] = rec[f.name].map((it) => K.structText(index, f.struct, it));
+  return o;
+};
 
 const out = { about: 'Written by scripts/knowledge-expectations.mjs from web/js/knowledge.js and the WASM core. Do not edit.' };
 const demo = K.validateText(spec, read(`${FX}knowledge.synthetic.json`), []);
@@ -67,7 +83,7 @@ for (const p of [...devs.profiles, ...real]) {
   const res = {};
   for (const id of K.search(index, '', { types: ['protocols', 'recommendations'] })) {
     const f = K.feasibility(core.feas, spec, index.records.get(id).rec, cap, index);
-    res[id] = { overall: f.overall, rows: f.rows.map((x) => ({ kind: x.kind, outcome: x.outcome, lo: x.lo, hi: x.hi })), missing: f.missing, hardware: f.hardware.length, synthetic: f.synthetic };
+    res[id] = feasOut(f);
   }
   out.feasibility[p.id] = { capabilities: cap, results: res };
 }
@@ -75,6 +91,33 @@ const pubs = K.search(index, '', { types: ['publications'] });
 out.exports = { bibtex: K.exportReferences(index, pubs, 'bibtex'), ris: K.exportReferences(index, pubs, 'ris'), text: K.exportReferences(index, pubs, 'text'), csl: JSON.parse(K.exportReferences(index, pubs, 'csl')) };
 out.summaries = Object.fromEntries(['EFF-SYN-RED', 'PUB-SYN-A', 'PRO-SYN-RED'].map((id) => [id, K.summaryMarkdown(index, id)]));
 out.links = { deep: K.deepLink('PUB-SYN-A') };
+out.v051 = Object.fromEntries(index.order.filter((id) => ['protocols', 'recommendations', 'effects'].includes(index.records.get(id).type)).map((id) => [id, v051(index, id)]));
+
+// v0.5.1: field states, channels, arms, completeness by kind of study and the
+// hardware assessment, on features.synthetic.json (on top of synthetic-demo).
+{
+  const fv = K.validateText(spec, read(`${FX}features.synthetic.json`), lib);
+  const flib = K.storeResult(lib, fv.result);
+  const fi = K.buildIndex(spec, flib);
+  const fd = M.importFile(read(`${FX}devices-features.synthetic.json`), 'devices-features.synthetic.json');
+  const profs = [...devs.profiles, ...fd.profiles]; const meas = [...devs.measurements, ...fd.measurements];
+  const caps = Object.fromEntries(profs.map((p) => [p.id, K.deviceCapabilities(p, meas)]));
+  const fe = { validation: brief(fv), index: { order: fi.order, edges: fi.edges.map((e) => [e.from, e.rel, e.to]) } };
+  const mine = fi.order.filter((id) => fi.records.get(id).dataset === 'synthetic-features');
+  fe.records = Object.fromEntries(mine.filter((id) => ['protocols', 'recommendations', 'effects'].includes(fi.records.get(id).type)).map((id) => [id, v051(fi, id)]));
+  fe.categories = Object.fromEntries(mine.filter((id) => fi.records.get(id).type === 'protocols').map((id) => [id, K.protocolCategory(fi.records.get(id).rec)]));
+  fe.feasibility = {};
+  for (const p of profs) {
+    fe.feasibility[p.id] = { capabilities: caps[p.id], results: Object.fromEntries(K.search(fi, '', { types: ['protocols', 'recommendations'] }).filter((id) => mine.includes(id)).map((id) => [id, feasOut(K.feasibility(core.feas, spec, fi.records.get(id).rec, caps[p.id], fi))])) };
+  }
+  const judge = (pid, rec) => (caps[pid] ? K.feasibility(core.feas, spec, rec, caps[pid], fi).overall : null);
+  fe.hardware = Object.fromEntries(mine.filter((id) => fi.records.get(id).type === 'recommendations').map((id) => [id, { with_judge: K.hardwareAssessment(fi, fi.records.get(id).rec, judge), without_judge: K.hardwareAssessment(fi, fi.records.get(id).rec) }]));
+  fe.related = Object.fromEntries(['PRO-SYN-670', 'PRO-SYN-BLUERED', 'HW-SYN-NIR', 'WL-450', 'PRO-SYN-RED'].map((id) => [id, K.related(fi, id)]));
+  fe.search = [['channel', {}], ['sham', {}], ['sauna', {}], ['', { types: ['protocols'] }]].map(([q, f]) => ({ q, f, ids: K.search(fi, q, f) }));
+  fe.summaries = Object.fromEntries(mine.filter((id) => !['publications'].includes(fi.records.get(id).type)).map((id) => [id, K.summaryMarkdown(fi, id)]));
+  fe.labels = { states: K.FIELD_STATE_LABEL, profiles: K.PROFILE_LABEL, hardware: K.HW_CLASS_LABEL, heading: K.HW_HEADING };
+  out.features = fe;
+}
 writeFileSync(new URL(`${FX}expected.json`, root), `${JSON.stringify(out, null, 1)}\n`);
 console.log(`wrote ${FX}expected.json`);
 
@@ -114,10 +157,11 @@ console.log(`wrote ${FX}expected.json`);
     const res = {};
     for (const id of K.search(bi, '', { types: ['protocols', 'recommendations'] })) {
       const f = K.feasibility(core.feas, spec, bi.records.get(id).rec, cap, bi);
-      res[id] = { overall: f.overall, rows: f.rows.map((x) => ({ kind: x.kind, outcome: x.outcome, lo: x.lo, hi: x.hi })), missing: f.missing, hardware: f.hardware.length, synthetic: f.synthetic };
+      res[id] = feasOut(f);
     }
     b.feasibility[p.id] = { results: res };
   }
+  b.v051 = Object.fromEntries(bi.order.filter((id) => ['protocols', 'recommendations', 'effects'].includes(bi.records.get(id).type)).map((id) => [id, v051(bi, id)]));
   const bp = K.search(bi, '', { types: ['publications'] });
   b.exports = { bibtex: K.exportReferences(bi, bp, 'bibtex'), ris: K.exportReferences(bi, bp, 'ris'), text: K.exportReferences(bi, bp, 'text'), csl: JSON.parse(K.exportReferences(bi, bp, 'csl')) };
   b.summaries = Object.fromEntries(['PUB-BROWN2022', 'EFF-POWNER2024-1', 'PRO-ZADIK2019-1', 'REC-MEL-EVENING', 'RES-HAMBLIN'].map((id) => [id, K.summaryMarkdown(bi, id)]));

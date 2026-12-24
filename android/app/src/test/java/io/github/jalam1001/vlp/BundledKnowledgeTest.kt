@@ -131,20 +131,16 @@ class BundledKnowledgeTest {
             for (id in res.keys()) {
                 val want = res.getJSONObject(id)
                 val got = synchronized(VlpCore) { Kb.feasibility(VlpCore.feas, spec, index.records.getValue(id).rec, cap, index) }
-                assertEquals("$d $id overall", want.getString("overall"), got.overall)
-                assertEquals("$d $id missing", strs(want.getJSONArray("missing")), got.missing)
-                assertEquals("$d $id hardware", want.getInt("hardware"), got.hardware.size)
-                val rows = want.getJSONArray("rows")
-                assertEquals("$d $id rows", rows.length(), got.rows.size)
-                for (i in 0 until rows.length()) {
-                    val w = rows.getJSONObject(i); val g = got.rows[i]
-                    assertEquals("$d $id row $i", w.getString("kind"), g.kind)
-                    assertEquals("$d $id ${g.kind} outcome", w.getInt("outcome"), g.outcome)
-                    near("$d $id ${g.kind} lo", w.opt("lo"), g.lo)
-                    near("$d $id ${g.kind} hi", w.opt("hi"), g.hi)
-                }
+                V051Parity.checkFeasibility("$d $id", want, got)
             }
         }
+    }
+
+    @Test
+    fun fieldStatesAndCompletenessMatchTheWebModel() {
+        val v = exp.getJSONObject("v051")
+        assertEquals(v.length(), index.order.count { index.records.getValue(it).type in listOf("protocols", "recommendations", "effects") })
+        for (id in v.keys()) V051Parity.checkRecord(spec, index, id, v.getJSONObject(id))
     }
 
     @Test

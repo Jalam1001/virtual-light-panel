@@ -84,7 +84,7 @@ object Kb {
 
     // ---------- spec ----------
 
-    data class Field(val name: String, val type: String, val required: Boolean, val enum: String?, val to: String?, val unit: String?, val min: Double?, val max: Double?, val default: Any?)
+    data class Field(val name: String, val type: String, val required: Boolean, val enum: String?, val to: String?, val unit: String?, val min: Double?, val max: Double?, val default: Any?, val struct: String? = null)
     data class TypeDef(val key: String, val prefix: String, val label: String, val titleField: String, val description: String, val fields: List<Field>)
     data class Region(val code: String, val name: String, val minNm: Double, val maxNm: Double, val displayEmits: Boolean)
     data class UnitClass(val canonical: String, val units: Map<String, Double>)
@@ -107,11 +107,13 @@ object Kb {
         val syntheticTitlePrefix: String = json.getString("synthetic_title_prefix")
         val syntheticUrlPrefix: String = json.getString("synthetic_url_prefix")
         val byPrefix = types.values.associate { it.prefix to it.key }
+        /** v0.5.1 structured list items (channels, study arms, hardware assessment). */
+        val structs: Map<String, List<Field>> = (json.opt("structs") as? JSONObject)?.let { st -> st.keys().asSequence().associateWith { fields(st.getJSONObject(it).getJSONArray("fields")) } } ?: emptyMap()
         fun fieldsOf(type: String) = common + types.getValue(type).fields
 
         private fun fields(a: JSONArray) = a.objects().map {
             Field(it.getString("name"), it.getString("type"), it.optBoolean("required", false), it.v("enum") as String?, it.v("to") as String?, it.v("unit") as String?,
-                (it.v("min") as Number?)?.toDouble(), (it.v("max") as Number?)?.toDouble(), it.v("default"))
+                (it.v("min") as Number?)?.toDouble(), (it.v("max") as Number?)?.toDouble(), it.v("default"), it.v("struct") as String?)
         }
     }
 
@@ -157,6 +159,7 @@ object Kb {
             if (value != null) errors.add("E_Q_UNKNOWN_VALUE", "$path.value", id, if (value is Number && value.toDouble() == 0.0) "zero" else "value")
             val unit = q.v("unit")
             if (unit != null && jsStr(unit) !in uc.units) errors.add("E_Q_UNIT", "$path.unit", id, unit)
+            checkQExtras(spec, q, "unavailable", path, id, errors, refs)
             return
         }
         val v = q.v("value")
@@ -171,27 +174,58 @@ object Kb {
         val unit = q.opt("unit")
         if (unit !is String || unit !in uc.units) errors.add("E_Q_UNIT", "$path.unit", id, if (!q.has("unit")) "missing" else jsStr(unit))
         checkQProvenance(q, st as String, path, id, errors, refs)
+        checkQExtras(spec, q, st, path, id, errors, refs)
     }
 
-    private fun checkTQuantity(q: Any?, path: String, id: String?, errors: MutableList<Issue>, refs: MutableList<Ref>) {
+    private val UNAVAILABLE_ONLY = listOf("not_reported", "source_inaccessible", "not_applicable")
+
+    /** v0.5.1 optional keys of a quantity, text quantity or spectrum (reason, original notation, measurement place, uncertainty, source address). */
+    private fun checkQExtras(spec: Spec, q: JSONObject, st: String, path: String, id: String?, errors: MutableList<Issue>, refs: MutableList<Ref>) {
+        val reason = q.v("reason")
+        if (reason != null) {
+            if (reason !is String || reason !in spec.enums.getValue("field_reason")) errors.add("E_ENUM", "$path.reason", id, reason)
+            else if (reason in UNAVAILABLE_ONLY && st != "unavailable") errors.add("E_Q_REASON", "$path.reason", id, reason)
+        }
+        for (k in listOf("reason_note", "original", "measurement_location")) { val x = q.v(k); if (x != null && x !is String) errors.add("E_FIELD_TYPE", "$path.$k", id, "text") }
+        val u = q.v("uncertainty")
+        if (u != null) {
+            val value = (u as? JSONObject)?.v("value")
+            val okVal = value == null || (isNum(value) && d(value) >= 0) || (isPair(value) && d((value as JSONArray).get(0)) <= d(value.get(1)))
+            val note = (u as? JSONObject)?.v("note")
+            if (u !is JSONObject || u.v("kind") !is String || u.v("kind") !in spec.enums.getValue("uncertainty_kind") || !okVal || (note != null && note !is String)) errors.add("E_Q_UNCERTAINTY", "$path.uncertainty", id)
+        }
+        val p = q.v("provenance") as? JSONObject ?: return
+        val su = p.v("source_url")
+        if (su != null && !(su is String && URL_RE.matches(su))) errors.add("E_URL", "$path.provenance.source_url", id)
+        for (k in listOf("derivation", "checked_at")) { val x = p.v(k); if (x != null && x !is String) errors.add("E_FIELD_TYPE", "$path.provenance.$k", id, "text") }
+        if (st == "unavailable") {
+            val pub = p.v("publication")
+            if (pub != null) { if (pub !is String) errors.add("E_FIELD_TYPE", "$path.provenance.publication", id, "id") else refs += Ref("$path.provenance.publication", "publications", pub) }
+        }
+    }
+
+    private fun checkTQuantity(spec: Spec, q: Any?, path: String, id: String?, errors: MutableList<Issue>, refs: MutableList<Ref>) {
         if (q !is JSONObject) { errors.add("E_FIELD_TYPE", path, id, "text quantity object"); return }
         val st = q.v("status")
         if (st !in listOf("reported", "unavailable")) { errors.add("E_Q_STATUS", "$path.status", id); return }
         if (st == "unavailable") {
             val value = q.v("value")
             if (value != null) errors.add("E_Q_UNKNOWN_VALUE", "$path.value", id, if (value is Number && value.toDouble() == 0.0) "zero" else "value")
+            checkQExtras(spec, q, "unavailable", path, id, errors, refs)
             return
         }
         if (!nonEmpty(q.v("value"))) errors.add("E_Q_VALUE", "$path.value", id)
         checkQProvenance(q, "reported", path, id, errors, refs)
+        checkQExtras(spec, q, "reported", path, id, errors, refs)
     }
 
-    private fun checkSpd(q: Any?, path: String, id: String?, errors: MutableList<Issue>, refs: MutableList<Ref>) {
+    private fun checkSpd(spec: Spec, q: Any?, path: String, id: String?, errors: MutableList<Issue>, refs: MutableList<Ref>) {
         if (q !is JSONObject) { errors.add("E_FIELD_TYPE", path, id, "spectrum object"); return }
         val st = q.v("status")
         if (st !in listOf("reported", "unavailable")) { errors.add("E_Q_STATUS", "$path.status", id); return }
         if (st == "unavailable") {
             if (q.v("value") != null) errors.add("E_Q_UNKNOWN_VALUE", "$path.value", id, "value")
+            checkQExtras(spec, q, "unavailable", path, id, errors, refs)
             return
         }
         val v = q.v("value")
@@ -203,6 +237,7 @@ object Kb {
             if (!nonEmpty(q.v("unit"))) errors.add("E_Q_UNIT", "$path.unit", id, "missing")
         } else if (!nonEmpty(q.v("description"))) errors.add("E_Q_VALUE", "$path.value", id, "value or description")
         checkQProvenance(q, "reported", path, id, errors, refs)
+        checkQExtras(spec, q, "reported", path, id, errors, refs)
     }
 
     private fun checkField(spec: Spec, f: Field, v: Any?, path: String, id: String?, errors: MutableList<Issue>, warnings: MutableList<Issue>, refs: MutableList<Ref>, devices: List<String>?) {
@@ -240,8 +275,24 @@ object Kb {
             "doi" -> if (v !is String || !DOI.matches(v)) errors.add("E_DOI", path, id)
             "pmid" -> if (v !is String || !PMID.matches(v)) errors.add("E_PMID", path, id)
             "quantity" -> checkQuantity(spec, v, f, path, id, errors, refs)
-            "tquantity" -> checkTQuantity(v, path, id, errors, refs)
-            "spd" -> checkSpd(v, path, id, errors, refs)
+            "tquantity" -> checkTQuantity(spec, v, path, id, errors, refs)
+            "spd" -> checkSpd(spec, v, path, id, errors, refs)
+            "objects" -> {
+                val st = spec.structs.getValue(f.struct!!)
+                if (v !is JSONArray) errors.add("E_FIELD_TYPE", path, id, "list of objects")
+                else {
+                    if (f.min != null && f.min > 0 && v.length() < f.min) errors.add("E_EMPTY", path, id)
+                    val names = st.map { it.name }.toSet()
+                    for (i in 0 until v.length()) {
+                        val ip = "$path[$i]"
+                        val item = v.opt(i).takeIf { x -> x != JSONObject.NULL }
+                        if (item !is JSONObject) { errors.add("E_FIELD_TYPE", ip, id, "object"); continue }
+                        for (sf in st) checkField(spec, sf, item.v(sf.name), "$ip.${sf.name}", id, errors, warnings, refs, devices)
+                        for (k in item.keys().asSequence().toList().sorted()) if (k !in names) warnings.add("W_UNKNOWN_FIELD", "$ip.$k", id)
+                        if (f.struct == "hardware_item" && item.opt("class") == "physically_compatible" && !nonEmpty(item.v("measurement"))) errors.add("E_HW_CLAIM", "$ip.measurement", id)
+                    }
+                }
+            }
             "verification" -> if (v !is JSONObject) errors.add("E_FIELD_TYPE", path, id, "object")
                 else { val s = v.v("status"); if (s !is String || s !in spec.enums.getValue("verification")) { if (v.has("status")) errors.add("E_ENUM", "$path.status", id, v.opt("status")) else errors.add("E_ENUM", "$path.status", id) } }
             "provenance" -> if (v !is JSONObject) errors.add("E_FIELD_TYPE", path, id, "object")
@@ -537,6 +588,7 @@ object Kb {
                 f.type == "strings" && v is JSONArray -> parts += v.strings()
                 f.type == "int" && isInt(v) -> parts += jsNum(d(v))
                 f.type == "tquantity" && v is JSONObject && v.v("value") is String -> parts += v.v("value") as String
+                f.type == "objects" && v is JSONArray -> for (it in v.objects()) for (sf in spec.structs.getValue(f.struct!!)) if (sf.type in listOf("string", "text") && it.v(sf.name) is String) parts += it.v(sf.name) as String
             }
         }
         return parts.joinToString(" ")
@@ -566,6 +618,17 @@ object Kb {
                     f.type == "enums" && f.enum == "region" && v is JSONArray -> v.items().forEach { x -> if (x is String && spec.regionByCode.containsKey(x)) edges += Edge(id, "regions", "REG-$x") }
                     f.type == "quantity" && f.unit == "wavelength" && v is JSONObject && v.opt("status") != "unavailable" -> wavelengthNode(v)?.let { edges += Edge(id, "wavelength", it) }
                     f.type == "device" && v is String -> edges += Edge(id, "device_profile", "DEV-$v")
+                    f.type == "objects" && v is JSONArray -> for (item in v.objects()) for (sf in spec.structs.getValue(f.struct!!)) {
+                        val x = item.v(sf.name)
+                        val rel = "${f.name}_${sf.name}"
+                        fun once(to: String) { if (edges.none { it.from == id && it.rel == rel && it.to == to }) edges += Edge(id, rel, to) }
+                        when {
+                            sf.type == "ref" && x is String && records.containsKey(x) -> once(x)
+                            sf.type == "refs" && x is JSONArray -> x.items().forEach { y -> if (y is String && records.containsKey(y)) once(y) }
+                            sf.type == "quantity" && sf.unit == "wavelength" && x is JSONObject && x.opt("status") != "unavailable" ->
+                                wavelengthNode(x)?.let { n -> if (edges.none { it.from == id && it.rel == "wavelength" && it.to == n }) edges += Edge(id, "wavelength", n) }
+                        }
+                    }
                 }
             }
         }
@@ -688,12 +751,78 @@ object Kb {
 
     fun protocolCategory(rec: JSONObject): String {
         val v = verif(rec)
-        val complete = reported(rec.v("wavelength")) || ((rec.v("regions") as? JSONArray)?.length() ?: 0) > 0
-        val amount = AMOUNT.any { reported(rec.v(it)) }
-        if (v == "unreviewed" || v == "superseded_or_withdrawn" || !complete || !amount || !reported(rec.v("duration"))) return "unverified"
+        if (v == "unreviewed" || v == "superseded_or_withdrawn") return "unverified"
+        val c = recordCompleteness(rec)
+        if (c.kind == "summary") return "summary"
+        if (!c.complete) return "unverified"
         if (rec.opt("protocol_type") == "clinical" && rec.opt("evidence") == "established_clinical_or_guideline" && (v == "scientifically_reviewed" || v == "approved_for_guidance")) return "clinical"
         return "experimental"
     }
+
+    /** The v0.5.0 rule (kept for before/after reports): a wavelength or region, an amount and a duration. */
+    fun legacyComplete(rec: JSONObject): Boolean {
+        val complete = reported(rec.v("wavelength")) || ((rec.v("regions") as? JSONArray)?.length() ?: 0) > 0
+        return complete && AMOUNT.any { reported(rec.v(it)) } && reported(rec.v("duration"))
+    }
+
+    // ---------- field states and completeness (v0.5.1) ----------
+
+    val FIELD_STATE_LABEL = linkedMapOf("reported" to "Reported", "derived" to "Derived", "conflicting" to "Conflicting or unresolved", "not_applicable" to "Not applicable",
+        "not_reported" to "Not reported", "source_inaccessible" to "Source inaccessible", "unclassified" to "Not reported (unclassified)", "absent" to "Not recorded")
+
+    fun fieldState(q: Any?): String {
+        if (q !is JSONObject || q.v("status") !is String) return "absent"
+        if (q.opt("reason") == "conflicting") return "conflicting"
+        val st = q.getString("status")
+        if (st == "reported" || st == "derived") return st
+        if (st == "unavailable") { val r = q.v("reason"); return if (r is String && r in UNAVAILABLE_ONLY) r else "unclassified" }
+        return "absent"
+    }
+    private fun hasValue(q: Any?) = q is JSONObject && (q.opt("status") == "reported" || q.opt("status") == "derived")
+    private fun channelsState(rec: JSONObject) = if ((rec.v("channels") as? JSONArray)?.objects()?.any { hasValue(it.v("wavelength")) } == true) "reported" else "absent"
+
+    val PROFILE_LABEL = mapOf("broadband_circadian" to "Broadband white light or daylight (circadian)", "narrowband_visible" to "Narrowband visible light",
+        "tissue_pbm" to "Red or near-infrared on tissue (photobiomodulation)", "uv" to "Ultraviolet", "thermal_ir" to "Far infrared or heat",
+        "observational_or_review" to "Observational study or review (study-level summary)")
+    data class Req(val key: String, val label: String, val fields: List<String>)
+    val REQUIREMENTS: Map<String, List<Req>> = mapOf(
+        "broadband_circadian" to listOf(Req("spectrum", "Spectrum or spectral metric", listOf("spd", "melanopic_edi")), Req("amount", "Light at the eye (illuminance or melanopic EDI)", listOf("illuminance", "melanopic_edi")),
+            Req("timing", "Timing relative to sleep or wake", listOf("time_of_day")), Req("duration", "Exposure duration", listOf("duration")), Req("schedule", "Frequency or study period", listOf("frequency", "period"))),
+        "narrowband_visible" to listOf(Req("wavelength", "Peak wavelength or channels", listOf("wavelength", "channels")), Req("amount", "Measured optical amount", listOf("irradiance", "illuminance", "energy_density", "spectral_irradiance")),
+            Req("geometry", "Geometry (distance, area or measurement plane)", listOf("distance", "area", "measurement_location")), Req("duration", "Exposure duration", listOf("duration")), Req("timing", "Timing (time of day or frequency)", listOf("time_of_day", "frequency"))),
+        "tissue_pbm" to listOf(Req("wavelength", "Optical bands", listOf("wavelength", "channels")), Req("dose", "Irradiance or fluence", listOf("irradiance", "energy_density")), Req("duration", "Exposure duration", listOf("duration")),
+            Req("geometry", "Area, spot or distance", listOf("area", "distance", "source_dimensions")), Req("site", "Anatomical site", listOf("anatomical_location")), Req("schedule", "Frequency or treatment period", listOf("frequency", "period"))),
+        "uv" to listOf(Req("spectrum", "Waveband or spectrum", listOf("wavelength", "spd", "channels")), Req("dose", "Stated exposure quantity", listOf("energy_density", "irradiance", "weighted_dose", "spectral_irradiance")),
+            Req("duration", "Exposure duration or dose schedule", listOf("duration", "weighted_dose")), Req("site", "Exposed site", listOf("anatomical_location")), Req("schedule", "Frequency or treatment period", listOf("frequency", "period"))),
+        "thermal_ir" to listOf(Req("thermal", "Thermal condition", listOf("thermal_condition")), Req("duration", "Exposure duration", listOf("duration")), Req("schedule", "Frequency or treatment period", listOf("frequency", "period"))),
+    )
+    private fun satisfies(st: String) = st in listOf("reported", "derived", "not_applicable")
+
+    data class FieldState(val field: String, val state: String, val value: Boolean)
+    data class ReqGroup(val key: String, val label: String, val fields: List<String>, val states: List<FieldState>, val satisfied: Boolean, val notApplicable: Boolean)
+    data class Missing(val key: String, val label: String, val states: List<FieldState>)
+    data class Completeness(val profile: String?, val kind: String, val complete: Boolean, val groups: List<ReqGroup>, val missing: List<Missing>)
+
+    fun recordCompleteness(rec: JSONObject): Completeness {
+        val pp = rec.v("parameter_profile")
+        val profile = if (pp is String && (REQUIREMENTS.containsKey(pp) || pp == "observational_or_review")) pp else null
+        if (profile == null) return Completeness(null, "legacy", legacyComplete(rec), emptyList(), emptyList())
+        if (profile == "observational_or_review") return Completeness(profile, "summary", false, emptyList(), emptyList())
+        val groups = REQUIREMENTS.getValue(profile).map { g ->
+            val states = g.fields.map { f ->
+                val st = if (f == "channels") channelsState(rec) else fieldState(rec.v(f))
+                FieldState(f, st, if (f != "channels" && st == "conflicting") hasValue(rec.v(f)) else satisfies(st) && st != "not_applicable")
+            }
+            val ok = states.any { satisfies(it.state) || (it.state == "conflicting" && it.value) }
+            ReqGroup(g.key, g.label, g.fields, states, ok, ok && states.none { it.value })
+        }
+        val missing = groups.filter { !it.satisfied }.map { Missing(it.key, it.label, it.states) }
+        return Completeness(profile, if (missing.isEmpty()) "complete" else "insufficient", missing.isEmpty(), groups, missing)
+    }
+
+    fun readOnly(rec: JSONObject) = highRisk(rec) || rec.opt("protocol_type") == "clinical"
+    private val SUMMARY_BASIS = listOf("evidence_synthesis", "observational_association", "exposure_limit")
+    fun isStudySummary(rec: JSONObject) = rec.opt("parameter_profile") == "observational_or_review" || rec.opt("exposure_basis") in SUMMARY_BASIS
 
     fun recommendationCategory(rec: JSONObject) = if (rec.opt("status") == "approved" && verif(rec) == "approved_for_guidance") "reviewed" else "not_approved"
 
@@ -720,6 +849,27 @@ object Kb {
         if (isNum(v)) return Range(d(v) * f, d(v) * f)
         if (isPair(v)) return Range(d((v as JSONArray).get(0)) * f, d(v.get(1)) * f)
         return null
+    }
+
+    /** A quantity with its state, original notation, measurement place, uncertainty and reason (record details and summaries). */
+    fun describeQuantity(q: Any?): String {
+        val st = fieldState(q)
+        if (st == "absent") return "Not recorded"
+        q as JSONObject
+        val bits = mutableListOf<String>()
+        val base = if (hasValue(q)) formatQuantity(q) else FIELD_STATE_LABEL.getValue(st)
+        if (st == "conflicting" && hasValue(q)) bits += "conflicting or unresolved"
+        (q.v("original") as? String)?.takeIf { it.isNotBlank() }?.let { bits += "as printed: $it" }
+        (q.v("measurement_location") as? String)?.takeIf { it.isNotBlank() }?.let { bits += "measured at $it" }
+        val u = q.v("uncertainty") as? JSONObject
+        if (u != null && u.v("kind") is String) {
+            val v = u.v("value")
+            val uv = if (isNum(v)) fmt(d(v)) else if (v is JSONArray && v.length() == 2) "${fmt(d(v.get(0)))}–${fmt(d(v.get(1)))}" else ""
+            val note = (u.v("note") as? String)?.ifEmpty { null }
+            bits += "${u.getString("kind")}${if (uv.isNotEmpty()) " $uv" else ""}${if (note != null) " ($note)" else ""}"
+        }
+        (q.v("reason_note") as? String)?.takeIf { it.isNotBlank() }?.let { bits += it }
+        return if (bits.isNotEmpty()) "$base (${bits.joinToString("; ")})" else base
     }
 
     fun formatQuantity(q: Any?): String {
@@ -830,8 +980,8 @@ object Kb {
         "luminance" to "Luminance", "duration" to "Exposure duration", "energy_density" to "Energy density", "area" to "Illuminated area", "distance" to "Exposure distance")
 
     data class Row(val kind: String, val label: String, val required: String, val lo: Double?, val hi: Double?, val outcome: Int, val device: String,
-                   val difference: Double? = null, val ratio: Double? = null, val derived: Boolean = false, val dark: List<String> = emptyList(), val tolerance: Double? = null)
-    data class Feasibility(val overall: String, val rows: List<Row>, val missing: List<String>, val hardware: List<String>, val synthetic: Boolean)
+                   val difference: Double? = null, val ratio: Double? = null, val derived: Boolean = false, val dark: List<String> = emptyList(), val tolerance: Double? = null, val channel: String? = null)
+    data class Feasibility(val overall: String, val rows: List<Row>, val missing: List<String>, val hardware: List<String>, val synthetic: Boolean, val notes: List<String> = emptyList())
 
     fun feasibility(core: FeasCore, spec: Spec, rec: JSONObject, cap: Capabilities, index: Index? = null): Feasibility {
         val rows = mutableListOf<Row>()
@@ -844,16 +994,35 @@ object Kb {
             if (wl.lo == wl.hi) { val half = if (bw != null) bw.hi / 2 else WAVELENGTH_TOL_NM; wlo = wl.lo - half; whi = wl.hi + half } else { wlo = wl.lo; whi = wl.hi }
         }
         core.fill(2, cap.peaks)
-        val wOut = when {
-            dark.isNotEmpty() -> NOT_PHYSICAL
-            wl != null -> core.feasWavelength(1, wlo!!, whi!!, cap.wavelengthStatus)
-            regions.isNotEmpty() -> NOT_REQUIRED
-            else -> PROTOCOL_INCOMPLETE
+        val devPeaks = if (cap.peaks.isNotEmpty()) "${cap.peaks.joinToString(", ") { jsNum(it) }} nm" else "Unavailable"
+        // v0.5.1: discrete channels are judged one by one, so every channel must be met.
+        val chans = (rec.v("channels") as? JSONArray)?.objects()?.filter { canonicalRange(spec, it.v("wavelength"), "wavelength") != null } ?: emptyList()
+        if (chans.isNotEmpty()) {
+            var anyDark = false
+            for (c in chans) {
+                val cw = canonicalRange(spec, c.v("wavelength"), "wavelength")!!
+                val cb = canonicalRange(spec, c.v("bandwidth"), "bandwidth")
+                var lo = cw.lo; var hi = cw.hi
+                if (cw.lo == cw.hi) { val half = if (cb != null) cb.hi / 2 else WAVELENGTH_TOL_NM; lo = cw.lo - half; hi = cw.hi + half }
+                val cDark = core.feasEmitted(lo, hi) == 0
+                if (cDark) anyDark = true
+                val o = if (cDark) NOT_PHYSICAL else core.feasWavelength(1, lo, hi, cap.wavelengthStatus)
+                val lab = jsStr(c.v("label"))
+                rows += Row("wavelength", "${KIND_LABEL.getValue("wavelength")} ($lab)", formatQuantity(c.v("wavelength")), lo, hi, o, devPeaks,
+                    tolerance = if (cw.lo == cw.hi && cb == null) WAVELENGTH_TOL_NM else null, channel = lab)
+            }
+            if (dark.isNotEmpty() && !anyDark) rows += Row("wavelength", KIND_LABEL.getValue("wavelength"), regions.joinToString(", ") { spec.regionByCode.getValue(it).name }, null, null, NOT_PHYSICAL, devPeaks, dark = dark)
+        } else {
+            val wOut = when {
+                dark.isNotEmpty() -> NOT_PHYSICAL
+                wl != null -> core.feasWavelength(1, wlo!!, whi!!, cap.wavelengthStatus)
+                regions.isNotEmpty() -> NOT_REQUIRED
+                else -> PROTOCOL_INCOMPLETE
+            }
+            rows += Row("wavelength", KIND_LABEL.getValue("wavelength"),
+                if (wl != null) formatQuantity(rec.v("wavelength")) else if (regions.isNotEmpty()) regions.joinToString(", ") { spec.regionByCode.getValue(it).name } else "Unavailable",
+                wlo, whi, wOut, devPeaks, dark = dark, tolerance = if (wl != null && wl.lo == wl.hi && bw == null) WAVELENGTH_TOL_NM else null)
         }
-        rows += Row("wavelength", KIND_LABEL.getValue("wavelength"),
-            if (wl != null) formatQuantity(rec.v("wavelength")) else if (regions.isNotEmpty()) regions.joinToString(", ") { spec.regionByCode.getValue(it).name } else "Unavailable",
-            wlo, whi, wOut, if (cap.peaks.isNotEmpty()) "${cap.peaks.joinToString(", ") { jsNum(it) }} nm" else "Unavailable",
-            dark = dark, tolerance = if (wl != null && wl.lo == wl.hi && bw == null) WAVELENGTH_TOL_NM else null)
         if (rec.has("bandwidth")) rows += Row("bandwidth", KIND_LABEL.getValue("bandwidth"), formatQuantity(rec.v("bandwidth")), if (bw != null) 0.0 else null, bw?.hi,
             core.feasParam(2, if (bw != null) 1 else 0, 0.0, bw?.hi ?: 0.0, cap.bandwidthStatus, 0.0, 0.0), "Unavailable")
         if (rec.has("spd")) {
@@ -903,7 +1072,14 @@ object Kb {
         }
         core.fill(2, rows.map { FEAS_KIND.getValue(it.kind).toDouble() })
         core.fill(3, rows.map { it.outcome.toDouble() })
-        val overall = OVERALL[core.feasOverall()] ?: "insufficient"
+        var overall = OVERALL[core.feasOverall()] ?: "insufficient"
+        val notes = mutableListOf<String>()
+        if (isStudySummary(rec)) { overall = "insufficient"; notes += "Study-level summary, not a reproducible protocol: nothing to reproduce on a device." }
+        if (hasValue(rec.v("melanopic_edi"))) {
+            notes += "Melanopic EDI is reported; no device profile holds a measured melanopic EDI, so this cannot be judged. Photopic illuminance alone does not establish melanopic equivalence."
+            if (overall == "achievable") overall = "insufficient"
+        }
+        if (readOnly(rec)) notes += "Read-only: clinical or high-risk record. The app never runs it, whatever the device can do."
         val missing = rows.filter { it.outcome == DEVICE_UNAVAILABLE || it.outcome == DEVICE_NOT_VALIDATED }.map { it.kind }
         val hardware = mutableListOf<String>()
         for (r in dark) hardware += "A dedicated ${spec.regionByCode.getValue(r).name} source: consumer displays emit visible light (400 to 750 nm) only."
@@ -911,7 +1087,62 @@ object Kb {
             val n = (h as? String)?.let { index.records[it] } ?: continue
             if (n.rec.opt("kind") != "consumer_display") hardware += "${n.title} (${jsStr(n.rec.opt("kind")).replace("_", " ")}), named by the protocol."
         }
-        return Feasibility(overall, rows, missing, hardware, cap.synthetic || rec.opt("synthetic") == true)
+        return Feasibility(overall, rows, missing, hardware, cap.synthetic || rec.opt("synthetic") == true, notes)
+    }
+
+    // ---------- study-specific hardware assessment (v0.5.1) ----------
+
+    val HW_CLASS_ORDER = listOf("used_in_study", "candidate_unverified", "physically_compatible", "partial_or_incompatible", "clinical_only")
+    val HW_CLASS_LABEL = mapOf("used_in_study" to "Hardware used in the cited study", "candidate_unverified" to "Candidate hardware, unverified",
+        "physically_compatible" to "Physical compatibility established by measurement", "partial_or_incompatible" to "Partial or incompatible", "clinical_only" to "Clinical-only or high-risk")
+    const val HW_HEADING = "Study-specific hardware assessment"
+
+    data class HwProto(val id: String, val title: String)
+    data class HwItem(val hardware: String, val name: String, val kind: String?, val storedClass: String?, val shownClass: String, val protocols: List<HwProto>, val reason: String, val measurement: String?, val note: String?)
+    data class HwGroup(val cls: String, val label: String, val items: List<HwItem>)
+
+    /** See web/js/knowledge.js hardwareAssessment: displays are shown as physically compatible only with validated, achievable feasibility for every linked protocol. */
+    fun hardwareAssessment(index: Index, rec: JSONObject, judge: ((String, JSONObject) -> String?)? = null): List<HwGroup> {
+        val list = rec.v("hardware_assessment") as? JSONArray ?: return emptyList()
+        val items = list.objects().map { it ->
+            val hid = jsStr(it.v("hardware"))
+            val h = index.records[hid]
+            val hw = h?.rec
+            val protos = ((it.v("protocols") as? JSONArray)?.items() ?: emptyList()).filterIsInstance<String>().filter { p -> index.records.containsKey(p) }
+            val stored = it.v("class") as? String
+            var shown = if (stored != null && stored in HW_CLASS_ORDER) stored else "candidate_unverified"
+            var note: String? = null
+            if (shown == "physically_compatible" && hw != null && hw.opt("kind") == "consumer_display") {
+                val dev = hw.v("device_profile") as? String
+                val ok = dev != null && judge != null && protos.isNotEmpty() && protos.all { p -> judge(dev, index.records.getValue(p).rec) == "achievable" }
+                if (!ok) { shown = "candidate_unverified"; note = "Measurement pending: the device's validated calibration does not show the published requirements met." }
+            }
+            HwItem(hid, h?.title ?: hid, hw?.v("kind") as? String, stored, shown, protos.map { p -> HwProto(p, index.records.getValue(p).title) },
+                it.v("reason") as? String ?: "", it.v("measurement") as? String, note)
+        }
+        return HW_CLASS_ORDER.map { c -> HwGroup(c, HW_CLASS_LABEL.getValue(c), items.filter { it.shownClass == c }) }.filter { it.items.isNotEmpty() }
+    }
+
+    /** One channel, arm or hardware item as one line of text. */
+    fun structText(index: Index, struct: String, it: JSONObject): String {
+        fun t(x: String) = index.records[x]?.title ?: x
+        return when (struct) {
+            "channel" -> {
+                val extra = listOf("bandwidth", "irradiance", "spectral_irradiance", "energy_density", "optical_power").filter { k -> it.v(k) is JSONObject }.map { k -> "${k.replace("_", " ")} ${describeQuantity(it.v(k))}" }
+                "${jsStr(it.v("label"))}: ${describeQuantity(it.v("wavelength"))}${if (extra.isNotEmpty()) ", ${extra.joinToString(", ")}" else ""}"
+            }
+            "arm" -> {
+                val n = it.v("n")
+                val desc = (it.v("description") as? String)?.ifEmpty { null }
+                "${jsStr(it.v("label"))} (${(it.v("role") as? String ?: "").replace("_", " ")}${if (isInt(n)) ", n = ${jsNum(d(n))}" else ""})${if (desc != null) ": $desc" else ""}${(it.v("protocol") as? String)?.let { p -> " [$p]" } ?: ""}"
+            }
+            "hardware_item" -> {
+                val reason = (it.v("reason") as? String)?.ifEmpty { null }
+                val c = it.v("class")
+                "${t(jsStr(it.v("hardware")))}: ${HW_CLASS_LABEL[c as? String] ?: jsStr(c)}${if (reason != null) " ($reason)" else ""}"
+            }
+            else -> ""
+        }
     }
 
     // ---------- exports ----------
@@ -987,7 +1218,8 @@ object Kb {
             val v = r.rec.v(f.name)
             if (v == null || f.name == t.titleField) continue
             val s: String? = when {
-                f.type in listOf("quantity", "tquantity", "spd") -> formatQuantity(v)
+                f.type in listOf("quantity", "tquantity", "spd") -> if (v is JSONObject && listOf("reason", "original", "measurement_location", "uncertainty", "reason_note").any { k -> v.v(k).let { x -> x != null && x != "" && x != false && !(x is Number && x.toDouble() == 0.0) } }) describeQuantity(v) else formatQuantity(v)
+                f.type == "objects" -> if (v is JSONArray && v.length() > 0) v.objects().joinToString("; ") { structText(index, f.struct!!, it) } else null
                 v is JSONArray -> if (v.length() > 0) v.items().joinToString("; ") { jsStr(it) } else null
                 v is JSONObject -> null
                 else -> jsStr(v)
@@ -995,6 +1227,11 @@ object Kb {
             if (!s.isNullOrEmpty()) lines += "- ${f.name.replace("_", " ")}: $s"
         }
         lines += "- verification: ${verif(r.rec)}"
+        if (r.type == "protocols") {
+            val c = recordCompleteness(r.rec)
+            if (c.kind == "summary") lines += "- completeness: ${PROFILE_LABEL.getValue(c.profile!!)}: study-level summary, not a reproducible protocol"
+            else if (c.kind != "legacy") lines += "- completeness: ${PROFILE_LABEL.getValue(c.profile!!)}: ${if (c.complete) "complete for this kind of study" else "missing ${c.missing.joinToString("; ") { m -> "${m.label} (${m.states.joinToString(", ") { x -> "${x.field.replace("_", " ")}: ${FIELD_STATE_LABEL.getValue(x.state)}" }})" }}"}"
+        }
         val rel = related(index, id).filter { index.records.containsKey(it.id) }
         if (rel.isNotEmpty()) {
             lines += ""; lines += "Related records:"

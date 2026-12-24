@@ -229,7 +229,26 @@
       "evidence": "established_clinical_or_guideline",
       "certainty": "not_assessed",
       "uncertainties": [],
-      "related_modes": []
+      "related_modes": [],
+      "population": null,
+      "sample_size": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "count",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "control": null,
+      "endpoint": null,
+      "result": null,
+      "result_uncertainty": null,
+      "result_type": null,
+      "limitations": [],
+      "adverse_findings": [],
+      "attributed_certainty": null
     }
   ],
   "protocols": [
@@ -432,7 +451,87 @@
       "evidence": "established_clinical_or_guideline",
       "certainty": "not_assessed",
       "consumer_display_feasibility": "unknown",
-      "related_modes": []
+      "related_modes": [],
+      "parameter_profile": null,
+      "exposure_basis": null,
+      "channels": null,
+      "spectral_irradiance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "uW/cm2/nm",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "optical_power": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "mW",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "total_energy": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "J",
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "source_dimensions": {
+        "status": "unavailable",
+        "value": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "measurement_location": {
+        "status": "unavailable",
+        "value": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "pulsing": {
+        "status": "unavailable",
+        "value": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "weighted_dose": {
+        "status": "unavailable",
+        "value": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "thermal_condition": {
+        "status": "unavailable",
+        "value": null,
+        "provenance": {
+          "publication": null,
+          "location": null,
+          "note": null
+        }
+      },
+      "arms": null,
+      "split_from": null
     }
   ],
   "recommendations": [
@@ -556,7 +655,8 @@
       "contraindications": [],
       "ocular": false,
       "status": "draft",
-      "related_modes": []
+      "related_modes": [],
+      "hardware_assessment": null
     }
   ],
   "contraindications": [

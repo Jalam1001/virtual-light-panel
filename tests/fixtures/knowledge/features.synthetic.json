@@ -1,0 +1,1439 @@
+{
+  "schema": "vlp-knowledge/1",
+  "dataset": {
+    "id": "synthetic-features",
+    "title": "SYNTHETIC v0.5.1 feature fixtures (field states, channels, arms, hardware assessment)",
+    "version": "1.0.0",
+    "kind": "full",
+    "synthetic": true,
+    "created_at": "2026-12-23",
+    "license": "MIT (test fixture)",
+    "provenance": {
+      "prepared_by": "SYNTHETIC fixture generator",
+      "source": "scripts/make-kb-fixtures.mjs",
+      "note": "Software test fixture. Not scientific data."
+    }
+  },
+  "publications": [
+    {
+      "id": "PUB-SYN-F",
+      "synthetic": true,
+      "verification": {
+        "status": "unreviewed",
+        "note": "SYNTHETIC test record"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "title": "SYNTHETIC publication F (software test record, not a real study)",
+      "authors": [
+        "Synthetic Author F1",
+        "Synthetic Author F2"
+      ],
+      "year": 2001,
+      "journal": "SYNTHETIC Journal of Test Fixtures",
+      "doi": null,
+      "pmid": null,
+      "url": "https://example.org/synthetic/publication-f",
+      "study_design": "randomized_controlled_trial",
+      "population": "SYNTHETIC population",
+      "sample_size": {
+        "status": "reported",
+        "value": 20,
+        "unit": "count",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC abstract"
+        }
+      },
+      "findings": [
+        "SYNTHETIC finding F"
+      ],
+      "limitations": [
+        "SYNTHETIC: not a real study"
+      ],
+      "evidence": "controlled_human",
+      "certainty": "not_assessed"
+    }
+  ],
+  "effects": [
+    {
+      "id": "EFF-SYN-DETAIL",
+      "synthetic": true,
+      "verification": {
+        "status": "unreviewed",
+        "note": "SYNTHETIC test record"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "title": "SYNTHETIC effect with study details",
+      "regions": [
+        "red"
+      ],
+      "target": "TGT-SYN-SKIN",
+      "response": "SYNTHETIC response",
+      "direction": "beneficial",
+      "objectives": [
+        "OBJ-THERAPEUTIC"
+      ],
+      "publications": [
+        "PUB-SYN-F"
+      ],
+      "evidence": "controlled_human",
+      "certainty": "not_assessed",
+      "population": "SYNTHETIC adults",
+      "sample_size": {
+        "status": "reported",
+        "value": 40,
+        "unit": "count",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC abstract"
+        }
+      },
+      "control": "SYNTHETIC sham light",
+      "endpoint": "SYNTHETIC score at week 4",
+      "result": "SYNTHETIC 12 versus 9 points",
+      "result_uncertainty": "SYNTHETIC 95% CI 1 to 5",
+      "result_type": "positive",
+      "limitations": [
+        "SYNTHETIC small sample"
+      ],
+      "adverse_findings": [
+        "SYNTHETIC mild warmth"
+      ],
+      "attributed_certainty": "SYNTHETIC GRADE low (the review's own rating)"
+    },
+    {
+      "id": "EFF-SYN-NULL",
+      "synthetic": true,
+      "verification": {
+        "status": "unreviewed",
+        "note": "SYNTHETIC test record"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "title": "SYNTHETIC null result",
+      "regions": [
+        "green"
+      ],
+      "target": "TGT-SYN-RETINA",
+      "response": "SYNTHETIC no difference",
+      "direction": "context_dependent",
+      "objectives": [
+        "OBJ-OPTIMIZATION"
+      ],
+      "publications": [
+        "PUB-SYN-F"
+      ],
+      "evidence": "controlled_human",
+      "certainty": "not_assessed",
+      "result": "SYNTHETIC no difference",
+      "result_type": "null"
+    }
+  ],
+  "protocols": [
+    {
+      "id": "PRO-SYN-BLUERED",
+      "synthetic": true,
+      "verification": {
+        "status": "source_verified",
+        "note": "SYNTHETIC: status set only to test the display rules"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "title": "SYNTHETIC protocol: blue and red channels on tissue",
+      "protocol_type": "experimental",
+      "objective": "OBJ-OPTIMIZATION",
+      "conditions": [],
+      "target": "TGT-SYN-SKIN",
+      "publications": [
+        "PUB-SYN-F"
+      ],
+      "regions": [
+        "violet_blue",
+        "red"
+      ],
+      "wavelength": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm",
+        "reason": "not_applicable",
+        "reason_note": "SYNTHETIC: two discrete channels, see channels"
+      },
+      "bandwidth": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm"
+      },
+      "spd": {
+        "status": "unavailable",
+        "value": null
+      },
+      "irradiance": {
+        "status": "reported",
+        "value": 0.04,
+        "unit": "mW/cm2",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        },
+        "measurement_location": "SYNTHETIC skin surface",
+        "uncertainty": {
+          "kind": "sd",
+          "value": 0.005,
+          "note": "SYNTHETIC"
+        }
+      },
+      "illuminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "lx"
+      },
+      "luminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cd/m2"
+      },
+      "duration": {
+        "status": "reported",
+        "value": 10,
+        "unit": "min",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "energy_density": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "J/cm2"
+      },
+      "area": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm2",
+        "reason": "not_reported",
+        "reason_note": "SYNTHETIC: area not given"
+      },
+      "distance": {
+        "status": "reported",
+        "value": 100,
+        "unit": "mm",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "orientation": {
+        "status": "unavailable",
+        "value": null
+      },
+      "anatomical_location": {
+        "status": "reported",
+        "value": "SYNTHETIC forearm",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC methods"
+        }
+      },
+      "time_of_day": {
+        "status": "unavailable",
+        "value": null
+      },
+      "frequency": {
+        "status": "reported",
+        "value": "SYNTHETIC daily",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC methods"
+        }
+      },
+      "period": {
+        "status": "unavailable",
+        "value": null
+      },
+      "population": {
+        "status": "unavailable",
+        "value": null
+      },
+      "ocular": false,
+      "outcomes": [
+        "SYNTHETIC outcome"
+      ],
+      "adverse_effects": [],
+      "contraindications": [],
+      "equipment": [
+        "HW-SYN-DISPLAY"
+      ],
+      "evidence": "controlled_human",
+      "certainty": "not_assessed",
+      "consumer_display_feasibility": "unknown",
+      "related_modes": [],
+      "parameter_profile": "tissue_pbm",
+      "exposure_basis": "trial_arm",
+      "channels": [
+        {
+          "label": "SYNTHETIC blue",
+          "wavelength": {
+            "status": "reported",
+            "value": 450,
+            "unit": "nm",
+            "provenance": {
+              "publication": "PUB-SYN-F",
+              "location": "SYNTHETIC table 2"
+            }
+          },
+          "bandwidth": {
+            "status": "reported",
+            "value": 20,
+            "unit": "nm",
+            "provenance": {
+              "publication": "PUB-SYN-F",
+              "location": "SYNTHETIC table 2"
+            }
+          }
+        },
+        {
+          "label": "SYNTHETIC red",
+          "wavelength": {
+            "status": "reported",
+            "value": 630,
+            "unit": "nm",
+            "provenance": {
+              "publication": "PUB-SYN-F",
+              "location": "SYNTHETIC table 2"
+            }
+          },
+          "bandwidth": {
+            "status": "reported",
+            "value": 20,
+            "unit": "nm",
+            "provenance": {
+              "publication": "PUB-SYN-F",
+              "location": "SYNTHETIC table 2"
+            }
+          },
+          "irradiance": {
+            "status": "reported",
+            "value": 0.04,
+            "unit": "mW/cm2",
+            "provenance": {
+              "publication": "PUB-SYN-F",
+              "location": "SYNTHETIC table 2"
+            }
+          }
+        }
+      ],
+      "source_dimensions": {
+        "status": "reported",
+        "value": "SYNTHETIC 10 x 10 cm panel",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC methods"
+        }
+      },
+      "pulsing": {
+        "status": "reported",
+        "value": "SYNTHETIC continuous",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC methods"
+        }
+      },
+      "arms": [
+        {
+          "label": "SYNTHETIC light arm",
+          "role": "intervention",
+          "n": 20,
+          "description": "SYNTHETIC blue and red"
+        },
+        {
+          "label": "SYNTHETIC sham arm",
+          "role": "placebo",
+          "n": 20,
+          "protocol": "PRO-SYN-670"
+        }
+      ]
+    },
+    {
+      "id": "PRO-SYN-670",
+      "synthetic": true,
+      "verification": {
+        "status": "source_verified",
+        "note": "SYNTHETIC: status set only to test the display rules"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "title": "SYNTHETIC protocol: single 670 nm band on tissue",
+      "protocol_type": "experimental",
+      "objective": "OBJ-OPTIMIZATION",
+      "conditions": [],
+      "target": "TGT-SYN-SKIN",
+      "publications": [
+        "PUB-SYN-F"
+      ],
+      "regions": [
+        "red"
+      ],
+      "wavelength": {
+        "status": "reported",
+        "value": 670,
+        "unit": "nm",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "bandwidth": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm"
+      },
+      "spd": {
+        "status": "unavailable",
+        "value": null
+      },
+      "irradiance": {
+        "status": "reported",
+        "value": 0.04,
+        "unit": "mW/cm2",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "illuminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "lx"
+      },
+      "luminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cd/m2"
+      },
+      "duration": {
+        "status": "reported",
+        "value": 600,
+        "unit": "s",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "energy_density": {
+        "status": "reported",
+        "value": 0.024,
+        "unit": "J/cm2",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        },
+        "reason": "conflicting",
+        "reason_note": "SYNTHETIC: table and text differ",
+        "original": "SYNTHETIC 24 mJ/cm2"
+      },
+      "area": {
+        "status": "reported",
+        "value": 800,
+        "unit": "cm2",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "distance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm"
+      },
+      "orientation": {
+        "status": "unavailable",
+        "value": null
+      },
+      "anatomical_location": {
+        "status": "reported",
+        "value": "SYNTHETIC upper back",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC methods"
+        }
+      },
+      "time_of_day": {
+        "status": "unavailable",
+        "value": null
+      },
+      "frequency": {
+        "status": "unavailable",
+        "value": null
+      },
+      "period": {
+        "status": "reported",
+        "value": "SYNTHETIC one session",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC methods"
+        }
+      },
+      "population": {
+        "status": "unavailable",
+        "value": null
+      },
+      "ocular": false,
+      "outcomes": [
+        "SYNTHETIC outcome"
+      ],
+      "adverse_effects": [],
+      "contraindications": [],
+      "equipment": [
+        "HW-SYN-DISPLAY"
+      ],
+      "evidence": "controlled_human",
+      "certainty": "not_assessed",
+      "consumer_display_feasibility": "unknown",
+      "related_modes": [],
+      "parameter_profile": "tissue_pbm",
+      "exposure_basis": "experimental_condition",
+      "split_from": "PRO-SYN-RED",
+      "optical_power": {
+        "status": "reported",
+        "value": 32,
+        "unit": "mW",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "total_energy": {
+        "status": "reported",
+        "value": 19.2,
+        "unit": "J",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      }
+    },
+    {
+      "id": "PRO-SYN-BROADBAND",
+      "synthetic": true,
+      "verification": {
+        "status": "source_verified",
+        "note": "SYNTHETIC: status set only to test the display rules"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "title": "SYNTHETIC protocol: broadband white light at the eye",
+      "protocol_type": "experimental",
+      "objective": "OBJ-OPTIMIZATION",
+      "conditions": [],
+      "target": "TGT-SYN-RETINA",
+      "publications": [
+        "PUB-SYN-F"
+      ],
+      "regions": [
+        "violet_blue",
+        "green",
+        "yellow_amber",
+        "red"
+      ],
+      "wavelength": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm",
+        "reason": "not_applicable",
+        "reason_note": "SYNTHETIC: broadband white light has no single wavelength"
+      },
+      "bandwidth": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm",
+        "reason": "not_applicable",
+        "reason_note": "SYNTHETIC: broadband"
+      },
+      "spd": {
+        "status": "reported",
+        "description": "SYNTHETIC 4000 K white LED, spectrum in figure 1",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC figure 1"
+        }
+      },
+      "irradiance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "mW/cm2",
+        "reason": "not_applicable",
+        "reason_note": "SYNTHETIC: reported photometrically"
+      },
+      "illuminance": {
+        "status": "reported",
+        "value": 100,
+        "unit": "lx",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        },
+        "measurement_location": "SYNTHETIC eye level, vertical plane"
+      },
+      "luminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cd/m2"
+      },
+      "duration": {
+        "status": "reported",
+        "value": 2,
+        "unit": "h",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "energy_density": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "J/cm2"
+      },
+      "area": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm2"
+      },
+      "distance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm"
+      },
+      "orientation": {
+        "status": "unavailable",
+        "value": null
+      },
+      "anatomical_location": {
+        "status": "unavailable",
+        "value": null
+      },
+      "time_of_day": {
+        "status": "reported",
+        "value": "SYNTHETIC 2 h before bedtime",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC methods"
+        }
+      },
+      "frequency": {
+        "status": "reported",
+        "value": "SYNTHETIC one evening",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC methods"
+        }
+      },
+      "period": {
+        "status": "unavailable",
+        "value": null
+      },
+      "population": {
+        "status": "unavailable",
+        "value": null
+      },
+      "ocular": false,
+      "outcomes": [
+        "SYNTHETIC outcome"
+      ],
+      "adverse_effects": [],
+      "contraindications": [],
+      "equipment": [
+        "HW-SYN-DISPLAY"
+      ],
+      "evidence": "controlled_human",
+      "certainty": "not_assessed",
+      "consumer_display_feasibility": "unknown",
+      "related_modes": [],
+      "parameter_profile": "broadband_circadian",
+      "exposure_basis": "experimental_condition",
+      "tags": [
+        "broadband"
+      ],
+      "melanopic_edi": {
+        "status": "reported",
+        "value": 60,
+        "unit": "lx",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "measurement_location": {
+        "status": "reported",
+        "value": "SYNTHETIC corneal plane",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC methods"
+        }
+      }
+    },
+    {
+      "id": "PRO-SYN-NARROW",
+      "synthetic": true,
+      "verification": {
+        "status": "source_verified",
+        "note": "SYNTHETIC: status set only to test the display rules"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "title": "SYNTHETIC protocol: narrowband green without an amount",
+      "protocol_type": "experimental",
+      "objective": "OBJ-OPTIMIZATION",
+      "conditions": [],
+      "target": "TGT-SYN-RETINA",
+      "publications": [
+        "PUB-SYN-F"
+      ],
+      "regions": [
+        "green"
+      ],
+      "wavelength": {
+        "status": "reported",
+        "value": 530,
+        "unit": "nm",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "bandwidth": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm"
+      },
+      "spd": {
+        "status": "unavailable",
+        "value": null
+      },
+      "irradiance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "mW/cm2",
+        "reason": "source_inaccessible",
+        "reason_note": "SYNTHETIC: table behind a paywall",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 3",
+          "source_url": "https://example.org/synthetic/table-3"
+        }
+      },
+      "illuminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "lx",
+        "reason": "not_reported",
+        "reason_note": "SYNTHETIC: not given"
+      },
+      "luminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cd/m2"
+      },
+      "duration": {
+        "status": "reported",
+        "value": 30,
+        "unit": "min",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "energy_density": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "J/cm2"
+      },
+      "area": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm2"
+      },
+      "distance": {
+        "status": "reported",
+        "value": 50,
+        "unit": "cm",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "orientation": {
+        "status": "unavailable",
+        "value": null
+      },
+      "anatomical_location": {
+        "status": "unavailable",
+        "value": null
+      },
+      "time_of_day": {
+        "status": "reported",
+        "value": "SYNTHETIC evening",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC methods"
+        }
+      },
+      "frequency": {
+        "status": "unavailable",
+        "value": null
+      },
+      "period": {
+        "status": "unavailable",
+        "value": null
+      },
+      "population": {
+        "status": "unavailable",
+        "value": null
+      },
+      "ocular": false,
+      "outcomes": [
+        "SYNTHETIC outcome"
+      ],
+      "adverse_effects": [],
+      "contraindications": [],
+      "equipment": [
+        "HW-SYN-DISPLAY"
+      ],
+      "evidence": "controlled_human",
+      "certainty": "not_assessed",
+      "consumer_display_feasibility": "unknown",
+      "related_modes": [],
+      "parameter_profile": "narrowband_visible",
+      "exposure_basis": "experimental_condition"
+    },
+    {
+      "id": "PRO-SYN-REVIEW",
+      "synthetic": true,
+      "verification": {
+        "status": "source_verified",
+        "note": "SYNTHETIC: status set only to test the display rules"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "title": "SYNTHETIC protocol: pooled review, not one protocol",
+      "protocol_type": "experimental",
+      "objective": "OBJ-OPTIMIZATION",
+      "conditions": [],
+      "target": "TGT-SYN-RETINA",
+      "publications": [
+        "PUB-SYN-F"
+      ],
+      "regions": [
+        "red"
+      ],
+      "wavelength": {
+        "status": "reported",
+        "value": [
+          620,
+          680
+        ],
+        "unit": "nm",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "bandwidth": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm"
+      },
+      "spd": {
+        "status": "unavailable",
+        "value": null
+      },
+      "irradiance": {
+        "status": "reported",
+        "value": 0.04,
+        "unit": "mW/cm2",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "illuminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "lx"
+      },
+      "luminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cd/m2"
+      },
+      "duration": {
+        "status": "reported",
+        "value": 10,
+        "unit": "min",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "energy_density": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "J/cm2"
+      },
+      "area": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm2"
+      },
+      "distance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm"
+      },
+      "orientation": {
+        "status": "unavailable",
+        "value": null
+      },
+      "anatomical_location": {
+        "status": "unavailable",
+        "value": null
+      },
+      "time_of_day": {
+        "status": "unavailable",
+        "value": null
+      },
+      "frequency": {
+        "status": "unavailable",
+        "value": null
+      },
+      "period": {
+        "status": "unavailable",
+        "value": null
+      },
+      "population": {
+        "status": "unavailable",
+        "value": null
+      },
+      "ocular": false,
+      "outcomes": [
+        "SYNTHETIC outcome"
+      ],
+      "adverse_effects": [],
+      "contraindications": [],
+      "equipment": [
+        "HW-SYN-DISPLAY"
+      ],
+      "evidence": "controlled_human",
+      "certainty": "not_assessed",
+      "consumer_display_feasibility": "unknown",
+      "related_modes": [],
+      "parameter_profile": "observational_or_review",
+      "exposure_basis": "evidence_synthesis"
+    },
+    {
+      "id": "PRO-SYN-UVDOSE",
+      "synthetic": true,
+      "verification": {
+        "status": "source_verified",
+        "note": "SYNTHETIC: status set only to test the display rules"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "title": "SYNTHETIC protocol: ultraviolet weighted dose",
+      "protocol_type": "clinical",
+      "objective": "OBJ-OPTIMIZATION",
+      "conditions": [],
+      "target": "TGT-SYN-SKIN",
+      "publications": [
+        "PUB-SYN-F"
+      ],
+      "regions": [
+        "UVB"
+      ],
+      "wavelength": {
+        "status": "reported",
+        "value": 311,
+        "unit": "nm",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "bandwidth": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm"
+      },
+      "spd": {
+        "status": "unavailable",
+        "value": null
+      },
+      "irradiance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "mW/cm2"
+      },
+      "illuminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "lx"
+      },
+      "luminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cd/m2"
+      },
+      "duration": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "s"
+      },
+      "energy_density": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "J/cm2"
+      },
+      "area": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm2"
+      },
+      "distance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm"
+      },
+      "orientation": {
+        "status": "unavailable",
+        "value": null
+      },
+      "anatomical_location": {
+        "status": "reported",
+        "value": "SYNTHETIC whole body",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC methods"
+        }
+      },
+      "time_of_day": {
+        "status": "unavailable",
+        "value": null
+      },
+      "frequency": {
+        "status": "reported",
+        "value": "SYNTHETIC three times a week",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC methods"
+        }
+      },
+      "period": {
+        "status": "unavailable",
+        "value": null
+      },
+      "population": {
+        "status": "unavailable",
+        "value": null
+      },
+      "ocular": false,
+      "outcomes": [
+        "SYNTHETIC outcome"
+      ],
+      "adverse_effects": [],
+      "contraindications": [],
+      "equipment": [
+        "HW-SYN-UV"
+      ],
+      "evidence": "controlled_human",
+      "certainty": "not_assessed",
+      "consumer_display_feasibility": "unknown",
+      "related_modes": [],
+      "parameter_profile": "uv",
+      "exposure_basis": "clinical_guideline_protocol",
+      "weighted_dose": {
+        "status": "reported",
+        "value": "SYNTHETIC 1.3 standard erythema doses",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC methods"
+        }
+      },
+      "spectral_irradiance": {
+        "status": "reported",
+        "value": 30,
+        "unit": "uW/cm2/nm",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        },
+        "original": "SYNTHETIC 30 µW/cm²/nm"
+      }
+    },
+    {
+      "id": "PRO-SYN-HEAT",
+      "synthetic": true,
+      "verification": {
+        "status": "source_verified",
+        "note": "SYNTHETIC: status set only to test the display rules"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "title": "SYNTHETIC protocol: far-infrared heat",
+      "protocol_type": "clinical",
+      "objective": "OBJ-OPTIMIZATION",
+      "conditions": [],
+      "target": "TGT-SYN-SKIN",
+      "publications": [
+        "PUB-SYN-F"
+      ],
+      "regions": [
+        "longwave_IR"
+      ],
+      "wavelength": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm",
+        "reason": "not_reported",
+        "reason_note": "SYNTHETIC: heater band not given"
+      },
+      "bandwidth": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm"
+      },
+      "spd": {
+        "status": "unavailable",
+        "value": null
+      },
+      "irradiance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "mW/cm2"
+      },
+      "illuminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "lx"
+      },
+      "luminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cd/m2"
+      },
+      "duration": {
+        "status": "reported",
+        "value": 15,
+        "unit": "min",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC table 2"
+        }
+      },
+      "energy_density": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "J/cm2"
+      },
+      "area": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm2"
+      },
+      "distance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm"
+      },
+      "orientation": {
+        "status": "unavailable",
+        "value": null
+      },
+      "anatomical_location": {
+        "status": "unavailable",
+        "value": null
+      },
+      "time_of_day": {
+        "status": "unavailable",
+        "value": null
+      },
+      "frequency": {
+        "status": "reported",
+        "value": "SYNTHETIC five days a week",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC methods"
+        }
+      },
+      "period": {
+        "status": "unavailable",
+        "value": null
+      },
+      "population": {
+        "status": "unavailable",
+        "value": null
+      },
+      "ocular": false,
+      "outcomes": [
+        "SYNTHETIC outcome"
+      ],
+      "adverse_effects": [],
+      "contraindications": [],
+      "equipment": [
+        "HW-SYN-DISPLAY"
+      ],
+      "evidence": "controlled_human",
+      "certainty": "not_assessed",
+      "consumer_display_feasibility": "unknown",
+      "related_modes": [],
+      "parameter_profile": "thermal_ir",
+      "exposure_basis": "experimental_condition",
+      "thermal_condition": {
+        "status": "reported",
+        "value": "SYNTHETIC 60 C dry sauna",
+        "provenance": {
+          "publication": "PUB-SYN-F",
+          "location": "SYNTHETIC methods"
+        }
+      }
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "REC-SYN-APP",
+      "synthetic": true,
+      "verification": {
+        "status": "unreviewed",
+        "note": "SYNTHETIC test record"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "title": "SYNTHETIC application with a hardware assessment",
+      "objective": "OBJ-OPTIMIZATION",
+      "conditions": [],
+      "population": "SYNTHETIC population",
+      "supporting_publications": [
+        "PUB-SYN-F"
+      ],
+      "supporting_protocols": [
+        "PRO-SYN-BLUERED",
+        "PRO-SYN-670"
+      ],
+      "supporting_effects": [
+        "EFF-SYN-DETAIL"
+      ],
+      "evidence_summary": "SYNTHETIC summary",
+      "regions": [
+        "violet_blue",
+        "red",
+        "NIR_IRA"
+      ],
+      "wavelength": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "nm"
+      },
+      "irradiance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "mW/cm2"
+      },
+      "illuminance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "lx"
+      },
+      "duration": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "s"
+      },
+      "energy_density": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "J/cm2"
+      },
+      "distance": {
+        "status": "unavailable",
+        "value": null,
+        "unit": "cm"
+      },
+      "time_of_day": {
+        "status": "unavailable",
+        "value": null
+      },
+      "frequency": {
+        "status": "unavailable",
+        "value": null
+      },
+      "hardware": [
+        "HW-SYN-DISPLAY",
+        "HW-SYN-RED-ONLY",
+        "HW-SYN-NIR",
+        "HW-SYN-UNCAL",
+        "HW-SYN-UV"
+      ],
+      "precautions": [
+        "SYNTHETIC precaution"
+      ],
+      "contraindications": [],
+      "ocular": false,
+      "status": "proposed",
+      "tags": [
+        "application"
+      ],
+      "hardware_assessment": [
+        {
+          "hardware": "HW-SYN-DISPLAY",
+          "class": "physically_compatible",
+          "protocols": [
+            "PRO-SYN-BLUERED"
+          ],
+          "reason": "SYNTHETIC: both channels measured",
+          "measurement": "SYNTHETIC validated fixture measurements"
+        },
+        {
+          "hardware": "HW-SYN-RED-ONLY",
+          "class": "physically_compatible",
+          "protocols": [
+            "PRO-SYN-BLUERED"
+          ],
+          "reason": "SYNTHETIC: claimed, but it has no blue channel",
+          "measurement": "SYNTHETIC red measurement only"
+        },
+        {
+          "hardware": "HW-SYN-UNCAL",
+          "class": "physically_compatible",
+          "protocols": [
+            "PRO-SYN-BLUERED"
+          ],
+          "reason": "SYNTHETIC: claimed without validation",
+          "measurement": "SYNTHETIC unvalidated readings"
+        },
+        {
+          "hardware": "HW-SYN-NIR",
+          "class": "partial_or_incompatible",
+          "protocols": [
+            "PRO-SYN-670"
+          ],
+          "reason": "SYNTHETIC: 850 nm cannot match a 670 nm requirement"
+        },
+        {
+          "hardware": "HW-SYN-DISPLAY",
+          "class": "candidate_unverified",
+          "protocols": [
+            "PRO-SYN-670"
+          ],
+          "reason": "SYNTHETIC: red band plausible, output unmeasured at 670 nm"
+        },
+        {
+          "hardware": "HW-SYN-UV",
+          "class": "clinical_only",
+          "protocols": [
+            "PRO-SYN-UVDOSE"
+          ],
+          "reason": "SYNTHETIC: ultraviolet, clinical only"
+        }
+      ]
+    }
+  ],
+  "hardware": [
+    {
+      "id": "HW-SYN-RED-ONLY",
+      "synthetic": true,
+      "verification": {
+        "status": "unreviewed",
+        "note": "SYNTHETIC test record"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "name": "SYNTHETIC red-only display",
+      "kind": "consumer_display",
+      "regions": [
+        "red"
+      ],
+      "description": "SYNTHETIC",
+      "device_profile": "synthetic-red-only-panel",
+      "publications": []
+    },
+    {
+      "id": "HW-SYN-UNCAL",
+      "synthetic": true,
+      "verification": {
+        "status": "unreviewed",
+        "note": "SYNTHETIC test record"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "name": "SYNTHETIC uncalibrated display",
+      "kind": "consumer_display",
+      "regions": [
+        "violet_blue",
+        "green",
+        "red"
+      ],
+      "description": "SYNTHETIC",
+      "device_profile": "synthetic-unvalidated-panel",
+      "publications": []
+    },
+    {
+      "id": "HW-SYN-NIR",
+      "synthetic": true,
+      "verification": {
+        "status": "unreviewed",
+        "note": "SYNTHETIC test record"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "name": "SYNTHETIC 850 nm panel",
+      "kind": "led_panel",
+      "regions": [
+        "NIR_IRA"
+      ],
+      "description": "SYNTHETIC",
+      "publications": []
+    }
+  ]
+}

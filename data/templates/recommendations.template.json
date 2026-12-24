@@ -136,7 +136,8 @@
       "contraindications": [],
       "ocular": false,
       "status": "draft",
-      "related_modes": []
+      "related_modes": [],
+      "hardware_assessment": null
     }
   ]
 }

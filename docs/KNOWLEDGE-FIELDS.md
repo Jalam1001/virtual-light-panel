@@ -114,6 +114,16 @@ A documented biological effect of light (PRD 4.3).
 | `certainty` |  | one of: high, moderate, low, very_low, not_assessed (default not_assessed) |
 | `uncertainties` |  | strings |
 | `related_modes` |  | list of: L.01, L.02, L.03, L.04, L.05, L.06 |
+| `population` |  | text |
+| `sample_size` |  | quantity (count) |
+| `control` |  | text |
+| `endpoint` |  | text |
+| `result` |  | text |
+| `result_uncertainty` |  | text |
+| `result_type` |  | one of: positive, null, adverse, mixed, not_applicable |
+| `limitations` |  | strings |
+| `adverse_findings` |  | strings |
+| `attributed_certainty` |  | text |
 
 ## Exposure protocol (`protocols`, ids `PRO-`)
 
@@ -155,6 +165,19 @@ A published experimental or clinical exposure protocol, as reported (PRD 4.4). I
 | `certainty` |  | one of: high, moderate, low, very_low, not_assessed (default not_assessed) |
 | `consumer_display_feasibility` |  | one of: feasible, uncertain, not_feasible, unknown (default unknown) |
 | `related_modes` |  | list of: L.01, L.02, L.03, L.04, L.05, L.06 |
+| `parameter_profile` |  | one of: broadband_circadian, narrowband_visible, tissue_pbm, uv, thermal_ir, observational_or_review |
+| `exposure_basis` |  | one of: experimental_condition, trial_arm, clinical_guideline_protocol, evidence_synthesis, observational_association, exposure_limit |
+| `channels` |  | list of channel items (see below) |
+| `spectral_irradiance` |  | quantity (uW/cm2/nm, mW/cm2/nm, W/m2/nm) |
+| `optical_power` |  | quantity (mW, W) |
+| `total_energy` |  | quantity (J, mJ, kJ) |
+| `source_dimensions` |  | text quantity |
+| `measurement_location` |  | text quantity |
+| `pulsing` |  | text quantity |
+| `weighted_dose` |  | text quantity |
+| `thermal_condition` |  | text quantity |
+| `arms` |  | list of arm items (see below) |
+| `split_from` |  | id of PRO- |
 
 ## Practical recommendation (`recommendations`, ids `REC-`)
 
@@ -186,6 +209,7 @@ A practical recommendation (PRD 4.5), kept apart from published protocols. It is
 | `ocular` | yes | bool |
 | `status` | yes | one of: draft, proposed, approved, retired |
 | `related_modes` |  | list of: L.01, L.02, L.03, L.04, L.05, L.06 |
+| `hardware_assessment` |  | list of hardware item items (see below) |
 
 ## Contraindication (`contraindications`, ids `CI-`)
 
@@ -212,6 +236,57 @@ Lighting hardware a protocol or recommendation uses. A consumer display can poin
 | `device_profile` |  | device profile id |
 | `publications` |  | ids of PUB- |
 
+## channel items
+
+One discrete spectral channel of a source (for example blue 415 nm and red 660 nm as two channels). A wavelength [low, high] pair elsewhere is a continuous band.
+
+| Field | Required | Kind |
+|---|---|---|
+| `label` | yes | string |
+| `wavelength` | yes | quantity (nm) |
+| `bandwidth` |  | quantity (nm) |
+| `irradiance` |  | quantity (mW/cm2, W/m2, uW/cm2) |
+| `spectral_irradiance` |  | quantity (uW/cm2/nm, mW/cm2/nm, W/m2/nm) |
+| `energy_density` |  | quantity (J/cm2, mJ/cm2, J/m2) |
+| `optical_power` |  | quantity (mW, W) |
+| `note` |  | text |
+
+## arm items
+
+One arm of the study (intervention, control, placebo or comparator), with its own light condition.
+
+| Field | Required | Kind |
+|---|---|---|
+| `label` | yes | string |
+| `role` | yes | one of: intervention, control, placebo, comparator |
+| `description` |  | text |
+| `n` |  | int |
+| `protocol` |  | id of PRO- |
+| `note` |  | text |
+
+## hardware item items
+
+How one piece of hardware relates to the cited study conditions. physically_compatible needs a measurement; it never means efficacy, safety or clinical equivalence.
+
+| Field | Required | Kind |
+|---|---|---|
+| `hardware` | yes | id of HW- |
+| `class` | yes | one of: used_in_study, candidate_unverified, physically_compatible, partial_or_incompatible, clinical_only |
+| `protocols` |  | ids of PRO- |
+| `reason` | yes | text |
+| `measurement` |  | text |
+
+## Optional keys of every quantity (v0.5.1)
+
+| Key | Meaning |
+|---|---|
+| `reason` | one of: not_reported, source_inaccessible, not_applicable, conflicting. not_reported, source_inaccessible and not_applicable go only with status unavailable; conflicting goes with any status |
+| `reason_note` | why, in words |
+| `original` | the notation as printed in the source |
+| `measurement_location` | where it was measured |
+| `uncertainty` | { kind (sd, sem, ci95, range, tolerance, other), value (number or [low, high]), note } |
+| `provenance.source_url`, `provenance.derivation`, `provenance.checked_at` | stable source address, formula with inputs, date checked |
+
 ## Units
 
 | Quantity | Accepted units | Compared in |
@@ -227,6 +302,9 @@ Lighting hardware a protocol or recommendation uses. A consumer display can poin
 | distance | cm, mm, m | cm |
 | count | count | count |
 | melanopic edi | lx | lx |
+| spectral irradiance | uW/cm2/nm, mW/cm2/nm, W/m2/nm | uW/cm2/nm |
+| power | mW, W | mW |
+| energy | J, mJ, kJ | J |
 
 ## Spectral regions
 

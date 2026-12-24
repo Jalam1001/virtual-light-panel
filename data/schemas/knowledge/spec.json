@@ -1,6 +1,6 @@
 {
  "schema": "vlp-knowledge-spec/1",
- "about": "Source of truth for the knowledge and protocol data (v0.4.0; melanopic EDI field added in v0.5.0). The JSON Schemas, templates and both apps' validators are built from this file. Edit it, then run node scripts/make-kb-schemas.mjs.",
+ "about": "Source of truth for the knowledge and protocol data (v0.4.0; melanopic EDI field added in v0.5.0; field states, spectral channels, study arms, hardware assessment and effect details added in v0.5.1, all optional). The JSON Schemas, templates and both apps' validators are built from this file. Edit it, then run node scripts/make-kb-schemas.mjs.",
  "dataset_schema": "vlp-knowledge/1",
  "backup_schema": "vlp-knowledge-backup/1",
  "order": [
@@ -371,6 +371,48 @@
      "name": "related_modes",
      "type": "enums",
      "enum": "mode"
+    },
+    {
+     "name": "population",
+     "type": "text"
+    },
+    {
+     "name": "sample_size",
+     "type": "quantity",
+     "unit": "count"
+    },
+    {
+     "name": "control",
+     "type": "text"
+    },
+    {
+     "name": "endpoint",
+     "type": "text"
+    },
+    {
+     "name": "result",
+     "type": "text"
+    },
+    {
+     "name": "result_uncertainty",
+     "type": "text"
+    },
+    {
+     "name": "result_type",
+     "type": "enum",
+     "enum": "result_type"
+    },
+    {
+     "name": "limitations",
+     "type": "strings"
+    },
+    {
+     "name": "adverse_findings",
+     "type": "strings"
+    },
+    {
+     "name": "attributed_certainty",
+     "type": "text"
     }
    ]
   },
@@ -566,6 +608,68 @@
      "name": "related_modes",
      "type": "enums",
      "enum": "mode"
+    },
+    {
+     "name": "parameter_profile",
+     "type": "enum",
+     "enum": "parameter_profile"
+    },
+    {
+     "name": "exposure_basis",
+     "type": "enum",
+     "enum": "exposure_basis"
+    },
+    {
+     "name": "channels",
+     "type": "objects",
+     "struct": "channel",
+     "min": 1
+    },
+    {
+     "name": "spectral_irradiance",
+     "type": "quantity",
+     "unit": "spectral_irradiance"
+    },
+    {
+     "name": "optical_power",
+     "type": "quantity",
+     "unit": "power"
+    },
+    {
+     "name": "total_energy",
+     "type": "quantity",
+     "unit": "energy"
+    },
+    {
+     "name": "source_dimensions",
+     "type": "tquantity"
+    },
+    {
+     "name": "measurement_location",
+     "type": "tquantity"
+    },
+    {
+     "name": "pulsing",
+     "type": "tquantity"
+    },
+    {
+     "name": "weighted_dose",
+     "type": "tquantity"
+    },
+    {
+     "name": "thermal_condition",
+     "type": "tquantity"
+    },
+    {
+     "name": "arms",
+     "type": "objects",
+     "struct": "arm",
+     "min": 1
+    },
+    {
+     "name": "split_from",
+     "type": "ref",
+     "to": "protocols"
     }
    ]
   },
@@ -706,6 +810,12 @@
      "name": "related_modes",
      "type": "enums",
      "enum": "mode"
+    },
+    {
+     "name": "hardware_assessment",
+     "type": "objects",
+     "struct": "hardware_item",
+     "min": 1
     }
    ]
   },
@@ -893,6 +1003,56 @@
    "uncertain",
    "not_feasible",
    "unknown"
+  ],
+  "field_reason": [
+   "not_reported",
+   "source_inaccessible",
+   "not_applicable",
+   "conflicting"
+  ],
+  "parameter_profile": [
+   "broadband_circadian",
+   "narrowband_visible",
+   "tissue_pbm",
+   "uv",
+   "thermal_ir",
+   "observational_or_review"
+  ],
+  "exposure_basis": [
+   "experimental_condition",
+   "trial_arm",
+   "clinical_guideline_protocol",
+   "evidence_synthesis",
+   "observational_association",
+   "exposure_limit"
+  ],
+  "arm_role": [
+   "intervention",
+   "control",
+   "placebo",
+   "comparator"
+  ],
+  "hardware_class": [
+   "used_in_study",
+   "candidate_unverified",
+   "physically_compatible",
+   "partial_or_incompatible",
+   "clinical_only"
+  ],
+  "result_type": [
+   "positive",
+   "null",
+   "adverse",
+   "mixed",
+   "not_applicable"
+  ],
+  "uncertainty_kind": [
+   "sd",
+   "sem",
+   "ci95",
+   "range",
+   "tolerance",
+   "other"
   ]
  },
  "units": {
@@ -970,6 +1130,29 @@
    "canonical": "lx",
    "units": {
     "lx": 1
+   }
+  },
+  "spectral_irradiance": {
+   "canonical": "uW/cm2/nm",
+   "units": {
+    "uW/cm2/nm": 1,
+    "mW/cm2/nm": 1000,
+    "W/m2/nm": 100
+   }
+  },
+  "power": {
+   "canonical": "mW",
+   "units": {
+    "mW": 1,
+    "W": 1000
+   }
+  },
+  "energy": {
+   "canonical": "J",
+   "units": {
+    "J": 1,
+    "mJ": 0.001,
+    "kJ": 1000
    }
   }
  },
@@ -1059,5 +1242,119 @@
  },
  "synthetic_marker": "SYN",
  "synthetic_title_prefix": "SYNTHETIC",
- "synthetic_url_prefix": "https://example.org/synthetic/"
+ "synthetic_url_prefix": "https://example.org/synthetic/",
+ "structs": {
+  "channel": {
+   "description": "One discrete spectral channel of a source (for example blue 415 nm and red 660 nm as two channels). A wavelength [low, high] pair elsewhere is a continuous band.",
+   "fields": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "max": 100
+    },
+    {
+     "name": "wavelength",
+     "type": "quantity",
+     "unit": "wavelength",
+     "required": true
+    },
+    {
+     "name": "bandwidth",
+     "type": "quantity",
+     "unit": "bandwidth"
+    },
+    {
+     "name": "irradiance",
+     "type": "quantity",
+     "unit": "irradiance"
+    },
+    {
+     "name": "spectral_irradiance",
+     "type": "quantity",
+     "unit": "spectral_irradiance"
+    },
+    {
+     "name": "energy_density",
+     "type": "quantity",
+     "unit": "energy_density"
+    },
+    {
+     "name": "optical_power",
+     "type": "quantity",
+     "unit": "power"
+    },
+    {
+     "name": "note",
+     "type": "text"
+    }
+   ]
+  },
+  "arm": {
+   "description": "One arm of the study (intervention, control, placebo or comparator), with its own light condition.",
+   "fields": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "max": 200
+    },
+    {
+     "name": "role",
+     "type": "enum",
+     "enum": "arm_role",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "text"
+    },
+    {
+     "name": "n",
+     "type": "int",
+     "min": 1
+    },
+    {
+     "name": "protocol",
+     "type": "ref",
+     "to": "protocols"
+    },
+    {
+     "name": "note",
+     "type": "text"
+    }
+   ]
+  },
+  "hardware_item": {
+   "description": "How one piece of hardware relates to the cited study conditions. physically_compatible needs a measurement; it never means efficacy, safety or clinical equivalence.",
+   "fields": [
+    {
+     "name": "hardware",
+     "type": "ref",
+     "to": "hardware",
+     "required": true
+    },
+    {
+     "name": "class",
+     "type": "enum",
+     "enum": "hardware_class",
+     "required": true
+    },
+    {
+     "name": "protocols",
+     "type": "refs",
+     "to": "protocols"
+    },
+    {
+     "name": "reason",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "measurement",
+     "type": "text"
+    }
+   ]
+  }
+ }
 }

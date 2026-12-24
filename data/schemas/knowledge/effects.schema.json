@@ -120,6 +120,44 @@
       "items": {
         "$ref": "common.schema.json#/$defs/enum_mode"
       }
+    },
+    "population": {
+      "type": "string"
+    },
+    "sample_size": {
+      "$ref": "common.schema.json#/$defs/q_count"
+    },
+    "control": {
+      "type": "string"
+    },
+    "endpoint": {
+      "type": "string"
+    },
+    "result": {
+      "type": "string"
+    },
+    "result_uncertainty": {
+      "type": "string"
+    },
+    "result_type": {
+      "$ref": "common.schema.json#/$defs/enum_result_type"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "adverse_findings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "attributed_certainty": {
+      "type": "string"
     }
   }
 }

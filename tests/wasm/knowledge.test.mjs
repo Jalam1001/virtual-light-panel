@@ -191,6 +191,10 @@ test('every invalid case is rejected with its own error', () => {
     'synthetic record without labels': ['E_SYN_MARK'], 'synthetic record with a real identifier': ['E_SYN_IDENT'],
     'duplicate publication by DOI': ['E_DUP_DOI', 'E_SYN_IDENT'], 'genuine dataset holding a synthetic record': ['E_GENUINE_MARK', 'E_SYN_DATASET'],
     'protocol marked as a recommendation': ['E_PROTOCOL_RECOMMENDED'], 'approved recommendation without review': ['E_REC_APPROVAL'], 'not a dataset': ['E_SCHEMA'],
+    // v0.5.1
+    'not applicable given for a reported value': ['E_Q_REASON'], 'unknown reason': ['E_ENUM'], 'malformed uncertainty': ['E_Q_UNCERTAINTY'], 'bad source address': ['E_URL'],
+    'physically compatible without a measurement': ['E_HW_CLAIM'], 'channel without a wavelength': ['E_REQUIRED'], 'empty channel list': ['E_EMPTY'], 'arm with an unknown role': ['E_ENUM', 'E_RANGE'],
+    'spectral irradiance in an unsupported unit': ['E_Q_UNIT'], 'reference to a missing arm protocol': ['E_REF_MISSING'],
   };
   for (const c of j(`${FX}invalid-cases.json`).cases) {
     const v = K.validateIn(spec, c.dataset, lib);
