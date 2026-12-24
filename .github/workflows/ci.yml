@@ -35,7 +35,7 @@ jobs:
       - name: Build WASM core and web app
         run: bash scripts/build-web.sh
       - name: WASM interface tests (Node)
-        run: node --test tests/wasm/core.test.mjs tests/wasm/data.test.mjs tests/wasm/golden.test.mjs tests/wasm/model.test.mjs tests/wasm/knowledge.test.mjs tests/wasm/estimate.test.mjs tests/wasm/fieldstates.test.mjs tests/wasm/acceptance-051.test.mjs 2>&1 | tee wasm-tests.log
+        run: node --test tests/wasm/core.test.mjs tests/wasm/data.test.mjs tests/wasm/golden.test.mjs tests/wasm/model.test.mjs tests/wasm/knowledge.test.mjs tests/wasm/estimate.test.mjs tests/wasm/fieldstates.test.mjs tests/wasm/acceptance-051.test.mjs tests/wasm/acceptance-052.test.mjs 2>&1 | tee wasm-tests.log
       - name: Install Playwright
         run: |
           npm install --no-audit --no-fund

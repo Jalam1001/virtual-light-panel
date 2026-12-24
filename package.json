@@ -7,7 +7,7 @@
   "scripts": {
     "build": "bash scripts/build-web.sh",
     "test:core": "cargo test --manifest-path core/Cargo.toml",
-    "test:wasm": "node --test tests/wasm/core.test.mjs",
+    "test:wasm": "node --test tests/wasm/*.test.mjs",
     "test:e2e": "playwright test",
     "serve": "python3 -m http.server 8080 --directory web"
   },
