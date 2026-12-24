@@ -29,8 +29,7 @@ class EstimateTest {
         for (i in 0 until cases.length()) {
             val c = cases.getJSONObject(i)
             val src = c.getString("source")
-            val rgbA = c.getJSONArray("rgb")
-            val rgb = IntArray(3) { rgbA.getInt(it) }
+            val rgb = if (c.isNull("rgb")) null else c.getJSONArray("rgb").let { a -> IntArray(3) { a.getInt(it) } }
             val der = Estimate.sourceDer(if (src == "black") "custom" else src, rgb) { r, g, b, w -> VlpCore.estDisplayDer(r, g, b, w) }
             val wantDer = c.getJSONArray("der")
             for (k in 0..2) if (wantDer.isNull(k)) assertTrue(der[k].isNaN()) else near("$src der $k", wantDer.getDouble(k), der[k])
