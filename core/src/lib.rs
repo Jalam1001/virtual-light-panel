@@ -37,6 +37,7 @@ mod cie_tables;
 pub mod color;
 pub mod compare;
 pub mod dose;
+pub mod estimate;
 pub mod evidence;
 pub mod feasibility;
 pub mod ffi;

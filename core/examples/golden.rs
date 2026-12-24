@@ -206,6 +206,11 @@ pub fn vlp_core_golden() -> String {
     }
     case(&mut c, "melEdiFromDer", &[0.5, 300.0], vlp_mel_edi_from_der(0.5, 300.0));
     case(&mut c, "melEdiFromDer", &[0.5, -1.0], vlp_mel_edi_from_der(0.5, -1.0));
+    for rgb in [[1.0, 1.0, 1.0], [0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [1.0, 0.55, 0.1], [0.0, 0.0, 0.0], [1.5, 0.0, 0.0]] {
+        for w in 0..4u32 {
+            case(&mut c, "estDisplayDer", &[rgb[0], rgb[1], rgb[2], w as f64], vlp_est_display_der(rgb[0], rgb[1], rgb[2], w));
+        }
+    }
     case(&mut c, "wM2ToMwCm2", &[55.0], vlp_w_m2_to_mw_cm2(55.0));
     case(&mut c, "secondsForEnergyDensity", &[10.0, 0.6], vlp_seconds_for_energy_density(10.0, 0.6));
     case(&mut c, "energyDensity", &[2.5, 1200.0], vlp_energy_density(2.5, 1200.0));

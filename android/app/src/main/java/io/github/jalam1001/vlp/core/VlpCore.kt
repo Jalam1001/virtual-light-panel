@@ -63,6 +63,7 @@ object VlpCore {
     @JvmStatic external fun spdMelDer(): Double
     @JvmStatic external fun spdMelEdi(): Double
     @JvmStatic external fun melEdiFromDer(der: Double, lux: Double): Double
+    @JvmStatic external fun estDisplayDer(r: Double, g: Double, b: Double, which: Int): Double
     @JvmStatic external fun wM2ToMwCm2(x: Double): Double
     @JvmStatic external fun stats(which: Int): Double
     @JvmStatic external fun tQuantile(p: Double, nu: Double): Double

@@ -107,6 +107,7 @@
         <button role="tab" data-sub="run">Distance and brightness run</button>
         <button role="tab" data-sub="profiles">Device profiles</button>
         <button role="tab" data-sub="sensor">Sensor</button>
+        <button role="tab" data-sub="estimate">Estimate without an instrument</button>
       </nav>
       <div id="cal-loading" class="note">Loading…</div>
 
@@ -288,6 +289,42 @@
             <p id="s-status" class="desc" role="status">Not connected.</p>
             <div id="s-chart"></div>
             <button id="s-use" class="primary" disabled>Use these readings for a measurement</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsec" data-subsection="estimate" hidden>
+        <div class="warn" id="e-label"><strong>Estimate, not calibrated.</strong> These numbers come from a model and an uncalibrated light reading. They are not saved as measurements, they do not change any device profile, and the feasibility check does not use them.</div>
+        <div class="grid">
+          <div class="card">
+            <h2>Estimated melanopic EDI</h2>
+            <label class="row" for="e-source"><span class="lbl">Light</span></label>
+            <select id="e-source" aria-label="Light to estimate"></select>
+            <div id="e-custom" class="rgb-in" hidden>
+              <label>R <input id="e-r" type="number" min="0" max="255" step="1" value="255" inputmode="numeric"></label>
+              <label>G <input id="e-g" type="number" min="0" max="255" step="1" value="255" inputmode="numeric"></label>
+              <label>B <input id="e-b" type="number" min="0" max="255" step="1" value="255" inputmode="numeric"></label>
+            </div>
+            <label class="row" for="e-lux"><span class="lbl">Illuminance at your eye (lux)</span></label>
+            <input id="e-lux" type="number" min="0" step="any" inputmode="decimal" placeholder="for example 120">
+            <p class="hint" id="e-sensor-note">A web page cannot read a phone's light sensor in most browsers. Read the lux with the Android app (Calibration, Estimate without an instrument, Read the light sensor) or any light meter app, and type it here.</p>
+            <button id="e-sensor" hidden>Read the light sensor</button>
+            <dl class="readout" id="e-out"></dl>
+            <ul class="list small" id="e-levels"></ul>
+          </div>
+          <div class="card" id="e-explain">
+            <h2>What this is</h2>
+            <p><strong>Melanopic EDI</strong> (equivalent daylight illuminance, CIE S 026) says how strongly a light acts on the eye's melanopsin cells, which set the body clock and suppress melatonin. It is given in lux of daylight that would have the same effect. Brown et al. 2022 recommend at least 250 lx in the day, at most 10 lx in the 3 hours before bed and at most 1 lx for sleep.</p>
+            <p><strong>How the estimate is made.</strong> Melanopic EDI is ordinary illuminance (lux) times a factor, the melanopic DER, that depends on the light's mix of wavelengths. Daylight has a factor of 1. For a screen, the app models the red, green and blue light of the panel as three bands and works out the factor for the colour shown. The lux comes from you: a phone's light sensor held where your eyes would be, facing the screen.</p>
+            <p><strong>Why it is uncertain.</strong> No spectrum of these screens has been measured, so the app shows a range covering typical LCD and OLED panels, not one device's true value; a real screen can still fall outside it. Phone light sensors are not calibrated and read coloured light worst of all; that error is not in the range shown. Treat the result as a rough guide, for example to see whether an evening screen is far above or far below 10 lx.</p>
+            <h3>What would calibrate it</h3>
+            <p>A spectrometer: an instrument that measures how much light arrives at each wavelength. Melanopic EDI is calculated from that full spectrum, so a plain lux meter or a colour sensor cannot do it exactly. It goes where your eyes would be, facing the panel. You show each colour on the tablet or phone and record the spectrum (Calibration, Measure, attach the spectrum file); the app then works out each device's real factor and brightness at that distance, and those replace the estimates.</p>
+            <ol class="small">
+              <li><strong>Proper tool:</strong> a handheld lighting spectrometer. The <a href="https://www.uprtek.com/en/product/spectrometers/mk350s-premium" rel="noopener" target="_blank">UPRtek MK350S Premium</a> covers 380 to 780 nm and reports melanopic lux. A Sekonic C-7000 SpectroMaster was used in this <a href="https://tigoe.github.io/LightProjects/spectrometers/melanopic-edi-readings.html" rel="noopener" target="_blank">worked example of melanopic EDI readings</a>. These are professional meters.</li>
+              <li><strong>Hobby option:</strong> the <a href="https://www.adafruit.com/products/4698" rel="noopener" target="_blank">Adafruit AS7341 10-Channel Light / Color Sensor Breakout</a> on an ESP32, which this app's firmware supports (Calibration, Sensor). It has 10 broad colour channels rather than a full spectrum, so it gives a better estimate than a phone, not a true calibration.</li>
+              <li><strong>Free option:</strong> a phone's light sensor with this estimate.</li>
+            </ol>
+            <p class="hint">Prices were not checked; look them up before buying anything. Full reference: docs/CALIBRATION-EQUIPMENT.md in the repository.</p>
           </div>
         </div>
       </div>

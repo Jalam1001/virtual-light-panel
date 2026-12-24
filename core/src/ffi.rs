@@ -362,6 +362,13 @@ pub extern "C" fn vlp_mel_edi_from_der(der: f64, lux: f64) -> f64 {
     spectral::melanopic_edi_from_der(der, lux)
 }
 
+/// v0.5.0: estimated melanopic DER of a colour on a display (model, not a
+/// measurement; see `estimate`). which: 0 nominal, 1 low, 2 high.
+#[no_mangle]
+pub extern "C" fn vlp_est_display_der(r: f64, g: f64, b: f64, which: u32) -> f64 {
+    crate::estimate::display_der(r, g, b, which)
+}
+
 #[no_mangle]
 pub extern "C" fn vlp_w_m2_to_mw_cm2(x: f64) -> f64 {
     if x.is_finite() { x * spectral::W_M2_TO_MW_CM2 } else { f64::NAN }

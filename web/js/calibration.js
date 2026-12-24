@@ -4,6 +4,7 @@
 // The Android app has the same screens; both use the same model rules
 // (model.js / Measurements.kt) and the same core.
 import * as M from './model.js';
+import * as E from './estimate.js';
 import { lineChart, barChart, fmt, TARGET_COLORS, SLOTS } from './charts.js';
 import { hex } from './core.js';
 
@@ -46,6 +47,7 @@ export async function initCalibration(ctx) {
   wireProfiles();
   wireSensor();
   wireExperiments();
+  wireEstimate();
   window.addEventListener('vlp:settings', renderAll);
   renderAll();
   $('#cal-loading').hidden = true;
@@ -100,6 +102,7 @@ function renderAll() {
   renderDashboard();
   renderMeasurementList();
   renderCompare();
+  renderEstimate();
 }
 
 function renderProfileSelects() {
@@ -835,4 +838,45 @@ function renderCompare() {
 }
 
 // Exposed for automated tests only.
+
+// ---------- v0.5.0: estimate without an instrument ----------
+function wireEstimate() {
+  const sel = $('#e-source');
+  sel.replaceChildren(...E.SOURCES.map((x) => el('option', { value: x.key, textContent: x.name })));
+  ['#e-source', '#e-r', '#e-g', '#e-b', '#e-lux'].forEach((q) => $(q).addEventListener('input', renderEstimate));
+  // The Generic Sensor API is off by default in most browsers; offer it only where it exists.
+  if ('AmbientLightSensor' in window) {
+    const b = $('#e-sensor'); b.hidden = false;
+    b.addEventListener('click', () => {
+      try {
+        const s = new window.AmbientLightSensor();
+        s.addEventListener('reading', () => { $('#e-lux').value = String(Math.round(s.illuminance * 10) / 10); s.stop(); renderEstimate(); });
+        s.addEventListener('error', () => { $('#e-sensor-note').textContent = 'This browser would not give the light sensor reading. Type the lux instead.'; });
+        s.start();
+      } catch { $('#e-sensor-note').textContent = 'This browser would not give the light sensor reading. Type the lux instead.'; }
+    });
+  }
+}
+
+function renderEstimate() {
+  const key = $('#e-source').value || 'white';
+  const src = E.SOURCES.find((x) => x.key === key);
+  $('#e-custom').hidden = key !== 'custom';
+  const rgb = key === 'custom' ? ['#e-r', '#e-g', '#e-b'].map((q) => Number($(q).value)) : src.rgb;
+  const luxText = $('#e-lux').value.trim();
+  const r = E.estimate(E.sourceDer(core, key, rgb), luxText === '' ? null : Number(luxText));
+  const rows = [];
+  const add = (k, v) => rows.push(el('dt', { textContent: k }), el('dd', { textContent: v }));
+  add('Melanopic DER (factor)', r.der ? `${E.fmt(r.der.n)} (range ${E.fmt(r.der.lo)} to ${E.fmt(r.der.hi)})${key === 'daylight' ? ', D65 by definition; real daylight varies' : ', modelled'}` : 'unavailable (black)');
+  add('Illuminance you entered', r.lux === null ? 'not entered' : `${E.fmt(r.lux)} lx (not calibrated)`);
+  add('Estimated melanopic EDI', r.edi ? `${E.fmt(r.edi.n)} lx (range ${E.fmt(r.edi.lo)} to ${E.fmt(r.edi.hi)} lx)` : 'unavailable');
+  $('#e-out').replaceChildren(...rows);
+  $('#e-out').dataset.edi = r.edi ? String(r.edi.n) : '';
+  $('#e-levels').replaceChildren(...E.LEVELS.map((l, i) => {
+    const li = el('li', { textContent: `${l.name}: ${E.VERDICT_TEXT[r.levels[i].verdict]}` });
+    li.dataset.level = l.key; li.dataset.verdict = r.levels[i].verdict;
+    return li;
+  }));
+}
+
 export const __test = { get measurements() { return measurements; }, get profiles() { return profiles; }, get plan() { return plan; }, openForm, renderDetail };

@@ -26,7 +26,7 @@ const NAMES = {
   secondsForEnergyDensity: 'vlp_seconds_for_energy_density', tQuantile: 'vlp_t_quantile', compare: 'vlp_compare',
   calcStatus: 'vlp_calc_status', asGain: 'vlp_as_gain', asIntegrationMs: 'vlp_as_integration_ms',
   asFullScale: 'vlp_as_full_scale', asSaturated: 'vlp_as_saturated', asDarkCorrected: 'vlp_as_dark_corrected',
-  asBasicCounts: 'vlp_as_basic_counts', melEdiFromDer: 'vlp_mel_edi_from_der', wM2ToMwCm2: 'vlp_w_m2_to_mw_cm2',
+  asBasicCounts: 'vlp_as_basic_counts', melEdiFromDer: 'vlp_mel_edi_from_der', estDisplayDer: 'vlp_est_display_der', wM2ToMwCm2: 'vlp_w_m2_to_mw_cm2',
   cieTables: 'vlp_cie_tables', spdValidate: 'vlp_spd_validate', spdMaxStep: 'vlp_spd_max_step',
   spdCoversCie: 'vlp_spd_covers_cie', spdBand: 'vlp_spd_band', spdFraction: 'vlp_spd_fraction', spdBlue: 'vlp_spd_blue',
   spdInterp: 'vlp_spd_interp', spdMelanopicIrradiance: 'vlp_spd_melanopic_irradiance', spdIlluminance: 'vlp_spd_illuminance',

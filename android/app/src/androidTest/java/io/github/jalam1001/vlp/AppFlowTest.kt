@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -33,6 +34,7 @@ import io.github.jalam1001.vlp.session.DisplayController
 import io.github.jalam1001.vlp.session.SessionActivity
 import io.github.jalam1001.vlp.ui.MainActivity
 import io.github.jalam1001.vlp.ui.Section
+import io.github.jalam1001.vlp.data.Estimate
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -631,5 +633,29 @@ class AppFlowTest {
         compose.onNodeWithTag("kb-report-head").performScrollTo().assertTextContains("not imported", substring = true)
         shot("48-kb-report")
         onMain { ma.kb.removeDemo() }
+    }
+
+    /** v0.5.0: Calibration > Estimate without an instrument: typed lux gives an estimated range, clearly labelled; the light sensor button reads or reports. */
+    @Test fun t14_estimateWithoutAnInstrument() {
+        val ma = main()
+        onMain { ma.section = Section.CALIBRATION; ma.calSub = "estimate" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("e-label").assertTextContains("Estimate, not calibrated", substring = true)
+        compose.onNodeWithTag("e-edi").assertTextContains("unavailable", substring = true)
+        compose.onNodeWithTag("e-lux").performScrollTo().performTextReplacement("120")
+        compose.waitForIdle()
+        val der = Estimate.sourceDer("white", intArrayOf(255, 255, 255)) { r, g, b, w -> io.github.jalam1001.vlp.core.VlpCore.estDisplayDer(r, g, b, w) }
+        val want = Estimate.estimate(der, 120.0).edi!!
+        compose.onNodeWithTag("e-edi").performScrollTo().assertTextContains("${Estimate.fmt(want.n)} lx (range ${Estimate.fmt(want.lo)} to ${Estimate.fmt(want.hi)} lx)", substring = true)
+        compose.onNodeWithTag("e-level-evening").performScrollTo().assertTextContains("Does not meet it (estimate)", substring = true)
+        shot("49-estimate")
+        val hasSensor = onMain { (ma.getSystemService(android.content.Context.SENSOR_SERVICE) as android.hardware.SensorManager).getDefaultSensor(android.hardware.Sensor.TYPE_LIGHT) != null }
+        if (hasSensor) {
+            compose.onNodeWithTag("e-sensor").performScrollTo().performClick()
+            compose.waitUntil(8000) { compose.onAllNodesWithText("in 2 s", substring = true).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithTag("e-sensor-msg").performScrollTo().assertTextContains("2 s", substring = true)
+            shot("49b-estimate-sensor")
+        }
+        compose.onNodeWithTag("e-link-uprtek").performScrollTo().assertExists()
     }
 }

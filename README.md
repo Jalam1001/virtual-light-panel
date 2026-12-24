@@ -5,6 +5,8 @@ A software-defined optical instrument: it turns an ordinary phone, tablet, lapto
 **Live app:** https://jalam1001.github.io/virtual-light-panel/
 **Android app:** [Download the APK](https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk) (Android 13 and later)
 **Status:** v0.5.0: web light generator and native Android app on the same core, with optical measurement and calibration (v0.3.0), a scientific knowledge and exposure-protocol database (v0.4.0) and now its first scientific dataset: 92 publications checked at their sources, 87 biological effects, 82 published exposure protocols and 20 proposed recommendations, 12 of them real applications by hardware, across UVC to longer-wave infrared. The records are source verified but not yet scientifically reviewed, and no device has been calibrated yet.
+**Estimate without an instrument:** Calibration > Estimate without an instrument gives an estimated (not calibrated) melanopic EDI from a modelled screen spectrum and a typed or phone-sensor lux reading; what would calibrate it is in [docs/CALIBRATION-EQUIPMENT.md](docs/CALIBRATION-EQUIPMENT.md).
+
 **Scientific dataset:** [docs/science/](docs/science/README.md) (coverage, evidence, missing data, real applications, practical implementation); download from the release as `light-biology-dataset-0.5.0.json`.
 
 > Research instrument, not a medical device. It makes no therapeutic claim and does not replace prescribed treatment. Ordinary displays cannot produce meaningful therapeutic ultraviolet (UVB), near-infrared or far-infrared output.

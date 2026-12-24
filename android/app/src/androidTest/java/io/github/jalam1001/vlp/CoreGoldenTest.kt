@@ -53,6 +53,7 @@ class CoreGoldenTest {
             "asDarkCorrected" -> VlpCore.asDarkCorrected(a[0], a[1])
             "asBasicCounts" -> VlpCore.asBasicCounts(a[0], i(1), i(2), i(3))
             "melEdiFromDer" -> VlpCore.melEdiFromDer(a[0], a[1])
+            "estDisplayDer" -> VlpCore.estDisplayDer(a[0], a[1], a[2], i(3))
             "wM2ToMwCm2" -> VlpCore.wM2ToMwCm2(a[0])
             "cieTables" -> VlpCore.cieTables().toDouble()
             "spdValidate" -> VlpCore.spdValidate().toDouble()

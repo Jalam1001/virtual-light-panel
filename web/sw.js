@@ -13,6 +13,7 @@ const FILES = [
   'js/model.js',
   'js/charts.js',
   'js/calibration.js',
+  'js/estimate.js',
   'js/knowledge.js',
   'js/kbui.js',
   'data/sci/schemas/knowledge/spec.json',

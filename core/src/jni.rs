@@ -77,6 +77,7 @@ jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_spdIlluminance() -> f64 => ffi
 jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_spdMelDer() -> f64 => ffi::vlp_spd_mel_der());
 jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_spdMelEdi() -> f64 => ffi::vlp_spd_mel_edi());
 jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_melEdiFromDer(der: f64, lux: f64) -> f64 => ffi::vlp_mel_edi_from_der(der, lux));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_estDisplayDer(r: f64, g: f64, b: f64, which: i32) -> f64 => ffi::vlp_est_display_der(r, g, b, which as u32));
 jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_wM2ToMwCm2(x: f64) -> f64 => ffi::vlp_w_m2_to_mw_cm2(x));
 jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_stats(which: i32) -> f64 => ffi::vlp_stats(which as u32));
 jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_tQuantile(p: f64, nu: f64) -> f64 => ffi::vlp_t_quantile(p, nu));

@@ -267,3 +267,34 @@ test('sensor log import: AS7341 counts, dark correction, attached to a measureme
   expect(m.as7341.dark.F2).toBe(13);
   await shot(page, 'sensor');
 });
+
+test('estimate without an instrument: labelled as not calibrated, range from the core, verdicts, explanation and equipment links', async ({ page }) => {
+  const FX = JSON.parse(readFileSync(new URL('../fixtures/estimate-expected.json', import.meta.url), 'utf8'));
+  const exp = (src, lux) => FX.cases.find((c) => c.source === src && c.lux === lux).result;
+  await open(page, { clock: false });
+  await tab(page, 'calibration');
+  await sub(page, 'calibration', 'estimate');
+  await expect(page.locator('#e-label')).toContainText('Estimate, not calibrated');
+  await expect(page.locator('#e-out')).toContainText('Estimated melanopic EDI');
+  await expect(page.locator('#e-levels li[data-level="day"]')).toHaveAttribute('data-verdict', 'unknown');
+  await page.locator('#e-lux').fill('120');
+  const w = exp('white', 120);
+  await expect(page.locator('#e-out')).toHaveAttribute('data-edi', String(w.edi.n));
+  for (const l of w.levels) await expect(page.locator(`#e-levels li[data-level="${l.key}"]`)).toHaveAttribute('data-verdict', l.verdict);
+  await page.locator('#e-source').selectOption('daylight');
+  await expect(page.locator('#e-out')).toHaveAttribute('data-edi', '120');
+  await expect(page.locator('#e-out')).toContainText('D65 by definition');
+  await page.locator('#e-source').selectOption('custom');
+  for (const q of ['#e-r', '#e-g', '#e-b']) await page.locator(q).fill('0');
+  await expect(page.locator('#e-out')).toContainText('unavailable (black)');
+  await page.locator('#e-source').selectOption('red');
+  await page.locator('#e-lux').fill('5');
+  for (const l of exp('red', 5).levels) await expect(page.locator(`#e-levels li[data-level="${l.key}"]`)).toHaveAttribute('data-verdict', l.verdict);
+  await expect(page.locator('#e-explain')).toContainText('What would calibrate it');
+  await expect(page.locator('#e-explain a[href="https://www.uprtek.com/en/product/spectrometers/mk350s-premium"]')).toHaveCount(1);
+  await expect(page.locator('#e-explain a[href="https://www.adafruit.com/products/4698"]')).toHaveCount(1);
+  await expect(page.locator('#e-explain')).toContainText('Prices were not checked');
+  // Nothing is stored as a measurement.
+  expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => /measure/i.test(k)).map((k) => localStorage.getItem(k)).join(''))).not.toContain('estimate');
+  await shot(page, 'estimate');
+});

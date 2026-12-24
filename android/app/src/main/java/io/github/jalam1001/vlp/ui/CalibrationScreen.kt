@@ -141,12 +141,13 @@ fun parseValues(text: String): List<Double>? {
 @Composable
 fun CalibrationScreen(act: MainActivity, st: MainState) {
     Column(Modifier.fillMaxSize()) {
-        SubTabs(listOf("measure" to "Measure", "run" to "Distance and brightness run", "profiles" to "Device profiles", "sensor" to "Sensor"), act.calSub, "cal") { act.calSub = it }
+        SubTabs(listOf("measure" to "Measure", "run" to "Distance and brightness run", "profiles" to "Device profiles", "sensor" to "Sensor", "estimate" to "Estimate without an instrument"), act.calSub, "cal") { act.calSub = it }
         Box(Modifier.weight(1f)) {
             when (act.calSub) {
                 "run" -> RunTab(act, st)
                 "profiles" -> ProfilesTab(act)
                 "sensor" -> SensorTab(act)
+                "estimate" -> EstimateTab(act)
                 else -> MeasureTab(act, st)
             }
         }

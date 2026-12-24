@@ -85,6 +85,7 @@ export function wrap(x) {
       melEdi: () => nan(x.vlp_spd_mel_edi()),
     },
     melEdiFromDer: (der, lux) => nan(x.vlp_mel_edi_from_der(der, lux)),
+    estDisplayDer: (r, g, b, which) => nan(x.vlp_est_display_der(r, g, b, which)),
     wM2ToMwCm2: (w) => nan(x.vlp_w_m2_to_mw_cm2(w)),
     stats: (values) => {
       fill(2, values);
