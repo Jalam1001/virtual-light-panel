@@ -1,8 +1,8 @@
-# Verification report: Virtual Light Panel v0.5.1 (proposed, not released)
+# Verification report: Virtual Light Panel v0.5.1
 
 Branch `v0.5.1`, commit tested: see "Runs" below. Date: 2026-12-24. Baseline: release v0.5.0 (tag at `68ead8a`), dataset `light-biology` 1.0.0.
 
-This is the completion report that the database improvement PRD (section 7.5) asks for **before** any public release. Nothing here is deployed: the live site and release v0.5.0 are unchanged, `main` is unchanged, and no release or tag v0.5.1 exists. The v0.5.0 dataset is kept unchanged at `research/light-biology/baseline/light-biology-1.0.0.json` (and as the v0.5.0 release asset).
+This is the completion report that the database improvement PRD (section 7.5) asks for **before** any public release. Javed approved it on 2026-12-24 and published release v0.5.1 (see "Release" at the end). The paragraph below describes the state at review time. At review time nothing was deployed: the live site and release v0.5.0 are unchanged, `main` is unchanged, and no release or tag v0.5.1 exists. The v0.5.0 dataset is kept unchanged at `research/light-biology/baseline/light-biology-1.0.0.json` (and as the v0.5.0 release asset).
 
 - **Software verification**: the revised dataset and the new format load, validate and behave the same in both apps; every earlier function still works.
 - **Data verification**: how each parameter was re-checked against its source, and what could not be. Source verified means checked against the source, not scientifically approved. No record is marked scientifically reviewed, certainty stays not assessed, and no recommendation is approved as guidance.
@@ -102,4 +102,13 @@ Runs on commit `31379f9` (CI and Android workflows on branch `v0.5.1`; the first
 
 ## Release
 
-Not released. When approved, the release follows the earlier process (merge to `main`, CI and live check, then a Publish tap on the prepared release page, same signing key).
+Released by the earlier process: `main` fast-forwarded to `3add2c7`, CI and live check, then Javed's Publish tap, same signing key.
+
+| Check | Result |
+|---|---|
+| `main` at `3add2c7`: CI tests, deploy to GitHub Pages, live-site check (browser tests against https://jalam1001.github.io/virtual-light-panel/, version.json 0.5.1) | PASS, 152 of 152 |
+| Release v0.5.1 published by Javed (2026-12-24 13:54 UTC), tag at `3add2c7`; release workflow attached 9 assets (same set as v0.5.0) | PASS |
+| All 8 files match SHA256SUMS.txt; the dataset asset is identical to `data/knowledge/datasets/light-biology.json` (light-biology 1.1.0); the science zip holds the dataset, the round 3 audit files and the reports including AUDIT-MATRIX and CONFLICTS; the web zip reports 0.5.1 | PASS |
+| APK signed with the same certificate (SHA-256 `497ce280…8a3e`, CN=Virtual Light Panel test key), read from the APK's v2 signing block; both APK names identical (SHA-256 `5ac62aad…18b4`, release build of `3add2c7`) | PASS |
+| `releases/latest` is v0.5.1, and the site's APK link (`releases/latest/download/virtual-light-panel.apk`) redirects to v0.5.1 and downloads this exact APK; the release wasm equals the web zip's wasm (`1efac945…`), the hash the live check recorded for the deployed site | PASS |
+| Physical phone or tablet | NOT TESTED |
