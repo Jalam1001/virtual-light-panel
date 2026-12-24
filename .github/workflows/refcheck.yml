@@ -1,0 +1,46 @@
+name: Reference check
+
+# Checks every publication DOI (doi.org and Crossref), PMID (NCBI) and URL in
+# the bundled dataset and the latest extraction round, and publishes the
+# report to the evidence/refcheck branch. It never changes the dataset.
+on:
+  push:
+    branches: [main, v0.5.2]
+    paths:
+      - data/knowledge/datasets/**
+      - research/light-biology/extraction/round4/**
+      - scripts/check-references.mjs
+      - .github/workflows/refcheck.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refcheck-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check DOIs, PMIDs and URLs
+        run: node scripts/check-references.mjs /tmp/refcheck.json data/knowledge/datasets/light-biology.json research/light-biology/extraction/round4/w*.json 2>&1 | tee /tmp/refcheck.log
+      - name: Publish the report to the evidence/refcheck branch
+        if: always()
+        run: |
+          set -e
+          mkdir -p /tmp/ev && cp /tmp/refcheck.json /tmp/refcheck.log /tmp/ev/ 2>/dev/null || true
+          echo "${GITHUB_SHA}" > /tmp/ev/commit.txt
+          cd /tmp/ev
+          git init -q -b evidence/refcheck
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Reference check for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" evidence/refcheck

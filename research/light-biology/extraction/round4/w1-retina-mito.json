@@ -1,0 +1,876 @@
+{
+  "worker": "w1-retina-mito",
+  "publications": [
+    {
+      "key": "KAYNEZHAD2016",
+      "veto_ref": 17,
+      "title": "Optical monitoring of retinal respiration in real time: 670 nm light increases the redox state of mitochondria",
+      "authors": ["Kaynezhad P", "Tachtsidis I", "Jeffery G"],
+      "year": 2016,
+      "journal": "Experimental Eye Research",
+      "volume": "152",
+      "issue": null,
+      "pages": "88-93",
+      "doi": "10.1016/j.exer.2016.09.006",
+      "pmid": null,
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5105829/",
+      "verified_via": [
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5105829/",
+        "https://discovery-pp.ucl.ac.uk/id/eprint/1520228"
+      ],
+      "read": "full text",
+      "kind": "original",
+      "study_design": "animal_in_vivo",
+      "evidence": "animal",
+      "population": "Aged female rats (approximately 12 months; Dark Agouti and Lister hooded), anaesthetised",
+      "sample_size": {"value": 9, "where": "Methods", "quote": "Nine were used for 670 nm exposure (6 Dark Agouti and 3 Lister hooded)"},
+      "findings": [
+        "In aged rat retinae, a single 5 min 670 nm LED exposure through the dilated pupil was followed by progressive increases in oxidised cytochrome c oxidase (oxCOX) measured by broadband NIRS (overall p = 0.008, n = 9; at 1 h p = 0.00004, n = 9).",
+        "The oxCOX signal stayed significantly above baseline for up to about 2 h after exposure.",
+        "Total haemoglobin concentration rose significantly (p = 0.04, n = 9); the haemoglobin difference signal (oxygenation) did not change significantly.",
+        "A 420 nm LED control gave a non-significant decline in oxCOX (p = 0.9, n = 4)."
+      ],
+      "limitations": [
+        "Animal study in anaesthetised rats; not a human outcome.",
+        "Small groups (n = 9 for 670 nm; n = 4 controls/420 nm).",
+        "Irradiance at the retina and radiant exposure are not reported; only LED output power (3.5 mW) and distance (5-8 mm from cornea).",
+        "Authors say they cannot explicitly exclude an influence of the NIRS measuring light (700-1100 nm band).",
+        "Monitoring limited to about 2 h because of physiological decline under age plus general anaesthesia.",
+        "The 420 nm comparison differed in both spectrum and energy from the 670 nm source (authors note a large energy difference)."
+      ],
+      "regions": ["red", "violet_blue"],
+      "priority_researchers": ["Glen Jeffery"],
+      "protocols": [
+        {
+          "title": "Single 5 min 670 nm LED exposure of the eye in aged anaesthetised rats with real-time retinal NIRS monitoring",
+          "protocol_type": "experimental",
+          "objective": "optimization",
+          "condition": "retinal ageing (mitochondrial decline)",
+          "target": "retina, mitochondrial cytochrome c oxidase",
+          "ocular": true,
+          "regions": ["red"],
+          "params": {
+            "wavelength_nm": {"value": 670, "unit": "nm", "where": "Methods", "quote": "A single 670 nm LED (3.5 mW, 20 mA)", "status": "reported"},
+            "bandwidth_nm": null,
+            "spd_description": {"value": "single LED, 3.5 mW output", "unit": "mW", "where": "Methods", "quote": "A single 670 nm LED (3.5 mW, 20 mA)", "status": "reported"},
+            "irradiance": null,
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": {"value": 5, "unit": "min", "where": "Methods", "quote": "The eye was exposed to the 670 nm light source for 5 mins and reflections recorded over the next 1–2 h.", "status": "reported"},
+            "energy_density": null,
+            "area": null,
+            "distance": {"value": [5, 8], "unit": "mm", "where": "Methods", "quote": "approximately 5–8 mm from the cornea", "status": "reported"},
+            "orientation": null,
+            "anatomical_location": {"value": "eye, through dilated pupil to retina", "unit": null, "where": "Methods", "quote": "transmitted to the retina through the dilated pupil", "status": "reported"},
+            "time_of_day": null,
+            "frequency": {"value": "single exposure", "unit": null, "where": "Methods", "quote": "The eye was exposed to the 670 nm light source for 5 mins", "status": "reported"},
+            "study_period": {"value": "1-2 h monitoring after exposure", "unit": "h", "where": "Methods", "quote": "reflections recorded over the next 1–2 h", "status": "reported"},
+            "population": {"value": "aged female rats, ~12 months", "unit": null, "where": "Methods", "quote": "We use aged female rats (approximately 12months).", "status": "reported"}
+          },
+          "control": "Lister hooded rats used as controls and for 420 nm LED exposure (n = 4)",
+          "outcomes": ["oxidised cytochrome c oxidase (oxCOX) by broadband NIRS", "total haemoglobin", "haemoglobin difference (oxygenation)"],
+          "effect_size": "oxCOX significantly above baseline (overall p = 0.008, n = 9; at 1 h p = 0.00004); total haemoglobin rise p = 0.04; peak >5 times the 5-10 min post-exposure value",
+          "adverse_effects": ["No thermal effects or damages were observed (as stated)"],
+          "contraindications": [],
+          "hardware": "Single 670 nm LED (3.5 mW, 20 mA) on a metal rod; measurement by Mini-CYRIL broadband NIRS system"
+        }
+      ],
+      "effects": [
+        {
+          "title": "670 nm light increases oxidation state of cytochrome c oxidase in aged rat retina",
+          "regions": ["red"],
+          "wavelength_nm": {"value": 670, "where": "Methods", "quote": "A single 670 nm LED (3.5 mW, 20 mA)"},
+          "target": "retinal mitochondria (cytochrome c oxidase)",
+          "mechanism": "Authors interpret the effect as absorption of 670 nm in mitochondrial respiration; presented as a likely interpretation, not proven.",
+          "response": "Progressive rise in oxCOX lasting up to ~2 h; increase in total haemoglobin.",
+          "direction": "beneficial",
+          "evidence": "animal",
+          "uncertainties": ["Possible contribution of NIRS measuring light", "Anaesthesia", "No dose at retina reported", "Functional outcomes not measured"]
+        }
+      ],
+      "wavelength_specific": [
+        {"wavelength_nm": 670, "effect": "Increase in oxidised COX in aged rat retina after 5 min exposure", "where": "Abstract/Results", "quote": "showed consistent progressive increases in oxidation of COX"},
+        {"wavelength_nm": 420, "effect": "Non-significant decline in oxidised COX (control wavelength)", "where": "Results", "quote": "Changes in response to the 420 nm LED resulted in a non-significant decline in [oxCOX]."}
+      ],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "Only LED output power and distance are given; no irradiance or J/cm2 at the eye or retina is stated, so no radiant exposure can be derived.", "where": "Methods", "quote": "A single 670 nm LED (3.5 mW, 20 mA)"},
+        {"note": "NIRS measuring light delivered under 6 mW total across the probe band (700-1100 nm); authors cannot exclude its influence.", "where": "Methods/Discussion", "quote": "cannot explicitly exclude"}
+      ],
+      "safety": [
+        {"note": "No thermal effects or tissue damage seen.", "where": "Results/Discussion", "quote": "No thermal effects or damages were observed."}
+      ],
+      "mechanism_view": "Authors propose 670 nm is absorbed by mitochondrial respiratory chain (COX), raising its redox state, with haemoglobin rise suggesting higher demand and possibly vasodilation. Presented as interpretation; they describe themselves as conservative in interpretation.",
+      "source_kind_used": "LED (single 670 nm LED; 420 nm LED control), ocular through dilated pupil, 5-8 mm from cornea, anaesthetised rats",
+      "doi_check": {"doi": "10.1016/j.exer.2016.09.006", "resolves_to": "https://linkinghub.elsevier.com/retrieve/pii/S0014483516302809", "status": "resolves", "note": "doi.org returned 302 to Elsevier linkinghub; DOI also shown on PMC and UCL Discovery pages"},
+      "citation_discrepancy": null
+    },
+    {
+      "key": "SIVAPATHASUNTHARAM2019",
+      "veto_ref": 18,
+      "title": "Improving mitochondrial function significantly reduces the rate of age related photoreceptor loss",
+      "authors": ["Sivapathasuntharam C", "Sivaprasad S", "Hogg C", "Jeffery G"],
+      "year": 2019,
+      "journal": "Experimental Eye Research",
+      "volume": "185",
+      "issue": null,
+      "pages": "107691",
+      "doi": "10.1016/j.exer.2019.107691",
+      "pmid": null,
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10076280/",
+      "verified_via": [
+        "https://discovery.ucl.ac.uk/id/eprint/10076280/",
+        "https://discovery-pp.ucl.ac.uk/10076280/7/Jeffery_mproving%20mitochondrial%20function%20significantly%20reduces%20the%20rate%20of%20age%20related%20photoreceptor%20loss_AAM.pdf"
+      ],
+      "read": "full text",
+      "kind": "original",
+      "study_design": "animal_in_vivo",
+      "evidence": "animal",
+      "population": "C57BL/6 mice: young (2 months), old untreated (20 months), old treated with 670 nm from 12 to 20 months",
+      "sample_size": {"value": 5, "where": "Methods", "quote": "Three groups of mice were employed with n=5 in each."},
+      "findings": [
+        "Between 2 and 20 months, untreated mice lost about 30% of photoreceptor outer segments and outer nuclear layer thickness.",
+        "Mice given 10 min of 670 nm light daily from 12 months for 8 months lost <15% of outer segments and <10% of nuclear layer (results text says of the order of 10%); these losses were not significant versus young mice but were significantly different from old untreated mice (figure legend P<=0.01).",
+        "Treatment did not fully prevent rod loss."
+      ],
+      "limitations": [
+        "Animal study (mice); not a human outcome.",
+        "n = 5 per group.",
+        "No irradiance, radiant exposure, device or geometry given; methods say exposure was similar to Begum et al.",
+        "ATP, membrane potential and apoptosis were not measured in this study; mechanism is inferred from earlier work.",
+        "Minor inconsistency between abstract (<10%) and results (of the order of 10%) for nuclear layer loss."
+      ],
+      "regions": ["red"],
+      "priority_researchers": ["Glen Jeffery"],
+      "protocols": [
+        {
+          "title": "Daily 10 min 670 nm exposure of mice from 12 to 20 months of age",
+          "protocol_type": "experimental",
+          "objective": "prevention",
+          "condition": "age-related photoreceptor loss",
+          "target": "retina, photoreceptors (mitochondria)",
+          "ocular": false,
+          "regions": ["red"],
+          "params": {
+            "wavelength_nm": {"value": 670, "unit": "nm", "where": "Abstract", "quote": "We expose aged mice daily for 10mins to 670nm light then counted their photoreceptors.", "status": "reported"},
+            "bandwidth_nm": null,
+            "spd_description": null,
+            "irradiance": null,
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": {"value": 10, "unit": "min", "where": "Methods", "quote": "Mice were exposed once a day at 10am for 10 mins.", "status": "reported"},
+            "energy_density": null,
+            "area": null,
+            "distance": null,
+            "orientation": null,
+            "anatomical_location": null,
+            "time_of_day": {"value": "10:00", "unit": null, "where": "Methods", "quote": "Mice were exposed once a day at 10am for 10 mins.", "status": "reported"},
+            "frequency": {"value": "once daily", "unit": null, "where": "Methods", "quote": "Mice were exposed once a day at 10am for 10 mins.", "status": "reported"},
+            "study_period": {"value": "8 months (from 12 months of age)", "unit": null, "where": "Introduction", "quote": "daily for a further 8 months", "status": "reported"},
+            "population": {"value": "C57BL/6 mice", "unit": null, "where": "Methods", "quote": "C57BL/6 mice were used throughout.", "status": "reported"}
+          },
+          "control": "Old untreated mice (20 months) and young mice (2 months)",
+          "outcomes": ["photoreceptor outer segment counts", "outer nuclear layer thickness"],
+          "effect_size": "Controls ~30% loss in both metrics; treated <15% (outer segments) and <10% (ONL) loss; treated vs old untreated P<=0.01 (figure legend)",
+          "adverse_effects": ["none reported (safety not discussed)"],
+          "contraindications": [],
+          "hardware": null
+        }
+      ],
+      "effects": [
+        {
+          "title": "Long-term daily 670 nm light slows age-related photoreceptor loss in mice",
+          "regions": ["red"],
+          "wavelength_nm": {"value": 670, "where": "Abstract", "quote": "We expose aged mice daily for 10mins to 670nm light"},
+          "target": "retinal photoreceptors",
+          "mechanism": "Proposed: 670 nm absorbed by cytochrome c oxidase, improving mitochondrial membrane potential and ATP, reducing age-related cell loss (not measured here).",
+          "response": "Reduced loss of outer segments and outer nuclear layer at 20 months.",
+          "direction": "beneficial",
+          "evidence": "animal",
+          "uncertainties": ["Dose not reported", "Small n", "Mechanism not measured", "Exposure geometry not stated (ocular route not specified)"]
+        }
+      ],
+      "wavelength_specific": [
+        {"wavelength_nm": 670, "effect": "Reduced age-related photoreceptor loss in mice", "where": "Abstract", "quote": "reductions in outer segments were only <15%"}
+      ],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "No irradiance or energy stated; methods refer to Begum et al. for the exposure procedure.", "where": "Methods", "quote": "The 670nm light experimental exposure was similar to Begum et al."}
+      ],
+      "safety": [],
+      "mechanism_view": "Authors state COX is the rate-limiting enzyme of respiration and that 670 nm improves mitochondrial membrane potential; presented as the basis from prior work, not tested in this study. They suggest other factors (Bruch's membrane thickening, outer retinal hypoxia) limit the protection.",
+      "source_kind_used": "670 nm light source not described (procedure as Begum et al.); exposure geometry not stated; whole animals exposed daily",
+      "doi_check": {"doi": "10.1016/j.exer.2019.107691", "resolves_to": "https://linkinghub.elsevier.com/retrieve/pii/S0014483519302362", "status": "resolves", "note": "doi.org returned 302 to Elsevier linkinghub; DOI shown on UCL Discovery page"},
+      "citation_discrepancy": "Letter gives no volume; UCL Discovery shows volume 185, article 107691. Otherwise matches."
+    },
+    {
+      "key": "KOKKINOPOULOS2013",
+      "veto_ref": 19,
+      "title": "Age-related retinal inflammation is reduced by 670 nm light via increased mitochondrial membrane potential",
+      "authors": ["Kokkinopoulos I", "Colman A", "Hogg C", "Heckenlively J", "Jeffery G"],
+      "year": 2013,
+      "journal": "Neurobiology of Aging",
+      "volume": "34",
+      "issue": "2",
+      "pages": "602-609",
+      "doi": null,
+      "pmid": null,
+      "url": "https://research.universityofgalway.ie/en/publications/age-related-retinal-inflammation-is-reduced-by-670-nm-light-via-i/",
+      "verified_via": ["https://research.universityofgalway.ie/en/publications/age-related-retinal-inflammation-is-reduced-by-670-nm-light-via-i/"],
+      "read": "abstract",
+      "kind": "original",
+      "study_design": "animal_in_vivo",
+      "evidence": "animal",
+      "population": "Aged mice (age and strain not given in the abstract read); also in vitro work",
+      "sample_size": null,
+      "findings": [
+        "In aged mice, five 90 s exposures to 670 nm light over 35 h significantly increased mitochondrial membrane polarization.",
+        "Retinal macrophage numbers and TNF-alpha levels were significantly reduced.",
+        "C3d (marker of chronic inflammation), calcitonin and a systemic inflammatory biomarker were significantly reduced; C3b (acute inflammation marker) was not significantly altered.",
+        "Mitochondrial function also shifted in vitro after 670 nm exposure."
+      ],
+      "limitations": [
+        "Animal and in vitro work; not a human outcome.",
+        "Only the abstract was read; irradiance, dose, sample sizes, strain and geometry not available.",
+        "Short-term exposure (35 h) with acute outcome measures."
+      ],
+      "regions": ["red"],
+      "priority_researchers": ["Glen Jeffery"],
+      "protocols": [
+        {
+          "title": "Five 90 s 670 nm exposures over 35 h in aged mice",
+          "protocol_type": "experimental",
+          "objective": "therapeutic",
+          "condition": "age-related retinal inflammation",
+          "target": "retina (mitochondria, macrophages, complement)",
+          "ocular": false,
+          "regions": ["red"],
+          "params": {
+            "wavelength_nm": {"value": 670, "unit": "nm", "where": "Abstract", "quote": "Mitochondrial function shifts in vitro after 670-nm light exposure", "status": "reported"},
+            "bandwidth_nm": null,
+            "spd_description": null,
+            "irradiance": null,
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": {"value": 90, "unit": "s", "where": "Abstract", "quote": "only five 90-second exposures over 35 hours", "status": "reported"},
+            "energy_density": null,
+            "area": null,
+            "distance": null,
+            "orientation": null,
+            "anatomical_location": null,
+            "time_of_day": null,
+            "frequency": {"value": "5 exposures over 35 h", "unit": null, "where": "Abstract", "quote": "only five 90-second exposures over 35 hours", "status": "reported"},
+            "study_period": {"value": 35, "unit": "h", "where": "Abstract", "quote": "only five 90-second exposures over 35 hours", "status": "reported"},
+            "population": {"value": "aged mice", "unit": null, "where": "Abstract", "quote": "Aged mice", "status": "reported"}
+          },
+          "control": null,
+          "outcomes": ["mitochondrial membrane polarization", "macrophage numbers", "TNF-alpha", "C3d", "C3b", "calcitonin", "systemic inflammatory biomarker"],
+          "effect_size": null,
+          "adverse_effects": ["none reported in abstract"],
+          "contraindications": [],
+          "hardware": null
+        }
+      ],
+      "effects": [
+        {
+          "title": "670 nm light reduces markers of age-related retinal inflammation in mice",
+          "regions": ["red"],
+          "wavelength_nm": {"value": 670, "where": "Abstract", "quote": "after 670-nm light exposure"},
+          "target": "retina: mitochondria, macrophages, complement",
+          "mechanism": "Increased mitochondrial membrane potential proposed to underlie reduced inflammation (per title).",
+          "response": "Higher membrane polarization; fewer macrophages; lower TNF-alpha, C3d, calcitonin.",
+          "direction": "beneficial",
+          "evidence": "animal",
+          "uncertainties": ["Dose and geometry not read", "Abstract only", "Durability not assessed in what was read"]
+        }
+      ],
+      "wavelength_specific": [
+        {"wavelength_nm": 670, "effect": "Increased mitochondrial membrane polarization and reduced inflammatory markers in aged mouse retina", "where": "Abstract", "quote": "This significantly increased mitochondrial membrane polarization"}
+      ],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "Only session duration and count stated in the abstract; no irradiance or J/cm2.", "where": "Abstract", "quote": "only five 90-second exposures over 35 hours"}
+      ],
+      "safety": [],
+      "mechanism_view": "Title and abstract present increased mitochondrial membrane potential as the route by which 670 nm reduces inflammation; the abstract frames results as offering 'a simple route to combating inflammation in an aging population'. Causal link is the authors' interpretation of correlated measures.",
+      "source_kind_used": "670 nm light; source type and geometry not stated in abstract; in vivo mice plus in vitro",
+      "doi_check": {"doi": null, "resolves_to": null, "status": "not_checked", "note": "No DOI shown on the University of Galway page; PubMed record could not be fetched (rate-limited twice), so DOI and PMID left null"},
+      "citation_discrepancy": null
+    },
+    {
+      "key": "GKOTSI2014",
+      "veto_ref": 20,
+      "title": "Recharging mitochondrial batteries in old eyes. Near infra-red increases ATP",
+      "authors": ["Gkotsi D", "Begum R", "Salt T", "Lascaratos G", "Hogg C", "Chau KY", "Schapira AHV", "Jeffery G"],
+      "year": 2014,
+      "journal": "Experimental Eye Research",
+      "volume": "122",
+      "issue": null,
+      "pages": "50-53",
+      "doi": "10.1016/j.exer.2014.02.023",
+      "pmid": null,
+      "url": "https://discovery-pp.ucl.ac.uk/id/eprint/1425077",
+      "verified_via": [
+        "https://discovery-pp.ucl.ac.uk/id/eprint/1425077",
+        "https://discovery-pp.ucl.ac.uk/id/eprint/1425077/1/1-s2.0-S0014483514000682-main.pdf"
+      ],
+      "read": "full text",
+      "kind": "original",
+      "study_design": "animal_in_vivo",
+      "evidence": "animal",
+      "population": "C57/Bl mice aged 2, 4 and 12 months; 670 nm treatment in 12-month-old mice",
+      "sample_size": {"value": 79, "where": "Methods", "quote": "A total of 79 C57/Bl mice were used throughout."},
+      "findings": [
+        "Retinal ATP declined with age (significant between 2 and 4 months and between 2 and 12 months).",
+        "In 12-month-old mice, seven 90 s exposures to 670 nm over 84 h raised retinal ATP by 'just under 20%' (about 14,000 to 17,000 pmol/mg; P < 0.05).",
+        "670 nm exposure also increased ATP in cortex (P < 0.01) and thalamus (P < 0.05).",
+        "COX expression in the outer retina increased and acrolein (oxidative stress marker) decreased after treatment."
+      ],
+      "limitations": [
+        "Animal study (mice); not a human outcome.",
+        "Young mice were not treated, so age-dependence of the light effect was not tested.",
+        "Exposure geometry not described beyond holding mice about 15 cm from the source.",
+        "The paper's comparison of daylight energy ('about 400 W/cm2 across the spectrum', as extracted from the PDF text) appears garbled or mis-stated and should not be used as a value."
+      ],
+      "regions": ["red"],
+      "priority_researchers": ["Glen Jeffery"],
+      "protocols": [
+        {
+          "title": "Seven 90 s exposures to 670 nm at 40 mW/cm2 over 84 h in 12-month-old mice",
+          "protocol_type": "experimental",
+          "objective": "optimization",
+          "condition": "age-related mitochondrial/ATP decline in retina",
+          "target": "retina (photoreceptor mitochondria); also brain cortex and thalamus ATP",
+          "ocular": false,
+          "regions": ["red"],
+          "params": {
+            "wavelength_nm": {"value": 670, "unit": "nm", "where": "Methods", "quote": "670 nm", "status": "reported"},
+            "bandwidth_nm": null,
+            "spd_description": null,
+            "irradiance": {"value": 40, "unit": "mW/cm2", "where": "Methods", "quote": "The energy delivered was 40 mW/cm2.", "status": "reported"},
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": {"value": 90, "unit": "s", "where": "Methods", "quote": "for 90 s 7 times spaced evenly over 84 h.", "status": "reported"},
+            "energy_density": {"value": 3.6, "unit": "J/cm2", "where": "Methods (derived)", "quote": "The energy delivered was 40 mW/cm2.", "status": "derived", "formula": "H = E x t = 40 mW/cm2 x 90 s = 3.6 J/cm2 per exposure"},
+            "area": null,
+            "distance": {"value": 15, "unit": "cm", "where": "Methods", "quote": "holding them approximately 15 cm from the source", "status": "reported"},
+            "orientation": null,
+            "anatomical_location": null,
+            "time_of_day": null,
+            "frequency": {"value": "7 exposures evenly spaced over 84 h", "unit": null, "where": "Methods", "quote": "for 90 s 7 times spaced evenly over 84 h.", "status": "reported"},
+            "study_period": {"value": 84, "unit": "h", "where": "Methods", "quote": "for 90 s 7 times spaced evenly over 84 h.", "status": "reported"},
+            "population": {"value": "12-month-old C57/Bl mice", "unit": null, "where": "Methods", "quote": "A total of 79 C57/Bl mice were used throughout.", "status": "reported"}
+          },
+          "control": "Age-matched untreated mice",
+          "outcomes": ["retinal ATP", "cortex and thalamus ATP", "outer retinal COX expression", "acrolein"],
+          "effect_size": "Retinal ATP increase 'just under 20%' (~14,000 to 17,000 pmol/mg), P < 0.05",
+          "adverse_effects": ["none reported"],
+          "contraindications": [],
+          "hardware": "Light source from CH electronics UK; mice held individually about 15 cm from source"
+        }
+      ],
+      "effects": [
+        {
+          "title": "670 nm light raises retinal ATP in aged mice",
+          "regions": ["red"],
+          "wavelength_nm": {"value": 670, "where": "Methods", "quote": "670 nm"},
+          "target": "retinal mitochondria",
+          "mechanism": "COX proposed as the chromophore for deep red light, raising ATP production; reduced oxidative stress (acrolein).",
+          "response": "ATP up just under 20% in retina; ATP also up in cortex and thalamus.",
+          "direction": "beneficial",
+          "evidence": "animal",
+          "uncertainties": ["Route of light to retina vs brain not described", "No functional vision outcome", "Short exposure period"]
+        }
+      ],
+      "wavelength_specific": [
+        {"wavelength_nm": 670, "effect": "Increased retinal ATP in 12-month-old mice", "where": "Results", "quote": "there was significant increase in retinal ATP of just under 20% from around 14,000 to 17,000 pm/mg"}
+      ],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "Authors label 40 mW/cm2 as 'energy delivered' though the unit is irradiance; per-exposure radiant exposure 3.6 J/cm2 is derived (40 mW/cm2 x 90 s), not stated.", "where": "Methods", "quote": "The energy delivered was 40 mW/cm2."},
+        {"note": "Daylight comparison value as extracted from PDF text looks garbled; not usable.", "where": "Discussion", "quote": "indirect light energy on a clear spring morning measured outside our lab was about 400 W/cm2 across the spectrum."}
+      ],
+      "safety": [
+        {"note": "No adverse or thermal effects reported; authors argue the energy used is far below daylight and avoids shorter damaging wavelengths (no measured safety data).", "where": "Discussion", "quote": "indirect light energy on a clear spring morning measured outside our lab was about 400 W/cm2 across the spectrum."}
+      ],
+      "mechanism_view": "Authors state COX 'is a light absorbing chromophore for deep red light' and that 670 nm raises ATP; presented as the working explanation, supported by increased COX expression and reduced acrolein in this study.",
+      "source_kind_used": "670 nm light source (CH electronics UK, type not stated in what was read); mice held ~15 cm from source; whole animal/head exposure",
+      "doi_check": {"doi": "10.1016/j.exer.2014.02.023", "resolves_to": null, "status": "not_checked", "note": "DOI shown on UCL Discovery page and article PDF; doi.org fetch rate-limited by the fetch service twice"},
+      "citation_discrepancy": "None in bibliographic fields. Note: the UCL Discovery record's author list omits Jeffery G, but the article PDF lists Glen Jeffery as last author."
+    },
+    {
+      "key": "GENEVA2016",
+      "veto_ref": 21,
+      "title": "Photobiomodulation for the treatment of retinal diseases: a review",
+      "authors": ["Geneva II"],
+      "year": 2016,
+      "journal": "International Journal of Ophthalmology",
+      "volume": "9",
+      "issue": "1",
+      "pages": "145-152",
+      "doi": "10.18240/ijo.2016.01.24",
+      "pmid": "26949625",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4768515",
+      "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC4768515"],
+      "read": "full text",
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "preliminary_or_observational_human",
+      "population": null,
+      "sample_size": null,
+      "findings": [
+        "Reviews PubMed literature to April 2015 on red/NIR photobiomodulation (600-1000 nm) for retinal disease: animal models (light damage, methanol toxicity, diabetic retinopathy, retinopathy of prematurity) and small human studies (AMD, diabetic retinopathy, retinitis pigmentosa).",
+        "Author describes most human data as small trials, case series and reports, some lacking proper controls, and calls for large-scale trials to set therapeutic ranges.",
+        "Summarises reported parameters, e.g. Ivandic AMD study 780 nm at 0.3 J/cm2; Tang diabetic retinopathy case series 670 nm via Warp 10 through closed eyelid, 80 s twice a day; rat methanol model 670 nm at 4 J/cm2.",
+        "Reports one adverse event in the diabetic retinopathy case series (sectoral optic nerve hyperemia and edema, NAION-like) that may not be related to PBM."
+      ],
+      "limitations": [
+        "Narrative review by a single author; parameters are second-hand from the cited studies.",
+        "Mixes animal models and small human studies; the human evidence summarised is preliminary.",
+        "No irradiance values (mW/cm2) summarised."
+      ],
+      "regions": ["red", "NIR_IRA", "yellow_amber"],
+      "priority_researchers": [],
+      "protocols": [],
+      "effects": [
+        {
+          "title": "Red/NIR photobiomodulation proposed as treatment for several retinal diseases",
+          "regions": ["red", "NIR_IRA"],
+          "wavelength_nm": {"value": "600-1000", "where": "Introduction", "quote": "series of brief illumination with FR/NIR light (600-1000 nm)"},
+          "target": "retina (photoreceptors, RPE, Muller cells, mitochondria)",
+          "mechanism": "Cytochrome c oxidase as primary photoacceptor; possible nitric oxide release; gene expression changes; reduced Muller cell stress and inflammation in animal models.",
+          "response": "Reported improvements in animal models and small human studies; unproven at scale.",
+          "direction": "beneficial",
+          "evidence": "preliminary_or_observational_human",
+          "uncertainties": ["Small uncontrolled human studies", "Therapeutic ranges not established", "One diabetic-rat study found no increase in retinal COX activity", "Potential harmful effects need study"]
+        }
+      ],
+      "wavelength_specific": [
+        {"wavelength_nm": 670, "effect": "670 nm pre-treatment reduced complement expression and ONL thinning in a mouse light-damage model (as reviewed)", "where": "Main text (animal studies)", "quote": "significantly less ONL thinning compared to untreated control animals"},
+        {"wavelength_nm": 780, "effect": "780 nm laser used in AMD case series (as reviewed)", "where": "Main text (clinical studies)", "quote": "with 780 nm light from a semiconductor laser diode with 0.3 J/cm2"}
+      ],
+      "interactions": [
+        {
+          "kind": "protective_preconditioning",
+          "between": "670 nm pre-treatment vs bright-light-induced retinal damage",
+          "finding": "Low-power 670 nm pre-treatment reduced immune reaction (lower complement gene expression) and ONL thinning in a mouse light-damage model (Rutar et al., as reviewed).",
+          "where": "Main text (animal studies)",
+          "quote": "pre-treatment with low-power 670 nm light for only 3min a day for 5d",
+          "context": "Mouse model of light-induced inflammatory retinal damage; damaging light intensity not given in the review text"
+        },
+        {
+          "kind": "protective_preconditioning",
+          "between": "670 nm pre-treatment vs oxygen-induced retinopathy",
+          "finding": "670 nm pre-treatment reduced neovascularization, vaso-obliteration and retinal hemorrhages in ROP models (Natoli et al., as reviewed).",
+          "where": "Main text (animal studies)",
+          "quote": "pre-treatment with 670 nm light reduces neovascularization, vaso-obliteration, retinal hemorrhages",
+          "context": "Animal oxygen-induced retinopathy models"
+        }
+      ],
+      "dose_notes": [
+        {"note": "Methanol toxicity rat model (as reviewed): 670 nm, 2.5 min sessions at 5, 25 and 50 h, 4 J/cm2.", "where": "Table 1", "quote": "2.5min sessions at 5, 25, and 50h after methanol poisoning, at 4 J/cm2"},
+        {"note": "Diabetic retinopathy human case series (as reviewed): 670 nm Warp 10 through closed eyelid, 80 s twice a day.", "where": "Main text", "quote": "treatment with 670 nm light delivered by Warp 10 through a closed eyelid for 80s twice a day"},
+        {"note": "No biphasic dose response discussed.", "where": null, "quote": null}
+      ],
+      "safety": [
+        {"note": "One diabetic retinopathy patient had NAION-like optic nerve changes in the treated eye; author says it may not be related to PBM given risk factors.", "where": "Main text", "quote": "experienced sectoral optic nerve hyperemia and edema in their treated eye"},
+        {"note": "Calls for study of possible harms.", "where": "Conclusion", "quote": "identify and properly address potential harmful effects on the various tissues"}
+      ],
+      "mechanism_view": "COX in mitochondria as primary photoacceptor presented as the leading mechanism, with nitric oxide and gene-expression routes discussed; author notes controversy (one study found no COX activity increase) and says mechanisms need clarifying, i.e. not fully established.",
+      "source_kind_used": "Review of laser and LED studies; ocular (transconjunctival, closed-eyelid) in human studies; whole-animal/ocular in animal models",
+      "doi_check": {"doi": "10.18240/ijo.2016.01.24", "resolves_to": null, "status": "not_checked", "note": "DOI shown on PMC page; doi.org fetch returned a fetch-service server error, not retried because of rate limits"},
+      "citation_discrepancy": null
+    },
+    {
+      "key": "IVANDIC2008",
+      "veto_ref": 22,
+      "title": "Low-Level Laser Therapy Improves Vision in Patients with Age-Related Macular Degeneration",
+      "authors": ["Ivandic BT", "Ivandic T"],
+      "year": 2008,
+      "journal": "Photomedicine and Laser Surgery",
+      "volume": "26",
+      "issue": "3",
+      "pages": "241-245",
+      "doi": "10.1089/pho.2007.2132",
+      "pmid": "18588438",
+      "url": "https://journals.sagepub.com/doi/abs/10.1089/pho.2007.2132",
+      "verified_via": [
+        "https://journals.sagepub.com/doi/abs/10.1089/pho.2007.2132",
+        "https://pubmed.ncbi.nlm.nih.gov/18588438/"
+      ],
+      "read": "abstract",
+      "kind": "original",
+      "study_design": "case_series",
+      "evidence": "preliminary_or_observational_human",
+      "population": "Patients with dry or wet AMD; mean age 63.4 +/- 5.3 y; 90 men, 113 women",
+      "sample_size": {"value": 203, "where": "Abstract", "quote": "203 patients (90 men and 113 women; mean age 63.4 ± 5.3 y)"},
+      "findings": [
+        "Retrospective case series: 203 patients (348 eyes) with AMD; treated patients received LLLT four times (twice per week) with a 780 nm laser diode aimed transconjunctivally at the macula; 10 patients (20 eyes) received mock treatment.",
+        "Visual acuity improved significantly (p < 0.00001 vs baseline) in 162/182 (95%) of eyes with cataracts and 142/146 (97%) of eyes without cataracts.",
+        "Metamorphopsia, scotoma and dyschromatopsia prevalence fell; in wet AMD, edema and bleeding improved; control visual acuity unchanged.",
+        "Improvement reported as maintained for 3-36 months; no adverse effects observed."
+      ],
+      "limitations": [
+        "Retrospective case series analysed with t-test; not randomized; very small mock-treated control group (10 patients).",
+        "Only the abstract was read; masking and outcome assessment methods unknown.",
+        "Mixed dry and wet AMD.",
+        "Abstract describes the laser as both '292 Hz' and 'continuous emission'."
+      ],
+      "regions": ["NIR_IRA"],
+      "priority_researchers": [],
+      "protocols": [
+        {
+          "title": "780 nm transconjunctival laser irradiation of the macula, 40 s, 0.3 J/cm2, four sessions over two weeks",
+          "protocol_type": "clinical",
+          "objective": "therapeutic",
+          "condition": "age-related macular degeneration (dry and wet)",
+          "target": "macula / retina",
+          "ocular": true,
+          "regions": ["NIR_IRA"],
+          "params": {
+            "wavelength_nm": {"value": 780, "unit": "nm", "where": "Abstract", "quote": "A semiconductor laser diode (780 nm, 7.5 mW, 292 Hz, continuous emission)", "status": "reported"},
+            "bandwidth_nm": null,
+            "spd_description": {"value": "semiconductor laser diode, 7.5 mW, 292 Hz", "unit": "mW", "where": "Abstract", "quote": "A semiconductor laser diode (780 nm, 7.5 mW, 292 Hz, continuous emission)", "status": "reported"},
+            "irradiance": null,
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": {"value": 40, "unit": "s", "where": "Abstract", "quote": "was used for transconjunctival irradiation of the macula for 40 sec (0.3 J/cm2)", "status": "reported"},
+            "energy_density": {"value": 0.3, "unit": "J/cm2", "where": "Abstract", "quote": "was used for transconjunctival irradiation of the macula for 40 sec (0.3 J/cm2)", "status": "reported"},
+            "area": null,
+            "distance": null,
+            "orientation": null,
+            "anatomical_location": {"value": "transconjunctival, aimed at macula", "unit": null, "where": "Abstract", "quote": "was used for transconjunctival irradiation of the macula for 40 sec (0.3 J/cm2)", "status": "reported"},
+            "time_of_day": null,
+            "frequency": {"value": "four treatments, twice per week", "unit": null, "where": "Abstract", "quote": "were treated using LLLT four times (twice per week)", "status": "reported"},
+            "study_period": {"value": "follow-up 3-36 months", "unit": null, "where": "Abstract", "quote": "The improved vision was maintained for 3–36 mo after treatment.", "status": "reported"},
+            "population": {"value": "AMD patients, mean age 63.4 y", "unit": null, "where": "Abstract", "quote": "203 patients (90 men and 113 women; mean age 63.4 ± 5.3 y)", "status": "reported"}
+          },
+          "control": "Mock treatment in 10 patients (20 eyes)",
+          "outcomes": ["visual acuity", "metamorphopsia, scotoma, dyschromatopsia", "edema and bleeding (wet AMD)"],
+          "effect_size": "VA improved in 95% of eyes with cataract and 97% without (p < 0.00001 vs baseline)",
+          "adverse_effects": ["No adverse effects were observed in those undergoing therapy (as stated)"],
+          "contraindications": [],
+          "hardware": "Semiconductor laser diode, 780 nm, 7.5 mW, 292 Hz"
+        }
+      ],
+      "effects": [
+        {
+          "title": "780 nm low-level laser associated with improved visual acuity in AMD (uncontrolled case series)",
+          "regions": ["NIR_IRA"],
+          "wavelength_nm": {"value": 780, "where": "Abstract", "quote": "A semiconductor laser diode (780 nm, 7.5 mW, 292 Hz, continuous emission)"},
+          "target": "macula",
+          "mechanism": "Not stated in the abstract read.",
+          "response": "Improved visual acuity and fewer visual symptoms.",
+          "direction": "beneficial",
+          "evidence": "preliminary_or_observational_human",
+          "uncertainties": ["Retrospective, non-randomized", "Tiny control group", "Masking unknown"]
+        }
+      ],
+      "wavelength_specific": [
+        {"wavelength_nm": 780, "effect": "Visual acuity improvement in AMD case series", "where": "Abstract", "quote": "LLLT significantly improved visual acuity (p < 0.00001 versus baseline)"}
+      ],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "Per-session dose 0.3 J/cm2 over 40 s at 7.5 mW (stated); irradiance not stated.", "where": "Abstract", "quote": "was used for transconjunctival irradiation of the macula for 40 sec (0.3 J/cm2)"}
+      ],
+      "safety": [
+        {"note": "No adverse effects observed.", "where": "Abstract", "quote": "No adverse effects were observed in those undergoing therapy."}
+      ],
+      "mechanism_view": "Not stated in the abstract read.",
+      "source_kind_used": "Laser (semiconductor laser diode, 780 nm); ocular, transconjunctival aimed at macula",
+      "doi_check": {"doi": "10.1089/pho.2007.2132", "resolves_to": null, "status": "not_checked", "note": "DOI shown on PubMed and SAGE (publisher) pages; doi.org fetch rate-limited twice. PMID taken from the PubMed record URL fetched (page text did not print it)."},
+      "citation_discrepancy": null
+    },
+    {
+      "key": "MERRY2017",
+      "veto_ref": 23,
+      "title": "Photobiomodulation reduces drusen volume and improves visual acuity and contrast sensitivity in dry age-related macular degeneration",
+      "authors": ["Merry GF", "Munk MR", "Dotson RS", "Walker MG", "Devenyi RG"],
+      "year": 2016,
+      "journal": "Acta Ophthalmologica",
+      "volume": "95",
+      "issue": "4",
+      "pages": "e270-e277",
+      "doi": "10.1111/aos.13354",
+      "pmid": "27989012",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5484346",
+      "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5484346"],
+      "read": "full text",
+      "kind": "original",
+      "study_design": "case_series",
+      "evidence": "preliminary_or_observational_human",
+      "population": "Subjects with dry AMD (AREDS 2-4), age >= 50; 66-95 years (mean 78.0 +/- 7.83)",
+      "sample_size": {"value": 24, "where": "Results", "quote": "The study evaluated 42 eyes from 24 subjects, 66–95 years of age (mean 78.0 ± 7.83)."},
+      "findings": [
+        "Interventional longitudinal case series (42 eyes, 24 subjects) treated off-label with Warp10 (670 nm) and Gentlewaves (590 and 790 nm), nine sessions over 3 weeks.",
+        "Mean ETDRS BCVA improved by 5.9 letters immediately after treatment (p < 0.001) and 5.14 letters at 3 months (p < 0.001).",
+        "Contrast sensitivity improved at several spatial frequencies (e.g. +0.117 log units at 6.0 cpd at 3 weeks, p = 0.003).",
+        "Drusen volume fell by 0.024 mm3 (p < 0.001) at 3 weeks and 0.029 mm3 at 3 months (p = 0.021); central drusen thickness fell 3.78 um at 3 weeks but not significantly at 3 months.",
+        "No significant change in central retinal thickness, retinal volume or geographic atrophy area; no new wet AMD or GA in 3 months."
+      ],
+      "limitations": [
+        "No randomized or sham control group (patients treated off-label); authors state this.",
+        "Small sample; subgroup analyses preliminary.",
+        "Examiner bias reduced but not eliminated.",
+        "Three wavelengths applied sequentially, so wavelength-specific contributions cannot be separated.",
+        "Short follow-up (3 months)."
+      ],
+      "regions": ["yellow_amber", "red", "NIR_IRA"],
+      "priority_researchers": [],
+      "protocols": [
+        {
+          "title": "Sequential Warp10 670 nm (88 s) and Gentlewaves 590/790 nm pulsed (35 s) to both eyes, 3x/week for 3 weeks",
+          "protocol_type": "clinical",
+          "objective": "therapeutic",
+          "condition": "dry age-related macular degeneration",
+          "target": "retina / macula (drusen, photoreceptors)",
+          "ocular": true,
+          "regions": ["yellow_amber", "red", "NIR_IRA"],
+          "params": {
+            "wavelength_nm": {"value": [590, 670, 790], "unit": "nm", "where": "Methods", "quote": "wavelengths of 590 ±8 nm at 4 mW and 790 ± 60 nm at 0.6 mW", "status": "reported"},
+            "bandwidth_nm": {"value": "670 +/- 15; 590 +/- 8; 790 +/- 60", "unit": "nm", "where": "Methods", "quote": "wavelength 670 ± 15 nm delivering 50–80 mW/cm2 (4–7.68 J/cm2)", "status": "reported"},
+            "spd_description": {"value": "Gentlewaves 590 nm at 4 mW and 790 nm at 0.6 mW, pulsed 2.5 Hz", "unit": "mW", "where": "Methods", "quote": "pulsed at 2.5 Hz (250 milliseconds on, 150 milliseconds off) delivering 0.1 J/cm2/treatment.", "status": "reported"},
+            "irradiance": {"value": [50, 80], "unit": "mW/cm2", "where": "Methods", "quote": "wavelength 670 ± 15 nm delivering 50–80 mW/cm2 (4–7.68 J/cm2)", "status": "reported"},
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": {"value": "670 nm: 88 +/- 8 s; 590/790 nm: 35 s", "unit": "s", "where": "Methods", "quote": "for 88 ± 8 seconds", "status": "reported"},
+            "energy_density": {"value": "670 nm: 4-7.68; 590/790 nm: 0.1 per treatment", "unit": "J/cm2", "where": "Methods", "quote": "wavelength 670 ± 15 nm delivering 50–80 mW/cm2 (4–7.68 J/cm2)", "status": "reported"},
+            "area": null,
+            "distance": null,
+            "orientation": null,
+            "anatomical_location": {"value": "both eyes (eyelid state not stated)", "unit": null, "where": "Methods", "quote": "All subjects were treated in both eyes with the two devices used sequentially at each treatment visit", "status": "reported"},
+            "time_of_day": null,
+            "frequency": {"value": "three sessions per week", "unit": null, "where": "Methods", "quote": "three treatment sessions per week for 3 weeks", "status": "reported"},
+            "study_period": {"value": "3 weeks treatment, 3 months follow-up", "unit": null, "where": "Methods", "quote": "three treatment sessions per week for 3 weeks", "status": "reported"},
+            "population": {"value": "dry AMD, 66-95 y", "unit": null, "where": "Results", "quote": "The study evaluated 42 eyes from 24 subjects, 66–95 years of age (mean 78.0 ± 7.83).", "status": "reported"}
+          },
+          "control": "None (no randomized or sham group)",
+          "outcomes": ["ETDRS BCVA", "contrast sensitivity", "drusen volume", "central drusen thickness", "central retinal thickness", "GA area"],
+          "effect_size": "BCVA +5.9 letters post-treatment (p < 0.001); drusen volume -0.024 mm3 (p < 0.001)",
+          "adverse_effects": ["No formal adverse-event report; no new wet AMD or GA during 3-month analysis period"],
+          "contraindications": [],
+          "hardware": "Warp10 (670 nm LED device) and Gentlewaves (590/790 nm LED device), commercial, used off-label"
+        }
+      ],
+      "effects": [
+        {
+          "title": "Multi-wavelength LED photobiomodulation associated with improved vision and reduced drusen in dry AMD (uncontrolled)",
+          "regions": ["yellow_amber", "red", "NIR_IRA"],
+          "wavelength_nm": {"value": [590, 670, 790], "where": "Methods", "quote": "wavelengths of 590 ±8 nm at 4 mW and 790 ± 60 nm at 0.6 mW"},
+          "target": "macula, drusen",
+          "mechanism": "Authors cite cytochrome c oxidase as photoacceptor and light-regulated nitric oxide synthesis (Poyton and Ball) as proposed mechanisms.",
+          "response": "BCVA and contrast sensitivity gains, drusen volume reduction over 3 months.",
+          "direction": "beneficial",
+          "evidence": "preliminary_or_observational_human",
+          "uncertainties": ["No control", "Short follow-up", "Wavelength contributions inseparable"]
+        }
+      ],
+      "wavelength_specific": [],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "670 nm Warp10 at 50-80 mW/cm2 for 88 +/- 8 s, 4-7.68 J/cm2 (stated). Gentlewaves outputs given in mW, not mW/cm2; 0.1 J/cm2 per treatment stated.", "where": "Methods", "quote": "pulsed at 2.5 Hz (250 milliseconds on, 150 milliseconds off) delivering 0.1 J/cm2/treatment."},
+        {"note": "Three wavelengths combined sequentially at each visit; no separate-arm comparison.", "where": "Methods", "quote": "All subjects were treated in both eyes with the two devices used sequentially at each treatment visit"}
+      ],
+      "safety": [
+        {"note": "No new wet AMD or GA in 3 months; no other adverse-event data.", "where": "Results", "quote": "None of the patients developed new wet AMD or GA during the study analysis period of 3 months."}
+      ],
+      "mechanism_view": "Cytochrome c oxidase photoacceptor and nitric oxide signalling cited from prior literature as proposed mechanisms; not tested in this study.",
+      "source_kind_used": "LED devices (Warp10 670 nm; Gentlewaves 590/790 nm pulsed 2.5 Hz); ocular, both eyes",
+      "doi_check": {"doi": "10.1111/aos.13354", "resolves_to": "https://onlinelibrary.wiley.com/doi/10.1111/aos.13354", "status": "resolves", "note": "doi.org redirected to Wiley Online Library; the Wiley page itself returned a client error to the fetch tool. DOI also shown on PMC page."},
+      "citation_discrepancy": "Letter gives year 2017; PMC page shows '2016 Dec 18;95(4):e270–e277' (online date 2016, volume 95 issue 4). Volume/issue/pages match the letter."
+    },
+    {
+      "key": "EELLS2004",
+      "veto_ref": 24,
+      "title": "Mitochondrial signal transduction in accelerated wound and retinal healing by near-infrared light therapy",
+      "authors": ["Eells JT", "Wong-Riley MTT", "VerHoeve J", "Henry MM", "Buchmann EV", "Kane MP", "Gould LJ", "Das R", "Jett M", "Hodgson BD", "Margolis D", "Whelan HT"],
+      "year": 2004,
+      "journal": "Mitochondrion",
+      "volume": "4",
+      "issue": "5-6",
+      "pages": "559-567",
+      "doi": "10.1016/j.mito.2004.07.033",
+      "pmid": "16120414",
+      "url": "https://epublications.marquette.edu/dentistry_fac/16",
+      "verified_via": [
+        "https://epublications.marquette.edu/dentistry_fac/16",
+        "https://www.ophth.wisc.edu/blog/2004/09/01/mitochondrial-signal-transduction-in-accelerated-wound-and-retinal-healing-by-near-infrared-light-therapy"
+      ],
+      "read": "abstract",
+      "kind": "original",
+      "study_design": "other",
+      "evidence": "animal",
+      "population": "Cultured primary neurons; genetically diabetic mice; rats with methanol (formic acid) intoxication; pediatric bone marrow transplant patients (oral mucositis)",
+      "sample_size": null,
+      "findings": [
+        "Abstract summarises the group's work: NIR-LED irradiation increased cytochrome oxidase in cultured primary neurons and reversed loss of its activity caused by metabolic inhibitors (in vitro).",
+        "NIR-LED photobiomodulation improved wound healing in genetically diabetic mice, with upregulation of healing-related genes (animal).",
+        "NIR-LED treatment promoted retinal and optic nerve survival and functional recovery after methanol-derived formic acid injury (animal).",
+        "Reports that NIR-LED treatment prevents oral mucositis in pediatric bone marrow transplant patients (clinical claim in abstract; design not given).",
+        "Microarray studies showed upregulation of genes for mitochondrial energy production and antioxidant protection."
+      ],
+      "limitations": [
+        "Only the abstract was read; no doses, sample sizes or controls available.",
+        "Mainly preclinical (cell culture and animal); the clinical mucositis statement is not detailed in the abstract.",
+        "Proposed clinical applications (diabetic retinopathy, AMD, LHON, Parkinson's) are suggestions, not tested here."
+      ],
+      "regions": ["red", "NIR_IRA"],
+      "priority_researchers": ["Janis Eells"],
+      "protocols": [],
+      "effects": [
+        {
+          "title": "NIR-LED photobiomodulation supports retinal recovery after mitochondrial toxin injury (animal) and wound healing",
+          "regions": ["red", "NIR_IRA"],
+          "wavelength_nm": {"value": "630-1000", "where": "Abstract", "quote": "Photobiomodulation by light in the red to near infrared range (630-1000 nm)"},
+          "target": "retina and optic nerve; skin wounds; neurons (mitochondria)",
+          "mechanism": "Cytochrome c oxidase as mitochondrial photoacceptor; mitochondrial signal transduction and gene expression changes.",
+          "response": "Improved retinal/optic nerve survival and function after methanol toxicity; faster wound healing; increased cytochrome oxidase.",
+          "direction": "beneficial",
+          "evidence": "animal",
+          "uncertainties": ["Abstract only", "Doses not read", "Human relevance not established for retina"]
+        }
+      ],
+      "wavelength_specific": [],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "Abstract gives only the general range 630-1000 nm; no irradiance or J/cm2 in what was read.", "where": "Abstract", "quote": "Photobiomodulation by light in the red to near infrared range (630-1000 nm)"}
+      ],
+      "safety": [],
+      "mechanism_view": "Authors link effects to 'the mitochondrial photoacceptor molecule cytochrome c oxidase' and mitochondrial signalling; presented as the operating mechanism supported by their cell and gene-expression data, with clinical uses proposed as future applications.",
+      "source_kind_used": "NIR-LED arrays (and low-energy lasers mentioned generally); in vitro neuron culture, skin wounds in mice, retina in rats, oral mucosa in patients",
+      "doi_check": {"doi": "10.1016/j.mito.2004.07.033", "resolves_to": null, "status": "not_checked", "note": "DOI shown on Marquette e-Publications page (link to dx.doi.org); doi.org fetch rate-limited"},
+      "citation_discrepancy": "None in fields given by the letter (et al. form). Author spelling differs between sources: Marquette lists 'Buchmann EV' and 'Henry MM'; UW Ophthalmology page lists 'Buchman EV' and 'Henry M'."
+    },
+    {
+      "key": "IVANDIC2012",
+      "veto_ref": 25,
+      "title": "Low-Level Laser Therapy Improves Visual Acuity in Adolescent and Adult Patients with Amblyopia",
+      "authors": ["Ivandic BT", "Ivandic T"],
+      "year": 2012,
+      "journal": "Photomedicine and Laser Surgery",
+      "volume": "30",
+      "issue": "3",
+      "pages": "167-171",
+      "doi": "10.1089/pho.2011.3089",
+      "pmid": null,
+      "url": "https://journals.sagepub.com/doi/abs/10.1089/pho.2011.3089?cf-mal-redirected=true",
+      "verified_via": [
+        "https://www.liebertpub.com/doi/abs/10.1089/pho.2011.3089",
+        "https://journals.sagepub.com/doi/abs/10.1089/pho.2011.3089?cf-mal-redirected=true"
+      ],
+      "read": "abstract",
+      "kind": "original",
+      "study_design": "other",
+      "evidence": "preliminary_or_observational_human",
+      "population": "Adolescent and adult patients with amblyopia (ametropic and strabismic); mean age 46.8 years",
+      "sample_size": {"value": 178, "where": "Abstract", "quote": "178 patients (mean age 46.8 years)"},
+      "findings": [
+        "178 patients with amblyopia (110 eyes with ametropia, 121 eyes with strabismus) received 780 nm laser irradiation of the macula for 30 s, repeated on average 3.5 times, mean total dose 0.77 J/cm2.",
+        "Visual acuity improved in about 90% of treated eyes (p < 0.001); 3 or more lines of improvement in 56.2% (ametropia) and 53.6% (strabismus).",
+        "A mock-treated control group of 20 patients (20 eyes) was included; effect maintained for at least 6 months."
+      ],
+      "limitations": [
+        "Only the abstract was read; randomization and masking not described, so design classed as 'other'.",
+        "Small mock-treated control group relative to treated group.",
+        "Adverse effects not mentioned in the abstract."
+      ],
+      "regions": ["NIR_IRA"],
+      "priority_researchers": [],
+      "protocols": [
+        {
+          "title": "780 nm low-level laser to the macula, 30 s per session, ~3.5 sessions, mean total 0.77 J/cm2",
+          "protocol_type": "clinical",
+          "objective": "therapeutic",
+          "condition": "amblyopia (ametropic and strabismic) in adolescents and adults",
+          "target": "macula / retina",
+          "ocular": true,
+          "regions": ["NIR_IRA"],
+          "params": {
+            "wavelength_nm": {"value": 780, "unit": "nm", "where": "Abstract", "quote": "780 nm", "status": "reported"},
+            "bandwidth_nm": null,
+            "spd_description": {"value": "laser, average power 7.5 mW", "unit": "mW", "where": "Abstract", "quote": "average power 7.5 mW", "status": "reported"},
+            "irradiance": null,
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": {"value": 30, "unit": "s", "where": "Abstract", "quote": "for 30 sec", "status": "reported"},
+            "energy_density": {"value": 0.77, "unit": "J/cm2", "where": "Abstract", "quote": "mean total dose of 0.77 J/cm2", "status": "reported"},
+            "area": null,
+            "distance": null,
+            "orientation": null,
+            "anatomical_location": {"value": "macula", "unit": null, "where": "Abstract", "quote": "for 30 sec", "status": "reported"},
+            "time_of_day": null,
+            "frequency": {"value": "repeated on average 3.5 times", "unit": null, "where": "Abstract", "quote": "The treatment was repeated on average 3.5 times", "status": "reported"},
+            "study_period": {"value": "effect followed >= 6 months", "unit": null, "where": "Abstract", "quote": "The treatment effect was maintained for at least 6 months.", "status": "reported"},
+            "population": {"value": "amblyopia, mean age 46.8 y", "unit": null, "where": "Abstract", "quote": "178 patients (mean age 46.8 years)", "status": "reported"}
+          },
+          "control": "Mock treatment, 20 patients (20 eyes)",
+          "outcomes": ["visual acuity (lines of improvement)"],
+          "effect_size": "VA improved in ~90% of treated eyes (p<0.001); >=3 lines in 56.2% (ametropia) and 53.6% (strabismus)",
+          "adverse_effects": ["not reported in abstract"],
+          "contraindications": [],
+          "hardware": "Low-level laser, 780 nm, average power 7.5 mW"
+        }
+      ],
+      "effects": [
+        {
+          "title": "780 nm low-level laser associated with visual acuity gains in adolescent/adult amblyopia",
+          "regions": ["NIR_IRA"],
+          "wavelength_nm": {"value": 780, "where": "Abstract", "quote": "780 nm"},
+          "target": "macula / visual pathway",
+          "mechanism": "Not stated in the abstract read.",
+          "response": "Visual acuity improvement maintained >= 6 months.",
+          "direction": "beneficial",
+          "evidence": "preliminary_or_observational_human",
+          "uncertainties": ["Design details unknown", "Single group of authors", "Not replicated in what was read"]
+        }
+      ],
+      "wavelength_specific": [
+        {"wavelength_nm": 780, "effect": "Visual acuity improvement in amblyopia", "where": "Abstract", "quote": "Visual acuity improved in ∼90% of the eyes treated with LLLT (p<0.001)."}
+      ],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "0.77 J/cm2 is stated as mean total dose across ~3.5 sessions, not per session.", "where": "Abstract", "quote": "mean total dose of 0.77 J/cm2"}
+      ],
+      "safety": [],
+      "mechanism_view": "Not stated in the abstract read.",
+      "source_kind_used": "Laser (780 nm, 7.5 mW average); ocular, aimed at macula",
+      "doi_check": {"doi": "10.1089/pho.2011.3089", "resolves_to": null, "status": "not_checked", "note": "doi.org not fetched (rate limits). Publisher DOI page liebertpub.com/doi/abs/10.1089/pho.2011.3089 redirected (302) to journals.sagepub.com, which showed this article and DOI."},
+      "citation_discrepancy": null
+    }
+  ],
+  "researchers": [
+    {
+      "name": "Glen Jeffery",
+      "affiliation": "Professor of Neuroscience, UCL Institute of Ophthalmology",
+      "profile_url": "https://www.ucl.ac.uk/research/domains/food-metabolism-society/experts/glen-jeffery",
+      "role": "original researcher",
+      "role_basis": "Senior/last author on the four 670 nm retinal mitochondria studies verified here (refs 17-20).",
+      "specialization": ["retinal ageing", "mitochondrial function and long-wavelength (670 nm) light", "photoreceptors"],
+      "regions": ["red"],
+      "key_publications": ["KAYNEZHAD2016", "SIVAPATHASUNTHARAM2019", "KOKKINOPOULOS2013", "GKOTSI2014"]
+    }
+  ],
+  "unresolved": [
+    "PubMed pages: 26949625 first showed a reCAPTCHA interstitial; 22595370 (Kokkinopoulos) was rate-limited by the fetch service twice, so its DOI and PMID are left null.",
+    "doi.org checks not completed (fetch-service rate limit or server error): 10.1016/j.exer.2014.02.023, 10.18240/ijo.2016.01.24, 10.1089/pho.2007.2132, 10.1089/pho.2011.3089, 10.1016/j.mito.2004.07.033. Fetching stopped after doi.org and PubMed were both limited on second tries.",
+    "Heidelberg library record for Ivandic 2012 returned an Anubis bot-protection block; used the publisher (SAGE) abstract page instead.",
+    "Profile page profiles.ucl.ac.uk/7465-glen-jeffery needs JavaScript and showed no content; used the UCL Food, Metabolism and Society experts page instead.",
+    "Eells 2004 (ref 24) and Kokkinopoulos 2013 (ref 19): no legitimate full text found (only third-party PDF copies on an unrelated site, not used); parameters limited to the abstract. A DTIC report (ADA445026) by the same group gives 670 nm, 28 mW/cm2, 4 J/cm2 for the rat methanol model, but it is a different document (NATO symposium paper) and was not used for ref 24.",
+    "Fetch tool returns extracted text through a summarising model; quotes were requested verbatim but should be spot-checked against the source pages before publication (e.g. Gkotsi PDF OCR artefacts).",
+    "Gkotsi 2014 daylight comparison value ('about 400 W/cm2') appears mis-stated in the extracted PDF text; not used as a number.",
+    "Ivandic 2008 PMID 18588438 is taken from the PubMed record URL that displayed the article; the page text did not print the PMID."
+  ],
+  "audit": {
+    "refs": [
+      {"veto_ref": 17, "found": true, "verified_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5105829/", "include_recommendation": "include", "reason": "Rat in vivo 670 nm ocular exposure study with measured retinal COX redox change (animal)."},
+      {"veto_ref": 18, "found": true, "verified_url": "https://discovery.ucl.ac.uk/id/eprint/10076280/", "include_recommendation": "include", "reason": "Mouse long-term daily 670 nm exposure reducing photoreceptor loss (animal; dose not reported)."},
+      {"veto_ref": 19, "found": true, "verified_url": "https://research.universityofgalway.ie/en/publications/age-related-retinal-inflammation-is-reduced-by-670-nm-light-via-i/", "include_recommendation": "include", "reason": "Aged mouse 670 nm study on retinal inflammation (animal; abstract only, DOI/PMID unconfirmed)."},
+      {"veto_ref": 20, "found": true, "verified_url": "https://discovery-pp.ucl.ac.uk/id/eprint/1425077/1/1-s2.0-S0014483514000682-main.pdf", "include_recommendation": "include", "reason": "Mouse 670 nm at 40 mW/cm2 raising retinal ATP (animal; full parameters)."},
+      {"veto_ref": 21, "found": true, "verified_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4768515", "include_recommendation": "include", "reason": "Narrative review of retinal photobiomodulation; secondary source for parameters."},
+      {"veto_ref": 22, "found": true, "verified_url": "https://journals.sagepub.com/doi/abs/10.1089/pho.2007.2132", "include_recommendation": "include", "reason": "Human AMD case series with 780 nm laser parameters (preliminary, retrospective)."},
+      {"veto_ref": 23, "found": true, "verified_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5484346", "include_recommendation": "include", "reason": "Human dry AMD case series with full LED parameters (uncontrolled)."},
+      {"veto_ref": 24, "found": true, "verified_url": "https://epublications.marquette.edu/dentistry_fac/16", "include_recommendation": "include", "reason": "Preclinical NIR-LED mitochondrial/retinal healing work (abstract only, no doses)."},
+      {"veto_ref": 25, "found": true, "verified_url": "https://journals.sagepub.com/doi/abs/10.1089/pho.2011.3089?cf-mal-redirected=true", "include_recommendation": "include", "reason": "Human amblyopia 780 nm laser study with mock control (preliminary; abstract only)."}
+    ]
+  }
+}

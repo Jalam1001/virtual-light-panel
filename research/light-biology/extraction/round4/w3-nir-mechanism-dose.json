@@ -1,0 +1,536 @@
+{
+  "worker": "w3-nir-mechanism-dose",
+  "publications": [
+    {
+      "key": "SANDERSON2018",
+      "veto_ref": 53,
+      "title": "Inhibitory modulation of cytochrome c oxidase activity with specific near-infrared light wavelengths attenuates brain ischemia/reperfusion injury",
+      "authors": ["Sanderson TH", "Wider JM", "Lee I", "Reynolds CA", "Liu J", "Lepore B", "Tousignant R", "Bukowski MJ", "Johnston H", "Fite A", "Raghunayakula S", "Kamholz J", "Grossman LI", "Przyklenk K", "Hüttemann M"],
+      "year": 2018,
+      "journal": "Scientific Reports",
+      "volume": "8",
+      "issue": "1",
+      "pages": "3481 (article number per letter and Sanderson lab page; DOAJ shows pp. 1-12; PMC page showed no citation line)",
+      "doi": "10.1038/s41598-018-21869-x",
+      "pmid": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5823933",
+      "verified_via": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5823933",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5823933/",
+        "https://doaj.org/article/d38358554de345238b2771e0cebf73a7",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5916910/"
+      ],
+      "read": "full text",
+      "kind": "original",
+      "study_design": "animal_in_vivo",
+      "evidence": "animal",
+      "doi_check": {"doi": "10.1038/s41598-018-21869-x", "resolves_to": null, "status": "not_checked", "note": "DOI confirmed on PMC page and DOAJ record. doi.org fetch failed twice (robots.txt unreachable); nature.com also unreachable. A Publisher Correction (DOI 10.1038/s41598-018-25184-3, 25 Apr 2018, PMC5916910) fixed the order of affiliations 1-3 only."},
+      "citation_discrepancy": "Citation matches (Sci Rep 2018;8(1):3481). The letter's 'lab of Maik Hüttemann' is partly right: Hüttemann is the last author, but Thomas H Sanderson is first author; the Sanderson lab page itself says the work came from 'the Sanderson and Hüttemann laboratories'. PMID not confirmed on a fetched page (left null).",
+      "population": "Isolated bovine liver COX, isolated rat liver mitochondria, HT22 murine hippocampal neurons, and Sprague Dawley rats (2-vessel occlusion/hypotension global brain ischemia model)",
+      "sample_size": {"value": "7-12 per group (in vivo treatment arms)", "where": "Methods", "quote": "n = 7–12 per group"},
+      "findings": [
+        "Scanning 700-1000 nm on isolated COX found two wavelengths (750 nm and 950 nm) that reduced COX activity; 810 nm increased it (confirming earlier reports of activation at 810 nm).",
+        "Isolated COX: 750 and 950 nm each inhibited by about 5-6%, 810 nm activated by a similar amount; 750+950 combined gave an additive 10% reduction in COX-specific O2 consumption.",
+        "Isolated mitochondria: respiration reduced 24-25% by 750 or 950 nm, 34% by the combination; 810 nm increased oxygen consumption.",
+        "950 nm transiently reduced mitochondrial membrane potential in HT22 neurons during irradiation and prevented the post-OGD hyperpolarization (only 950 nm testable by fluorescence).",
+        "COX-inhibitory NIR limited the glutamate-induced 8-fold rise in mitochondrial superoxide (MitoSOX) in cells, and the nearly 7-fold rise after ischemia/reperfusion in vivo.",
+        "750 and 950 nm rescued HT22 neurons from OGD death; 810 nm gave no protection.",
+        "Rats: untreated ischemia/reperfusion caused 86% CA1 neuron loss (abstract; Results text says 88%); inhibitory-NIR groups had 11% to 35% loss; 810 nm gave no neuroprotection.",
+        "Delayed treatment: 78% CA1 cell survival with NIR at reperfusion vs 64% when started after 1 h.",
+        "Radial arm maze performance was preserved at sham level in rats given 750+950 nm combined (only the combination group was tested).",
+        "No measurable brain temperature rise (<0.1 °C) by implanted thermocouples."
+      ],
+      "limitations": [
+        "Preclinical only: enzyme, isolated mitochondria, mouse cell line and rat model; no human data.",
+        "Effect sizes on isolated COX are small (about 5-6% per wavelength, 10% combined).",
+        "Irradiance reporting is inconsistent: arrays 'operated with an energy density of 200 mW/cm2' vs 'Power density at the scalp surface was 50 mW/cm2'; no explanation given.",
+        "Light reaching the brain was not measured; penetration is only cited from other work.",
+        "No dose-response or irradiance series; one dose per wavelength.",
+        "Fluorescence assays could test only 950 nm (750 and 810 nm interfere with the dyes).",
+        "Per-wavelength CA1 values not given in the text (only the 11-35% range).",
+        "LED bandwidth about ±30 nm, so the LED 'wavelengths' are broad bands, unlike the 8 nm scan."
+      ],
+      "regions": ["red", "NIR_IRA"],
+      "priority_researchers": [],
+      "wavelength_specific": [
+        {"wavelength_nm": 750, "effect": "Inhibits isolated COX (about 5-6%), lowers mitochondrial respiration 24-25%, neuroprotective in OGD and rat global ischemia", "where": "Abstract; Results", "quote": "two NIR wavelengths (750 nm and 950 nm) that reduced the activity of isolated COX"},
+        {"wavelength_nm": 950, "effect": "Inhibits isolated COX, lowers respiration, transiently lowers ΔΨm, limits superoxide, neuroprotective", "where": "Abstract; Results", "quote": "COX-inhibitory wavelengths reduced mitochondrial respiration, reduced the mitochondrial membrane potential (ΔΨm), attenuated mitochondrial superoxide production"},
+        {"wavelength_nm": 810, "effect": "Activates COX and raises oxygen consumption; no neuroprotection in OGD or rat model", "where": "Abstract; Results", "quote": "whereas NIR that activates COX provided no benefit"}
+      ],
+      "interactions": [
+        {"kind": "additive", "between": "750 nm + 950 nm combined vs each alone", "finding": "Combination roughly doubled COX inhibition (10% vs about 5-6% each) and gave larger respiration reduction (34% vs 24-25%).", "where": "Results", "quote": "resulted in an additive effect, producing a 10% reduction in COX-specific O2 consumption rate", "context": "Isolated bovine COX and isolated rat liver mitochondria, in vitro, LED irradiation"}
+      ],
+      "dose_notes": [
+        {"note": "Animal LED arrays calibrated at 200 mW/cm2 (paper calls it 'energy density' but unit is power density).", "where": "Methods (Chemicals, reagents, and light emitting diodes)", "quote": "operated with an energy density of 200 mW/cm2"},
+        {"note": "Irradiance at scalp surface stated separately as 50 mW/cm2; LEDs 1.5 cm from dorsal scalp.", "where": "Methods (Administration of NIR treatment)", "quote": "Power density at the scalp surface was 50 mW/cm2"},
+        {"note": "In vivo duration 120 min from reperfusion onset.", "where": "Methods", "quote": "NIR irradiation was initiated at the onset of reperfusion and was continued for 120 min"},
+        {"note": "Derived radiant exposure at scalp surface: 50 mW/cm2 x 7200 s = 360 J/cm2 (derived, H = E x t; would be 1440 J/cm2 if the 200 mW/cm2 array value applied). Not stated in paper. Whether the value is per wavelength or total for combined arrays is not stated.", "where": "derived", "quote": null},
+        {"note": "Oxygraph single-diode settings: 750 nm diode at 15 mW output (fetched summary also gave 810 nm at 22 mW and 950 nm at 32 mW, not captured verbatim). Power in mW, irradiance not stated.", "where": "Methods", "quote": "750 nm, LED750-33AU, operated at 1.85 V and 15 mW power output"},
+        {"note": "In vitro exposures were short: 3 min (COX assay), 2 min (respiration, ΔΨm).", "where": "Methods", "quote": "over a 3-min interval of irradiation"},
+        {"note": "No dose-response, reciprocity or biphasic analysis. Authors only remark that different durations can give conflicting results.", "where": "Discussion", "quote": "applied for different durations can lead to conflicting results"}
+      ],
+      "safety": [
+        {"statement": "No measurable brain temperature increase; heat sinks and fan prevented diode heating.", "where": "Methods/Results", "quote": "no measurable increase in brain temperature (<0.1 °C"},
+        {"statement": "No adverse effects reported.", "where": null, "quote": null}
+      ],
+      "mechanism_view": "Authors propose that COX-inhibitory NIR (750, 950 nm) limits mitochondrial membrane potential hyperpolarization at reperfusion and thereby the ROS burst that drives reperfusion injury. They frame it as a model ('Our data supports a model'; 'We propose that'), i.e. a hypothesis supported by their data, and explicitly contrast it with earlier studies concluding that NIR consistently activates COX ('In contrast to previous studies concluding that NIR consistently activates COX').",
+      "source_kind_used": "LEDs (Roithner Lasertechnik: LED750-66-60, LED810-66-60, LED950-66-60 arrays; single LEDs for oxygraph); spectrophotometer scan at 8 nm bandwidth for the 700-1000 nm screen. Geometry: in vitro cuvette/oxygraph and cell culture; in vivo transcranial through intact scalp and skull, LEDs 1.5 cm from shaved dorsal scalp with glycerol.",
+      "protocols": [
+        {
+          "title": "Transcranial COX-inhibitory NIR (750 and/or 950 nm LED) at reperfusion after global brain ischemia in rats",
+          "protocol_type": "experimental",
+          "objective": "therapeutic",
+          "condition": "cerebral ischemia/reperfusion injury (global ischemia model)",
+          "target": "brain (CA1 hippocampus), mitochondrial cytochrome c oxidase",
+          "ocular": false,
+          "regions": ["NIR_IRA"],
+          "params": {
+            "wavelength_nm": {"value": [750, 950], "unit": "nm", "where": "Methods", "quote": "750 nm, LED750-66-60; 810 nm, LED810-66-60; 950 nm, LED950-66-60", "status": "reported"},
+            "bandwidth_nm": {"value": "about ±30 nm (LEDs)", "unit": "nm", "where": "Results", "quote": "a broader bandwidth (about ±30 nm)", "status": "reported"},
+            "spd_description": null,
+            "irradiance": {"value": 50, "unit": "mW/cm2", "where": "Methods (Administration of NIR treatment)", "quote": "Power density at the scalp surface was 50 mW/cm2", "status": "reported"},
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": {"value": 120, "unit": "min", "where": "Methods", "quote": "NIR irradiation was initiated at the onset of reperfusion and was continued for 120 min", "status": "reported"},
+            "energy_density": {"value": 360, "unit": "J/cm2", "where": "derived", "quote": null, "status": "derived", "formula": "H = 0.050 W/cm2 x 7200 s at scalp surface; paper also states arrays operated at 200 mW/cm2 (would give 1440 J/cm2); discrepancy unresolved"},
+            "area": null,
+            "distance": {"value": 1.5, "unit": "cm", "where": "Methods", "quote": "via LEDs placed 1.5 cm from the dorsal scalp", "status": "reported"},
+            "orientation": null,
+            "anatomical_location": {"value": "dorsal scalp/skull (transcranial)", "unit": null, "where": "Methods", "quote": "direct illumination through the intact scalp and skull", "status": "reported"},
+            "time_of_day": null,
+            "frequency": null,
+            "study_period": null,
+            "population": {"value": "Sprague Dawley rats, 2-vessel occlusion/hypotension global ischemia", "unit": null, "where": "Methods", "quote": "a mean arterial pressure of 30 mmHg ± 1 mm Hg", "status": "reported"}
+          },
+          "control": "Untreated ischemia/reperfusion; sham-operated; 810 nm (COX-activating) comparison",
+          "outcomes": ["CA1 neuron loss 86% untreated vs 11-35% in inhibitory-NIR groups", "Radial arm maze preserved at sham level with 750+950 combination", "Mitochondrial ROS kept near sham", "810 nm not neuroprotective"],
+          "effect_size": "CA1 neuronal loss 86% (untreated) vs 11% to 35% (inhibitory NIR groups)",
+          "adverse_effects": ["none reported"],
+          "contraindications": [],
+          "hardware": "Roithner Lasertechnik LED arrays (LED750-66-60, LED950-66-60), heat sinks and fan, calibrated with Newport 842-PE meter"
+        },
+        {
+          "title": "In vitro 700-1000 nm screen and LED irradiation of isolated COX, mitochondria and HT22 neurons",
+          "protocol_type": "experimental",
+          "objective": "optimization",
+          "condition": null,
+          "target": "cytochrome c oxidase activity, mitochondrial respiration, ΔΨm, superoxide",
+          "ocular": false,
+          "regions": ["red", "NIR_IRA"],
+          "params": {
+            "wavelength_nm": {"value": [700, 1000], "unit": "nm", "where": "Abstract", "quote": "scanning the NIR spectrum between 700 nm and 1000 nm", "status": "reported"},
+            "bandwidth_nm": {"value": 8, "unit": "nm", "where": "Methods", "quote": "a bandwidth of 8 nm", "status": "reported"},
+            "spd_description": null,
+            "irradiance": null,
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": {"value": [2, 3], "unit": "min", "where": "Methods", "quote": "over a 3-min interval of irradiation", "status": "reported"},
+            "energy_density": null,
+            "area": null, "distance": null, "orientation": null, "anatomical_location": null, "time_of_day": null, "frequency": null, "study_period": null,
+            "population": {"value": "isolated bovine COX (200 nM), rat liver mitochondria, HT22 murine hippocampal cells", "unit": null, "where": "Methods", "quote": null, "status": "reported"}
+          },
+          "control": "No irradiation; 810 nm comparison",
+          "outcomes": ["COX inhibition at 750 and 950 nm (about 5-6% each), 10% combined; activation at 810 nm", "Respiration -24 to -25% (single), -34% (combined)", "ΔΨm transiently reduced by 950 nm"],
+          "effect_size": "COX-specific O2 consumption -10% with 750+950 nm",
+          "adverse_effects": ["none reported"],
+          "contraindications": [],
+          "hardware": "Single LEDs (e.g. LED750-33AU at 15 mW) in oxygraph; spectrophotometer scan"
+        }
+      ],
+      "effects": [
+        {"title": "Wavelength-specific inhibition of cytochrome c oxidase by 750 and 950 nm", "regions": ["NIR_IRA"], "wavelength_nm": {"value": [750, 950], "where": "Abstract", "quote": "two NIR wavelengths (750 nm and 950 nm) that reduced the activity of isolated COX"}, "target": "mitochondrial cytochrome c oxidase", "mechanism": "Direct light interaction with COX lowering its activity, respiration and ΔΨm", "response": "Reduced COX activity, respiration, ΔΨm and superoxide; neuroprotection after ischemia/reperfusion in rats", "direction": "context_dependent", "evidence": "animal", "uncertainties": ["Small in vitro effect sizes", "Light dose at the brain not measured", "Contrasts with literature reporting COX activation by red/NIR", "Not tested in humans"]},
+        {"title": "810 nm activates COX but gives no neuroprotection in reperfusion injury", "regions": ["NIR_IRA"], "wavelength_nm": {"value": 810, "where": "Abstract", "quote": "increasing COX activity, which we confirmed for 810 nm NIR"}, "target": "mitochondrial cytochrome c oxidase", "mechanism": "COX activation", "response": "No protection in OGD or rat global ischemia", "direction": "context_dependent", "evidence": "animal", "uncertainties": ["Single dose tested"]}
+      ]
+    },
+    {
+      "key": "STRUBAKOS2020",
+      "veto_ref": 34,
+      "title": "Non-invasive treatment with near-infrared light: A novel mechanisms-based strategy that evokes sustained reduction in brain injury after stroke",
+      "authors": ["Strubakos CD", "Malik M", "Wider JM", "Lee I", "Reynolds CA", "Mitsias P", "Przyklenk K", "Hüttemann M", "Sanderson TH"],
+      "year": 2020,
+      "journal": "Journal of Cerebral Blood Flow & Metabolism",
+      "volume": "40",
+      "issue": "4",
+      "pages": "833-844",
+      "doi": "10.1177/0271678X19845149",
+      "pmid": "31112450",
+      "url": "https://journals.sagepub.com/doi/10.1177/0271678X19845149",
+      "verified_via": [
+        "https://journals.sagepub.com/doi/10.1177/0271678X19845149",
+        "https://scholarlycommons.henryford.com/neurology_articles/44",
+        "https://sanderson.lab.medicine.umich.edu/research/non-invasive-nir"
+      ],
+      "read": "full text",
+      "kind": "original",
+      "study_design": "animal_in_vivo",
+      "evidence": "animal",
+      "doi_check": {"doi": "10.1177/0271678X19845149", "resolves_to": "https://journals.sagepub.com/doi/10.1177/0271678X19845149", "status": "resolves", "note": "doi.org returned 302 to SAGE; SAGE page shows this DOI and PMID 31112450."},
+      "citation_discrepancy": "Letter cites 2019 with an incomplete DOI ('0271678X19845149', missing the 10.1177/ prefix). It was first published online 21 May 2019; the final issue record is 2020, 40(4):833-844.",
+      "population": "Male spontaneously hypertensive rats (223-336 g), 90 min transient right middle cerebral artery occlusion (as summarised from Methods; not captured verbatim)",
+      "sample_size": {"value": "7-8 per group (Protocol 1) and 6-7 per group (Protocol 2) for cerebral blood flow groups", "where": "Methods (as summarised by fetch)", "quote": null},
+      "findings": [
+        "Protocol 1 (2 h NIR 750+950 nm from reperfusion): DWI lesion volume not different at 2 h (210 vs 256 mm3, p > 0.05); 317 vs 399 mm3 at 24 h (21% reduction, p < 0.05).",
+        "Protocol 1 T2 infarct: 271 vs 363 mm3 at 7 days (25% reduction, p < 0.05), 241 vs 317 mm3 at 14 days (p < 0.05).",
+        "Protocol 2 (4 h NIR): lesion 138 vs 228 mm3 at end of treatment and 266 vs 351 mm3 at 24 h (both p < 0.05); chronic T2 infarct reduced 52% at 7 and 14 days.",
+        "Relative cerebral blood flow did not differ between NIR and control during ischemia or reperfusion.",
+        "No COX, mitochondrial or ROS measures in this study; mechanism taken from the authors' earlier work."
+      ],
+      "limitations": [
+        "Rat only; preclinical.",
+        "Authors: 'A limitation to this study is its applicability to all clinical stroke presentations.'",
+        "Authors: 'Another limitation is the lack of neurobehavioral data corroborating our imaging findings.'",
+        "2 h and 4 h arms were separate cohorts; no irradiance variation, so no dose-response.",
+        "Light penetration and brain temperature not measured in this study (cited to prior work).",
+        "Conflict of interest: THS and MH are co-founders of Mitovation Inc., which develops infrared light therapy for ischemia/reperfusion injury."
+      ],
+      "regions": ["NIR_IRA"],
+      "priority_researchers": [],
+      "wavelength_specific": [
+        {"wavelength_nm": "750 + 950 (combined)", "effect": "Combined COX-inhibitory wavelengths reduced infarct volume in rat MCAO", "where": "Abstract", "quote": "21% reduction in brain injury at 24 h of reperfusion"}
+      ],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "Irradiance and distance", "where": "Methods", "quote": "LEDs (200 mW/cm2) were placed 1.5 cm from the shaved scalp"},
+        {"note": "Duration", "where": "Methods", "quote": "continued for 120 min (Protocol 1) or 240 min (Protocol 2)"},
+        {"note": "Derived radiant exposure: 0.2 W/cm2 x 7200 s = 1440 J/cm2 (2 h) and x 14400 s = 2880 J/cm2 (4 h) (derived, H = E x t; at LED rating, not at brain; not stated whether per wavelength or total).", "where": "derived", "quote": null},
+        {"note": "Longer treatment gave larger effect (duration-dependence across separate cohorts at the same irradiance).", "where": "Discussion", "quote": "Extending treatment duration had profound beneficial effects on infarct volume."},
+        {"note": "4 h treatment: about 50% chronic infarct reduction.", "where": "Results", "quote": "Mean T2 hyperintensities were reduced by 52% at both 7- and 14-days post-reperfusion."}
+      ],
+      "safety": [
+        {"statement": "Prior optimization work (cited, not measured here) reported no temperature change.", "where": "Methods/Discussion", "quote": "does not alter brain, rectal, or skin surface temperature in rats"},
+        {"statement": "No adverse effects attributed to NIR reported.", "where": null, "quote": null}
+      ],
+      "mechanism_view": "Presented as established from the authors' prior work (abstract: 'NIR interacts with cytochrome c oxidase (COX) to transiently reduce COX activity'); the study itself tested only the hypothesis that NIR at reperfusion reduces infarct size ('We hypothesized that irradiation of the brain with NIR immediately upon reperfusion would reduce infarct size') and measured no mitochondrial endpoints.",
+      "source_kind_used": "LED arrays (Roithner Lasertechnik LED750-66-60 and LED950-66-60), heat sinks and fan, calibrated with optical power meter; transcranial through shaved scalp at 1.5 cm.",
+      "protocols": [
+        {
+          "title": "Transcranial combined 750 + 950 nm LED for 2 h or 4 h at reperfusion after transient MCAO in rats",
+          "protocol_type": "experimental",
+          "objective": "therapeutic",
+          "condition": "ischemic stroke (transient middle cerebral artery occlusion, 90 min)",
+          "target": "brain cortex/striatum infarct; mitochondrial COX (by authors' model)",
+          "ocular": false,
+          "regions": ["NIR_IRA"],
+          "params": {
+            "wavelength_nm": {"value": [750, 950], "unit": "nm", "where": "Methods", "quote": "LED750-66-60 and LED950-66-60", "status": "reported"},
+            "bandwidth_nm": null,
+            "spd_description": null,
+            "irradiance": {"value": 200, "unit": "mW/cm2", "where": "Methods", "quote": "LEDs (200 mW/cm2) were placed 1.5 cm from the shaved scalp", "status": "reported"},
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": {"value": [120, 240], "unit": "min", "where": "Methods", "quote": "continued for 120 min (Protocol 1) or 240 min (Protocol 2)", "status": "reported"},
+            "energy_density": {"value": [1440, 2880], "unit": "J/cm2", "where": "derived", "quote": null, "status": "derived", "formula": "H = 0.2 W/cm2 x 7200 s or 14400 s (LED-rated irradiance; tissue dose unknown)"},
+            "area": null,
+            "distance": {"value": 1.5, "unit": "cm", "where": "Methods", "quote": "placed 1.5 cm from the shaved scalp", "status": "reported"},
+            "orientation": null,
+            "anatomical_location": {"value": "shaved scalp (transcranial)", "unit": null, "where": "Methods", "quote": "placed 1.5 cm from the shaved scalp", "status": "reported"},
+            "time_of_day": null,
+            "frequency": null,
+            "study_period": {"value": "imaging to 14 days post-reperfusion", "unit": "days", "where": "Results", "quote": "reduced by 52% at both 7- and 14-days post-reperfusion", "status": "reported"},
+            "population": {"value": "male spontaneously hypertensive rats", "unit": null, "where": "Methods (summarised)", "quote": null, "status": "reported"}
+          },
+          "control": "Untreated MCAO controls",
+          "outcomes": ["Infarct volume by DWI (2 h, 24 h) and T2WI (7, 14 days)", "Relative cerebral blood flow"],
+          "effect_size": "21% reduction at 24 h and 25% at 7 days (2 h NIR); 52% at 7 and 14 days (4 h NIR)",
+          "adverse_effects": ["none reported"],
+          "contraindications": [],
+          "hardware": "Roithner Lasertechnik LED arrays with heat sinks and fan"
+        }
+      ],
+      "effects": [
+        {"title": "COX-inhibitory NIR reduces infarct after rat stroke", "regions": ["NIR_IRA"], "wavelength_nm": {"value": [750, 950], "where": "Methods", "quote": "LED750-66-60 and LED950-66-60"}, "target": "brain (ischemic hemisphere)", "mechanism": "Proposed transient COX inhibition limiting reperfusion ROS (from prior work; not measured here)", "response": "Sustained reduction in infarct volume, larger with 4 h than 2 h", "direction": "beneficial", "evidence": "animal", "uncertainties": ["No behavioural data", "No mitochondrial measures in this study", "Authors have commercial interest (Mitovation)", "Not tested in humans"]}
+      ]
+    },
+    {
+      "key": "CHUNG2012",
+      "veto_ref": 37,
+      "title": "The Nuts and Bolts of Low-level Laser (Light) Therapy",
+      "authors": ["Chung H", "Dai T", "Sharma SK", "Huang YY", "Carroll JD", "Hamblin MR"],
+      "year": 2012,
+      "journal": "Ann Biomed Eng",
+      "volume": "40",
+      "issue": "2",
+      "pages": "516-533",
+      "doi": "10.1007/s10439-011-0454-7",
+      "pmid": "22045511",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3288797",
+      "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC3288797"],
+      "read": "full text",
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "cellular_or_laboratory",
+      "doi_check": {"doi": "10.1007/s10439-011-0454-7", "resolves_to": null, "status": "not_checked", "note": "DOI confirmed on PMC page. doi.org fetch failed twice (robots.txt unreachable)."},
+      "citation_discrepancy": "None in bibliographic data (published online 2 Nov 2011, issue Feb 2012). Content: the letter attributes to this paper that 'the most efficient use of red and NIR for health purposes appears to be at low irradiation levels over long durations'. In the full text read (first 100,000 of 120,000 characters) the paper does not state that; it says lower doses are often more beneficial than high doses, describes a biphasic response in both irradiance and time, and warns that reciprocity between irradiance and time may not hold.",
+      "population": null,
+      "sample_size": null,
+      "findings": [
+        "Describes LLLT as having a biphasic dose response in which lower doses are often more beneficial than higher doses, with upper and lower thresholds for both irradiance and time.",
+        "Recommends prescribing irradiance parameters ('the medicine') and irradiation time ('the dose') rather than J/cm2 alone, because reciprocity between irradiance and time may not hold.",
+        "Optical window for LLLT given as 600-1070 nm; 600-700 nm for superficial tissue, 780-950 nm for deeper tissue; device power typically 1-1000 mW.",
+        "Identifies cytochrome c oxidase as the key chromophore from action spectra but says the exact way light affects it is not known; NO photodissociation offered as a possibility.",
+        "States whether laser and LED differ is undetermined; pulsed light may be more effective than CW but optimal parameters unknown.",
+        "Notes almost no reports of side effects; power densities below those that heat tissue."
+      ],
+      "limitations": ["Narrative review; no systematic search", "Mechanistic claims drawn mainly from cell and animal work", "Last ~20,000 characters of the page (references area) not read"],
+      "regions": ["red", "NIR_IRA"],
+      "priority_researchers": ["Michael Hamblin"],
+      "wavelength_specific": [
+        {"wavelength_nm": "600-700", "effect": "Used for superficial tissue", "where": "body text", "quote": null},
+        {"wavelength_nm": "780-950", "effect": "Penetrates further; used for deeper tissue", "where": "body text", "quote": "penetrate further"}
+      ],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "Biphasic dose response", "where": "Introduction and History", "quote": "lower doses of light are often more beneficial than high doses"},
+        {"note": "Thresholds for both irradiance and time", "where": "Dosimetry", "quote": "there appears to be upper and lower thresholds for both parameters between which LLLT is effective"},
+        {"note": "Inhibition at too high irradiance or too long time", "where": "Biphasic Dose Response", "quote": "If the irradiance is too high or irradiation time is too long then the response may be inhibited."},
+        {"note": "Optimum is a combination of irradiance and time", "where": "Biphasic Dose Response", "quote": "Somewhere in between is the optimal combination of irradiance and time for stimulation."},
+        {"note": "Arndt-Schulz analogy", "where": "Biphasic Dose Response", "quote": "This dose response often likened to the biphasic response known as \u201cArndt-Schulz Law\u201d"},
+        {"note": "Reciprocity questioned: same J/cm2 at different irradiance may not give same effect", "where": "Table 2 (Irradiation time row)", "quote": "Given the possible lack of reciprocity between irradiance and time"},
+        {"note": "Energy-based dosing assumes reciprocity", "where": "Table 2 (Energy row)", "quote": "it assumes assumes a reciprocity relationship between irradiance and time"},
+        {"note": "Recommended reporting", "where": "Dosimetry", "quote": "Irradiation parameters (\u201cthe medicine\u201d) and Time/energy/fluence delivered (\u201cthe dose\u201d)"},
+        {"note": "Device power range", "where": "body text", "quote": "in the range 1\u20131000 mW"}
+      ],
+      "safety": [
+        {"statement": "Very few adverse events reported", "where": "body text", "quote": "The almost complete lack of reports of side effects or adverse events associated with LLLT"},
+        {"statement": "Non-thermal: called 'cold laser' because power densities are below those that heat tissue", "where": "body text", "quote": null}
+      ],
+      "mechanism_view": "Cytochrome c oxidase presented as the crucial chromophore based on action-spectrum matching, but the overall mechanism is described as not yet well established; NO photodissociation from CCO is offered as a possibility ('It is possible that LLLT may cause photodissociation of NO from CCO'; 'The precise manner in which light affects CCO is not yet known'). Downstream ATP, ROS signalling and transcription factor activation described.",
+      "source_kind_used": "Review covering lasers and LEDs (CW and pulsed), multiple geometries.",
+      "protocols": [],
+      "effects": [
+        {"title": "Biphasic dose response of red/NIR photobiomodulation", "regions": ["red", "NIR_IRA"], "wavelength_nm": null, "target": "cells and tissues generally", "mechanism": "Hormesis-like response; proposed CCO photoacceptor", "response": "Stimulation at intermediate irradiance x time; no effect too low; inhibition too high", "direction": "context_dependent", "evidence": "cellular_or_laboratory", "uncertainties": ["Optimal parameters undefined", "Reciprocity not established", "Mechanism not fully established"]}
+      ]
+    },
+    {
+      "key": "ENWEMEKA2000",
+      "veto_ref": 41,
+      "title": "ATTENUATION AND PENETRATION OF VISIBLE 632.8nm AND INVISIBLE INFRA-RED 904nm LIGHT IN SOFT TISSUES",
+      "authors": ["Enwemeka CS"],
+      "year": 2000,
+      "journal": "LASER THERAPY",
+      "volume": "13",
+      "issue": "1",
+      "pages": "95-101",
+      "doi": "10.5978/islsm.13.95",
+      "pmid": null,
+      "url": "https://www.jstage.jst.go.jp/article/islsm/13/1/13_1_95/_article",
+      "verified_via": ["https://www.jstage.jst.go.jp/article/islsm/13/1/13_1_95/_article"],
+      "read": "abstract",
+      "kind": "original",
+      "study_design": "animal_in_vivo",
+      "evidence": "animal",
+      "doi_check": {"doi": "10.5978/islsm.13.95", "resolves_to": "https://www.jstage.jst.go.jp/article/islsm/13/1/13_1_95/_article", "status": "resolves", "note": "doi.org returned 302 to J-STAGE (second try; first was rate-limited)."},
+      "citation_discrepancy": "None found. Note: tissues were from rabbits (New Zealand white), not human.",
+      "population": "Skin, muscle, tendon and cartilaginous tissues of live anaesthetized New Zealand white rabbits (abstract does not make clear whether measurements were in vivo or on excised specimens)",
+      "sample_size": null,
+      "findings": [
+        "Light attenuation correlated positively with tissue thickness (p < .001); rabbit calf muscle attenuated light in direct proportion to thickness.",
+        "Penetration depth was the same regardless of the average power of the source (power-independent attenuation).",
+        "Attenuation depended on wavelength: 632.8 nm was attenuated more by muscle than 904 nm."
+      ],
+      "limitations": ["Abstract only read", "Rabbit tissue", "Abstract gives no attenuation coefficients, transmitted percentages or power values", "In vivo vs excised measurement not clear from abstract"],
+      "regions": ["red", "NIR_IRA"],
+      "priority_researchers": [],
+      "wavelength_specific": [
+        {"wavelength_nm": 632.8, "effect": "Attenuated more by muscle than 904 nm", "where": "Abstract", "quote": "Compared to the 904nm wavelength, 632.8nm light is attenuated more by muscle tissue"},
+        {"wavelength_nm": 904, "effect": "Less attenuated by muscle than 632.8 nm", "where": "Abstract", "quote": "beam attenuation was significantly affected by wavelength"}
+      ],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "Power-independent penetration depth", "where": "Abstract", "quote": "The depth of penetration is the same notwithstanding the average power of the light source."},
+        {"note": "632.8 nm settings", "where": "Abstract", "quote": "continuous mode and 100 pulses per second (pps), at an on:off ratio of 1:1"},
+        {"note": "904 nm settings", "where": "Abstract", "quote": "two predetermined machine settings: 292 pps and 2,336 pps"},
+        {"note": "Thickness dependence", "where": "Abstract", "quote": "significant positive correlations between tissue thickness and light attenuation (p < .001)"}
+      ],
+      "safety": [],
+      "mechanism_view": "Optical study (no biological mechanism proposed): attenuation follows tissue thickness and wavelength, not source power.",
+      "source_kind_used": "HeNe laser 632.8 nm (CW and 100 pps) and pulsed 904 nm infrared laser (292 and 2,336 pps); transmission through rabbit soft tissue.",
+      "protocols": [],
+      "effects": [
+        {"title": "Penetration of 632.8 vs 904 nm in soft tissue is power-independent", "regions": ["red", "NIR_IRA"], "wavelength_nm": {"value": [632.8, 904], "where": "Abstract", "quote": "The depth of penetration is the same notwithstanding the average power of the light source."}, "target": "skin, muscle, tendon, cartilage (rabbit)", "mechanism": "Optical attenuation (absorption and scattering)", "response": "Fractional attenuation depends on thickness and wavelength, not power", "direction": "context_dependent", "evidence": "animal", "uncertainties": ["Abstract only", "Rabbit tissue", "No numeric coefficients in abstract"]}
+      ]
+    },
+    {
+      "key": "ROJAS2011",
+      "veto_ref": 43,
+      "title": "Low-level light therapy of the eye and brain",
+      "authors": ["Rojas JC", "Gonzalez-Lima F"],
+      "year": 2011,
+      "journal": "Eye and Brain",
+      "volume": "3",
+      "issue": null,
+      "pages": "49-67",
+      "doi": "10.2147/EB.S21391",
+      "pmid": "28539775",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436183",
+      "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5436183"],
+      "read": "full text",
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "animal",
+      "doi_check": {"doi": "10.2147/EB.S21391", "resolves_to": "https://www.dovepress.com/low-level-light-therapy-of-the-eye-and-brain-peer-reviewed-fulltext-article-EB", "status": "resolves", "note": "doi.org returned 302 to Dove Press; DOI also shown on PMC page."},
+      "citation_discrepancy": "None found.",
+      "population": null,
+      "sample_size": null,
+      "findings": [
+        "Describes a hormetic (biphasic) dose response: photostimulation at low (0.001-10 J/cm2) and photoinhibition at high (>10 J/cm2) energy densities.",
+        "Summarises rodent retinal protection with 670 nm LED: methanol toxicity (28 mW/cm2, 12 J/cm2 in three fractions), phototoxicity (60 mW/cm2, 9 J/cm2, 5 days before and after), retinitis pigmentosa pups (50 mW/cm2, 4 J/cm2 for 5 days), rotenone model (2 mW/cm2, 21.6 J/cm2 in six fractions).",
+        "States absorption by cornea and lens is negligible (<10%) and that NIR penetration to the eye is maximal.",
+        "Human eye evidence cited is a single case report in atrophic AMD (improved acuity, drusen mobilisation).",
+        "States no adverse effects reported in beneficial LLLT applications; LEDs produce negligible heat; eyes need protection from lasers in transcranial use.",
+        "Notes red-NIR photons (630-800 nm) can travel up to 28 mm even through skin layers."
+      ],
+      "limitations": ["Narrative review", "Most cited evidence is rodent; human ocular evidence is a single case report", "Last ~7,000 characters of page (references) not read"],
+      "regions": ["red", "NIR_IRA"],
+      "priority_researchers": ["Francisco Gonzalez-Lima"],
+      "wavelength_specific": [
+        {"wavelength_nm": 670, "effect": "Retinal protection in rodent methanol toxicity, phototoxicity and retinal degeneration models", "where": "Table 2 / text", "quote": "These effects were induced by using LEDs at 670 nm and an energy density of 12 J/cm2 divided into three fractions."}
+      ],
+      "interactions": [
+        {"kind": "protective_preconditioning", "between": "670 nm LLLT before and after vs retinal phototoxicity", "finding": "670 nm given for 5 days before and 5 days after light damage was reported as protective", "where": "body text", "quote": "LLLT at 670 nm, 9 J/cm2, and 60 mW/cm2 was given for 5 days before and 5 days after phototoxicity", "context": "Rodent retinal phototoxicity model (summarised from cited work)"}
+      ],
+      "dose_notes": [
+        {"note": "Hormetic dose-response", "where": "body text", "quote": "A hormetic dose-response (also known as U-shaped, biphasic, or bell-shaped dose-response)"},
+        {"note": "Energy density thresholds for stimulation vs inhibition", "where": "body text", "quote": "photostimulatory or photoinhibitory effects are obtained with low (0.001\u201310 J/cm2) and high (>10 J/cm2) energy densities, respectively"},
+        {"note": "Irradiance and time not interchangeable (reciprocity questioned)", "where": "Table 1 (Radiant exposure row)", "quote": "Variations in either irradiance (W/cm2) or time may cause different LLLT effects on tissues."},
+        {"note": "Low irradiance in general", "where": "body text", "quote": "the target tissue is generally exposed to low irradiances"},
+        {"note": "Methanol model", "where": "Table 2", "quote": "28 mW/cm2, 12 J/cm2 in three fractions"},
+        {"note": "Rotenone model", "where": "Table 2", "quote": "2 mW/cm2, 21.6 J/cm2 in six fractions"},
+        {"note": "Retinitis pigmentosa pups", "where": "body text", "quote": "treated with LLLT at 670 nm, 50 mW/cm2, and 4 J/cm2 for 5 days"}
+      ],
+      "safety": [
+        {"statement": "No adverse effects reported", "where": "body text", "quote": "No adverse side effects have been reported in these beneficial applications of LLLT in animals and humans."},
+        {"statement": "Non-thermal at LLLT energies", "where": "body text", "quote": "Energy doses delivered by LLLT are too low to cause concerns about heating and tissue destruction."},
+        {"statement": "LEDs vs lasers heat", "where": "body text", "quote": "LEDs generate negligible amounts of heat, thus reducing the risk of thermal injury."},
+        {"statement": "Eye protection from lasers in transcranial use", "where": "body text", "quote": "The eyes always need to be appropriately protected from laser light in transcranial applications."}
+      ],
+      "mechanism_view": "Presents cytochrome oxidase as the accepted primary photoacceptor ('It is currently accepted that cytochrome oxidase is the primary photoacceptor of light in the red to near-infrared region') while also calling the mitochondrial mechanism a theory ('A sound theory on the mechanism of action of LLLT implicating regulation of mitochondrial function has been advanced'). Contrast with Quirk & Whelan 2020 (X1), who say no reliable demonstration of a light-induced CCO effect exists.",
+      "source_kind_used": "Review covering LEDs (mainly 670 nm for retina) and lasers; ocular and transcranial geometries.",
+      "protocols": [
+        {
+          "title": "670 nm LED retinal protection in rodent methanol toxicity (summarised from Eells et al. in review)",
+          "protocol_type": "experimental",
+          "objective": "therapeutic",
+          "condition": "methanol-induced retinal toxicity (rodent)",
+          "target": "retina",
+          "ocular": true,
+          "regions": ["red"],
+          "params": {
+            "wavelength_nm": {"value": 670, "unit": "nm", "where": "body text", "quote": "using LEDs at 670 nm and an energy density of 12 J/cm2 divided into three fractions", "status": "reported"},
+            "bandwidth_nm": null, "spd_description": null,
+            "irradiance": {"value": 28, "unit": "mW/cm2", "where": "Table 2", "quote": "28 mW/cm2, 12 J/cm2 in three fractions", "status": "reported"},
+            "illuminance_lx": null, "luminance_cd_m2": null,
+            "duration": null,
+            "energy_density": {"value": 12, "unit": "J/cm2", "where": "Table 2", "quote": "28 mW/cm2, 12 J/cm2 in three fractions", "status": "reported"},
+            "area": null, "distance": null, "orientation": null, "anatomical_location": null, "time_of_day": null, "frequency": null,
+            "study_period": {"value": "5 min, 25 min and 50 h after methanol", "unit": null, "where": "body text", "quote": "given 5 minutes, 25 minutes, and 50 hours after systemic methanol administration", "status": "reported"},
+            "population": null
+          },
+          "control": null,
+          "outcomes": ["retinal protection (as summarised by review)"],
+          "effect_size": null,
+          "adverse_effects": ["none reported"],
+          "contraindications": [],
+          "hardware": "LED array 670 nm"
+        }
+      ],
+      "effects": [
+        {"title": "Red/NIR LLLT protects retina and brain in rodent injury models", "regions": ["red", "NIR_IRA"], "wavelength_nm": {"value": 670, "where": "body text", "quote": "using LEDs at 670 nm"}, "target": "retina, optic nerve, brain", "mechanism": "Proposed cytochrome oxidase photoacceptor and mitochondrial upregulation", "response": "Neuroprotection/retinoprotection at low energy densities; inhibition at high", "direction": "context_dependent", "evidence": "animal", "uncertainties": ["Human evidence limited to case report", "Authors call for randomized placebo-controlled trials"]}
+      ]
+    },
+    {
+      "key": "QUIRK2020",
+      "veto_ref": null,
+      "title": "What Lies at the Heart of Photobiomodulation: Light, Cytochrome C Oxidase, and Nitric Oxide\u2014Review of the Evidence",
+      "authors": ["Quirk BJ", "Whelan HT"],
+      "year": 2020,
+      "journal": "Photobiomodulation, Photomedicine, and Laser Surgery",
+      "volume": "38",
+      "issue": "9",
+      "pages": "527-530",
+      "doi": "10.1089/photob.2020.4905",
+      "pmid": "32716711",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7495914/",
+      "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC7495914/"],
+      "read": "full text",
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "hypothesis_or_theoretical",
+      "doi_check": {"doi": "10.1089/photob.2020.4905", "resolves_to": "https://journals.sagepub.com/doi/10.1089/photob.2020.4905", "status": "resolves", "note": "doi.org redirected to SAGE (server-supplied); the SAGE page itself failed to load. DOI confirmed on PMC page."},
+      "citation_discrepancy": "None.",
+      "population": null,
+      "sample_size": null,
+      "findings": [
+        "States that no reliable demonstration of a PBM-related, light-induced mechanistic effect on CCO has been reported, so CCO is not shown to be the established primary photoacceptor.",
+        "Still regards CCO and other heme proteins as the best target for investigation.",
+        "Central alternative: nitric oxide. CCO can reduce nitrite to NO under hypoxia; NO is also photoreleased from nitrosyl-hemoglobin and -myoglobin; S-nitrosothiols and dinitrosyl iron compounds mentioned briefly.",
+        "Cites a proposal that 590 nm light increases the NO off rate from CCO and therefore NO production; NO synthesis rose with light intensity in Poyton's work.",
+        "Concludes that CCO and Hb/Mb NO production with photorelease of NO may be the heart of PBM.",
+        "Questions 'best dose' (biphasic), pulsing and pre-irradiation ideas as lacking solid mechanistic basis; suggests genuine PBM may not need high power.",
+        "Does not discuss TRPV channels, water, opsins, flavins or ROS signalling; does not mention the Sanderson/Hüttemann 750/950 nm inhibition work."
+      ],
+      "limitations": ["Short mini-review (4 pages)", "Opinion-led; no systematic search", "Mechanistic conclusion framed with 'may'"],
+      "regions": ["yellow_amber", "red", "NIR_IRA"],
+      "priority_researchers": [],
+      "wavelength_specific": [
+        {"wavelength_nm": 590, "effect": "Proposed to increase NO off rate from CCO and NO production", "where": "Review and Discussion", "quote": "They propose that 590 nm irradiation enhances the NO off rate, hence the nitrite on rate and, therefore, NO production."}
+      ],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "Skeptical of biphasic 'best dose' concept", "where": "Summary Point 6", "quote": "the idea of \"best dose\": that is, lower and higher doses are detrimental, not beneficial."},
+        {"note": "Lack of basis", "where": "Summary Point 6", "quote": "None of these ideas have any solid mechanistic or theoretical basis."},
+        {"note": "Power", "where": "Summary Point 7", "quote": "Perhaps genuine PBM effects do not require high power,"},
+        {"note": "Intensity dependence of NO synthesis (Poyton group, cited)", "where": "Review and Discussion", "quote": "increased NO synthesis in an intensity-dependent manner"}
+      ],
+      "safety": [],
+      "mechanism_view": "Hypothesis: PBM centres on NO production by CCO (nitrite reductase activity) and Hb/Mb with photorelease of NO. Explicitly states CCO photoacceptor role is not demonstrated: 'No reliable demonstration of any PBM-related light-induced mechanistic effect on CCO has been reported.' Conclusion: 'the combination of CCO and Hb/Mb NO production with photorelease of NO may constitute the heart of PBM.'",
+      "source_kind_used": "Review; no exposure study.",
+      "protocols": [],
+      "effects": [
+        {"title": "NO photorelease as proposed core PBM mechanism", "regions": ["yellow_amber", "red", "NIR_IRA"], "wavelength_nm": {"value": 590, "where": "Review and Discussion", "quote": "They propose that 590 nm irradiation enhances the NO off rate"}, "target": "cytochrome c oxidase, hemoglobin, myoglobin (NO pools)", "mechanism": "Light-enhanced NO release and nitrite-derived NO production", "response": "Increased bioavailable NO", "direction": "context_dependent", "evidence": "hypothesis_or_theoretical", "uncertainties": ["Optimal wavelength for NO release 'requires further extensive exploration'", "No direct demonstration of CCO photoeffect"]}
+      ]
+    }
+  ],
+  "researchers": [
+    {
+      "name": "Thomas H. Sanderson",
+      "affiliation": "Associate Professor of Emergency Medicine and of Molecular and Integrative Physiology, University of Michigan Medical School (profile page). Sanderson Lab page states: 'Studies from the Sanderson and Hüttemann laboratories led to the development of a novel, non-invasive' strategy 'to target ischemic brain injury'.",
+      "profile_url": "https://medschool.umich.edu/profile/thomas-h-sanderson",
+      "role": "original researcher",
+      "role_basis": "First/senior author of primary rat and cell studies on COX-inhibitory NIR (Sanderson 2018, Strubakos 2020); co-founder of Mitovation Inc. (disclosed in Strubakos 2020).",
+      "specialization": ["ischemia/reperfusion brain injury", "mitochondrial modulation with near-infrared light", "stroke and cardiac arrest models"],
+      "regions": ["NIR_IRA"],
+      "key_publications": ["SANDERSON2018", "STRUBAKOS2020"]
+    },
+    {
+      "name": "Maik Hüttemann",
+      "affiliation": "Professor of Molecular Medicine and Genetics and of Biochemistry, Microbiology, and Immunology; Division Director for Research, CMMG (page does not name the university; Sci Rep 2018 affiliations list Center for Molecular Medicine and Genetics, Wayne State University School of Medicine, Detroit)",
+      "profile_url": "https://www.genetics.wayne.edu/faculty/maik-huttemann",
+      "role": "original researcher",
+      "role_basis": "Last author of Sanderson 2018 and co-author of Strubakos 2020; lab studies cytochrome c oxidase and cytochrome c; profile describes 'specific wavelengths of infrared light that are absorbed by COX'; co-founder of Mitovation Inc.",
+      "specialization": ["cytochrome c oxidase regulation", "cytochrome c", "mitochondrial function in ischemia/reperfusion"],
+      "regions": ["NIR_IRA"],
+      "key_publications": ["SANDERSON2018", "STRUBAKOS2020"]
+    }
+  ],
+  "unresolved": [
+    "Veto ref 38 (Piazena H, Kelleher DK 2010, Photochem Photobiol 86(3):687-705): not added to publications. PubMed (20090404) returned an empty page twice; Wiley page (onlinelibrary.wiley.com/doi/10.1111/j.1751-1097.2010.00729.x) failed; Europe PMC REST was rate-limited (fetch service limit, not the site) on repeated tries and the europepmc.org page is script-rendered; doi.org for 10.1111/j.1751-1097.2010.00729.x rate-limited twice. Existence, title, authors, journal and year (2010, published 23 Apr 2010) were seen only on a University of Palermo catalog page (fitforthem.unipa.it) and in a Wiley search-result title; volume/issue/pages and DOI not confirmed on a fetched page. No daylight NIR/IR-A irradiance numbers could be extracted, so the letter's 'daylight NIR irradiance ... ranges are overlapping' claim is unverified.",
+    "Sanderson 2018 PMID not shown on fetched pages (left null); doi.org and nature.com unreachable (robots.txt), so DOI redirect not checked.",
+    "Chung 2012 DOI redirect not checked (doi.org robots.txt unreachable twice).",
+    "Sanderson 2018 irradiance inconsistency in the paper itself: arrays 'operated with an energy density of 200 mW/cm2' vs 'Power density at the scalp surface was 50 mW/cm2'. Strubakos 2020 gives 200 mW/cm2 at 1.5 cm. Not stated whether values are per wavelength or for combined arrays; tissue dose not measured.",
+    "Letter's claim attributed to ref 37 ('most efficient ... at low irradiation levels over long durations') not found in Chung 2012 full text as read; paper only says lower doses often beat high doses and that reciprocity may fail.",
+    "Sanderson lab page numbers differ from the papers: it says 950 nm alone preserved about 83% of CA1 neurons vs 14% untreated, and MCAO infarct fell 22% (2 h) and 50% (4 h); papers give 11-35% loss vs 86/88% loss, and 21% (24 h DWI) / 25% (7 d) / 52% (4 h). Use paper values.",
+    "Strubakos 2020 population and per-group n were captured as fetch summaries, not verbatim quotes.",
+    "Sanderson 2018 oxygraph diode powers for 810 nm (22 mW) and 950 nm (32 mW) came from a fetch summary, not verbatim."
+  ],
+  "audit": {
+    "refs": [
+      {"veto_ref": 53, "found": true, "verified_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5823933", "include_recommendation": "include", "reason": "Primary in vitro + rat study, full Methods read; Hüttemann is last author (Sanderson first)."},
+      {"veto_ref": 34, "found": true, "verified_url": "https://journals.sagepub.com/doi/10.1177/0271678X19845149", "include_recommendation": "include", "reason": "Primary rat stroke study, 750+950 nm, full text; final citation is 2020;40(4):833-844."},
+      {"veto_ref": 37, "found": true, "verified_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3288797", "include_recommendation": "include", "reason": "Key dosimetry/biphasic review; letter's 'low irradiance over long durations' wording not found in it."},
+      {"veto_ref": 38, "found": true, "verified_url": "https://fitforthem.unipa.it/rep:6533b871fe1ef96bd12d26ab", "include_recommendation": "include", "reason": "Relevant IR-A skin review exists, but abstract/numbers not verified from PubMed or Wiley; re-fetch before adding."},
+      {"veto_ref": 41, "found": true, "verified_url": "https://www.jstage.jst.go.jp/article/islsm/13/1/13_1_95/_article", "include_recommendation": "include", "reason": "Rabbit tissue optics; abstract states penetration independent of source power."},
+      {"veto_ref": 43, "found": true, "verified_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436183", "include_recommendation": "include", "reason": "Review of eye/brain LLLT with rodent 670 nm parameters and hormetic dose ranges."}
+    ]
+  }
+}

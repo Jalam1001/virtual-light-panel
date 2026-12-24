@@ -1,0 +1,992 @@
+{
+  "worker": "w4-pbm-clinical",
+  "publications": [
+    {
+      "key": "BARRETT2013",
+      "veto_ref": 26,
+      "title": "Transcranial infrared laser stimulation produces beneficial cognitive and emotional effects in humans",
+      "authors": ["Barrett DW", "Gonzalez-Lima F"],
+      "year": 2013,
+      "journal": "Neuroscience",
+      "volume": "230",
+      "issue": null,
+      "pages": "13-23",
+      "doi": "10.1016/j.neuroscience.2012.11.016",
+      "pmid": "23200785",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23200785/",
+      "verified_via": [
+        "https://pubmed.ncbi.nlm.nih.gov/23200785/",
+        "https://api.crossref.org/works/10.1016/j.neuroscience.2012.11.016",
+        "https://www.frontiersin.org/articles/10.3389/fnsys.2014.00036/full"
+      ],
+      "read": "abstract",
+      "kind": "original",
+      "study_design": "randomized_controlled_trial",
+      "evidence": "controlled_human",
+      "doi_check": {
+        "doi": "10.1016/j.neuroscience.2012.11.016",
+        "resolves_to": "https://linkinghub.elsevier.com/retrieve/pii/S0306452212011268",
+        "status": "resolves",
+        "note": "doi.org returned 302 to Elsevier linking hub; linking hub itself returned only a redirect stub. DOI also shown on PubMed record and Crossref. PMID taken from the PubMed record URL (page body did not print it)."
+      },
+      "citation_discrepancy": null,
+      "population": "Healthy volunteers",
+      "sample_size": {"value": 40, "where": "Abstract", "quote": "treated (n=20) vs. placebo control (n=20) groups"},
+      "findings": [
+        "Treated group (n=20) vs placebo (n=20): reaction time on the psychomotor vigilance task (PVT) improved significantly; abstract notes largest gains in high novelty-seeking subjects.",
+        "Memory retrieval on a delayed match-to-sample (DMS) task improved significantly in treated vs control.",
+        "Self-reported overall affect (PANAS-X) improved significantly in the treated group over two weeks, attributed to more sustained positive emotional states.",
+        "No p values were shown in the abstract as read."
+      ],
+      "limitations": [
+        "Only the abstract was read; exposure parameters are taken from the same authors' 2014 opinion article describing this study, not from the 2013 paper itself.",
+        "Healthy young volunteers; single session; modest sample (20 per group).",
+        "Novelty-seeking subgroup effect is a secondary analysis."
+      ],
+      "regions": ["NIR_IRA"],
+      "priority_researchers": ["Francisco Gonzalez-Lima"],
+      "protocols": [
+        {
+          "title": "Single-session transcranial 1064 nm laser to the right forehead in healthy adults",
+          "protocol_type": "clinical",
+          "objective": "optimization",
+          "condition": null,
+          "target": "brain cortex (prefrontal), transcranial",
+          "ocular": false,
+          "regions": ["NIR_IRA"],
+          "params": {
+            "wavelength_nm": {"value": 1064, "unit": "nm", "where": "Gonzalez-Lima & Barrett 2014, Front Syst Neurosci 8:36 (describing the 2013 study)", "quote": "1064 nm low-power laser diode (also known as \"cold laser\")", "status": "reported"},
+            "bandwidth_nm": null,
+            "spd_description": {"value": "continuous wave near-infrared laser diode", "unit": "text", "where": "Gonzalez-Lima & Barrett 2014, Front Syst Neurosci 8:36", "quote": "continuous wave near-infrared light", "status": "reported"},
+            "irradiance": {"value": 250, "unit": "mW/cm2", "where": "Gonzalez-Lima & Barrett 2014, Front Syst Neurosci 8:36", "quote": "The power density (or irradiance), 250 mW/cm2", "status": "reported"},
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": null,
+            "energy_density": {"value": 60, "unit": "J/cm2", "where": "Gonzalez-Lima & Barrett 2014, Front Syst Neurosci 8:36", "quote": "the cumulative energy density (or fluence), 60 J/cm2", "status": "reported"},
+            "area": null,
+            "distance": null,
+            "orientation": null,
+            "anatomical_location": {"value": "right forehead", "unit": "text", "where": "Abstract (forehead); Gonzalez-Lima & Barrett 2014 figure caption (right)", "quote": "transcranial infrared stimulation to the right forehead", "status": "reported"},
+            "time_of_day": null,
+            "frequency": null,
+            "study_period": {"value": "single session; affect followed over two weeks", "unit": "text", "where": "Abstract (as summarised by fetch tool)", "quote": null, "status": "reported"},
+            "population": {"value": "healthy volunteers, 20 treated, 20 placebo", "unit": "text", "where": "Abstract", "quote": "treated (n=20) vs. placebo control (n=20) groups", "status": "reported"}
+          },
+          "control": "Placebo control group (PubMed lists Randomized Controlled Trial and Double-Blind Method)",
+          "outcomes": ["PVT reaction time improved", "DMS memory retrieval improved", "PANAS-X positive affect improved over two weeks"],
+          "effect_size": null,
+          "adverse_effects": ["Not stated in what was read; the 2014 opinion states negligible heat and no physical damage at the power used"],
+          "contraindications": [],
+          "hardware": "Laser diode CG-5000 (abstract); supplier Cell Gen Therapeutics, HD Laser Center, Dallas TX (2014 opinion)"
+        }
+      ],
+      "effects": [
+        {
+          "title": "Transcranial 1064 nm laser and cognition/affect in healthy adults",
+          "regions": ["NIR_IRA"],
+          "wavelength_nm": {"value": 1064, "where": "Gonzalez-Lima & Barrett 2014", "quote": "1064 nm low-power laser diode (also known as \"cold laser\")"},
+          "target": "prefrontal cortex",
+          "mechanism": "Proposed: photon absorption by cytochrome oxidase increasing brain bioenergetics",
+          "response": "Faster PVT reaction time, better DMS memory retrieval, more positive affect vs placebo",
+          "direction": "beneficial",
+          "evidence": "controlled_human",
+          "uncertainties": ["Single small RCT in healthy subjects", "Parameters not read in the original paper"]
+        }
+      ],
+      "wavelength_specific": [
+        {"wavelength_nm": 1064, "effect": "Cognitive and affective improvement after transcranial stimulation (only one wavelength tested)", "where": "Abstract; Gonzalez-Lima & Barrett 2014", "quote": "1064 nm low-power laser diode (also known as \"cold laser\")"}
+      ],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "250 mW/cm2 irradiance and 60 J/cm2 cumulative fluence, as described by the same authors in 2014; duration and beam area not read.", "where": "Gonzalez-Lima & Barrett 2014, Front Syst Neurosci 8:36", "quote": "the cumulative energy density (or fluence), 60 J/cm2"}
+      ],
+      "safety": [
+        {"note": "Authors' 2014 opinion describes negligible heating; no adverse-event statement read for the 2013 paper.", "where": "Gonzalez-Lima & Barrett 2014", "quote": "produces negligible heat and no physical damage at the low power level used"}
+      ],
+      "mechanism_view": "Authors propose (2014 opinion) that transcranial photon absorption by cytochrome oxidase drives the effect; presented as the proposed mechanism of action, not demonstrated in this trial.",
+      "source_kind_used": "Continuous-wave laser diode (1064 nm), transcranial, applied to right forehead"
+    },
+    {
+      "key": "SCHIFFER2009",
+      "veto_ref": 27,
+      "title": "Psychological benefits 2 and 4 weeks after a single treatment with near infrared light to the forehead: a pilot study of 10 patients with major depression and anxiety",
+      "authors": ["Schiffer F", "Johnston AL", "Ravichandran C", "Polcari A", "Teicher MH", "Webb RH", "Hamblin MR"],
+      "year": 2009,
+      "journal": "Behav Brain Funct",
+      "volume": "5",
+      "issue": null,
+      "pages": "46",
+      "doi": "10.1186/1744-9081-5-46",
+      "pmid": "19995444",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2796659",
+      "verified_via": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2796659",
+        "https://pubmed.ncbi.nlm.nih.gov/19995444/"
+      ],
+      "read": "full text",
+      "kind": "original",
+      "study_design": "case_series",
+      "evidence": "preliminary_or_observational_human",
+      "doi_check": {
+        "doi": "10.1186/1744-9081-5-46",
+        "resolves_to": "https://link.springer.com/article/10.1186/1744-9081-5-46",
+        "status": "resolves",
+        "note": "doi.org redirected to Springer Link; the Springer page itself failed to load (client error). DOI shown on PMC and PubMed. PMID from PubMed record URL (page body did not print it)."
+      },
+      "citation_discrepancy": null,
+      "population": "Patients with major depression and anxiety (right-handed)",
+      "sample_size": {"value": 10, "where": "Methods", "quote": "We studied 10 right-handed patients"},
+      "findings": [
+        "HAM-D fell by 13.20 points (95% CI 6.46-19.94) at 2 weeks (t9 = -5.26, p = 0.001) and by 6.50 points at 4 weeks (p = 0.04).",
+        "HAM-A fell by 14.90 points at 2 weeks (t9 = -4.92, p = 0.002) and by 9.00 points at 4 weeks (p = 0.008).",
+        "Immediate PANAS after NIR on vs off: no significant difference (t19 = -1.47, p = 0.16).",
+        "Mean rCBF (NIRS) increase with NIR did not reach significance (t9 = 1.52, p = 0.16).",
+        "No side effects observed."
+      ],
+      "limitations": [
+        "Authors: not a placebo-controlled trial; 2- and 4-week outcomes unblinded with no placebo control.",
+        "N = 10 pilot/feasibility study.",
+        "Hemispheric emotional valence (HEV) interaction was a post hoc finding."
+      ],
+      "regions": ["NIR_IRA"],
+      "priority_researchers": ["Michael Hamblin"],
+      "protocols": [
+        {
+          "title": "Single session of 810 nm LED to forehead at F3 and F4 in major depression",
+          "protocol_type": "clinical",
+          "objective": "therapeutic",
+          "condition": "major depression with anxiety",
+          "target": "brain cortex (prefrontal), transcranial",
+          "ocular": false,
+          "regions": ["NIR_IRA"],
+          "params": {
+            "wavelength_nm": {"value": 810, "unit": "nm", "where": "Methods", "quote": "a light emitting diode (LED) array (Marubeni America Corp, Santa Clara, CA) with a peak wavelength of 810 nm", "status": "reported"},
+            "bandwidth_nm": {"value": 40, "unit": "nm (FWHM)", "where": "Methods (as summarised by fetch tool)", "quote": null, "status": "reported"},
+            "spd_description": {"value": "LED array, peak 810 nm, FWHM 40 nm", "unit": "text", "where": "Methods", "quote": "with a peak wavelength of 810 nm", "status": "reported"},
+            "irradiance": {"value": 250, "unit": "mW/cm2", "where": "Methods", "quote": "delivering an irradiance of 250 mW/cm^2 when applied at 4 mm from the skin", "status": "reported"},
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": {"value": 4, "unit": "min", "where": "Methods", "quote": "exposure to the light for 4 minutes (total delivered fluence per site of 60 J/cm^2)", "status": "reported"},
+            "energy_density": {"value": 60, "unit": "J/cm2", "where": "Methods", "quote": "exposure to the light for 4 minutes (total delivered fluence per site of 60 J/cm^2)", "status": "reported"},
+            "area": null,
+            "distance": {"value": 4, "unit": "mm", "where": "Methods", "quote": "delivering an irradiance of 250 mW/cm^2 when applied at 4 mm from the skin", "status": "reported"},
+            "orientation": null,
+            "anatomical_location": {"value": "forehead at EEG 10-20 sites F3 and F4", "unit": "text", "where": "Methods", "quote": "at each of 2 sites on the forehead that correspond to the 10-20 EEG sites, F3, and F4", "status": "reported"},
+            "time_of_day": null,
+            "frequency": null,
+            "study_period": {"value": "single session; follow-up at 2 and 4 weeks", "unit": "text", "where": "Methods", "quote": "at 2-weeks and at 4-weeks post treatment we repeated all 3 rating scales", "status": "reported"},
+            "population": {"value": "10 patients with major depression and anxiety", "unit": "text", "where": "Methods", "quote": "We studied 10 right-handed patients", "status": "reported"}
+          },
+          "control": "Within-subject sham (device held at F3 and F4 with NIR off, 4 min each), random order, PANAS rater blind; no control for 2- and 4-week outcomes",
+          "outcomes": ["HAM-D and HAM-A reduced at 2 and 4 weeks (uncontrolled)", "No immediate PANAS difference on vs off", "rCBF increase not significant"],
+          "effect_size": "HAM-D -13.20 (95% CI 6.46-19.94) at 2 weeks, p = 0.001; HAM-A -14.90 at 2 weeks, p = 0.002",
+          "adverse_effects": ["none reported"],
+          "contraindications": [],
+          "hardware": "Marubeni America LED array, 810 nm peak, with cooling fan and heat sink"
+        }
+      ],
+      "effects": [
+        {
+          "title": "810 nm transcranial NIR and depression/anxiety scores",
+          "regions": ["NIR_IRA"],
+          "wavelength_nm": {"value": 810, "where": "Methods", "quote": "with a peak wavelength of 810 nm"},
+          "target": "prefrontal cortex",
+          "mechanism": "Authors note NIR absorption by mitochondria and increases in mitochondrial ATP; state mechanism not understood",
+          "response": "Reduced HAM-D and HAM-A at 2 and 4 weeks after one session (uncontrolled)",
+          "direction": "beneficial",
+          "evidence": "preliminary_or_observational_human",
+          "uncertainties": ["No placebo control for main outcomes", "n = 10"]
+        }
+      ],
+      "wavelength_specific": [
+        {"wavelength_nm": 810, "effect": "Single wavelength tested; antidepressant/anxiolytic signal in uncontrolled follow-up", "where": "Methods", "quote": "with a peak wavelength of 810 nm"}
+      ],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "250 mW/cm2 for 4 min per site, 60 J/cm2 per site at skin; authors estimate 3.7% reaches dura, ~2.1 J/cm2 at brain (authors' calculation, not measured).", "where": "Methods", "quote": "Based on a penetration of 3.7% of the light to the dura, we calculated that 2.1 J/cm^2"},
+        {"note": "Derived check: H = E x t = 250 mW/cm2 x 240 s = 60 J/cm2, matching the stated fluence.", "where": "derived", "quote": null}
+      ],
+      "safety": [
+        {"note": "No adverse events after detailed questioning.", "where": "Results", "quote": "No adverse events or side effects were found after detailed questioning of the patients"},
+        {"note": "Thermal control by fan and heat sink; irradiance chosen to avoid skin heating.", "where": "Methods", "quote": "The power density (250 mW/cm^2) was chosen to be safe and avoid heating of the skin."}
+      ],
+      "mechanism_view": "Authors cite mitochondrial absorption at 810 nm and increased ATP/nerve growth factors as background, but state the mechanism is not understood; hypothesis level.",
+      "source_kind_used": "LED array (810 nm), transcranial, forehead at F3/F4, held 4 mm from skin"
+    },
+    {
+      "key": "FERRARESI2012",
+      "veto_ref": 28,
+      "title": "Low-level laser (light) therapy (LLLT) on muscle tissue: performance, fatigue and repair benefited by the power of light",
+      "authors": ["Ferraresi C", "Hamblin MR", "Parizotto NA"],
+      "year": 2012,
+      "journal": "Photonics Lasers Med",
+      "volume": "1",
+      "issue": "4",
+      "pages": "267-286",
+      "doi": "10.1515/plm-2012-0032",
+      "pmid": "23626925",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3635110",
+      "verified_via": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3635110",
+        "https://www.degruyterbrill.com/document/doi/10.1515/plm-2012-0032/html"
+      ],
+      "read": "full text",
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "preliminary_or_observational_human",
+      "doi_check": {
+        "doi": "10.1515/plm-2012-0032",
+        "resolves_to": "https://www.degruyterbrill.com/document/doi/10.1515/plm-2012-0032/html",
+        "status": "resolves",
+        "note": "Landing page confirmed: same title, Photonics & Lasers in Medicine 1(4) 267-286."
+      },
+      "citation_discrepancy": null,
+      "population": "Reviews preclinical animal studies and human clinical studies (athletes, exercise)",
+      "sample_size": null,
+      "findings": [
+        "Review concludes LLLT/LEDT can improve muscle performance, reduce fatigue during exercise and benefit muscle repair.",
+        "Most human exercise trials studied acute effects; only three investigated chronic effects.",
+        "Authors state no consensus on best parameters; dosimetry still under investigation.",
+        "Pre-exercise application reported a preventive effect in trials; authors suggest post-exercise use may be more effective (inferred from NO-CCO hypothesis, not a direct comparison).",
+        "No human study of LLLT and satellite cell activity at the time; benefit in Duchenne muscular dystrophy is the authors' belief, not shown."
+      ],
+      "limitations": [
+        "Narrative review mixing animal and human data; not systematic.",
+        "No discussion of adverse effects.",
+        "Several cited trials found no between-group differences."
+      ],
+      "regions": ["red", "NIR_IRA"],
+      "priority_researchers": ["Michael Hamblin"],
+      "protocols": [],
+      "effects": [
+        {
+          "title": "Red/NIR light on skeletal muscle performance, fatigue and repair",
+          "regions": ["red", "NIR_IRA"],
+          "wavelength_nm": null,
+          "target": "skeletal muscle (mitochondria, satellite cells)",
+          "mechanism": "Cytochrome c oxidase as primary photoacceptor; NO photodissociation from CCO presented as hypothesis; reduced inflammation and oxidative stress",
+          "response": "Improved performance, less fatigue, better repair (mixed human and animal evidence)",
+          "direction": "beneficial",
+          "evidence": "preliminary_or_observational_human",
+          "uncertainties": ["No parameter consensus", "Mostly acute small trials", "Animal data for repair"]
+        }
+      ],
+      "wavelength_specific": [
+        {"wavelength_nm": "660 vs 830", "effect": "In one compared study, no significant difference between the two irradiated groups", "where": "Main text", "quote": "However, there was no significant difference between irradiated groups."}
+      ],
+      "interactions": [
+        {"kind": "protective_preconditioning", "between": "LLLT/LEDT applied before exercise vs exercise-induced fatigue/damage", "finding": "Trials applying light before exercise reported a preventive effect", "where": "Main text", "quote": "Clinical trials using LLLT and LEDT before exercise reported a preventive effect.", "context": "Human exercise trials summarised in a narrative review"}
+      ],
+      "dose_notes": [
+        {"note": "Authors state there is no consensus on the best parameters.", "where": "Main text", "quote": "There is no consensus on the best parameters to be used in LLLT or LEDT."},
+        {"note": "One animal study reported reduced fatigue at 0.5 J/cm2 (animal).", "where": "Main text", "quote": "The results showed a reduced fatigue at dose of 0.5 J/cm2."}
+      ],
+      "safety": [],
+      "mechanism_view": "Mitochondria/CCO as photoacceptor described as 'becoming agreed' (emerging consensus); NO-CCO photodissociation explicitly labelled a hypothesis; many statements hedged ('possibly').",
+      "source_kind_used": "Review of laser and LED studies applied to skin over muscles (various wavelengths)"
+    },
+    {
+      "key": "BJORDAL2011",
+      "veto_ref": 29,
+      "title": "A systematic review with meta-analysis of the effect of low-level laser therapy (LLLT) in cancer therapy-induced oral mucositis",
+      "authors": ["Bjordal JM", "Bensadoun RJ", "Tunèr J", "Frigo L", "Gjerde K", "Lopes-Martins RAB"],
+      "year": 2011,
+      "journal": "Support Care Cancer",
+      "volume": "19",
+      "issue": "8",
+      "pages": "1069-1077",
+      "doi": "10.1007/s00520-011-1202-0",
+      "pmid": "21660670",
+      "url": "https://link.springer.com/doi/10.1007/s00520-011-1202-0",
+      "verified_via": [
+        "https://link.springer.com/doi/10.1007/s00520-011-1202-0",
+        "https://www.pubmed.gov/21660670/",
+        "https://www.springermedicine.com/a-systematic-review-with-meta-analysis-of-the-effect-of-low-leve/21180510"
+      ],
+      "read": "abstract",
+      "kind": "review",
+      "study_design": "meta_analysis",
+      "evidence": "systematic_review_human",
+      "doi_check": {
+        "doi": "10.1007/s00520-011-1202-0",
+        "resolves_to": null,
+        "status": "not_checked",
+        "note": "doi.org fetch failed (first attempt rate-limited, second robots unreachable). DOI confirmed on the Springer Link page fetched directly. PMID from PubMed record URL."
+      },
+      "citation_discrepancy": "Last author shown as 'Rodrigo AB Lopes-Martins' (RAB) on SpringerMedicine; letter gives 'Lopes-Martins RA'. Otherwise matches.",
+      "population": "Head and neck cancer patients receiving chemotherapy or radiotherapy (11 RCTs)",
+      "sample_size": {"value": 415, "where": "Abstract", "quote": "11 randomised placebo-controlled trials with a total of 415 patients"},
+      "findings": [
+        "Preventive effect: RR = 2.03 (95% CI 1.11 to 3.69); RR = 2.72 (95% CI 1.98 to 3.74) when only trials with doses above 1 J were included.",
+        "Duration of grade 2 or worse OM: 4.38 (95% CI 3.35 to 5.40) days less than placebo LLLT.",
+        "Severity: standardised mean difference 1.33 (95% CI 0.68 to 1.98).",
+        "Side effects registered in all studies; not significantly different from placebo.",
+        "LLLT also reduced pain, severity and duration of symptoms."
+      ],
+      "limitations": [
+        "Small trials (11 trials, 415 patients total).",
+        "Abstract does not give wavelengths or per-trial parameters; only 'red and infrared'."
+      ],
+      "regions": ["red", "NIR_IRA"],
+      "priority_researchers": [],
+      "protocols": [],
+      "effects": [
+        {
+          "title": "Red and infrared LLLT for prevention/treatment of cancer-therapy oral mucositis",
+          "regions": ["red", "NIR_IRA"],
+          "wavelength_nm": null,
+          "target": "oral mucosa",
+          "mechanism": null,
+          "response": "Lower risk of developing OM, shorter duration and lower severity vs placebo LLLT",
+          "direction": "beneficial",
+          "evidence": "systematic_review_human",
+          "uncertainties": ["Small trials", "Dose threshold (above 1 J) from subgroup analysis"]
+        }
+      ],
+      "wavelength_specific": [],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "Effect stronger when restricted to trials with doses above 1 J (unit J per point as stated, not J/cm2).", "where": "Abstract", "quote": "when only trials with adequate doses above 1 J were included"}
+      ],
+      "safety": [
+        {"note": "Side effects not different from placebo.", "where": "Abstract", "quote": "All studies registered possible side-effects, but they were not significantly different from placebo LLLT."}
+      ],
+      "mechanism_view": "Not addressed in the abstract read.",
+      "source_kind_used": "Laser (red and infrared), intraoral application to oral mucosa (per included trials)"
+    },
+    {
+      "key": "AVCI2013FAT",
+      "veto_ref": 30,
+      "title": "Low-Level Laser Therapy for Fat Layer Reduction: A Comprehensive Review",
+      "authors": ["Avci P", "Nyame TT", "Gupta GK", "Sadasivam M", "Hamblin MR"],
+      "year": 2013,
+      "journal": "Lasers Surg Med",
+      "volume": "45",
+      "issue": "6",
+      "pages": "349-357",
+      "doi": "10.1002/lsm.22153",
+      "pmid": "23749426",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3769994/",
+      "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/3769994/"],
+      "read": "full text",
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "preliminary_or_observational_human",
+      "doi_check": {
+        "doi": "10.1002/lsm.22153",
+        "resolves_to": "https://onlinelibrary.wiley.com/doi/10.1002/lsm.22153",
+        "status": "resolves",
+        "note": "doi.org redirected to Wiley Online Library; the Wiley page itself failed to load (client error). DOI shown on PMC."
+      },
+      "citation_discrepancy": null,
+      "population": "Reviews human body-contouring/cellulite trials and animal/in vitro work",
+      "sample_size": null,
+      "findings": [
+        "Jackson et al. placebo-controlled RCT (67 participants): average 3.51 inch combined reduction across waist, hips and thighs; no p value given in review.",
+        "Nestor et al. sham-controlled RCT (20 LLLT, 20 sham, upper arm, 635 nm): significant progressive and cumulative effect reported.",
+        "Several cited studies lacked control groups or had confounders (supplements, caffeine).",
+        "Authors: stand-alone efficacy studies still inadequate; mechanism unclear."
+      ],
+      "limitations": [
+        "Narrative review; many trials industry device studies with missing statistics.",
+        "Mechanism findings (pores, complement) conflicting."
+      ],
+      "regions": ["violet_blue", "green", "red", "NIR_IRA"],
+      "priority_researchers": ["Michael Hamblin"],
+      "protocols": [],
+      "effects": [
+        {
+          "title": "Red (635 nm) LLLT for subcutaneous fat/girth reduction",
+          "regions": ["red"],
+          "wavelength_nm": null,
+          "target": "skin / subcutaneous adipocytes",
+          "mechanism": "Proposed transient adipocyte pores, complement activation, mitochondrial chromophore absorption, cAMP-lipolysis; authors treat several as doubtful or speculative",
+          "response": "Modest girth reduction in some controlled trials",
+          "direction": "beneficial",
+          "evidence": "preliminary_or_observational_human",
+          "uncertainties": ["Stand-alone efficacy inadequately shown", "Mechanism unclear", "Long-term data limited"]
+        }
+      ],
+      "wavelength_specific": [
+        {"wavelength_nm": 635, "effect": "Main wavelength of body-contouring trials (e.g. Zerona 5 diodes at 17 mW each; upper arm 3.94 J/cm2)", "where": "Main text (as summarised by fetch tool)", "quote": null},
+        {"wavelength_nm": 532, "effect": "Stand-alone cellulite study reported significant improvement (6 diodes, 102 mW total, 15 min)", "where": "Main text (as summarised by fetch tool)", "quote": null}
+      ],
+      "interactions": [
+        {"kind": "additive", "between": "660/950 nm LED plus anticellulite gel", "finding": "Combined with a topical gel (Sasaki et al.); 3 of 6 biopsies improved histologically, 5 responsive thighs reverted by 18 months", "where": "Main text (as summarised by fetch tool)", "quote": null, "context": "Nine women, 3 months, 15 min twice weekly"}
+      ],
+      "dose_notes": [
+        {"note": "Reported trial parameters include 635 nm 17 mW diodes and 3.94 J/cm2 (upper arm study); 10 mW with 1.2-3.6 J/cm2 in Niera et al. Values only as summarised by fetch tool, no verbatim quotes captured.", "where": "Main text", "quote": null}
+      ],
+      "safety": [
+        {"note": "Review states no significant side effects; flags possible facial volume loss because facial LLLT parameters resemble fat-reduction parameters.", "where": "Abstract", "quote": "without any significant side effects"}
+      ],
+      "mechanism_view": "Several mechanisms proposed (transient pores, complement-mediated apoptosis, ROS/lipid peroxidation, cAMP lipolysis); authors present them as hypotheses with conflicting evidence and state the mechanism remains unclear.",
+      "source_kind_used": "Low-level diode lasers and LEDs applied to skin (abdomen, thighs, upper arm)"
+    },
+    {
+      "key": "LOPESMARTINS2007",
+      "veto_ref": 31,
+      "title": "Low Level Laser Therapy [LLLT] in Inflammatory and Rheumatic Diseases: A Review of Therapeutic Mechanisms",
+      "authors": ["Lopes-Martins RA", "Penna S", "Joensen J", "Iversen VV", "Bjordal JM"],
+      "year": 2007,
+      "journal": "Current Rheumatology Reviews",
+      "volume": "3",
+      "issue": "2",
+      "pages": "147-154",
+      "doi": "10.2174/157339707780619421",
+      "pmid": null,
+      "url": "https://www.benthamdirect.com/content/journals/crr/10.2174/157339707780619421",
+      "verified_via": [
+        "https://www.benthamdirect.com/content/journals/crr/10.2174/157339707780619421",
+        "https://benthamscience.com/article/23177",
+        "https://api.crossref.org/works/10.2174/157339707780619421"
+      ],
+      "read": "abstract",
+      "kind": "review",
+      "study_design": "systematic_review",
+      "evidence": "animal",
+      "doi_check": {
+        "doi": "10.2174/157339707780619421",
+        "resolves_to": null,
+        "status": "not_checked",
+        "note": "doi.org fetch rate-limited twice by the fetch service. DOI confirmed on Bentham Direct page URL and Crossref record (title, authors, volume, issue, pages)."
+      },
+      "citation_discrepancy": null,
+      "population": "Reviews 82 laboratory trials (mainly rats and mice) and 11 randomized controlled clinical trials",
+      "sample_size": null,
+      "findings": [
+        "71 of 82 laboratory trials reported positive outcomes for at least one parameter (mainly rat and mouse studies).",
+        "Seven of 11 clinical RCTs reported positive results, including reduced PGE2, oedema and ESR.",
+        "In four head-to-head comparisons, no significant difference between NSAIDs and LLLT.",
+        "Laboratory dose windows: anti-inflammatory 1 to 12 J; fibroblast stimulation 0.2 to 4 J; fibroblast inhibition above 6 J.",
+        "Effects mainly local; possible systemic effect not ruled out but judged small and of doubtful clinical value at the doses used.",
+        "Authors cite a Cochrane review suggesting LLLT could be considered in rheumatoid arthritis management."
+      ],
+      "limitations": [
+        "Mostly animal evidence; clinical trials few.",
+        "Bentham page header year conflicts (2000 vs date field 2007); Crossref gives 2007.",
+        "Abstract only; no wavelengths stated."
+      ],
+      "regions": ["red", "NIR_IRA"],
+      "priority_researchers": [],
+      "protocols": [],
+      "effects": [
+        {
+          "title": "LLLT anti-inflammatory effects in inflammatory/rheumatic disease",
+          "regions": ["red", "NIR_IRA"],
+          "wavelength_nm": null,
+          "target": "inflamed joint and periarticular tissue",
+          "mechanism": "Local anti-inflammatory action including PGE2 reduction; dose-dependent therapeutic windows",
+          "response": "Reduced inflammatory markers and oedema; comparable to NSAIDs in four comparisons",
+          "direction": "beneficial",
+          "evidence": "animal",
+          "uncertainties": ["Penetration loss beyond 2-3 mm depth", "Few clinical RCTs", "Wavelengths not given in abstract"]
+        }
+      ],
+      "wavelength_specific": [],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "Biphasic/therapeutic-window pattern for fibroblasts: stimulation at low dose, inhibition at higher dose (laboratory data).", "where": "Abstract", "quote": "anti-inflammatory effects (1 to 12 Joules), fibroblast stimulation (0.2 to 4 Joules)"},
+        {"note": "Fibroblast inhibition above 6 J.", "where": "Abstract", "quote": "fibroblast inhibition (above 6 Joules)"}
+      ],
+      "safety": [
+        {"note": "Authors cite LLLT safety relative to NSAIDs in their conclusion (no specific adverse-event data read).", "where": "Abstract (as summarised by fetch tool)", "quote": null}
+      ],
+      "mechanism_view": "Local anti-inflammatory and tissue-repair effects with dose windows, derived mainly from animal/laboratory trials; systemic effect possible but unconfirmed.",
+      "source_kind_used": "Lasers (various), skin over joints/tissues in animals and humans"
+    },
+    {
+      "key": "CARROLL2014",
+      "veto_ref": 32,
+      "title": "Developments in low level light therapy (LLLT) for dentistry",
+      "authors": ["Carroll JD", "Milward MR", "Cooper PR", "Hadis M", "Palin WM"],
+      "year": 2014,
+      "journal": "Dental Materials",
+      "volume": "30",
+      "issue": "5",
+      "pages": "465-475",
+      "doi": "10.1016/j.dental.2014.02.006",
+      "pmid": "24656472",
+      "url": "https://research.birmingham.ac.uk/en/publications/developments-in-low-level-light-therapy-lllt-for-dentistry",
+      "verified_via": [
+        "https://research.birmingham.ac.uk/en/publications/developments-in-low-level-light-therapy-lllt-for-dentistry",
+        "https://api.crossref.org/works?query.bibliographic=Developments+in+low+level+light+therapy+LLLT+for+dentistry&rows=2",
+        "https://www.pubmed.gov/24656472/"
+      ],
+      "read": "abstract",
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "preliminary_or_observational_human",
+      "doi_check": {
+        "doi": "10.1016/j.dental.2014.02.006",
+        "resolves_to": null,
+        "status": "not_checked",
+        "note": "doi.org fetch rate-limited twice. DOI from Crossref record; volume 30 also from Crossref (Birmingham page did not show volume or DOI). PubMed page showed abstract but not citation fields; PMID from record URL."
+      },
+      "citation_discrepancy": null,
+      "population": "Literature search: 153 filtered papers (41 reviews/editorials, 65 clinical, 47 laboratory)",
+      "sample_size": null,
+      "findings": [
+        "Of 153 papers, 130 reported a positive effect (pain relief, faster healing or other improvement); 23 inconclusive or negative.",
+        "Intraoral LLLT (without photosensitiser) has had minimal attention compared with photodynamic therapy.",
+        "Authors conclude LLLT may be a reliable, safe and novel approach for oral and dental disorders with unmet need."
+      ],
+      "limitations": [
+        "Counts of positive papers, not a quality-weighted synthesis; publication bias likely.",
+        "No specific dose values in abstract."
+      ],
+      "regions": ["red", "NIR_IRA"],
+      "priority_researchers": [],
+      "protocols": [],
+      "effects": [
+        {
+          "title": "LLLT for oral and dental disorders",
+          "regions": ["red", "NIR_IRA"],
+          "wavelength_nm": null,
+          "target": "oral tissues",
+          "mechanism": "Photobiomodulation (direct light stimulation of cell responses)",
+          "response": "Pain relief, faster healing in most reported studies",
+          "direction": "beneficial",
+          "evidence": "preliminary_or_observational_human",
+          "uncertainties": ["Mixed clinical and laboratory evidence", "Delivery parameters vary"]
+        }
+      ],
+      "wavelength_specific": [],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "Review addresses delivery parameters but abstract gives no values.", "where": "Abstract", "quote": null}
+      ],
+      "safety": [
+        {"note": "Described as possibly safe; no adverse-event data in abstract.", "where": "Abstract", "quote": "may be a reliable, safe and novel approach"}
+      ],
+      "mechanism_view": "Photobiomodulation described generically; no specific mechanism claim in the abstract read.",
+      "source_kind_used": "Lasers and LEDs, intraoral/dental application (review)"
+    },
+    {
+      "key": "OBRADOVIC2009",
+      "veto_ref": 33,
+      "title": "Influence of low-level laser therapy on biomaterial osseointegration: a mini-review",
+      "authors": ["Obradović RR", "Kesić LG", "Peševska S"],
+      "year": 2009,
+      "journal": "Lasers in Medical Science",
+      "volume": "24",
+      "issue": "3",
+      "pages": "447-451",
+      "doi": "10.1007/s10103-008-0573-z",
+      "pmid": null,
+      "url": "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_743616765",
+      "verified_via": [
+        "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_743616765",
+        "https://repository.ukim.mk/handle/20.500.12188/20939?mode=full",
+        "https://ouci.dntb.gov.ua/works/4VDBody9",
+        "https://api.crossref.org/works/10.1007/s10103-008-0573-z"
+      ],
+      "read": "abstract",
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "animal",
+      "doi_check": {
+        "doi": "10.1007/s10103-008-0573-z",
+        "resolves_to": null,
+        "status": "not_checked",
+        "note": "doi.org fetch failed (robots unreachable). DOI confirmed on library record (BVB) and Crossref."
+      },
+      "citation_discrepancy": "Published online 2008-06-20 (Crossref; OUCI lists year 2008); print issue May 2009 matches letter. Third author spelled Peševska (UKIM repository), Pesevska (BVB), Pešević (Crossref as read).",
+      "population": null,
+      "sample_size": null,
+      "findings": [
+        "Mini-review of LLLT on bone repair and osseointegration of biomaterials.",
+        "Authors state utility in osseointegration still unanswered due to lack of literature and poorly understood mechanisms.",
+        "Studies hard to compare because experimental models and treatment durations differ.",
+        "Tentative conclusion that LLLT may offer advantages for periodontal and bone functional recovery."
+      ],
+      "limitations": [
+        "Abstract only; no parameters; underlying literature largely animal and in vitro (per cited reference titles)."
+      ],
+      "regions": ["red", "NIR_IRA"],
+      "priority_researchers": [],
+      "protocols": [],
+      "effects": [
+        {
+          "title": "LLLT and implant/biomaterial osseointegration",
+          "regions": ["red", "NIR_IRA"],
+          "wavelength_nm": null,
+          "target": "alveolar bone / bone-implant interface",
+          "mechanism": "Authors state mechanisms poorly understood",
+          "response": "Possible improved bone repair and osseointegration",
+          "direction": "beneficial",
+          "evidence": "animal",
+          "uncertainties": ["Unanswered utility per authors", "Heterogeneous models"]
+        }
+      ],
+      "wavelength_specific": [],
+      "interactions": [],
+      "dose_notes": [],
+      "safety": [],
+      "mechanism_view": "Authors state mechanisms are poorly understood; no mechanism claimed as established.",
+      "source_kind_used": "Low-level lasers (review); wavelengths not stated in abstract"
+    },
+    {
+      "key": "ODINOKOV2018",
+      "veto_ref": 35,
+      "title": "Aging of lymphoid organs: Can photobiomodulation reverse age-associated thymic involution via stimulation of extrapineal melatonin synthesis and bone marrow stem cells?",
+      "authors": ["Odinokov D", "Hamblin MR"],
+      "year": 2018,
+      "journal": "Journal of Biophotonics",
+      "volume": "11",
+      "issue": "8",
+      "pages": "e201700282",
+      "doi": "10.1002/jbio.201700282",
+      "pmid": null,
+      "url": "https://pure.uj.ac.za/en/publications/aging-of-lymphoid-organs-can-photobiomodulation-reverse-age-assoc/",
+      "verified_via": [
+        "https://pure.uj.ac.za/en/publications/aging-of-lymphoid-organs-can-photobiomodulation-reverse-age-assoc/",
+        "https://api.crossref.org/works/10.1002/jbio.201700282"
+      ],
+      "read": "abstract",
+      "kind": "review",
+      "study_design": "computational_or_theoretical",
+      "evidence": "hypothesis_or_theoretical",
+      "doi_check": {
+        "doi": "10.1002/jbio.201700282",
+        "resolves_to": null,
+        "status": "not_checked",
+        "note": "doi.org fetch rate-limited by the fetch service. DOI confirmed on Crossref record; UJ repository page had an empty DOI field."
+      },
+      "citation_discrepancy": null,
+      "population": null,
+      "sample_size": null,
+      "findings": [
+        "Perspective paper: hypothesises that PBM (non-thermal red or NIR light) could alter age-related thymic involution.",
+        "Proposed routes: induction of extrapineal melatonin biosynthesis, cAMP or NF-kB activation, or stimulation of bone marrow stem cells that can regenerate the thymus.",
+        "Extends the hypothesis to improved immune function in aged people and possibly lifespan; no data presented in abstract."
+      ],
+      "limitations": [
+        "Hypothesis only; no experimental test; no wavelength or dose given."
+      ],
+      "regions": ["red", "NIR_IRA"],
+      "priority_researchers": ["Michael Hamblin"],
+      "protocols": [],
+      "effects": [
+        {
+          "title": "Hypothesised PBM reversal of thymic involution",
+          "regions": ["red", "NIR_IRA"],
+          "wavelength_nm": null,
+          "target": "thymus, bone marrow stem cells, extrapineal melatonin synthesis",
+          "mechanism": "Hypothesis: mitochondrial chromophore absorption leading to extrapineal melatonin synthesis, cAMP/NF-kB signalling or stem cell stimulation",
+          "response": "Hypothesised restoration of thymic T-cell output",
+          "direction": "beneficial",
+          "evidence": "hypothesis_or_theoretical",
+          "uncertainties": ["Untested", "No parameters"]
+        }
+      ],
+      "wavelength_specific": [],
+      "interactions": [],
+      "dose_notes": [],
+      "safety": [],
+      "mechanism_view": "Explicitly a hypothesis: the abstract states the perspective puts forward a hypothesis that PBM can alter thymic involution.",
+      "source_kind_used": "None (perspective/hypothesis paper)"
+    },
+    {
+      "key": "DESMET2006",
+      "veto_ref": 36,
+      "title": "Clinical and experimental applications of NIR-LED photobiomodulation",
+      "authors": ["Desmet KD", "Paz DA", "Corry JJ", "Eells JT", "Wong-Riley MTT", "Henry MM", "Buchmann EV", "Connelly MP", "Dovi JV", "Liang HL", "Henshel DS", "Yeager RL", "Millsap DS", "Lim J", "Gould LJ", "et al."],
+      "year": 2006,
+      "journal": "Photomed Laser Surg",
+      "volume": "24",
+      "issue": "2",
+      "pages": "121-128",
+      "doi": "10.1089/pho.2006.24.121",
+      "pmid": "16706690",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16706690/",
+      "verified_via": [
+        "https://pubmed.ncbi.nlm.nih.gov/16706690/",
+        "https://epublications.marquette.edu/dentistry_fac/3",
+        "https://epublications.marquette.edu/cgi/viewcontent.cgi?article=1002&context=dentistry_fac"
+      ],
+      "read": "full text",
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "animal",
+      "doi_check": {
+        "doi": "10.1089/pho.2006.24.121",
+        "resolves_to": null,
+        "status": "not_checked",
+        "note": "doi.org fetch rate-limited twice. DOI shown on PubMed record and Marquette repository page."
+      },
+      "citation_discrepancy": "Letter lists 11 authors then et al.; PubMed lists 20 authors (remaining: Das R, Jett M, Hodgson BD, Margolis D, Whelan HT). Otherwise matches.",
+      "population": "Review of in vitro, animal (rat, mouse, chick embryo) and one pediatric clinical study",
+      "sample_size": null,
+      "findings": [
+        "Rat methanol toxicity: three 670 nm LED treatments of 2 min 24 s at 5, 25 and 50 h significantly attenuated formate retinotoxicity (animal).",
+        "Diabetic mouse wounds: 670 nm LED up-regulated basement membrane and tissue regenerating genes vs controls (animal); 880 nm reduced wound size in ischemic rat model (animal).",
+        "Chick embryo: daily 670 nm at 4 J/cm2 reduced dioxin-induced mortality by 40% (animal).",
+        "Pediatric BMT (n = 32): 670 nm LED once daily for 14 days at 4 J/cm2; 48% and 39% reductions in left and right buccal pain; 53% developed OM vs historical data (uncontrolled, historical comparison).",
+        "No p values or irradiance values given in the review."
+      ],
+      "limitations": [
+        "Narrative review of the authors' own programme; mostly animal and cell work.",
+        "Clinical OM result uses historical comparison, not concurrent control.",
+        "No irradiance (mW/cm2) reported anywhere in the document."
+      ],
+      "regions": ["red", "NIR_IRA"],
+      "priority_researchers": ["Janis Eells"],
+      "protocols": [
+        {
+          "title": "670 nm LED for chemotherapy/BMT oral mucositis in children",
+          "protocol_type": "clinical",
+          "objective": "prevention",
+          "condition": "oral mucositis after myeloablative therapy / bone marrow transplant",
+          "target": "oral mucosa (buccal), extraoral LED",
+          "ocular": false,
+          "regions": ["red"],
+          "params": {
+            "wavelength_nm": {"value": 670, "unit": "nm", "where": "Oral mucositis section", "quote": "treated with 670-nm NIR-LED light once a day for 14 days post-BMT at an energy density of 4 J/cm2", "status": "reported"},
+            "bandwidth_nm": null,
+            "spd_description": null,
+            "irradiance": null,
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": null,
+            "energy_density": {"value": 4, "unit": "J/cm2", "where": "Oral mucositis section", "quote": "treated with 670-nm NIR-LED light once a day for 14 days post-BMT at an energy density of 4 J/cm2", "status": "reported"},
+            "area": null,
+            "distance": null,
+            "orientation": null,
+            "anatomical_location": {"value": "left cheek treated, right side sham", "unit": "text", "where": "Oral mucositis section (as summarised by fetch tool)", "quote": "sham treatment on the right", "status": "reported"},
+            "time_of_day": null,
+            "frequency": {"value": "once a day", "unit": "text", "where": "Oral mucositis section", "quote": "once a day for 14 days post-BMT", "status": "reported"},
+            "study_period": {"value": 14, "unit": "days", "where": "Oral mucositis section", "quote": "once a day for 14 days post-BMT", "status": "reported"},
+            "population": {"value": "32 pediatric patients receiving myeloablative therapy", "unit": "text", "where": "Oral mucositis section", "quote": "Thirty-two pediatric patients receiving myeloablative therapy", "status": "reported"}
+          },
+          "control": "Within-patient sham on right side; OM incidence compared with historical epidemiological data",
+          "outcomes": ["48% and 39% reductions in left and right buccal pain", "53% of patients developed OM"],
+          "effect_size": null,
+          "adverse_effects": ["Not stated for this study; review says LEDs emit no heat and FDA deemed NIR-LED nonsignificant risk"],
+          "contraindications": [],
+          "hardware": "NIR-LED array (NASA-derived LED technology); model not named"
+        },
+        {
+          "title": "670 nm LED after methanol intoxication in rats (retinal protection)",
+          "protocol_type": "experimental",
+          "objective": "therapeutic",
+          "condition": "methanol (formate) retinal toxicity, rat model",
+          "target": "retina (photoreceptors), rat",
+          "ocular": true,
+          "regions": ["red"],
+          "params": {
+            "wavelength_nm": {"value": 670, "unit": "nm", "where": "Methanol toxicity section", "quote": "three brief 670-nm NIR-LED light treatments of 2 min and 24 sec delivered at 5, 25, and 50 h of methanol intoxication", "status": "reported"},
+            "bandwidth_nm": null,
+            "spd_description": null,
+            "irradiance": null,
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": {"value": 144, "unit": "s", "where": "Methanol toxicity section", "quote": "three brief 670-nm NIR-LED light treatments of 2 min and 24 sec", "status": "reported"},
+            "energy_density": null,
+            "area": null,
+            "distance": null,
+            "orientation": null,
+            "anatomical_location": null,
+            "time_of_day": null,
+            "frequency": {"value": "3 treatments at 5, 25 and 50 h", "unit": "text", "where": "Methanol toxicity section", "quote": "delivered at 5, 25, and 50 h of methanol intoxication", "status": "reported"},
+            "study_period": null,
+            "population": {"value": "rats", "unit": "text", "where": "Methanol toxicity section", "quote": null, "status": "reported"}
+          },
+          "control": "Methanol-intoxicated untreated rats; untreated and LED-only controls",
+          "outcomes": ["Significant attenuation of formate retinotoxicity (animal)"],
+          "effect_size": null,
+          "adverse_effects": ["none reported"],
+          "contraindications": [],
+          "hardware": "670 nm LED array"
+        }
+      ],
+      "effects": [
+        {
+          "title": "Far-red/NIR LED photobiomodulation in mitochondrial dysfunction models",
+          "regions": ["red", "NIR_IRA"],
+          "wavelength_nm": {"value": 670, "where": "Methanol toxicity / oral mucositis / dioxin sections", "quote": "treated with 670-nm NIR-LED light once a day for 14 days post-BMT at an energy density of 4 J/cm2"},
+          "target": "mitochondria (cytochrome c oxidase) in retina, skin wounds, oral mucosa, embryo",
+          "mechanism": "Cytochrome c oxidase postulated as photoacceptor; mechanism stated to remain to be elucidated",
+          "response": "Reduced retinal toxicity, faster wound healing, reduced embryo mortality (animal); reduced oral pain (uncontrolled human)",
+          "direction": "beneficial",
+          "evidence": "animal",
+          "uncertainties": ["No irradiance values", "Human data uncontrolled"]
+        }
+      ],
+      "wavelength_specific": [
+        {"wavelength_nm": 670, "effect": "Retinal protection in methanol-intoxicated rats; diabetic wound gene up-regulation; reduced dioxin embryo mortality; OM pain reduction", "where": "Body sections", "quote": "670-nm NIR-LED light–treated eggs resulting in an energy density of 4 J/cm2 at 24-h intervals."},
+        {"wavelength_nm": 880, "effect": "Decreased wound size and faster closure in ischemic rat wound model", "where": "Wound healing section", "quote": "a decrease in wound size and acceleration of wound closure has been demonstrated in rats"}
+      ],
+      "interactions": [
+        {"kind": "protective_preconditioning", "between": "Daily 670 nm LED vs dioxin developmental toxicity", "finding": "Daily light treatment reduced dioxin-induced embryo mortality by 40%", "where": "Dioxin section", "quote": "reduced dioxin-induced mortality of chick embryos by 40%", "context": "Chicken embryos, 670 nm, 4 J/cm2 at 24-h intervals (animal)"}
+      ],
+      "dose_notes": [
+        {"note": "Authors state a minimal energy density of 4 J/cm2 has been effective.", "where": "Introduction", "quote": "a minimal energy density of 4 J/cm2 have been proven effective at stimulating biological processes."}
+      ],
+      "safety": [
+        {"note": "FDA nonsignificant risk designation; LEDs described as non-heating.", "where": "Main text", "quote": "NIR-LED light therapy has been deemed a nonsignificant risk by the FDA"},
+        {"note": "Daily treatment not detrimental to embryo health.", "where": "Dioxin section", "quote": "daily light treatment throughout embryonic development is not detrimental to the health of the embryo"}
+      ],
+      "mechanism_view": "Cytochrome c oxidase stimulation presented as leading hypothesis ('postulated'; mechanism 'remains to be elucidated'), with supporting evidence.",
+      "source_kind_used": "NIR/far-red LED arrays (670, 880 nm); skin wounds, ocular (rat retina), extraoral cheek, egg irradiation, in vitro cultures"
+    },
+    {
+      "key": "LIMA2014",
+      "veto_ref": 42,
+      "title": "Evaluation of corticosterone and IL-1β, IL-6, IL-10 and TNF-α expression after 670-nm laser photobiomodulation in rats",
+      "authors": ["Lima AAM", "Spínola LG", "Baccan G", "Correia K", "Oliva M", "Vasconcelos JF", "Soares MBP", "Reis SR", "Medrado AP"],
+      "year": 2014,
+      "journal": "Lasers Med Sci",
+      "volume": "29",
+      "issue": "2",
+      "pages": "709-715",
+      "doi": "10.1007/s10103-013-1356-8",
+      "pmid": null,
+      "url": "https://search.bvsalud.org/portal/resource/pt/mdl-23873594",
+      "verified_via": [
+        "https://search.bvsalud.org/portal/resource/pt/mdl-23873594",
+        "https://www.arca.fiocruz.br/handle/icict/19027?show=full",
+        "https://api.crossref.org/works/10.1007/s10103-013-1356-8"
+      ],
+      "read": "abstract",
+      "kind": "original",
+      "study_design": "animal_in_vivo",
+      "evidence": "animal",
+      "doi_check": {
+        "doi": "10.1007/s10103-013-1356-8",
+        "resolves_to": null,
+        "status": "not_checked",
+        "note": "doi.org/Springer fetch failed (robots unreachable). DOI confirmed on Fiocruz ARCA record and Crossref. MEDLINE id mdl-23873594 on BVS likely equals PMID 23873594, but PubMed page returned empty, so PMID left null."
+      },
+      "citation_discrepancy": "Online first 2013-07-20 (Crossref issued 2013); print March 2014 as in letter. Otherwise matches.",
+      "population": "36 male Wistar rats with dorsal skin wounds",
+      "sample_size": {"value": 36, "where": "Abstract", "quote": "A total of 36 male Wistar rats were used and randomly divided into two groups of 18 rats each."},
+      "findings": [
+        "At 6 h after surgery, irradiated rats had significantly higher blood corticosterone and significantly lower IL-1β and IL-6 than controls (p < 0.05) (animal).",
+        "TNF-α and IL-10 did not differ significantly between groups.",
+        "Authors interpret as systemic and local biomodulation by LLLT."
+      ],
+      "limitations": [
+        "Rat study only; abstract read; exposure time, energy density and irradiation timing not stated in what was read.",
+        "Short time course (1, 6, 12 h)."
+      ],
+      "regions": ["red"],
+      "priority_researchers": [],
+      "protocols": [
+        {
+          "title": "670 nm laser on dorsal skin wound in rats; systemic corticosterone and cytokines",
+          "protocol_type": "experimental",
+          "objective": "therapeutic",
+          "condition": "cutaneous wound (6 mm), rat",
+          "target": "skin wound; systemic HPA axis (corticosterone) and tissue cytokines",
+          "ocular": false,
+          "regions": ["red"],
+          "params": {
+            "wavelength_nm": {"value": 670, "unit": "nm", "where": "Abstract", "quote": "semiconductor diode AsGaAl, continuous emission, 9 mW, 670 nm, 0.031 W/cm(2)", "status": "reported"},
+            "bandwidth_nm": null,
+            "spd_description": {"value": "AsGaAl diode laser, continuous emission, 9 mW", "unit": "text", "where": "Abstract", "quote": "semiconductor diode AsGaAl, continuous emission, 9 mW, 670 nm, 0.031 W/cm(2)", "status": "reported"},
+            "irradiance": {"value": 0.031, "unit": "W/cm2", "where": "Abstract", "quote": "semiconductor diode AsGaAl, continuous emission, 9 mW, 670 nm, 0.031 W/cm(2)", "status": "reported"},
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": null,
+            "energy_density": null,
+            "area": {"value": 0.28, "unit": "cm2", "where": "Abstract", "quote": "beam with an output area of 0.28 cm(2)", "status": "reported"},
+            "distance": null,
+            "orientation": null,
+            "anatomical_location": {"value": "dorsal skin wound", "unit": "text", "where": "Abstract", "quote": "standardised circular 6-mm-diameter wound was made in the dorsal skin region", "status": "reported"},
+            "time_of_day": null,
+            "frequency": null,
+            "study_period": {"value": "euthanasia at 1, 6 and 12 h after surgery", "unit": "text", "where": "Abstract", "quote": "euthanised at 1, 6 and 12 h after cutaneous surgery", "status": "reported"},
+            "population": {"value": "36 male Wistar rats, 18 per group", "unit": "text", "where": "Abstract", "quote": "A total of 36 male Wistar rats were used and randomly divided into two groups of 18 rats each.", "status": "reported"}
+          },
+          "control": "Non-irradiated wounded controls (abstract: 'normal controls')",
+          "outcomes": ["Corticosterone increased at 6 h", "IL-1β and IL-6 reduced at 6 h", "TNF-α and IL-10 unchanged"],
+          "effect_size": "p < 0.05 vs controls at 6 h (no magnitudes read)",
+          "adverse_effects": ["Not stated in abstract"],
+          "contraindications": [],
+          "hardware": "AsGaAl semiconductor diode laser, 9 mW, 670 nm"
+        }
+      ],
+      "effects": [
+        {
+          "title": "670 nm laser on skin wound raises corticosterone and lowers IL-1β/IL-6 in rats",
+          "regions": ["red"],
+          "wavelength_nm": {"value": 670, "where": "Abstract", "quote": "semiconductor diode AsGaAl, continuous emission, 9 mW, 670 nm, 0.031 W/cm(2)"},
+          "target": "systemic (HPA axis) and local wound inflammation",
+          "mechanism": "Authors suggest systemic and local biomodulation; no specific pathway established",
+          "response": "Higher corticosterone, lower pro-inflammatory IL-1β and IL-6 at 6 h",
+          "direction": "beneficial",
+          "evidence": "animal",
+          "uncertainties": ["Rat only", "Dose (J/cm2) and exposure time not read"]
+        }
+      ],
+      "wavelength_specific": [
+        {"wavelength_nm": 670, "effect": "Single wavelength; systemic corticosterone rise and local IL-1β/IL-6 fall in rats", "where": "Abstract", "quote": "a significant increase in corticosterone and a significant reduction in the levels of IL-1ß and IL-6"}
+      ],
+      "interactions": [],
+      "dose_notes": [
+        {"note": "Irradiance 0.031 W/cm2, 9 mW, 0.28 cm2 beam stated; exposure time and energy density not given in abstract, so H not derived.", "where": "Abstract", "quote": "beam with an output area of 0.28 cm(2)"}
+      ],
+      "safety": [],
+      "mechanism_view": "Authors propose systemic plus local biomodulation (corticosterone-mediated anti-inflammatory effect implied); presented as suggestion ('strongly suggests'), not established.",
+      "source_kind_used": "Continuous-wave diode laser (670 nm), applied to rat dorsal skin wound"
+    }
+  ],
+  "researchers": [
+    {
+      "name": "Michael R Hamblin",
+      "affiliation": null,
+      "profile_url": null,
+      "role": "original researcher",
+      "role_basis": "Author of an original clinical pilot (Schiffer 2009) and several reviews/hypothesis papers in this set",
+      "specialization": ["photobiomodulation", "transcranial NIR", "LLLT reviews"],
+      "regions": ["red", "NIR_IRA"],
+      "key_publications": ["SCHIFFER2009", "FERRARESI2012", "AVCI2013FAT", "ODINOKOV2018"]
+    },
+    {
+      "name": "Francisco Gonzalez-Lima",
+      "affiliation": null,
+      "profile_url": null,
+      "role": "original researcher",
+      "role_basis": "Senior author of the placebo-controlled transcranial 1064 nm laser trial",
+      "specialization": ["transcranial laser stimulation", "cognitive neuroscience", "brain bioenergetics"],
+      "regions": ["NIR_IRA"],
+      "key_publications": ["BARRETT2013"]
+    },
+    {
+      "name": "Janis T Eells",
+      "affiliation": null,
+      "profile_url": null,
+      "role": "original researcher",
+      "role_basis": "Co-author of the NIR-LED review covering her methanol-retinal-toxicity rat work",
+      "specialization": ["retinal photobiomodulation", "670 nm LED", "mitochondrial toxicology"],
+      "regions": ["red", "NIR_IRA"],
+      "key_publications": ["DESMET2006"]
+    }
+  ],
+  "unresolved": [
+    "Affiliations for researchers not captured from fetched pages; left null.",
+    "BARRETT2013: original paper not read beyond the PubMed abstract (no PMC copy; Elsevier linking hub gave only a redirect stub). Wavelength 1064 nm, 250 mW/cm2 and 60 J/cm2 are taken from the same authors' 2014 opinion (Front Syst Neurosci 8:36), not from the 2013 paper; duration and beam area unverified. A PDF on a personal website was found in search but not used.",
+    "SCHIFFER2009: 40 nm FWHM taken from fetch-tool summary of Methods without verbatim quote.",
+    "AVCI2013FAT: per-trial parameters (635 nm 17 mW, 3.94 J/cm2, 532 nm 102 mW 15 min) come from fetch-tool summary without verbatim quotes; treat as unconfirmed until re-read.",
+    "LIMA2014: energy density, exposure time and irradiation timing not available in the abstract read; Springer page robots-unreachable; oasisbr record showed a browser verification page (not bypassed); PubMed page returned empty, so PMID (likely 23873594) not confirmed.",
+    "OBRADOVIC2009 and ODINOKOV2018: no PMID confirmed.",
+    "doi.org checks: resolved for Barrett, Schiffer, Ferraresi, Avci; not checked for Bjordal, Lopes-Martins, Carroll, Obradovic, Odinokov, Desmet, Lima due to fetch-service rate limits or robots unreachable. DOIs for these were confirmed on publisher/repository/Crossref pages instead.",
+    "LOPESMARTINS2007: Bentham page header showed year 2000 vs date field 2007; Crossref says 2007."
+  ],
+  "audit": {
+    "refs": [
+      {"veto_ref": 26, "found": true, "verified_url": "https://pubmed.ncbi.nlm.nih.gov/23200785/", "include_recommendation": "include", "reason": "Placebo-controlled human trial of transcranial 1064 nm laser; DOI confirmed (already in database)."},
+      {"veto_ref": 27, "found": true, "verified_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2796659", "include_recommendation": "include", "reason": "Human pilot (n=10) of 810 nm forehead NIR in depression, full parameters; uncontrolled for main outcomes."},
+      {"veto_ref": 28, "found": true, "verified_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3635110", "include_recommendation": "include", "reason": "Narrative review of LLLT on muscle, mixed animal and human evidence."},
+      {"veto_ref": 29, "found": true, "verified_url": "https://link.springer.com/doi/10.1007/s00520-011-1202-0", "include_recommendation": "include", "reason": "Meta-analysis of 11 RCTs (415 patients) on LLLT for oral mucositis."},
+      {"veto_ref": 30, "found": true, "verified_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3769994/", "include_recommendation": "include", "reason": "Review of LLLT for fat reduction; mechanisms hypothetical, limited controlled trials."},
+      {"veto_ref": 31, "found": true, "verified_url": "https://www.benthamdirect.com/content/journals/crr/10.2174/157339707780619421", "include_recommendation": "include", "reason": "Review of mainly animal LLLT anti-inflammatory evidence with dose windows; abstract only."},
+      {"veto_ref": 32, "found": true, "verified_url": "https://research.birmingham.ac.uk/en/publications/developments-in-low-level-light-therapy-lllt-for-dentistry", "include_recommendation": "include", "reason": "Review of LLLT in dentistry; abstract only, no parameters."},
+      {"veto_ref": 33, "found": true, "verified_url": "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_743616765", "include_recommendation": "include", "reason": "Mini-review of LLLT and osseointegration; authors say utility unanswered; low weight."},
+      {"veto_ref": 35, "found": true, "verified_url": "https://api.crossref.org/works/10.1002/jbio.201700282", "include_recommendation": "include", "reason": "Hypothesis paper only; include labelled hypothesis_or_theoretical."},
+      {"veto_ref": 36, "found": true, "verified_url": "https://pubmed.ncbi.nlm.nih.gov/16706690/", "include_recommendation": "include", "reason": "Review of 670/880 nm LED work, mostly animal; full text read; one uncontrolled pediatric OM study."},
+      {"veto_ref": 42, "found": true, "verified_url": "https://www.arca.fiocruz.br/handle/icict/19027?show=full", "include_recommendation": "include", "reason": "Rat study of 670 nm laser showing systemic corticosterone and cytokine changes; animal only."}
+    ]
+  }
+}

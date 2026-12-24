@@ -1,0 +1,1043 @@
+{
+  "worker": "w2-interactions-eye",
+  "notes": [
+    "All DOI resolution checks are not_checked: doi.org fetches were refused by the fetch service's shared rate limit on two tries (two different DOIs). This is a limit of the fetch service, not of doi.org. DOIs listed were confirmed on the publisher, PubMed, PMC or university repository pages named in verified_via.",
+    "Fetching was stopped before the end of the task because PMC, doi.org and PubMed were all rate-limited by the fetch service on a second try. Items that needed one more page (Reimchen 1987 metadata, Cui 2013 author list, Gawne 2017 PMC Methods, IMI 2019 wavelength section) are listed in unresolved.",
+    "Region coding: 670 nm falls in the red code (620-750 nm) of this dataset even though Veto's letter and the papers' authors call 670 nm 'NIR' or 'far-red to near-infrared'. None of refs 46-49 used light above 750 nm, as far as the pages read show."
+  ],
+  "publications": [
+    {
+      "key": "ALBARRACIN2011",
+      "veto_ref": 46,
+      "title": "Photobiomodulation protects the retina from light-induced photoreceptor degeneration",
+      "authors": ["Albarracin R", "Eells J", "Valter K"],
+      "year": 2011,
+      "journal": "Investigative Ophthalmology and Visual Science",
+      "volume": "52",
+      "issue": "6",
+      "pages": "3582-3592",
+      "doi": "10.1167/iovs.10-6664",
+      "pmid": null,
+      "url": "https://researchportalplus.anu.edu.au/en/publications/photobiomodulation-protects-the-retina-from-light-induced-photore/",
+      "verified_via": [
+        "https://researchportalplus.anu.edu.au/en/publications/photobiomodulation-protects-the-retina-from-light-induced-photore/",
+        "https://core.ac.uk/download/156647195.pdf"
+      ],
+      "read": "full text",
+      "read_note": "Bibliographic fields and abstract from the ANU research portal record; Methods and Results from the author manuscript PDF on core.ac.uk (manuscript does not itself show journal/DOI). PMID not shown on either page.",
+      "doi_check": {"doi": "10.1167/iovs.10-6664", "resolves_to": null, "status": "not_checked", "note": "DOI confirmed on ANU research portal page; doi.org fetch blocked by fetch-service rate limit."},
+      "citation_discrepancy": null,
+      "kind": "original",
+      "study_design": "animal_in_vivo",
+      "evidence": "animal",
+      "population": "Albino Sprague-Dawley rats raised in dim cyclic light (young adult per abstract). Animal study, not a human outcome.",
+      "sample_size": null,
+      "findings": [
+        "Continuous bright fluorescent light (1000 lx, 24 h) killed photoreceptors and activated microglia in albino rats.",
+        "670 nm LED treatment given before, during or after the bright light reduced histopathological damage in all three schedules and blocked microglial invasion (abstract, as summarised on the ANU page).",
+        "Photoreceptor function (ERG) was better preserved when 670 nm light was given before or during the damaging exposure; with treatment after exposure, function was initially reduced but recovered by 1 month.",
+        "Manuscript Results (fetch summary, not verbatim-checked): at 1 week a-wave fell below 20% of baseline in untreated damaged retinas versus about 56% (pre), 60% (mid) and 30% (post) in treated groups.",
+        "670 nm light alone did not alter the undamaged retina."
+      ],
+      "limitations": [
+        "Animal study in albino rats, which are unusually light-sensitive; not a human result.",
+        "Damaging light was broadband white fluorescent light, not narrow-band short-wavelength light; the paper does not test a blue-specific damage spectrum.",
+        "Protective light was 670 nm (red band in this dataset), not NIR above 750 nm.",
+        "Group sizes appear in Methods but were not captured verbatim (fetch summary: 16 per group in six groups)."
+      ],
+      "regions": ["red", "violet_blue", "green", "yellow_amber"],
+      "tags": ["broadband damaging light"],
+      "priority_researchers": ["Janis Eells"],
+      "wavelength_specific": [
+        {"wavelength_nm": 670, "effect": "Protective against bright white-light photoreceptor degeneration in rat retina", "where": "Methods (author manuscript)", "quote": "placed under the 670nm LED array (Quantum Devices, WI, USA)"}
+      ],
+      "interactions": [
+        {
+          "kind": "protective_preconditioning",
+          "between": "670 nm LED pre-treatment (also mid- and post-treatment) vs 1000 lx continuous white fluorescent light damage",
+          "finding": "670 nm treatment reduced structural damage and inflammation from the bright white light; functional protection was clearest for pre- and mid-exposure treatment, and post-exposure treatment still gave recovery by 1 month.",
+          "where": "Abstract (ANU portal)",
+          "quote": "NIR photobiomodulation is protective against bright-light-induced retinal degeneration",
+          "context": "Albino Sprague-Dawley rats, in vivo; damage = 1000 lx fluorescent light for 24 h at cage floor"
+        }
+      ],
+      "dose_notes": [
+        {"item": "irradiance and duration", "where": "Methods (author manuscript)", "quote": "exposed to the light for 3 minutes at 60mW/cm2"},
+        {"item": "stated fluence", "where": "Methods (author manuscript)", "quote": "This treatment protocol produced an energy fluence of 9J/cm2 at eye level."},
+        {"item": "derived check", "status": "derived", "formula": "H = E x t = 60 mW/cm2 x 180 s", "value": 10.8, "unit": "J/cm2", "note": "Derived value (10.8 J/cm2) differs from the stated 9 J/cm2; the paper's stated value should be used and the mismatch flagged for the integrator."},
+        {"item": "distance", "where": "Methods (author manuscript)", "quote": "their eye level was approximately 2.5cm away from the light source"},
+        {"item": "damaging light", "where": "Methods (author manuscript)", "quote": "so that the light intensity reached 1000lx at the cage floor"}
+      ],
+      "safety": [
+        {"statement": "No structural change from 670 nm light alone", "where": "Results (author manuscript)", "quote": "NIR treatment alone did not cause any structural alterations in the retina."},
+        {"statement": "Thermal effects not discussed in the text read", "where": null, "quote": null}
+      ],
+      "mechanism_view": "Authors cite the match between the cytoprotective action spectrum of far-red/NIR light and the cytochrome c oxidase absorption spectrum, and redox changes in cytochrome oxidase, as the proposed mechanism; presented from prior literature as the working explanation, not tested directly here. Quote (Discussion/Introduction, manuscript): 'The cytoprotective action spectrum of FR/NIR light corresponds with the cytochrome oxidase absorption spectrum'.",
+      "source_kind_used": "670 nm LED array (Quantum Devices, WI, USA), whole-animal/ocular exposure with eyes about 2.5 cm from the array; damaging light from fluorescent lamps",
+      "protocols": [
+        {
+          "title": "670 nm LED pre-, mid- or post-conditioning against 24 h bright-light retinal damage in albino rats",
+          "protocol_type": "experimental",
+          "objective": "prevention",
+          "condition": "light-induced photoreceptor degeneration (animal model)",
+          "target": "retina (photoreceptors, microglia)",
+          "ocular": true,
+          "regions": ["red"],
+          "params": {
+            "wavelength_nm": {"value": 670, "unit": "nm", "where": "Methods (author manuscript)", "quote": "placed under the 670nm LED array (Quantum Devices, WI, USA)", "status": "reported"},
+            "bandwidth_nm": null,
+            "spd_description": null,
+            "irradiance": {"value": 60, "unit": "mW/cm2", "where": "Methods (author manuscript)", "quote": "exposed to the light for 3 minutes at 60mW/cm2", "status": "reported"},
+            "illuminance_lx": null,
+            "luminance_cd_m2": null,
+            "duration": {"value": 3, "unit": "min", "where": "Methods (author manuscript)", "quote": "exposed to the light for 3 minutes at 60mW/cm2", "status": "reported"},
+            "energy_density": {"value": 9, "unit": "J/cm2", "where": "Methods (author manuscript)", "quote": "This treatment protocol produced an energy fluence of 9J/cm2 at eye level.", "status": "reported"},
+            "area": null,
+            "distance": {"value": 2.5, "unit": "cm", "where": "Methods (author manuscript)", "quote": "their eye level was approximately 2.5cm away from the light source", "status": "reported"},
+            "orientation": null,
+            "anatomical_location": null,
+            "time_of_day": null,
+            "frequency": null,
+            "study_period": null,
+            "population": null
+          },
+          "control": "Untreated bright-light-damaged rats; sham animals under an unswitched LED box (manuscript, fetch summary); dim-reared undamaged controls",
+          "outcomes": ["ERG a- and b-wave", "ONL thickness / histopathology", "microglial invasion (ED-1, IBA1)", "stress and inflammation markers"],
+          "effect_size": null,
+          "adverse_effects": ["none reported; 670 nm alone caused no structural change"],
+          "contraindications": [],
+          "hardware": "670nm LED array (Quantum Devices, WI, USA)"
+        },
+        {
+          "title": "Bright continuous white fluorescent light damage model (the damaging exposure)",
+          "protocol_type": "experimental",
+          "objective": "optimization",
+          "condition": "light-induced retinal degeneration model",
+          "target": "retina (photoreceptors)",
+          "ocular": true,
+          "regions": ["violet_blue", "green", "yellow_amber", "red"],
+          "params": {
+            "wavelength_nm": null,
+            "bandwidth_nm": null,
+            "spd_description": {"value": "fluorescent white light", "unit": null, "where": "Methods (author manuscript, fetch summary)", "quote": null, "status": "reported"},
+            "irradiance": null,
+            "illuminance_lx": {"value": 1000, "unit": "lx", "where": "Methods (author manuscript)", "quote": "so that the light intensity reached 1000lx at the cage floor", "status": "reported"},
+            "luminance_cd_m2": null,
+            "duration": {"value": 24, "unit": "h", "where": "Methods (author manuscript)", "quote": "Animals were exposed to bright light for 24 hours", "status": "reported"},
+            "energy_density": null,
+            "area": null,
+            "distance": null,
+            "orientation": null,
+            "anatomical_location": null,
+            "time_of_day": null,
+            "frequency": null,
+            "study_period": null,
+            "population": {"value": "albino SD rats reared at 5 lx, 12h:12h", "unit": null, "where": "Methods (author manuscript)", "quote": "rats were born and raised in low (5lx) light levels with a 12h light, 12h dark cycle.", "status": "reported"}
+          },
+          "control": "Dim-reared (5 lx) rats without bright light",
+          "outcomes": ["photoreceptor loss", "microglial activation"],
+          "effect_size": null,
+          "adverse_effects": ["this exposure is the damaging insult (photoreceptor death)"],
+          "contraindications": [],
+          "hardware": "fluorescent lighting"
+        }
+      ],
+      "effects": [
+        {
+          "title": "670 nm photobiomodulation reduces bright-light photoreceptor degeneration (rat)",
+          "regions": ["red"],
+          "wavelength_nm": {"value": 670, "where": "Methods (author manuscript)", "quote": "placed under the 670nm LED array (Quantum Devices, WI, USA)"},
+          "target": "retina photoreceptors and microglia",
+          "mechanism": "Proposed mitochondrial cytochrome c oxidase photoacceptor action; reduced cell death and inflammation",
+          "response": "Less ONL loss, less microglial invasion, better ERG preservation",
+          "direction": "beneficial",
+          "evidence": "animal",
+          "uncertainties": ["albino rat model only", "white (broadband) damage, not short-wavelength-specific", "stated 9 J/cm2 does not equal 60 mW/cm2 x 3 min"]
+        }
+      ]
+    },
+    {
+      "key": "QU2010",
+      "veto_ref": 47,
+      "title": "Near-Infrared Light Protect the Photoreceptor from Light-Induced Damage in Rats",
+      "authors": ["Qu C", "Cao W", "Fan Y", "Lin Y"],
+      "year": 2010,
+      "journal": "Retinal Degenerative Diseases (Advances in Experimental Medicine and Biology, vol. 664; eds Anderson R, Hollyfield J, LaVail M)",
+      "volume": "664",
+      "issue": null,
+      "pages": null,
+      "doi": "10.1007/978-1-4419-1399-9_42",
+      "pmid": null,
+      "url": "https://link.springer.com/doi/10.1007/978-1-4419-1399-9_42",
+      "verified_via": ["https://link.springer.com/doi/10.1007/978-1-4419-1399-9_42"],
+      "read": "abstract",
+      "read_note": "Fetch tool returned a faithful summary of the abstract rather than verbatim text; parameter values below are as summarised and carry quote null. Treat as needing a verbatim re-check.",
+      "doi_check": {"doi": "10.1007/978-1-4419-1399-9_42", "resolves_to": null, "status": "not_checked", "note": "DOI shown on Springer page; doi.org fetch blocked by fetch-service rate limit."},
+      "citation_discrepancy": "Letter gives only 'In: Retinal Degenerative Diseases (Springer)'; the record shows it is Advances in Experimental Medicine and Biology vol. 664. Pages not shown on the page read.",
+      "kind": "original",
+      "study_design": "animal_in_vivo",
+      "evidence": "animal",
+      "population": "Sprague-Dawley rats, eight groups (animal study)",
+      "sample_size": null,
+      "findings": [
+        "3 h constant light at 900 lux caused no retinal damage; 1800 lux damaged about half the outer nuclear layer, and 670 nm LED treatment reduced this to about one-sixth with better ERG b-wave amplitudes.",
+        "At 2700 lux damage was severe and LED treatment gave no significant protection.",
+        "Authors conclude 670 nm LED treatment protected against moderate light damage and suggest it as a possible non-invasive approach for AMD (speculative extrapolation from a rat model)."
+      ],
+      "limitations": ["Animal study", "Abstract only; values not verbatim-checked", "LED output given as power (50 mW), not irradiance or fluence", "Protection lost at the highest damage level", "Damaging light spectrum not stated in abstract"],
+      "regions": ["red"],
+      "priority_researchers": [],
+      "wavelength_specific": [
+        {"wavelength_nm": 670, "effect": "Protection against moderate (1800 lux, 3 h) light damage in rat retina; none at 2700 lux", "where": "Abstract (fetch summary)", "quote": null}
+      ],
+      "interactions": [
+        {
+          "kind": "protective_preconditioning",
+          "between": "670 nm LED given 3 h before and at 0, 24, 48 h after vs 3 h constant light damage (900/1800/2700 lux)",
+          "finding": "Protection depended on damage severity: clear at 1800 lux, absent at 2700 lux.",
+          "where": "Abstract (fetch summary)",
+          "quote": null,
+          "context": "Sprague-Dawley rats in vivo"
+        }
+      ],
+      "dose_notes": [
+        {"item": "LED output", "value": 50, "unit": "mW", "where": "Abstract (fetch summary)", "quote": null, "note": "power, not irradiance; no fluence stated"},
+        {"item": "LED session", "value": 30, "unit": "min", "where": "Abstract (fetch summary)", "quote": null},
+        {"item": "damage", "value": [900, 1800, 2700], "unit": "lx", "duration": "3 h", "where": "Abstract (fetch summary)", "quote": null}
+      ],
+      "safety": [],
+      "mechanism_view": "Background: LEDs thought to protect cells by stimulating mitochondrial energy metabolism (stated as prior work, not tested).",
+      "source_kind_used": "670 nm LED; exposure geometry not stated in abstract",
+      "protocols": [
+        {
+          "title": "670 nm LED before and after 3 h constant-light damage in rats",
+          "protocol_type": "experimental",
+          "objective": "prevention",
+          "condition": "light-induced photoreceptor damage (animal model)",
+          "target": "retina photoreceptors",
+          "ocular": true,
+          "regions": ["red"],
+          "params": {
+            "wavelength_nm": {"value": 670, "unit": "nm", "where": "Abstract (fetch summary)", "quote": null, "status": "reported"},
+            "bandwidth_nm": null, "spd_description": null,
+            "irradiance": {"value": 50, "unit": "mW", "where": "Abstract (fetch summary)", "quote": null, "status": "reported"},
+            "illuminance_lx": null, "luminance_cd_m2": null,
+            "duration": {"value": 30, "unit": "min", "where": "Abstract (fetch summary)", "quote": null, "status": "reported"},
+            "energy_density": null, "area": null, "distance": null, "orientation": null, "anatomical_location": null,
+            "time_of_day": {"value": "3 h before and 0, 24, 48 h after light damage", "unit": null, "where": "Abstract (fetch summary)", "quote": null, "status": "reported"},
+            "frequency": null, "study_period": null, "population": null
+          },
+          "control": "Light-damaged rats without LED; undamaged controls",
+          "outcomes": ["ERG b-wave", "ONL histopathology"],
+          "effect_size": "ONL damage about one-half untreated vs about one-sixth treated at 1800 lux (fetch summary)",
+          "adverse_effects": ["not stated in abstract"],
+          "contraindications": [],
+          "hardware": "670 nm LED"
+        }
+      ],
+      "effects": [
+        {"title": "670 nm LED limits moderate light damage in rat retina", "regions": ["red"], "wavelength_nm": {"value": 670, "where": "Abstract (fetch summary)", "quote": null}, "target": "photoreceptors", "mechanism": "not tested", "response": "less ONL loss and better ERG at 1800 lux; no protection at 2700 lux", "direction": "beneficial", "evidence": "animal", "uncertainties": ["abstract only", "dose metric is device power"]}
+      ]
+    },
+    {
+      "key": "EELLS2008",
+      "veto_ref": 48,
+      "title": "Photobiomodulation for the treatment of retinal injury and retinal degenerative diseases",
+      "authors": ["Eells JT", "DeSmet KD", "Kirk DK", "Wong-Riley M", "Whelan HT", "Ver Hoeve J", "Nork TM", "Stone J", "Valter K"],
+      "year": 2008,
+      "journal": "Proceedings of Light-Activated Tissue Regeneration and Therapy Conference (Lecture Notes in Electrical Engineering, vol. 12; eds Waynant R, Tata DB)",
+      "volume": "12",
+      "issue": null,
+      "pages": "39-51",
+      "doi": "10.1007/978-0-387-71809-5_5",
+      "pmid": null,
+      "url": "https://researchportalplus.anu.edu.au/en/publications/photobiomodulation-for-the-treatment-of-retinal-injury-and-retina/",
+      "verified_via": [
+        "https://researchportalplus.anu.edu.au/en/publications/photobiomodulation-for-the-treatment-of-retinal-injury-and-retina/",
+        "https://link.springer.com/doi/10.1007/978-0-387-71809-5_5"
+      ],
+      "read": "abstract",
+      "doi_check": {"doi": "10.1007/978-0-387-71809-5_5", "resolves_to": null, "status": "not_checked", "note": "DOI shown on Springer and ANU pages; doi.org fetch blocked by fetch-service rate limit."},
+      "citation_discrepancy": "Letter's 'Eells JT, DeSmet KD, Kirk DK et al.' and pp 39-51 match; series is Lecture Notes in Electrical Engineering vol. 12 (not stated in the letter).",
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "animal",
+      "population": "Rodent models summarised (laser-induced retinal injury, retinal mitochondrial toxicity, rat retinitis pigmentosa model)",
+      "sample_size": null,
+      "findings": [
+        "Summarises the group's rodent work: faster retinal wound healing after laser injury, preserved retinal and cortical visual function and photoreceptors in a mitochondrial-toxicity model, and higher cytochrome oxidase activity, antioxidant and neurotrophic factor production in a rat retinitis pigmentosa model (abstract, fetch summary).",
+        "Treatment described as 670 nm LED once per day at 4 J/cm2."
+      ],
+      "limitations": ["Conference-proceedings summary of preclinical work", "Abstract does not describe a short-wavelength or white-light damage model, so it does not directly support Veto's phrase about recovery from damage by shorter wavelengths", "Wavelength of the injuring laser not stated in abstract"],
+      "regions": ["red"],
+      "priority_researchers": ["Janis Eells"],
+      "wavelength_specific": [
+        {"wavelength_nm": 670, "effect": "Retinal protection/repair in rodent injury and degeneration models", "where": "Abstract (ANU portal)", "quote": "670 nm LED photobiomodulation administered once per day at a fluence of 4 J/cm2"}
+      ],
+      "interactions": [],
+      "dose_notes": [
+        {"item": "fluence and schedule", "where": "Abstract (ANU portal)", "quote": "670 nm LED photobiomodulation administered once per day at a fluence of 4 J/cm2"},
+        {"item": "irradiance and duration", "note": "not stated in abstract"}
+      ],
+      "safety": [],
+      "mechanism_view": "Low-energy far-red to NIR photon irradiation acting on mitochondrial cytochrome oxidase, raising antioxidant and neurotrophic factor production; presented by the authors as their working mechanism supported by their rodent data. Quote (abstract): 'low-energy photon irradiation by light in the far-red to near-infrared (NIR) range'.",
+      "source_kind_used": "670 nm LED; geometry not stated in abstract",
+      "protocols": [
+        {
+          "title": "670 nm LED once daily, 4 J/cm2, rodent retinal injury/degeneration models",
+          "protocol_type": "experimental",
+          "objective": "therapeutic",
+          "condition": "retinal injury and retinal degeneration (animal models)",
+          "target": "retina",
+          "ocular": true,
+          "regions": ["red"],
+          "params": {
+            "wavelength_nm": {"value": 670, "unit": "nm", "where": "Abstract (ANU portal)", "quote": "670 nm LED photobiomodulation administered once per day at a fluence of 4 J/cm2", "status": "reported"},
+            "bandwidth_nm": null, "spd_description": null, "irradiance": null, "illuminance_lx": null, "luminance_cd_m2": null, "duration": null,
+            "energy_density": {"value": 4, "unit": "J/cm2", "where": "Abstract (ANU portal)", "quote": "670 nm LED photobiomodulation administered once per day at a fluence of 4 J/cm2", "status": "reported"},
+            "area": null, "distance": null, "orientation": null, "anatomical_location": null, "time_of_day": null,
+            "frequency": {"value": "once per day", "unit": null, "where": "Abstract (ANU portal)", "quote": "administered once per day at a fluence of 4 J/cm2", "status": "reported"},
+            "study_period": null, "population": null
+          },
+          "control": null,
+          "outcomes": ["retinal wound healing", "retinal/cortical visual function", "photoreceptor survival", "cytochrome oxidase activity"],
+          "effect_size": null,
+          "adverse_effects": ["not stated in abstract"],
+          "contraindications": [],
+          "hardware": "670 nm LED"
+        }
+      ],
+      "effects": [
+        {"title": "670 nm LED supports retinal repair in rodent models", "regions": ["red"], "wavelength_nm": {"value": 670, "where": "Abstract (ANU portal)", "quote": "670 nm LED photobiomodulation administered once per day at a fluence of 4 J/cm2"}, "target": "retina", "mechanism": "mitochondrial cytochrome oxidase (authors' view)", "response": "faster healing, preserved function", "direction": "beneficial", "evidence": "animal", "uncertainties": ["proceedings summary", "no short-wavelength damage model in abstract"]}
+      ]
+    },
+    {
+      "key": "ALBARRACIN2012",
+      "veto_ref": 49,
+      "title": "670 nm red light preconditioning supports Müller cell function: Evidence from the white light-induced damage model in the rat retina",
+      "authors": ["Albarracin R", "Valter K"],
+      "year": 2012,
+      "journal": "Photochemistry and Photobiology",
+      "volume": "88",
+      "issue": "6",
+      "pages": "1418-1427",
+      "doi": "10.1111/j.1751-1097.2012.01130.x",
+      "pmid": null,
+      "url": "https://researchportalplus.anu.edu.au/en/publications/670-nm-red-light-preconditioning-supports-m%C3%BCller-cell-function-ev/",
+      "verified_via": [
+        "https://researchportalplus.anu.edu.au/en/publications/670-nm-red-light-preconditioning-supports-m%C3%BCller-cell-function-ev/",
+        "https://openresearch-repository.anu.edu.au/items/16339b27-9686-4bbc-b13a-ccdc17763465"
+      ],
+      "read": "abstract",
+      "doi_check": {"doi": "10.1111/j.1751-1097.2012.01130.x", "resolves_to": null, "status": "not_checked", "note": "DOI shown on ANU research portal page; doi.org fetch blocked by fetch-service rate limit."},
+      "citation_discrepancy": "Letter matches the ANU research portal (Photochem Photobiol 88(6):1418-1427). The ANU open-research repository record instead lists the journal as 'Journal of Photochemistry and Photobiology B: Biology' with no DOI; this looks like a repository metadata error (the DOI prefix 10.1111 is Wiley's Photochemistry and Photobiology), but it was not resolved via doi.org.",
+      "kind": "original",
+      "study_design": "animal_in_vivo",
+      "evidence": "animal",
+      "population": "Adult Sprague-Dawley albino rats (animal study)",
+      "sample_size": null,
+      "findings": [
+        "670 nm LED pretreatment before 24 h of 1000 lux continuous light lessened the light-induced changes in Müller-cell markers of structure, stress, metabolism and inflammation, assessed 1 week after damage.",
+        "Markers measured: Edn2, LIF, TNF-alpha (gene level); S100beta, vimentin, LIF, iNOS, glutamine synthetase, cyclin-D1 (protein). The abstract gives no per-marker direction."
+      ],
+      "limitations": ["Animal study", "Abstract only; 670 nm dose (J/cm2, irradiance, duration) not stated in abstract", "Broadband white damaging light"],
+      "regions": ["red", "violet_blue", "green", "yellow_amber"],
+      "tags": ["broadband damaging light"],
+      "priority_researchers": [],
+      "wavelength_specific": [
+        {"wavelength_nm": 670, "effect": "Preconditioning that lessens Müller-cell stress responses to white-light damage (rat)", "where": "Abstract", "quote": "treated with 670 nm red light, from an LED source prior to exposure to bright (1000 lux) continuous light for 24 h."}
+      ],
+      "interactions": [
+        {
+          "kind": "protective_preconditioning",
+          "between": "670 nm LED pretreatment vs 1000 lux continuous white light for 24 h",
+          "finding": "Pretreatment lessened the damage-induced alterations in Müller-cell marker expression.",
+          "where": "Abstract",
+          "quote": "ameliorates the light-induced alterations in the expression of Müller-cell specific markers",
+          "context": "Adult albino Sprague-Dawley rats, in vivo; outcome at 1 week"
+        }
+      ],
+      "dose_notes": [
+        {"item": "damaging light", "where": "Abstract", "quote": "prior to exposure to bright (1000 lux) continuous light for 24 h."},
+        {"item": "670 nm dose", "note": "not stated in abstract"}
+      ],
+      "safety": [],
+      "mechanism_view": "Hypothesis: red-light preconditioning may act through pathways by which Müller cells maintain retinal homeostasis. Quote (Abstract): 'possibly through pathways regulating the roles of Müller cells in maintaining retinal homeostasis.'",
+      "source_kind_used": "670 nm LED source (ocular/whole-animal); damaging light continuous bright white light",
+      "protocols": [
+        {
+          "title": "670 nm LED preconditioning before 24 h 1000 lux white light, rat",
+          "protocol_type": "experimental",
+          "objective": "prevention",
+          "condition": "light-induced retinal degeneration (animal model)",
+          "target": "retina Müller glia",
+          "ocular": true,
+          "regions": ["red"],
+          "params": {
+            "wavelength_nm": {"value": 670, "unit": "nm", "where": "Abstract", "quote": "treated with 670 nm red light, from an LED source", "status": "reported"},
+            "bandwidth_nm": null, "spd_description": null, "irradiance": null,
+            "illuminance_lx": null, "luminance_cd_m2": null, "duration": null, "energy_density": null, "area": null, "distance": null, "orientation": null, "anatomical_location": null, "time_of_day": null, "frequency": null, "study_period": null,
+            "population": {"value": "Adult Sprague-Dawley albino rats", "unit": null, "where": "Abstract", "quote": "Adult Sprague-Dawley albino rats", "status": "reported"}
+          },
+          "control": "Light-damaged rats without 670 nm pretreatment",
+          "outcomes": ["Müller-cell marker gene and protein expression (RT-qPCR, immunohistochemistry) at 1 week"],
+          "effect_size": null,
+          "adverse_effects": ["not stated in abstract"],
+          "contraindications": [],
+          "hardware": "LED source, 670 nm"
+        }
+      ],
+      "effects": [
+        {"title": "670 nm preconditioning supports Müller glia under white-light stress (rat)", "regions": ["red"], "wavelength_nm": {"value": 670, "where": "Abstract", "quote": "pretreatment with 670 nm red light"}, "target": "Müller glia", "mechanism": "hypothesised Müller-cell homeostatic pathways", "response": "fewer damage-related marker changes", "direction": "beneficial", "evidence": "animal", "uncertainties": ["dose not in abstract", "marker directions not in abstract"]}
+      ]
+    },
+    {
+      "key": "RUCKER2013",
+      "veto_ref": 50,
+      "title": "The role of luminance and chromatic cues in emmetropisation",
+      "authors": ["Rucker FJ"],
+      "year": 2013,
+      "journal": "Ophthalmic Physiol Opt",
+      "volume": "33",
+      "issue": "3",
+      "pages": "196-214",
+      "doi": "10.1111/opo.12050",
+      "pmid": "23662955",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23662955/",
+      "verified_via": [
+        "https://pubmed.ncbi.nlm.nih.gov/23662955/",
+        "https://pesquisa.bvsalud.org/bvsiec/resource/pt/mdl-23662955",
+        "https://scite.ai/reports/the-role-of-luminance-and-0D1eg8"
+      ],
+      "read": "abstract",
+      "read_note": "PubMed copy showed citation and DOI but not the author line; author 'Rucker FJ' from the scite record; PMID 23662955 from the BVS/MEDLINE record (mdl-23662955) and the PubMed URL.",
+      "doi_check": {"doi": "10.1111/opo.12050", "resolves_to": null, "status": "not_checked", "note": "DOI shown on PubMed and scite pages; doi.org fetch blocked by fetch-service rate limit; Wiley page returned a client error."},
+      "citation_discrepancy": null,
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "animal",
+      "population": "Reviews human accommodation and animal emmetropisation work (species not named in the abstract)",
+      "sample_size": null,
+      "findings": [
+        "Monochromatic-light experiments show the human eye can accommodate, and animal eyes can emmetropise, using luminance contrast alone.",
+        "When luminance cues are degraded (astigmatism, dim light), colour cues contribute to emmetropisation.",
+        "Simulated myopic defocus (red component of a grating at higher contrast) relaxed accommodation and reduced eye growth; simulated hyperopic defocus (blue component higher) increased accommodation and eye growth.",
+        "Colour flicker made the eye grow almost twice as much, and become more myopic, than luminance flicker.",
+        "Proposes that luminance and colour mechanisms steer accommodation and emmetropisation toward different focal planes."
+      ],
+      "limitations": ["Narrative review", "Abstract does not name species or give wavelengths, illuminance or durations", "Abstract speaks of colour/chromatic cues, not the words 'longitudinal chromatic aberration'"],
+      "regions": ["violet_blue", "green", "red"],
+      "priority_researchers": [],
+      "wavelength_specific": [
+        {"wavelength_nm": null, "effect": "Higher red-component contrast (simulated myopic defocus) reduced eye growth", "where": "Abstract (Recent findings)", "quote": "the contrast of the red component of a sinusoidal grating was higher than that of the green and blue component"},
+        {"wavelength_nm": null, "effect": "Higher blue-component contrast (simulated hyperopic defocus) increased eye growth", "where": "Abstract (Recent findings)", "quote": "the contrast of the blue component was higher than that of the green and red components"}
+      ],
+      "interactions": [
+        {
+          "kind": "antagonistic",
+          "between": "red-weighted vs blue-weighted chromatic contrast (simulated defocus sign)",
+          "finding": "The two chromatic contrast patterns drove accommodation and eye growth in opposite directions, consistent with chromatic signals coding the sign of defocus.",
+          "where": "Abstract (Recent findings)",
+          "quote": "this caused relaxation of accommodation and reduced eye growth",
+          "context": "Experimental simulation (species not named in abstract)"
+        }
+      ],
+      "dose_notes": [],
+      "safety": [],
+      "mechanism_view": "Eye may use luminance contrast, relative cone contrast, or the comparison of luminance and colour contrast change to detect defocus sign; presented as competing hypotheses with supporting experiments.",
+      "source_kind_used": "Not stated in abstract (review)",
+      "protocols": [],
+      "effects": [
+        {"title": "Chromatic contrast cues the sign of defocus in emmetropisation", "regions": ["violet_blue", "green", "red"], "wavelength_nm": null, "target": "retina / eye growth control", "mechanism": "cone-contrast comparison of chromatically blurred images", "response": "red-weighted contrast slows growth; blue-weighted contrast speeds growth; colour flicker increases growth", "direction": "context_dependent", "evidence": "animal", "uncertainties": ["species not named in abstract", "abstract only"]}
+      ]
+    },
+    {
+      "key": "TROILO2019",
+      "veto_ref": 51,
+      "title": "IMI - Report on Experimental Models of Emmetropization and Myopia",
+      "authors": ["Troilo D", "Smith EL 3rd", "Nickla DL", "Ashby R", "Tkatchenko AV", "Ostrin LA", "Gawne TJ", "Pardue MT", "Summers JA", "Kee CS", "Schroedl F", "Wahl S", "Jones L"],
+      "year": 2019,
+      "journal": "Invest Ophthalmol Vis Sci",
+      "volume": "60",
+      "issue": "3",
+      "pages": "M31-M88",
+      "doi": "10.1167/iovs.18-25967",
+      "pmid": "30817827",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30817827/",
+      "verified_via": [
+        "https://pubmed.ncbi.nlm.nih.gov/30817827/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738517",
+        "https://publikationen.uni-tuebingen.de/xmlui/handle/10900/101441"
+      ],
+      "read": "abstract",
+      "read_note": "PMC full text (PMC6738517) was fetched but the stored copy ends in Section 3; the section on light (Section 4) and any text on wavelength/LCA were not reached. IOVS page returned a client error.",
+      "doi_check": {"doi": "10.1167/iovs.18-25967", "resolves_to": null, "status": "not_checked", "note": "DOI shown on PubMed; doi.org fetch blocked by fetch-service rate limit."},
+      "citation_discrepancy": "Letter 'Smith EL' is 'Earl L Smith 3rd' on PubMed; otherwise matches.",
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "animal",
+      "population": "Animal models of emmetropization (chick, tree shrew, guinea pig, primate, mouse, fish)",
+      "sample_size": null,
+      "findings": [
+        "Animal work established that the eye detects the sign of retinal defocus and grows to compensate, that growth is locally controlled by the retina, and that choroidal thickness changes are part of the response.",
+        "Table 1 (species retinal differences) lists cone peaks: guinea pig 'S (429 nm) and M (529 nm) cones'; tree shrew 'S (428 nm) and L (555 nm) cones' (receptor properties, not treatment effects).",
+        "The Figure 8 caption cites a study titled 'Narrow-band, long-wavelength lighting promotes hyperopia and retards vision-induced myopia in infant rhesus monkeys' (citation only; findings not read here)."
+      ],
+      "limitations": ["Review; wavelength/LCA section not read in this round", "Does not itself report new exposure data"],
+      "regions": ["violet_blue", "green", "red"],
+      "priority_researchers": [],
+      "wavelength_specific": [],
+      "interactions": [],
+      "dose_notes": [],
+      "safety": [],
+      "mechanism_view": "Visual regulation of eye growth by retinal defocus detection and local retinal signalling cascades; presented as established from animal work.",
+      "source_kind_used": "Review",
+      "protocols": [],
+      "effects": []
+    },
+    {
+      "key": "GAWNE2017",
+      "veto_ref": 52,
+      "title": "The wavelength composition and temporal modulation of ambient lighting strongly affect refractive development in young tree shrews",
+      "authors": ["Gawne TJ", "Siegwart JT Jr", "Ward AH", "Norton TT"],
+      "year": 2017,
+      "journal": "Experimental Eye Research",
+      "volume": "155",
+      "issue": null,
+      "pages": "75-84",
+      "doi": "10.1016/j.exer.2016.12.004",
+      "pmid": null,
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0014483516303062",
+      "verified_via": [
+        "https://www.sciencedirect.com/science/article/abs/pii/S0014483516303062",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5949276"
+      ],
+      "read": "abstract",
+      "read_note": "Publisher abstract and highlights read. PMC full text (PMC5359068, found by search) could not be fetched (fetch-service rate limit, two tries). PMC5949276 (a later Gawne paper) was used only to confirm the reference entry and DOI.",
+      "doi_check": {"doi": "10.1016/j.exer.2016.12.004", "resolves_to": null, "status": "not_checked", "note": "DOI shown on ScienceDirect page; doi.org fetch blocked by fetch-service rate limit."},
+      "citation_discrepancy": null,
+      "kind": "original",
+      "study_design": "animal_in_vivo",
+      "evidence": "animal",
+      "population": "Infant northern tree shrews (cone-dominated dichromatic mammals) starting at 11 days of visual experience; animal study",
+      "sample_size": {"value": 15, "where": "Abstract", "quote": "n = 15 for refraction (first and last days); 7 for ocular components", "note": "normal control group only; treated group sizes not in abstract"},
+      "findings": [
+        "Normal (colony-light) animals' refraction fell from 5.8 ± 0.7 D to 1.5 ± 0.2 D over the 13 days (normal emmetropization).",
+        "Narrow-band red (626 nm) light, steady or flickering, kept eyes significantly hyperopic (7.0 ± 0.7 D steady; 4.7 ± 0.8 D flickering); steady red slowed vitreous chamber growth.",
+        "Steady blue (464 nm) light had little effect; refractions followed the normal decline.",
+        "Flickering blue light produced significant myopia (−2.9 ± 1.3 D) and longer vitreous chambers (2.93 ± 0.04 mm).",
+        "After return to colony lighting, refractions in all groups moved back toward emmetropia (abstract, fetch summary).",
+        "Direction note: in tree shrews red light gives hyperopia; other reviews (Chakraborty 2018) report red light gives myopia in chicks and guinea pigs."
+      ],
+      "limitations": ["Animal study (tree shrew)", "Group sizes for treated groups not in abstract", "Illuminance differed between groups (252-601 lux)", "Flicker frequency not stated in abstract", "Full Methods not read"],
+      "regions": ["red", "violet_blue"],
+      "priority_researchers": [],
+      "wavelength_specific": [
+        {"wavelength_nm": 626, "effect": "Hyperopia, slowed vitreous chamber growth (tree shrew)", "where": "Highlights", "quote": "Narrow-band red light (626 nm) slowed vitreous chamber growth, producing hyperopia."},
+        {"wavelength_nm": 464, "effect": "Steady: little effect; flickering: myopia and elongated vitreous chamber (tree shrew)", "where": "Highlights", "quote": "Flickering narrow-band blue light (464 nm) produced elongated vitreous and myopia."}
+      ],
+      "interactions": [
+        {
+          "kind": "antagonistic",
+          "between": "narrow-band red (626 nm) vs flickering narrow-band blue (464 nm) ambient light",
+          "finding": "Opposite refractive outcomes in separate groups: red held eyes hyperopic, flickering blue made them myopic. These were separate exposures, not combined.",
+          "where": "Abstract",
+          "quote": "significantly hyperopic (7.0 ± 0.7 D, steady; 4.7 ± 0.8 D, flickering)",
+          "context": "Infant tree shrews, 13 days of LED ambient lighting from 11 days of visual experience"
+        },
+        {
+          "kind": "complementary",
+          "between": "short wavelength (464 nm) x temporal flicker",
+          "finding": "Blue light produced myopia only when flickering; steady blue had little effect, so flicker and short wavelength acted together.",
+          "where": "Abstract",
+          "quote": "steady blue light had little effect; the refractions paralleled the normal refractive decrease",
+          "context": "Infant tree shrews; flickering blue mean 252 lux"
+        }
+      ],
+      "dose_notes": [
+        {"item": "illuminance by group", "where": "Abstract", "quote": "red (steady, 527 lux; flickering, 329 lux)"},
+        {"item": "illuminance by group", "where": "Abstract", "quote": "blue (steady, 601 lux; flickering, 252 lux)"},
+        {"item": "control lighting", "where": "Abstract", "quote": "broad spectrum white fluorescent colony lighting (100–300 lux)"},
+        {"item": "duration", "where": "Abstract", "quote": "began 13 days of wavelength treatment starting at 11 days of visual experience (DVE)"},
+        {"item": "light cycle", "note": "14 h light / 10 h dark colony cycle per fetch summary of Methods excerpt; not verbatim-checked"}
+      ],
+      "safety": [],
+      "mechanism_view": "Authors interpret results as support for longitudinal chromatic aberration as a cue for refractive development and for short-wavelength temporal flicker as a defocus signal (sparse S cones); presented as an interpretation of these data. Quote (Abstract): 'LCA can be an important visual cue for postnatal refractive development'.",
+      "source_kind_used": "LED arrays above the cages (ambient lighting), steady or pseudo-random flicker; ocular via ambient room light",
+      "protocols": [
+        {
+          "title": "Narrow-band red (626 nm) ambient LED lighting, 13 days, infant tree shrews",
+          "protocol_type": "experimental",
+          "objective": "optimization",
+          "condition": "refractive development / emmetropization (animal)",
+          "target": "eye growth (vitreous chamber), refraction",
+          "ocular": true,
+          "regions": ["red"],
+          "params": {
+            "wavelength_nm": {"value": 626, "unit": "nm", "where": "Abstract", "quote": "long-wavelength (red, 626 ± 10 nm)", "status": "reported"},
+            "bandwidth_nm": {"value": "± 10", "unit": "nm", "where": "Abstract", "quote": "long-wavelength (red, 626 ± 10 nm)", "status": "reported"},
+            "spd_description": null, "irradiance": null,
+            "illuminance_lx": {"value": [329, 527], "unit": "lx", "where": "Abstract", "quote": "red (steady, 527 lux; flickering, 329 lux)", "status": "reported"},
+            "luminance_cd_m2": null, "duration": null, "energy_density": null, "area": null, "distance": null, "orientation": null, "anatomical_location": null, "time_of_day": null,
+            "frequency": {"value": "steady or pseudo-random step flicker", "unit": null, "where": "Abstract (fetch summary)", "quote": null, "status": "reported"},
+            "study_period": {"value": 13, "unit": "days", "where": "Abstract", "quote": "began 13 days of wavelength treatment starting at 11 days of visual experience (DVE)", "status": "reported"},
+            "population": {"value": "infant tree shrews", "unit": null, "where": "Highlights", "quote": "Studied tree shrews, cone-dominated dichromatic mammals closely related to primates.", "status": "reported"}
+          },
+          "control": "Broad-spectrum white fluorescent colony lighting 100-300 lux",
+          "outcomes": ["refraction (D)", "vitreous chamber depth (mm)"],
+          "effect_size": "7.0 ± 0.7 D (steady) and 4.7 ± 0.8 D (flicker) vs control 1.5 ± 0.2 D at end",
+          "adverse_effects": ["not stated in abstract"],
+          "contraindications": [],
+          "hardware": "LED arrays above cages"
+        },
+        {
+          "title": "Narrow-band blue (464 nm) ambient LED lighting, steady vs flickering, 13 days, infant tree shrews",
+          "protocol_type": "experimental",
+          "objective": "optimization",
+          "condition": "refractive development / emmetropization (animal)",
+          "target": "eye growth (vitreous chamber), refraction",
+          "ocular": true,
+          "regions": ["violet_blue"],
+          "params": {
+            "wavelength_nm": {"value": 464, "unit": "nm", "where": "Abstract", "quote": "short-wavelength (blue, 464 ± 10 nm) light-emitting diodes", "status": "reported"},
+            "bandwidth_nm": {"value": "± 10", "unit": "nm", "where": "Abstract", "quote": "short-wavelength (blue, 464 ± 10 nm) light-emitting diodes", "status": "reported"},
+            "spd_description": null, "irradiance": null,
+            "illuminance_lx": {"value": [252, 601], "unit": "lx", "where": "Abstract", "quote": "blue (steady, 601 lux; flickering, 252 lux)", "status": "reported"},
+            "luminance_cd_m2": null, "duration": null, "energy_density": null, "area": null, "distance": null, "orientation": null, "anatomical_location": null, "time_of_day": null,
+            "frequency": {"value": "steady or pseudo-random step flicker", "unit": null, "where": "Abstract (fetch summary)", "quote": null, "status": "reported"},
+            "study_period": {"value": 13, "unit": "days", "where": "Abstract", "quote": "began 13 days of wavelength treatment starting at 11 days of visual experience (DVE)", "status": "reported"},
+            "population": null
+          },
+          "control": "Broad-spectrum white fluorescent colony lighting 100-300 lux",
+          "outcomes": ["refraction (D)", "vitreous chamber depth (mm)"],
+          "effect_size": "Flickering blue −2.9 ± 1.3 D, vitreous 2.93 ± 0.04 mm; steady blue similar to normal",
+          "adverse_effects": ["not stated in abstract"],
+          "contraindications": [],
+          "hardware": "LED arrays above cages"
+        }
+      ],
+      "effects": [
+        {"title": "Red ambient light slows eye growth (hyperopia) in tree shrews", "regions": ["red"], "wavelength_nm": {"value": 626, "where": "Highlights", "quote": "Narrow-band red light (626 nm) slowed vitreous chamber growth, producing hyperopia."}, "target": "eye growth", "mechanism": "longitudinal chromatic aberration cue (authors' interpretation)", "response": "hyperopia, shorter vitreous chamber", "direction": "context_dependent", "evidence": "animal", "uncertainties": ["species-specific: opposite in chicks and guinea pigs per other reviews", "illuminance differed between groups"]},
+        {"title": "Flickering blue ambient light induces myopia in tree shrews", "regions": ["violet_blue"], "wavelength_nm": {"value": 464, "where": "Highlights", "quote": "Flickering narrow-band blue light (464 nm) produced elongated vitreous and myopia."}, "target": "eye growth", "mechanism": "short-wavelength temporal flicker as defocus signal (authors' interpretation)", "response": "myopia, elongated vitreous", "direction": "harmful", "evidence": "animal", "uncertainties": ["flicker parameters not in abstract"]}
+      ]
+    },
+    {
+      "key": "CHAKRABORTY2018",
+      "veto_ref": 7,
+      "title": "Circadian rhythms, refractive development, and myopia",
+      "authors": ["Chakraborty R", "Ostrin LA", "Nickla DL", "Iuvone PM", "Pardue MT", "Stone RA"],
+      "year": 2018,
+      "journal": "Ophthalmic Physiol Opt",
+      "volume": "38",
+      "issue": "3",
+      "pages": "217-245",
+      "doi": "10.1111/opo.12453",
+      "pmid": "29691928",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6038122",
+      "verified_via": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC6038122"],
+      "read": "full text",
+      "read_note": "PMC full text read to character 100000 of 120000.",
+      "doi_check": {"doi": "10.1111/opo.12453", "resolves_to": null, "status": "not_checked", "note": "DOI shown on PMC; doi.org fetch blocked by fetch-service rate limit."},
+      "citation_discrepancy": null,
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "animal",
+      "population": "Reviews animal (chick, guinea pig, tree shrew, monkey, mouse) and human studies",
+      "sample_size": null,
+      "findings": [
+        "Effect of restricted-chromaticity rearing differs by species: red light induces myopia in chicks and guinea pigs but hyperopia (or a hyperopic shift) in tree shrews and rhesus monkeys.",
+        "Guinea pigs reared in short-wavelength blue light were about 2 D less myopic than those reared in green light.",
+        "ipRGCs (melanopsin) peak near 484 nm; Opn4 knockout mice were more myopic at 4 weeks, then more hyperopic by 16 weeks.",
+        "Constant light caused elongated eyes and flat corneas in chicks.",
+        "Cites bright laboratory lighting of 10 000-40 000 lux versus typical indoor 100-500 lux."
+      ],
+      "limitations": ["Narrative review", "Spectral findings summarised from cited papers, not original data"],
+      "regions": ["violet_blue", "green", "red"],
+      "priority_researchers": [],
+      "wavelength_specific": [
+        {"wavelength_nm": null, "effect": "Red light: myopia in chicks and guinea pigs; hyperopia in tree shrews and rhesus monkeys", "where": "Section 'Attenuated circadian signals in modern societies'", "quote": "with red light inducing myopia in chicks and guinea pigs, but inducing or shifting refraction towards hyperopia in tree shrews and Rhesus monkeys"},
+        {"wavelength_nm": 484, "effect": "ipRGC peak sensitivity", "where": "Full text", "quote": "ipRGCs are spectrally tuned to short wavelength light with a peak sensitivity around 484 nm"},
+        {"wavelength_nm": null, "effect": "Blue-reared guinea pigs less myopic than green-reared", "where": "Full text", "quote": "were approximately 2 D less myopic than those raised in medium wavelength green light"}
+      ],
+      "interactions": [],
+      "dose_notes": [
+        {"item": "bright light experiments", "where": "Full text", "quote": "bright laboratory lighting (e.g., 10 000–40 000 lux)"},
+        {"item": "indoor reference", "where": "Full text", "quote": "The intensity levels of typical indoor lighting measure 100–500 lux"}
+      ],
+      "safety": [],
+      "mechanism_view": "Proposes that circadian rhythm disruption (light intensity, timing and colour signals, including ipRGC/melanopsin input and retinal dopamine) contributes to refractive error; presented as a hypothesis-generating review.",
+      "source_kind_used": "Review",
+      "protocols": [],
+      "effects": [
+        {"title": "Species-dependent direction of red-light effect on eye growth", "regions": ["red"], "wavelength_nm": null, "target": "eye growth", "mechanism": "chromatic cues to emmetropization plus circadian signals (review)", "response": "myopia (chick, guinea pig) vs hyperopia (tree shrew, rhesus monkey)", "direction": "context_dependent", "evidence": "animal", "uncertainties": ["summarised from cited work"]}
+      ]
+    },
+    {
+      "key": "FRENCH2013",
+      "veto_ref": 6,
+      "title": "Time outdoors and the prevention of myopia",
+      "authors": ["French AN", "Ashby RS", "Morgan IG", "Rose KA"],
+      "year": 2013,
+      "journal": "Experimental Eye Research",
+      "volume": "114",
+      "issue": null,
+      "pages": "58-68",
+      "doi": "10.1016/j.exer.2013.04.018",
+      "pmid": null,
+      "url": "https://researchportalplus.anu.edu.au/en/publications/time-outdoors-and-the-prevention-of-myopia/",
+      "verified_via": ["https://researchportalplus.anu.edu.au/en/publications/time-outdoors-and-the-prevention-of-myopia/"],
+      "read": "abstract",
+      "read_note": "PubMed record (23644222) returned a bot-check interstitial and was not read; ANU portal abstract used.",
+      "doi_check": {"doi": "10.1016/j.exer.2013.04.018", "resolves_to": null, "status": "not_checked", "note": "DOI shown on ANU portal; doi.org fetch blocked by fetch-service rate limit."},
+      "citation_discrepancy": null,
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "preliminary_or_observational_human",
+      "population": "Reviews epidemiological studies in children plus animal experiments",
+      "sample_size": null,
+      "findings": [
+        "Children who spend more time outdoors are less likely to be or become myopic.",
+        "Favoured mechanism: light-stimulated retinal dopamine release; in animal experiments the D2 antagonist spiperone reduces the protective effect.",
+        "Alternative explanations including UV exposure and changes in the spectral composition of visible light are judged to have little epidemiological or experimental support.",
+        "Calls for clearer intensity and duration thresholds for protection."
+      ],
+      "limitations": ["Narrative review", "No numeric light levels in abstract"],
+      "regions": ["violet_blue", "green", "yellow_amber", "red"],
+      "tags": ["broadband"],
+      "priority_researchers": [],
+      "wavelength_specific": [],
+      "interactions": [],
+      "dose_notes": [
+        {"item": "thresholds", "where": "Abstract", "quote": "more precise definition of thresholds for protection in terms of intensity and duration of light exposures"}
+      ],
+      "safety": [],
+      "mechanism_view": "Light intensity-driven retinal dopamine release is presented as the leading hypothesis supported by animal experiments; spectral-composition explanations described as having 'little epidemiological or experimental support'. Quote (Abstract): 'exposure to UV light, changes in the spectral composition of visible light, or increased physical activity'.",
+      "source_kind_used": "Review (outdoor daylight)",
+      "protocols": [],
+      "effects": [
+        {"title": "Time outdoors associated with less myopia", "regions": ["violet_blue", "green", "yellow_amber", "red"], "wavelength_nm": null, "target": "eye growth / retinal dopamine", "mechanism": "light-stimulated dopamine release (hypothesis)", "response": "lower myopia incidence", "direction": "beneficial", "evidence": "preliminary_or_observational_human", "uncertainties": ["spectral contribution judged weakly supported"]}
+      ]
+    },
+    {
+      "key": "CUI2013",
+      "veto_ref": 8,
+      "title": "Effect of day length on eye growth, myopia progression, and change of corneal power in myopic children",
+      "authors": null,
+      "year": 2013,
+      "journal": null,
+      "volume": null,
+      "issue": null,
+      "pages": null,
+      "doi": null,
+      "pmid": "23380471",
+      "url": "https://www.pubmed.gov/23380471/",
+      "verified_via": ["https://www.pubmed.gov/23380471/"],
+      "read": "abstract",
+      "read_note": "The fetched PubMed copy showed the abstract and the 2013 American Academy of Ophthalmology/Elsevier copyright line but not the title, author or citation lines. Title is as listed in search results for this PubMed record; authors, journal, volume, pages and DOI left null (letter: Cui D, Trier K, Ribel-Madsen SM, Ophthalmology 120(5):1074-1079). PMID from the record URL.",
+      "doi_check": {"doi": null, "resolves_to": null, "status": "not_checked", "note": "DOI not shown on the page read."},
+      "citation_discrepancy": "Not checkable: citation line not shown on the fetched page.",
+      "kind": "original",
+      "study_design": "cross_sectional",
+      "evidence": "preliminary_or_observational_human",
+      "population": "Myopic Danish children aged 8 to 14 screened for a clinical trial",
+      "sample_size": {"value": 235, "where": "Abstract", "quote": "Two hundred thirty-five children 8 to 14 years of age found to have myopia"},
+      "findings": [
+        "Day length in Denmark ranges from 7 to 17.5 hours across the year; accumulated daylight ranged from 1660 to 2804 hours.",
+        "Hours of daylight correlated significantly with eye elongation (P = 0.00 as printed).",
+        "Children with an average of 2782 ± 19 hours of daylight had axial growth of 0.12 ± 0.09 mm per 6 months; the abstract also gives 0.19 ± 0.10 mm for the shortest-day group (1681 ± 24 hours) (fetch summary).",
+        "Myopia progression per 6 months 0.26 ± 0.27 D (long days) vs 0.32 ± 0.27 D (short days) (fetch summary).",
+        "Authors conclude eye elongation and myopia progression seem to decrease in periods with longer days."
+      ],
+      "limitations": ["Observational; day length is a proxy for light exposure, not measured", "Labelled cross-sectional on the record", "Myopic children only", "Some numbers from fetch summary, not verbatim-checked"],
+      "regions": ["violet_blue", "green", "yellow_amber", "red"],
+      "tags": ["broadband", "daylight"],
+      "priority_researchers": [],
+      "wavelength_specific": [],
+      "interactions": [],
+      "dose_notes": [
+        {"item": "day length", "where": "Abstract (Background)", "quote": "the length of the day over the year varies from 7 to 17.5 hours."},
+        {"item": "accumulated daylight", "where": "Abstract (Results)", "quote": "Accumulated hours of daylight ranged from 1660 to 2804 hours."}
+      ],
+      "safety": [],
+      "mechanism_view": "Not stated in the abstract read.",
+      "source_kind_used": "Natural daylight (day length)",
+      "protocols": [],
+      "effects": [
+        {"title": "Longer days associated with slower eye elongation in myopic children", "regions": ["violet_blue", "green", "yellow_amber", "red"], "wavelength_nm": null, "target": "axial eye growth", "mechanism": "not stated", "response": "less axial growth and progression in long-day periods", "direction": "beneficial", "evidence": "preliminary_or_observational_human", "uncertainties": ["proxy exposure", "observational"]}
+      ]
+    },
+    {
+      "key": "LAGREZE2017",
+      "veto_ref": 9,
+      "title": "Preventing myopia",
+      "authors": ["Lagrèze WA", "Schaeffel F"],
+      "year": 2017,
+      "journal": "Dtsch Arztebl Int",
+      "volume": "114",
+      "issue": null,
+      "pages": "575-80",
+      "doi": "10.3238/arztebl.2017.0575",
+      "pmid": null,
+      "url": "https://www.uniklinik-freiburg.de/fileadmin/mediapool/07_kliniken/augen/NKS/n-lagreze-myopieprophylaxe-da%CC%88_2017.pdf",
+      "verified_via": [
+        "https://www.uniklinik-freiburg.de/fileadmin/mediapool/07_kliniken/augen/NKS/n-lagreze-myopieprophylaxe-da%CC%88_2017.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5615392"
+      ],
+      "read": "full text",
+      "read_note": "Full text read as the German-language version hosted by Uniklinik Freiburg (citation line in English: 'Lagrèze WA, Schaeffel F: Preventing myopia. Dtsch Arztebl Int 2017; 114: 575–80. DOI: 10.3238/arztebl.2017.0575'). PMC5615392 (English translation) was fetched but its copy did not show the citation block.",
+      "doi_check": {"doi": "10.3238/arztebl.2017.0575", "resolves_to": null, "status": "not_checked", "note": "DOI shown on the article PDF; doi.org fetch blocked by fetch-service rate limit."},
+      "citation_discrepancy": "Letter gives page '575' only; article is pp 575-80. Issue 35-36 not shown on the page read.",
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "preliminary_or_observational_human",
+      "population": "Children (review of epidemiology, trials and animal work)",
+      "sample_size": null,
+      "findings": [
+        "Recommends about 2 hours of daylight per day for myopia prevention in children.",
+        "Gives illuminance references: about 500 lux indoors, about 5000 lux outdoors on an overcast day, 100 000 lux in sunlight.",
+        "States that retinal dopamine, released according to image brightness, inhibits axial eye growth.",
+        "Cites a Taiwanese school study in which a group spending 80 minutes more per day outdoors had its myopia risk halved after one year (PMC English version)."
+      ],
+      "limitations": ["Selective (non-systematic) review", "No spectral (wavelength) content"],
+      "regions": ["violet_blue", "green", "yellow_amber", "red"],
+      "tags": ["broadband", "daylight"],
+      "priority_researchers": [],
+      "wavelength_specific": [],
+      "interactions": [],
+      "dose_notes": [
+        {"item": "daily daylight recommendation", "where": "Key messages (German full text)", "quote": "Zur Myopieprophylaxe bei Kindern empfiehlt sich eine Tageslichtexposition von etwa 2 Stunden pro Tag."},
+        {"item": "sunlight illuminance", "where": "Full text (German)", "quote": "bei Sonnenlicht draußen 100 000 lux"},
+        {"item": "indoor illuminance", "where": "Full text (English, PMC5615392)", "quote": "The standard illumination in indoor spaces is 500 lx."}
+      ],
+      "safety": [],
+      "mechanism_view": "Brightness-dependent retinal dopamine release inhibiting eye elongation; presented as the accepted explanation. Quote (English PMC): 'Dopamine, which is released in the retina in line with image brightness, inhibits eyeball length increase.'",
+      "source_kind_used": "Review (daylight)",
+      "protocols": [
+        {
+          "title": "About 2 h of daylight per day for children (review recommendation)",
+          "protocol_type": "clinical",
+          "objective": "prevention",
+          "condition": "myopia",
+          "target": "retina (dopamine) / axial eye growth",
+          "ocular": true,
+          "regions": ["violet_blue", "green", "yellow_amber", "red"],
+          "params": {
+            "wavelength_nm": null, "bandwidth_nm": null,
+            "spd_description": {"value": "daylight", "unit": null, "where": "Key messages", "quote": "eine Tageslichtexposition von etwa 2 Stunden pro Tag", "status": "reported"},
+            "irradiance": null, "illuminance_lx": null, "luminance_cd_m2": null,
+            "duration": {"value": 2, "unit": "h", "where": "Key messages (German full text)", "quote": "eine Tageslichtexposition von etwa 2 Stunden pro Tag", "status": "reported"},
+            "energy_density": null, "area": null, "distance": null, "orientation": null, "anatomical_location": null, "time_of_day": null,
+            "frequency": {"value": "per day", "unit": null, "where": "Key messages", "quote": "etwa 2 Stunden pro Tag", "status": "reported"},
+            "study_period": null,
+            "population": {"value": "children", "unit": null, "where": "Key messages", "quote": "Zur Myopieprophylaxe bei Kindern", "status": "reported"}
+          },
+          "control": null,
+          "outcomes": ["myopia incidence"],
+          "effect_size": null,
+          "adverse_effects": ["not discussed in the parts read"],
+          "contraindications": [],
+          "hardware": null
+        }
+      ],
+      "effects": []
+    },
+    {
+      "key": "HOBDAY2016",
+      "veto_ref": 5,
+      "title": "Myopia and daylight in schools: a neglected aspect of public health?",
+      "authors": ["Hobday R"],
+      "year": 2016,
+      "journal": "Perspectives in Public Health",
+      "volume": "136",
+      "issue": "1",
+      "pages": "50-55",
+      "doi": "10.1177/1757913915576679",
+      "pmid": null,
+      "url": "https://journals.sagepub.com/doi/10.1177/1757913915576679",
+      "verified_via": ["https://journals.sagepub.com/doi/10.1177/1757913915576679"],
+      "read": "abstract",
+      "doi_check": {"doi": "10.1177/1757913915576679", "resolves_to": null, "status": "not_checked", "note": "DOI shown on SAGE page; doi.org fetch blocked by fetch-service rate limit."},
+      "citation_discrepancy": "Matches (issue January 2016; first published online 23 March 2015).",
+      "kind": "review",
+      "study_design": "narrative_review",
+      "evidence": "hypothesis_or_theoretical",
+      "population": null,
+      "sample_size": null,
+      "findings": [
+        "Historical review: a century ago classroom daylight was thought to prevent myopia and schools were built with large windows; this lapsed after the 1960s.",
+        "Author states evidence that classroom daylight prevents myopia is lacking and should be investigated."
+      ],
+      "limitations": ["Historical narrative review; no exposure data"],
+      "regions": ["violet_blue", "green", "yellow_amber", "red"],
+      "tags": ["broadband", "daylight"],
+      "priority_researchers": [],
+      "wavelength_specific": [],
+      "interactions": [],
+      "dose_notes": [],
+      "safety": [],
+      "mechanism_view": "Childhood light exposure as determinant of myopia, framed as a question for research. Quote (Abstract): 'evidence that daylight in classrooms prevents myopia is lacking.'",
+      "source_kind_used": "Review (classroom daylight)",
+      "protocols": [],
+      "effects": []
+    },
+    {
+      "key": "LAENG2007",
+      "veto_ref": 11,
+      "title": "Latitude-of-birth and season-of-birth effects on human color vision in the Arctic",
+      "authors": ["Laeng B", "Brennen T", "Elden Å", "Paulsen HG", "Banerjee A", "Lipton R"],
+      "year": 2007,
+      "journal": "Vision Research",
+      "volume": "47",
+      "issue": "12",
+      "pages": "1595-1607",
+      "doi": "10.1016/j.visres.2007.03.011",
+      "pmid": null,
+      "url": "https://www.sciencedirect.com/science/article/pii/S0042698907001046",
+      "verified_via": [
+        "https://www.sciencedirect.com/science/article/pii/S0042698907001046",
+        "https://nla.no/en/research%20and%20development/find-publications/latitude-of-birth-and-season-of-birth-effects-on-human-color-vision-in-the-arctic"
+      ],
+      "read": "full text",
+      "read_note": "ScienceDirect page read to character 100000 of about 105600. Numbers below the abstract quotes come from the fetch tool's summary of the full text and were not verbatim-checked. PubMed record (17451775) returned a client error; openpolar.no returned a bot-protection page and was not used.",
+      "doi_check": {"doi": "10.1016/j.visres.2007.03.011", "resolves_to": null, "status": "not_checked", "note": "DOI shown on ScienceDirect; doi.org fetch blocked by fetch-service rate limit."},
+      "citation_discrepancy": "Letter 'Paulsen HG' is 'Helle Gaare Paulsen' on the publisher page; otherwise matches.",
+      "kind": "original",
+      "study_design": "cross_sectional",
+      "evidence": "preliminary_or_observational_human",
+      "population": "Norwegians born above vs below the Arctic Circle, tested in Tromsø (69.7° N), plus a European control group",
+      "sample_size": null,
+      "findings": [
+        "Norwegians born above the Arctic Circle were less sensitive to yellow-green, green and green-blue hues and more sensitive to purple hues on the Farnsworth-Munsell 100 Hue test.",
+        "Those born above the Arctic Circle in autumn showed an overall decrease in colour sensitivity; summer births showed a relative increase.",
+        "Fetch summary of full text: 125 above-AC, 127 below-AC and 41 European controls; Ishihara plates showed no group difference; effect sizes (Cohen's d) for above- vs below-AC about 0.2-0.5 by hue sector."
+      ],
+      "limitations": ["Observational; latitude and season of birth are proxies for early light environment, not measured exposure", "Small effect sizes", "Group numbers not verbatim-checked"],
+      "regions": ["violet_blue", "green", "yellow_amber", "red"],
+      "tags": ["broadband", "daylight", "colour vision"],
+      "priority_researchers": [],
+      "wavelength_specific": [],
+      "interactions": [],
+      "dose_notes": [],
+      "safety": [],
+      "mechanism_view": "Early-life light environment (Arctic photoperiod/twilight) proposed to shape colour vision development; presented as an interpretation of correlational data.",
+      "source_kind_used": "Natural environment (birth latitude/season); no light intervention",
+      "protocols": [],
+      "effects": [
+        {"title": "Arctic birth associated with lower green-region hue discrimination", "regions": ["green", "violet_blue"], "wavelength_nm": null, "target": "colour vision", "mechanism": "early light environment (hypothesis)", "response": "more errors yellow-green to green-blue, fewer in purple", "direction": "context_dependent", "evidence": "preliminary_or_observational_human", "uncertainties": ["proxy exposure", "small effects"]}
+      ]
+    },
+    {
+      "key": "REIMCHEN1987",
+      "veto_ref": 10,
+      "title": "Human color vision deficiencies and atmospheric twilight",
+      "authors": null,
+      "year": 1987,
+      "journal": "Social Biology",
+      "volume": "34",
+      "issue": "1-2",
+      "pages": null,
+      "doi": "10.1080/19485565.1987.9988655",
+      "pmid": null,
+      "url": "https://informahealthcare.com/doi/full/10.1080/19485565.1987.9988655",
+      "verified_via": ["https://informahealthcare.com/doi/full/10.1080/19485565.1987.9988655"],
+      "read": "abstract",
+      "read_note": "Fetched page (DOI-based URL) showed only the abstract. Title, journal 'Social Biology: Vol 34, No 1-2' are from the Taylor & Francis search-result title for this DOI; tandfonline page itself returned a client error. Author, pages and PMID not confirmed on a fetched page (letter: Reimchen TE, pp 1-11; a PubMed search result shows a record at PMID 3500516 but it could not be fetched).",
+      "doi_check": {"doi": "10.1080/19485565.1987.9988655", "resolves_to": null, "status": "not_checked", "note": "DOI is in the URL of the fetched abstract page; doi.org fetch blocked by fetch-service rate limit."},
+      "citation_discrepancy": "Not fully checkable (pages and author not shown on the fetched page).",
+      "kind": "original",
+      "study_design": "other",
+      "evidence": "hypothesis_or_theoretical",
+      "population": "Human populations (red-green colour vision deficiency frequencies)",
+      "sample_size": null,
+      "findings": [
+        "Reports significant positive correlations between population frequencies of red-green colour vision deficiency and the length of atmospheric twilight (and distance from the equator).",
+        "Hypothesises that these deficiencies may be an adaptation to low light during crepuscular activity; the author calls support for the twilight hypothesis equivocal."
+      ],
+      "limitations": ["Ecological correlation of population frequencies; no light exposure measured", "Hypothesis framed as equivocal by the author", "Abstract only"],
+      "regions": [],
+      "priority_researchers": [],
+      "wavelength_specific": [],
+      "interactions": [],
+      "dose_notes": [],
+      "safety": [],
+      "mechanism_view": "Hypothesis (author's own word 'equivocal'): colour vision deficiency as ecological adaptation to twilight light levels. Quote (Abstract): 'While support for the twilight hypothesis remains equivocal'.",
+      "source_kind_used": "None (population data)",
+      "protocols": [],
+      "effects": []
+    }
+  ],
+  "researchers": [
+    {
+      "name": "Janis T. Eells",
+      "affiliation": null,
+      "profile_url": null,
+      "role": "original researcher",
+      "role_basis": "Co-author of original rodent 670 nm retinal photobiomodulation studies (ALBARRACIN2011, EELLS2008). No profile page fetched.",
+      "specialization": ["retinal photobiomodulation", "mitochondrial toxicity models"],
+      "regions": ["red"],
+      "key_publications": ["ALBARRACIN2011", "EELLS2008"]
+    },
+    {
+      "name": "Krisztina Valter",
+      "affiliation": null,
+      "profile_url": null,
+      "role": "original researcher",
+      "role_basis": "Senior author of 670 nm light-damage preconditioning studies in rats (ALBARRACIN2011, ALBARRACIN2012). Publications listed on the ANU research portal; no profile page fetched.",
+      "specialization": ["retinal degeneration", "Müller glia", "photobiomodulation"],
+      "regions": ["red"],
+      "key_publications": ["ALBARRACIN2011", "ALBARRACIN2012", "EELLS2008"]
+    },
+    {
+      "name": "Frances J Rucker",
+      "affiliation": "Department of Biomedical Science and Disease, New England College of Optometry, Boston, MA, USA (as shown on PMC4502946)",
+      "profile_url": null,
+      "role": "original researcher",
+      "role_basis": "Author of chromatic-cue emmetropisation review and chick defocus experiments (PMC4502946 page fetched for affiliation).",
+      "specialization": ["emmetropisation", "chromatic cues", "longitudinal chromatic aberration"],
+      "regions": ["violet_blue", "green", "red"],
+      "key_publications": ["RUCKER2013"]
+    },
+    {
+      "name": "Timothy J Gawne",
+      "affiliation": null,
+      "profile_url": null,
+      "role": "original researcher",
+      "role_basis": "First author of tree-shrew narrow-band light refractive studies (GAWNE2017) and co-author of IMI 2019.",
+      "specialization": ["refractive development", "wavelength effects on eye growth", "tree shrew"],
+      "regions": ["red", "violet_blue"],
+      "key_publications": ["GAWNE2017", "TROILO2019"]
+    }
+  ],
+  "unresolved": [
+    "All doi.org resolution checks not done: fetch service rate-limited doi.org on two tries (10.1016/j.exer.2016.12.004 and 10.1167/iovs.18-25967). The limit is the fetch service's, not doi.org's.",
+    "Fetching stopped early: PMC, doi.org and PubMed were each rate-limited by the fetch service on a second try.",
+    "GAWNE2017 PMC full text (PMC5359068) not read (rate limit); treated-group sizes, flicker frequency and exact light-cycle hours remain unverified. PMID not confirmed.",
+    "TROILO2019: Section 4 (light) of the IMI report not reached in the PMC stored copy; IOVS page returned a client error. No wavelength/LCA content from this review recorded.",
+    "REIMCHEN1987: author line, pages and PMID not shown on a fetched page; PubMed record 3500516 could not be fetched (rate limit); tandfonline page gave a client error.",
+    "CUI2013: author, journal, volume, pages and DOI not shown on the fetched PubMed copy; left null.",
+    "QU2010: fetch tool gave only a summary of the Springer abstract; 670 nm, 50 mW, 30 min and 900/1800/2700 lux values lack verbatim quotes. Pages not shown.",
+    "ALBARRACIN2012: 670 nm dose not in abstract; full text not available (ANU repository restricted until 2037); ANU repository lists a different journal (J Photochem Photobiol B) from the ANU research portal (Photochem Photobiol).",
+    "ALBARRACIN2011: stated fluence 9 J/cm2 does not equal 60 mW/cm2 x 3 min (10.8 J/cm2, derived); flagged, not resolved.",
+    "FRENCH2013 PubMed record (23644222) showed a reCAPTCHA interstitial; not bypassed; ANU portal used instead.",
+    "LAENG2007: openpolar.no showed a bot-protection page; not bypassed. PubMed record gave a client error.",
+    "PMIDs not confirmed for ALBARRACIN2011, ALBARRACIN2012, GAWNE2017, FRENCH2013, LAENG2007, HOBDAY2016, LAGREZE2017, QU2010, EELLS2008."
+  ],
+  "audit": {
+    "refs": [
+      {"veto_ref": 5, "found": true, "verified_url": "https://journals.sagepub.com/doi/10.1177/1757913915576679", "include_recommendation": "include", "reason": "Narrative/historical review on classroom daylight and myopia; low evidence (author says evidence is lacking)."},
+      {"veto_ref": 6, "found": true, "verified_url": "https://researchportalplus.anu.edu.au/en/publications/time-outdoors-and-the-prevention-of-myopia/", "include_recommendation": "include", "reason": "Key review of time outdoors and myopia; notes spectral explanations have little support."},
+      {"veto_ref": 7, "found": true, "verified_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6038122", "include_recommendation": "include", "reason": "Review stating species-dependent direction of red-light effects on eye growth; ipRGC 484 nm."},
+      {"veto_ref": 8, "found": true, "verified_url": "https://www.pubmed.gov/23380471/", "include_recommendation": "include", "reason": "Observational human study (n=235) linking day length to slower eye growth; citation fields partly unverified."},
+      {"veto_ref": 9, "found": true, "verified_url": "https://www.uniklinik-freiburg.de/fileadmin/mediapool/07_kliniken/augen/NKS/n-lagreze-myopieprophylaxe-da%CC%88_2017.pdf", "include_recommendation": "include", "reason": "Clinical review recommending about 2 h daylight per day; no spectral content."},
+      {"veto_ref": 10, "found": true, "verified_url": "https://informahealthcare.com/doi/full/10.1080/19485565.1987.9988655", "include_recommendation": "exclude", "reason": "Ecological correlation of colour-deficiency frequencies with twilight length; no light-exposure data; metadata only partly verified."},
+      {"veto_ref": 11, "found": true, "verified_url": "https://www.sciencedirect.com/science/article/pii/S0042698907001046", "include_recommendation": "include", "reason": "Observational human colour-vision study using birth latitude/season as light-environment proxy; label as proxy only."},
+      {"veto_ref": 46, "found": true, "verified_url": "https://researchportalplus.anu.edu.au/en/publications/photobiomodulation-protects-the-retina-from-light-induced-photore/", "include_recommendation": "include", "reason": "Rat study: 670 nm (red band, not NIR >750 nm) protects against white-light damage; full parameters."},
+      {"veto_ref": 47, "found": true, "verified_url": "https://link.springer.com/doi/10.1007/978-1-4419-1399-9_42", "include_recommendation": "include", "reason": "Rat study: 670 nm LED protects against moderate light damage; parameters need verbatim re-check."},
+      {"veto_ref": 48, "found": true, "verified_url": "https://researchportalplus.anu.edu.au/en/publications/photobiomodulation-for-the-treatment-of-retinal-injury-and-retina/", "include_recommendation": "include", "reason": "Proceedings summary of rodent 670 nm retinal studies (4 J/cm2 daily); not a short-wavelength damage model."},
+      {"veto_ref": 49, "found": true, "verified_url": "https://researchportalplus.anu.edu.au/en/publications/670-nm-red-light-preconditioning-supports-m%C3%BCller-cell-function-ev/", "include_recommendation": "include", "reason": "Rat study: 670 nm preconditioning lessens Müller-cell changes after white-light damage; dose not in abstract."},
+      {"veto_ref": 50, "found": true, "verified_url": "https://pubmed.ncbi.nlm.nih.gov/23662955/", "include_recommendation": "include", "reason": "Review of luminance vs chromatic defocus cues; red vs blue contrast drive growth in opposite directions."},
+      {"veto_ref": 51, "found": true, "verified_url": "https://pubmed.ncbi.nlm.nih.gov/30817827/", "include_recommendation": "include", "reason": "Authoritative IMI review of animal myopia models; wavelength section not yet read."},
+      {"veto_ref": 52, "found": true, "verified_url": "https://www.sciencedirect.com/science/article/abs/pii/S0014483516303062", "include_recommendation": "include", "reason": "Tree shrew study: 626 nm red gives hyperopia, flickering 464 nm blue gives myopia; lux and duration stated."}
+    ]
+  }
+}
