@@ -6,8 +6,8 @@ plugins {
 
 // One version for the whole project: core/Cargo.toml, web/version.json and
 // this file must agree (checked by tests/wasm/core.test.mjs).
-val vlpVersion = "0.5.1"
-val vlpVersionCode = 501
+val vlpVersion = "0.5.2"
+val vlpVersionCode = 502
 
 val repoRoot: File = rootDir.parentFile
 val jniLibsDir = file("src/main/jniLibs")

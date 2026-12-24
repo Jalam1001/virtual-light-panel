@@ -72,6 +72,10 @@ A mechanism by which light interacts with a biological target.
 | `description` |  | text |
 | `targets` |  | ids of TGT- |
 | `publications` |  | ids of PUB- |
+| `status` |  | one of: established, proposed, contested, hypothesis |
+| `alternatives` |  | ids of MEC- |
+| `contested_by` |  | ids of PUB- |
+| `evidence_note` |  | text |
 
 ## Health objective (`objectives`, ids `OBJ-`)
 
@@ -124,6 +128,10 @@ A documented biological effect of light (PRD 4.3).
 | `limitations` |  | strings |
 | `adverse_findings` |  | strings |
 | `attributed_certainty` |  | text |
+| `complementary_with` |  | list of interaction items (see below) |
+| `antagonistic_to` |  | list of interaction items (see below) |
+| `additive_with` |  | list of interaction items (see below) |
+| `exposure_sources` |  | list of source item items (see below) |
 
 ## Exposure protocol (`protocols`, ids `PRO-`)
 
@@ -178,6 +186,7 @@ A published experimental or clinical exposure protocol, as reported (PRD 4.4). I
 | `thermal_condition` |  | text quantity |
 | `arms` |  | list of arm items (see below) |
 | `split_from` |  | id of PRO- |
+| `exposure_sources` |  | list of source item items (see below) |
 
 ## Practical recommendation (`recommendations`, ids `REC-`)
 
@@ -275,6 +284,29 @@ How one piece of hardware relates to the cited study conditions. physically_comp
 | `protocols` |  | ids of PRO- |
 | `reason` | yes | text |
 | `measurement` |  | text |
+
+## interaction items
+
+A relationship between two biological effects (v0.5.2): complementary (one supports or aids recovery from the other), antagonistic (opposite effects) or additive (combined effect larger than either alone). It carries its own sources, evidence class and experimental context and never implies a human outcome.
+
+| Field | Required | Kind |
+|---|---|---|
+| `effect` | yes | id of EFF- |
+| `publications` | yes | ids of PUB- |
+| `evidence` | yes | one of: established_clinical_or_guideline, systematic_review_human, controlled_human, preliminary_or_observational_human, animal, cellular_or_laboratory, hypothesis_or_theoretical |
+| `context` | yes | text |
+| `finding` |  | text |
+
+## source item items
+
+Whether one kind of exposure source can deliver the spectral region of the cited study (v0.5.2). It describes spectral capability only: emits_the_band never means the dose, safety or effect is reproduced.
+
+| Field | Required | Kind |
+|---|---|---|
+| `source` | yes | one of: electronic_display, dedicated_red_device, dedicated_nir_device, natural_daylight, specialized_equipment |
+| `applicability` | yes | one of: used_in_study, emits_the_band, partial, cannot_emit_the_band, not_assessed |
+| `reason` | yes | text |
+| `calibration` |  | text |
 
 ## Optional keys of every quantity (v0.5.1)
 

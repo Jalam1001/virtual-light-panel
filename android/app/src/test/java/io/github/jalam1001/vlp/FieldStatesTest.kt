@@ -52,7 +52,7 @@ class FieldStatesTest {
         val ee = fe.getJSONObject("index").getJSONArray("edges")
         assertEquals((0 until ee.length()).map { ee.getJSONArray(it).let { a -> Kb.Edge(a.getString(0), a.getString(1), a.getString(2)) } }, fi.edges)
         val recs = fe.getJSONObject("records")
-        for (id in recs.keys()) checkRecord(spec, fi, id, recs.getJSONObject(id))
+        for (id in recs.keys()) { checkRecord(spec, fi, id, recs.getJSONObject(id)); V051Parity.checkV052(spec, fi, id, recs.getJSONObject(id)) }
         val cats = fe.getJSONObject("categories")
         for (id in cats.keys()) assertEquals(id, cats.getString(id), Kb.protocolCategory(fi.records.getValue(id).rec))
         val rel = fe.getJSONObject("related")
@@ -74,6 +74,24 @@ class FieldStatesTest {
         val pr = labels.getJSONObject("profiles"); for (k in pr.keys()) assertEquals(pr.getString(k), Kb.PROFILE_LABEL[k])
         val hw = labels.getJSONObject("hardware"); for (k in hw.keys()) assertEquals(hw.getString(k), Kb.HW_CLASS_LABEL[k])
         assertEquals(labels.getString("heading"), Kb.HW_HEADING)
+        // v0.5.2 labels and mechanism status
+        val es = labels.getJSONObject("exposure_sources")
+        assertEquals(es.keys().asSequence().toList().sorted(), Kb.EXPOSURE_SOURCE_LABEL.keys.sorted())
+        for (k in es.keys()) assertEquals(es.getString(k), Kb.EXPOSURE_SOURCE_LABEL[k])
+        val ap = labels.getJSONObject("applicability")
+        assertEquals(ap.keys().asSequence().toList().sorted(), Kb.SOURCE_APPLICABILITY_LABEL.keys.sorted())
+        for (k in ap.keys()) assertEquals(ap.getString(k), Kb.SOURCE_APPLICABILITY_LABEL[k])
+        val ms = labels.getJSONObject("mechanism_status")
+        assertEquals(ms.keys().asSequence().toList().sorted(), Kb.MECHANISM_STATUS_LABEL.keys.sorted())
+        for (k in ms.keys()) assertEquals(ms.getString(k), Kb.MECHANISM_STATUS_LABEL[k])
+        val ifl = labels.getJSONArray("interaction_fields")
+        assertEquals((0 until ifl.length()).map { ifl.getJSONArray(it).let { a -> a.getString(0) to a.getString(1) } }, Kb.INTERACTION_FIELDS)
+        val mech = fe.getJSONObject("mechanisms")
+        for (id in mech.keys()) {
+            val w = mech.getJSONObject(id)
+            assertEquals(id, if (w.isNull("status")) null else w.getString("status"), fi.records.getValue(id).rec.opt("status"))
+            assertEquals(id, w.getString("text"), Kb.summaryMarkdown(fi, id))
+        }
     }
 
     @Test

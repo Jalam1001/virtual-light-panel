@@ -3,7 +3,7 @@ import { store } from './store.js';
 import { initCalibration, __test as calTest } from './calibration.js';
 import { initKnowledge, modeKnowledge, __test as kbTest } from './kbui.js';
 
-export const APP_VERSION = '0.5.1';
+export const APP_VERSION = '0.5.2';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => {

@@ -37,7 +37,11 @@
       "name": "",
       "description": null,
       "targets": [],
-      "publications": []
+      "publications": [],
+      "status": null,
+      "alternatives": [],
+      "contested_by": [],
+      "evidence_note": null
     }
   ]
 }

@@ -295,7 +295,8 @@
         }
       },
       "arms": null,
-      "split_from": null
+      "split_from": null,
+      "exposure_sources": null
     }
   ]
 }

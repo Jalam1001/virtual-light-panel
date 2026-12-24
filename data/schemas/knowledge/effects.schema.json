@@ -158,6 +158,34 @@
     },
     "attributed_certainty": {
       "type": "string"
+    },
+    "complementary_with": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/struct_interaction"
+      },
+      "minItems": 1
+    },
+    "antagonistic_to": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/struct_interaction"
+      },
+      "minItems": 1
+    },
+    "additive_with": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/struct_interaction"
+      },
+      "minItems": 1
+    },
+    "exposure_sources": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/struct_source_item"
+      },
+      "minItems": 1
     }
   }
 }

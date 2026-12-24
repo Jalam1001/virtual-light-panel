@@ -1098,6 +1098,32 @@ object Kb {
         "physically_compatible" to "Physical compatibility established by measurement", "partial_or_incompatible" to "Partial or incompatible", "clinical_only" to "Clinical-only or high-risk")
     const val HW_HEADING = "Study-specific hardware assessment"
 
+    // ---------- spectral interactions, exposure sources and mechanism status (v0.5.2) ----------
+
+    val INTERACTION_FIELDS = listOf("complementary_with" to "Complementary with", "antagonistic_to" to "Antagonistic to", "additive_with" to "Additive with")
+    val EXPOSURE_SOURCE_LABEL = mapOf("electronic_display" to "Electronic display (phone, tablet, monitor)", "dedicated_red_device" to "Dedicated red-light device",
+        "dedicated_nir_device" to "Dedicated near-infrared device", "natural_daylight" to "Natural daylight", "specialized_equipment" to "Other specialised optical equipment")
+    val SOURCE_APPLICABILITY_LABEL = mapOf("used_in_study" to "Used in the cited study", "emits_the_band" to "Emits this spectral region (output not verified)",
+        "partial" to "Covers part of this exposure only", "cannot_emit_the_band" to "Cannot emit this spectral region", "not_assessed" to "Not assessed")
+    val MECHANISM_STATUS_LABEL = mapOf("established" to "Established", "proposed" to "Proposed", "contested" to "Contested: competing interpretations", "hypothesis" to "Hypothesis, untested")
+
+    data class StructGroup(val field: String, val label: String, val items: List<JSONObject>)
+
+    /** Interactions of one effect, empty groups dropped. */
+    fun interactionGroups(rec: JSONObject): List<StructGroup> = INTERACTION_FIELDS
+        .map { (f, label) -> StructGroup(f, label, (rec.v(f) as? JSONArray)?.objects() ?: emptyList()) }
+        .filter { it.items.isNotEmpty() }
+
+    /** Exposure-source rows of a record, in the spec's order. */
+    fun exposureSources(spec: Spec, rec: JSONObject): List<JSONObject> {
+        val order = spec.enums.getValue("exposure_source")
+        return ((rec.v("exposure_sources") as? JSONArray)?.objects() ?: emptyList()).sortedBy { order.indexOf(it.v("source") as? String ?: "") }
+    }
+
+    /** True when a screen cannot give this exposure at all. */
+    fun displayCannotReproduce(rec: JSONObject): Boolean =
+        ((rec.v("exposure_sources") as? JSONArray)?.objects() ?: emptyList()).any { it.v("source") == "electronic_display" && it.v("applicability") == "cannot_emit_the_band" }
+
     data class HwProto(val id: String, val title: String)
     data class HwItem(val hardware: String, val name: String, val kind: String?, val storedClass: String?, val shownClass: String, val protocols: List<HwProto>, val reason: String, val measurement: String?, val note: String?)
     data class HwGroup(val cls: String, val label: String, val items: List<HwItem>)
@@ -1136,6 +1162,18 @@ object Kb {
                 val n = it.v("n")
                 val desc = (it.v("description") as? String)?.ifEmpty { null }
                 "${jsStr(it.v("label"))} (${(it.v("role") as? String ?: "").replace("_", " ")}${if (isInt(n)) ", n = ${jsNum(d(n))}" else ""})${if (desc != null) ": $desc" else ""}${(it.v("protocol") as? String)?.let { p -> " [$p]" } ?: ""}"
+            }
+            "interaction" -> {
+                val finding = (it.v("finding") as? String)?.ifEmpty { null }
+                val ctx = (it.v("context") as? String)?.ifEmpty { null }
+                "${t(jsStr(it.v("effect")))} (${(it.v("evidence") as? String ?: "").replace("_", " ")})${if (finding != null) ": $finding" else ""}${if (ctx != null) " [$ctx]" else ""}"
+            }
+            "source_item" -> {
+                val reason = (it.v("reason") as? String)?.ifEmpty { null }
+                val cal = (it.v("calibration") as? String)?.ifEmpty { null }
+                val src = it.v("source") as? String
+                val ap = it.v("applicability") as? String
+                "${EXPOSURE_SOURCE_LABEL[src] ?: jsStr(src)}: ${SOURCE_APPLICABILITY_LABEL[ap] ?: jsStr(ap)}${if (reason != null) " ($reason)" else ""}${if (cal != null) " Calibration: $cal" else ""}"
             }
             "hardware_item" -> {
                 val reason = (it.v("reason") as? String)?.ifEmpty { null }

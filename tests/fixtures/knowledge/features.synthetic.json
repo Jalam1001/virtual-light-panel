@@ -2,7 +2,7 @@
   "schema": "vlp-knowledge/1",
   "dataset": {
     "id": "synthetic-features",
-    "title": "SYNTHETIC v0.5.1 feature fixtures (field states, channels, arms, hardware assessment)",
+    "title": "SYNTHETIC v0.5.1 and v0.5.2 feature fixtures (field states, channels, arms, hardware assessment, interactions, exposure sources)",
     "version": "1.0.0",
     "kind": "full",
     "synthetic": true,
@@ -107,7 +107,104 @@
       "adverse_findings": [
         "SYNTHETIC mild warmth"
       ],
-      "attributed_certainty": "SYNTHETIC GRADE low (the review's own rating)"
+      "attributed_certainty": "SYNTHETIC GRADE low (the review's own rating)",
+      "complementary_with": [
+        {
+          "effect": "EFF-SYN-NULL",
+          "publications": [
+            "PUB-SYN-F"
+          ],
+          "evidence": "animal",
+          "context": "SYNTHETIC animal model, 670 nm before a damaging exposure",
+          "finding": "SYNTHETIC: one exposure limits the damage of the other"
+        }
+      ],
+      "antagonistic_to": [
+        {
+          "effect": "EFF-SYN-INHIBIT",
+          "publications": [
+            "PUB-SYN-F"
+          ],
+          "evidence": "cellular_or_laboratory",
+          "context": "SYNTHETIC isolated enzyme",
+          "finding": "SYNTHETIC: opposite direction at a nearby wavelength"
+        }
+      ],
+      "additive_with": [
+        {
+          "effect": "EFF-SYN-INHIBIT",
+          "publications": [
+            "PUB-SYN-F"
+          ],
+          "evidence": "cellular_or_laboratory",
+          "context": "SYNTHETIC isolated enzyme, both bands together",
+          "finding": "SYNTHETIC: combined effect larger than either alone"
+        }
+      ],
+      "exposure_sources": [
+        {
+          "source": "electronic_display",
+          "applicability": "partial",
+          "reason": "SYNTHETIC: a screen gives only the visible part",
+          "calibration": "SYNTHETIC: profile not calibrated"
+        },
+        {
+          "source": "dedicated_red_device",
+          "applicability": "used_in_study",
+          "reason": "SYNTHETIC: the study used a red LED panel"
+        },
+        {
+          "source": "dedicated_nir_device",
+          "applicability": "cannot_emit_the_band",
+          "reason": "SYNTHETIC: no near-infrared in this exposure"
+        },
+        {
+          "source": "natural_daylight",
+          "applicability": "partial",
+          "reason": "SYNTHETIC: daylight carries the band only with the rest of the spectrum"
+        },
+        {
+          "source": "specialized_equipment",
+          "applicability": "not_assessed",
+          "reason": "SYNTHETIC: not assessed"
+        }
+      ]
+    },
+    {
+      "id": "EFF-SYN-INHIBIT",
+      "synthetic": true,
+      "verification": {
+        "status": "unreviewed",
+        "note": "SYNTHETIC test record"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "title": "SYNTHETIC opposite-direction effect",
+      "regions": [
+        "NIR_IRA"
+      ],
+      "target": "TGT-SYN-SKIN",
+      "response": "SYNTHETIC inhibition",
+      "direction": "context_dependent",
+      "objectives": [
+        "OBJ-OPTIMIZATION"
+      ],
+      "publications": [
+        "PUB-SYN-F"
+      ],
+      "evidence": "cellular_or_laboratory",
+      "certainty": "not_assessed",
+      "exposure_sources": [
+        {
+          "source": "electronic_display",
+          "applicability": "cannot_emit_the_band",
+          "reason": "SYNTHETIC: screens emit no near-infrared",
+          "calibration": "SYNTHETIC: profile not calibrated"
+        }
+      ]
     },
     {
       "id": "EFF-SYN-NULL",
@@ -507,6 +604,19 @@
       "certainty": "not_assessed",
       "consumer_display_feasibility": "unknown",
       "related_modes": [],
+      "exposure_sources": [
+        {
+          "source": "electronic_display",
+          "applicability": "partial",
+          "reason": "SYNTHETIC: a screen's red primary is a broad band, output unmeasured",
+          "calibration": "SYNTHETIC: profile not calibrated"
+        },
+        {
+          "source": "dedicated_red_device",
+          "applicability": "emits_the_band",
+          "reason": "SYNTHETIC: red devices emit 620 to 750 nm"
+        }
+      ],
       "parameter_profile": "tissue_pbm",
       "exposure_basis": "experimental_condition",
       "split_from": "PRO-SYN-RED",
@@ -1367,6 +1477,62 @@
           ],
           "reason": "SYNTHETIC: ultraviolet, clinical only"
         }
+      ]
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "MEC-SYN-CONTESTED",
+      "synthetic": true,
+      "verification": {
+        "status": "unreviewed",
+        "note": "SYNTHETIC test record"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "name": "SYNTHETIC contested mechanism",
+      "description": "SYNTHETIC",
+      "targets": [
+        "TGT-SYN-SKIN"
+      ],
+      "publications": [
+        "PUB-SYN-F"
+      ],
+      "status": "contested",
+      "alternatives": [
+        "MEC-SYN-ALTERNATIVE"
+      ],
+      "contested_by": [
+        "PUB-SYN-F"
+      ],
+      "evidence_note": "SYNTHETIC: two reviews disagree"
+    },
+    {
+      "id": "MEC-SYN-ALTERNATIVE",
+      "synthetic": true,
+      "verification": {
+        "status": "unreviewed",
+        "note": "SYNTHETIC test record"
+      },
+      "provenance": {
+        "source": "scripts/make-kb-fixtures.mjs",
+        "prepared_by": "SYNTHETIC fixture generator",
+        "note": "Invented for software testing. Not scientific evidence."
+      },
+      "name": "SYNTHETIC alternative mechanism",
+      "description": "SYNTHETIC",
+      "targets": [
+        "TGT-SYN-SKIN"
+      ],
+      "publications": [
+        "PUB-SYN-F"
+      ],
+      "status": "hypothesis",
+      "alternatives": [
+        "MEC-SYN-CONTESTED"
       ]
     }
   ],

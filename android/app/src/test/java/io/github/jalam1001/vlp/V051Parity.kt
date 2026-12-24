@@ -66,6 +66,31 @@ object V051Parity {
         }
     }
 
+    /** v0.5.2: interaction groups and exposure-source rows of one record. */
+    fun checkV052(spec: Kb.Spec, index: Kb.Index, id: String, e: JSONObject) {
+        val rec = index.records.getValue(id).rec
+        if (e.has("interactions")) {
+            val want = e.getJSONArray("interactions")
+            val got = Kb.interactionGroups(rec)
+            assertEquals("$id interaction groups", want.length(), got.size)
+            for (i in 0 until want.length()) {
+                val w = want.getJSONObject(i); val g = got[i]
+                assertEquals("$id interaction $i field", w.getString("field"), g.field)
+                assertEquals("$id interaction $i label", w.getString("label"), g.label)
+                assertEquals("$id interaction ${g.field} items", strs(w.getJSONArray("items")), g.items.map { Kb.structText(index, "interaction", it) })
+            }
+        }
+        val src = e.getJSONArray("exposure_sources")
+        val gotSrc = Kb.exposureSources(spec, rec)
+        assertEquals("$id exposure sources", src.length(), gotSrc.size)
+        for (i in 0 until src.length()) {
+            val w = src.getJSONArray(i)
+            assertEquals("$id exposure source $i", w.getString(0), gotSrc[i].v("source"))
+            assertEquals("$id exposure source $i applicability", w.getString(1), gotSrc[i].v("applicability"))
+        }
+        assertEquals("$id display cannot reproduce", e.getBoolean("display_cannot_reproduce"), Kb.displayCannotReproduce(rec))
+    }
+
     fun checkFeasibility(what: String, want: JSONObject, got: Kb.Feasibility) {
         assertEquals("$what overall", want.getString("overall"), got.overall)
         assertEquals("$what missing", strs(want.getJSONArray("missing")), got.missing)

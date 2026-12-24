@@ -448,3 +448,58 @@ test('bundled dataset: record details show a state for every parameter and a com
   expect(states.length).toBeGreaterThanOrEqual(16);
   for (const s of states) expect(['reported', 'derived', 'conflicting', 'not_applicable', 'not_reported', 'source_inaccessible', 'unclassified', 'absent']).toContain(s);
 });
+
+// ---------- v0.5.2: spectral interactions, exposure sources, contested mechanisms ----------
+
+test('v0.5.2 record details: interactions and exposure-source applicability (SYNTHETIC)', async ({ page }) => {
+  await open(page);
+  await loadFeatures(page);
+  await openRec(page, 'EFF-SYN-DETAIL');
+  const d = page.locator('#kb-detail');
+  await expect(d.locator('.struct-field[data-field="complementary_with"]')).toContainText('SYNTHETIC null result');
+  await expect(d.locator('.struct-field[data-field="antagonistic_to"]')).toContainText('opposite direction');
+  await expect(d.locator('.struct-field[data-field="additive_with"]')).toContainText('larger than either alone');
+  const src = d.locator('.struct-field[data-field="exposure_sources"]');
+  await expect(src).toContainText('Electronic display (phone, tablet, monitor): Covers part of this exposure only');
+  await expect(src).toContainText('Dedicated red-light device: Used in the cited study');
+  await expect(src).toContainText('Dedicated near-infrared device: Cannot emit this spectral region');
+  await openRec(page, 'MEC-SYN-CONTESTED');
+  await expect(d).toContainText('contested');
+  await expect(d).toContainText('SYNTHETIC alternative mechanism');
+  await shot(page, 'v052-interactions');
+});
+
+test('bundled dataset: wavelength-specific mitochondrial effects and their interactions', async ({ page }) => {
+  await open(page);
+  await page.goto('./#kb/EFF-SANDERSON2018-1');
+  await expect(page.locator('html[data-kb-ready="1"]')).toHaveCount(1, { timeout: 30_000 });
+  const d = page.locator('#kb-detail');
+  await expect(d.locator('h2')).toContainText('750 nm');
+  await expect(d.locator('tr[data-field="wavelength"] td')).toContainText('750 nm');
+  await expect(d.locator('.struct-field[data-field="antagonistic_to"]')).toContainText('810 nm');
+  await expect(d.locator('.struct-field[data-field="additive_with"]')).toContainText('950 nm');
+  await expect(d.locator('.struct-field[data-field="exposure_sources"]')).toContainText('Cannot emit this spectral region');
+  await expect(d).toContainText('Cellular or laboratory study');
+  await shot(page, 'bundled-wavelength-specific');
+  await page.goto('./#kb/EFF-ALBARRACIN2011-1');
+  await expect(d.locator('.struct-field[data-field="complementary_with"]')).toContainText('white fluorescent light');
+  await page.goto('./#kb/MEC-CCO-PHOTOACCEPTOR');
+  await expect(d).toContainText('contested');
+  await expect(d).toContainText('Quirk');
+  await shot(page, 'bundled-contested-mechanism');
+});
+
+test('bundled dataset: the letter and its references are searchable and linked', async ({ page }) => {
+  await open(page);
+  await tab(page, 'knowledge', 'browse');
+  await page.locator('#kb-q').fill('daylighting infra');
+  await expect(page.locator('#kb-items li[data-record="PUB-VETO2020"]')).toHaveCount(1);
+  await page.locator('#kb-q').fill('');
+  await page.goto('./#kb/PUB-VETO2020');
+  await expect(page.locator('#kb-detail a[href="https://doi.org/10.1177/1477153519887520"]')).toHaveCount(1);
+  await expect(page.locator('#kb-detail')).toContainText('Hypothesis or theoretical proposal');
+  await tab(page, 'knowledge', 'graph');
+  await page.locator('#g-center').selectOption('MEC-COX-WAVELENGTH-MODULATION');
+  await expect(page.locator('#g-view g.g-node[data-node="PUB-SANDERSON2018"]')).toHaveCount(1);
+  await shot(page, 'bundled-veto-graph');
+});

@@ -282,9 +282,10 @@ def load(root):
     return [(os.path.relpath(f, root), json.load(open(f, encoding='utf-8'))) for f in files]
 
 
-def apply(out, root, log):
-    """Returns the audit rows for the before/after matrix and the conflict list."""
-    audits = load(root)
+def apply(out, root, log, extra=None):
+    """Returns the audit rows for the before/after matrix and the conflict list.
+    extra: further (name, audit) pairs in the same format (round 4 builds them in memory)."""
+    audits = load(root) + list(extra or [])
     prot = {r['id']: r for r in out['protocols']}
     effs = {r['id']: r for r in out['effects']}
     pubs = {r['id']: r for r in out['publications']}

@@ -148,6 +148,12 @@ add('channel without a wavelength', one('protocols', { ...clone(goodPro), channe
 add('empty channel list', one('protocols', { ...clone(goodPro), channels: [] }));
 add('arm with an unknown role', one('protocols', { ...clone(goodPro), arms: [{ label: 'SYNTHETIC arm', role: 'spectator', n: 0 }] }));
 add('spectral irradiance in an unsupported unit', one('protocols', { ...clone(goodPro), spectral_irradiance: { status: 'reported', value: 30, unit: 'mW/cm2', provenance: { publication: 'PUB-SYN-A', location: 'SYNTHETIC' } } }));
+// v0.5.2 interactions, exposure sources and mechanism status.
+add('interaction without a supporting publication', one('effects', { ...clone(demo.effects[0]), id: 'EFF-SYN-BAD', antagonistic_to: [{ effect: 'EFF-SYN-A', publications: [], evidence: 'animal', context: 'SYNTHETIC' }] }));
+add('interaction pointing at a missing effect', one('effects', { ...clone(demo.effects[0]), id: 'EFF-SYN-BAD', additive_with: [{ effect: 'EFF-SYN-NOPE', publications: ['PUB-SYN-A'], evidence: 'animal', context: 'SYNTHETIC' }] }));
+add('exposure source with an unknown applicability', one('protocols', { ...clone(goodPro), exposure_sources: [{ source: 'electronic_display', applicability: 'maybe', reason: 'SYNTHETIC' }] }));
+add('exposure source without a reason', one('protocols', { ...clone(goodPro), exposure_sources: [{ source: 'natural_daylight', applicability: 'emits_the_band' }] }));
+add('mechanism with an unknown status', { ...one('targets', clone(goodTgt)), mechanisms: [base('MEC-SYN-BAD', { name: 'SYNTHETIC', targets: ['TGT-SYN-BAD'], publications: [], status: 'settled' })] });
 add('reference to a missing arm protocol', one('protocols', { ...clone(goodPro), arms: [{ label: 'SYNTHETIC arm', role: 'control', protocol: 'PRO-SYN-NOPE' }], split_from: 'PRO-SYN-NOPE2' }));
 for (const c of cases) if (c.dataset.publications === null || (Array.isArray(c.dataset.publications) && c.dataset.publications[0] === null)) delete c.dataset.publications;
 write('invalid-cases.json', { about: 'SYNTHETIC invalid datasets for the validators, each checked against a library holding knowledge.synthetic.json. Each must be rejected; expected.json lists the codes.', cases });
@@ -161,12 +167,24 @@ const why = (reason, note, unit) => ({ status: 'unavailable', value: null, ...(u
 const fpro = (id, title, o) => protocol(id, title, { verification: { status: 'source_verified', note: 'SYNTHETIC: status set only to test the display rules' }, publications: [FP], ...o });
 const features = {
   schema: 'vlp-knowledge/1',
-  dataset: header('synthetic-features', '1.0.0', 'SYNTHETIC v0.5.1 feature fixtures (field states, channels, arms, hardware assessment)'),
+  dataset: header('synthetic-features', '1.0.0', 'SYNTHETIC v0.5.1 and v0.5.2 feature fixtures (field states, channels, arms, hardware assessment, interactions, exposure sources)'),
   publications: [pub(FP, 'F', 'randomized_controlled_trial', 'controlled_human')],
   effects: [
     base('EFF-SYN-DETAIL', { title: 'SYNTHETIC effect with study details', regions: ['red'], target: 'TGT-SYN-SKIN', response: 'SYNTHETIC response', direction: 'beneficial', objectives: ['OBJ-THERAPEUTIC'], publications: [FP], evidence: 'controlled_human', certainty: 'not_assessed',
       population: 'SYNTHETIC adults', sample_size: q(40, 'count', FP, 'SYNTHETIC abstract'), control: 'SYNTHETIC sham light', endpoint: 'SYNTHETIC score at week 4', result: 'SYNTHETIC 12 versus 9 points', result_uncertainty: 'SYNTHETIC 95% CI 1 to 5', result_type: 'positive',
-      limitations: ['SYNTHETIC small sample'], adverse_findings: ['SYNTHETIC mild warmth'], attributed_certainty: 'SYNTHETIC GRADE low (the review\'s own rating)' }),
+      limitations: ['SYNTHETIC small sample'], adverse_findings: ['SYNTHETIC mild warmth'], attributed_certainty: 'SYNTHETIC GRADE low (the review\'s own rating)',
+      complementary_with: [{ effect: 'EFF-SYN-NULL', publications: [FP], evidence: 'animal', context: 'SYNTHETIC animal model, 670 nm before a damaging exposure', finding: 'SYNTHETIC: one exposure limits the damage of the other' }],
+      antagonistic_to: [{ effect: 'EFF-SYN-INHIBIT', publications: [FP], evidence: 'cellular_or_laboratory', context: 'SYNTHETIC isolated enzyme', finding: 'SYNTHETIC: opposite direction at a nearby wavelength' }],
+      additive_with: [{ effect: 'EFF-SYN-INHIBIT', publications: [FP], evidence: 'cellular_or_laboratory', context: 'SYNTHETIC isolated enzyme, both bands together', finding: 'SYNTHETIC: combined effect larger than either alone' }],
+      exposure_sources: [
+        { source: 'electronic_display', applicability: 'partial', reason: 'SYNTHETIC: a screen gives only the visible part', calibration: 'SYNTHETIC: profile not calibrated' },
+        { source: 'dedicated_red_device', applicability: 'used_in_study', reason: 'SYNTHETIC: the study used a red LED panel' },
+        { source: 'dedicated_nir_device', applicability: 'cannot_emit_the_band', reason: 'SYNTHETIC: no near-infrared in this exposure' },
+        { source: 'natural_daylight', applicability: 'partial', reason: 'SYNTHETIC: daylight carries the band only with the rest of the spectrum' },
+        { source: 'specialized_equipment', applicability: 'not_assessed', reason: 'SYNTHETIC: not assessed' },
+      ] }),
+    base('EFF-SYN-INHIBIT', { title: 'SYNTHETIC opposite-direction effect', regions: ['NIR_IRA'], target: 'TGT-SYN-SKIN', response: 'SYNTHETIC inhibition', direction: 'context_dependent', objectives: ['OBJ-OPTIMIZATION'], publications: [FP], evidence: 'cellular_or_laboratory', certainty: 'not_assessed',
+      exposure_sources: [{ source: 'electronic_display', applicability: 'cannot_emit_the_band', reason: 'SYNTHETIC: screens emit no near-infrared', calibration: 'SYNTHETIC: profile not calibrated' }] }),
     base('EFF-SYN-NULL', { title: 'SYNTHETIC null result', regions: ['green'], target: 'TGT-SYN-RETINA', response: 'SYNTHETIC no difference', direction: 'context_dependent', objectives: ['OBJ-OPTIMIZATION'], publications: [FP], evidence: 'controlled_human', certainty: 'not_assessed', result: 'SYNTHETIC no difference', result_type: 'null' }),
   ],
   protocols: [
@@ -176,7 +194,7 @@ const features = {
       irradiance: fq(0.04, 'mW/cm2', { measurement_location: 'SYNTHETIC skin surface', uncertainty: { kind: 'sd', value: 0.005, note: 'SYNTHETIC' } }), duration: fq(10, 'min'), distance: fq(100, 'mm'), area: why('not_reported', 'SYNTHETIC: area not given', 'cm2'),
       anatomical_location: ft('SYNTHETIC forearm'), frequency: ft('SYNTHETIC daily'), source_dimensions: ft('SYNTHETIC 10 x 10 cm panel'), pulsing: ft('SYNTHETIC continuous'),
       arms: [{ label: 'SYNTHETIC light arm', role: 'intervention', n: 20, description: 'SYNTHETIC blue and red' }, { label: 'SYNTHETIC sham arm', role: 'placebo', n: 20, protocol: 'PRO-SYN-670' }] }),
-    fpro('PRO-SYN-670', 'single 670 nm band on tissue', { regions: ['red'], target: 'TGT-SYN-SKIN', parameter_profile: 'tissue_pbm', exposure_basis: 'experimental_condition', split_from: 'PRO-SYN-RED',
+    fpro('PRO-SYN-670', 'single 670 nm band on tissue', { regions: ['red'], exposure_sources: [{ source: 'electronic_display', applicability: 'partial', reason: 'SYNTHETIC: a screen\'s red primary is a broad band, output unmeasured', calibration: 'SYNTHETIC: profile not calibrated' }, { source: 'dedicated_red_device', applicability: 'emits_the_band', reason: 'SYNTHETIC: red devices emit 620 to 750 nm' }], target: 'TGT-SYN-SKIN', parameter_profile: 'tissue_pbm', exposure_basis: 'experimental_condition', split_from: 'PRO-SYN-RED',
       wavelength: fq(670, 'nm'), irradiance: fq(0.04, 'mW/cm2'), energy_density: fq(0.024, 'J/cm2', { reason: 'conflicting', reason_note: 'SYNTHETIC: table and text differ', original: 'SYNTHETIC 24 mJ/cm2' }), duration: fq(600, 's'),
       area: fq(800, 'cm2'), anatomical_location: ft('SYNTHETIC upper back'), period: ft('SYNTHETIC one session'), optical_power: fq(32, 'mW'), total_energy: fq(19.2, 'J') }),
     fpro('PRO-SYN-BROADBAND', 'broadband white light at the eye', { regions: ['violet_blue', 'green', 'yellow_amber', 'red'], parameter_profile: 'broadband_circadian', exposure_basis: 'experimental_condition', tags: ['broadband'],
@@ -206,6 +224,10 @@ const features = {
         { hardware: 'HW-SYN-DISPLAY', class: 'candidate_unverified', protocols: ['PRO-SYN-670'], reason: 'SYNTHETIC: red band plausible, output unmeasured at 670 nm' },
         { hardware: 'HW-SYN-UV', class: 'clinical_only', protocols: ['PRO-SYN-UVDOSE'], reason: 'SYNTHETIC: ultraviolet, clinical only' },
       ] }),
+  ],
+  mechanisms: [
+    base('MEC-SYN-CONTESTED', { name: 'SYNTHETIC contested mechanism', description: 'SYNTHETIC', targets: ['TGT-SYN-SKIN'], publications: [FP], status: 'contested', alternatives: ['MEC-SYN-ALTERNATIVE'], contested_by: [FP], evidence_note: 'SYNTHETIC: two reviews disagree' }),
+    base('MEC-SYN-ALTERNATIVE', { name: 'SYNTHETIC alternative mechanism', description: 'SYNTHETIC', targets: ['TGT-SYN-SKIN'], publications: [FP], status: 'hypothesis', alternatives: ['MEC-SYN-CONTESTED'] }),
   ],
   hardware: [
     base('HW-SYN-RED-ONLY', { name: 'SYNTHETIC red-only display', kind: 'consumer_display', regions: ['red'], description: 'SYNTHETIC', device_profile: 'synthetic-red-only-panel', publications: [] }),

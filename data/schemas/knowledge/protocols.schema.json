@@ -259,6 +259,13 @@
       "type": "string",
       "pattern": "^PRO-",
       "description": "Id of a exposure protocol record"
+    },
+    "exposure_sources": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/struct_source_item"
+      },
+      "minItems": 1
     }
   },
   "not": {

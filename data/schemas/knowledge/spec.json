@@ -1,6 +1,6 @@
 {
  "schema": "vlp-knowledge-spec/1",
- "about": "Source of truth for the knowledge and protocol data (v0.4.0; melanopic EDI field added in v0.5.0; field states, spectral channels, study arms, hardware assessment and effect details added in v0.5.1, all optional). The JSON Schemas, templates and both apps' validators are built from this file. Edit it, then run node scripts/make-kb-schemas.mjs.",
+ "about": "Source of truth for the knowledge and protocol data (v0.4.0; melanopic EDI field added in v0.5.0; field states, spectral channels, study arms, hardware assessment and effect details added in v0.5.1, all optional); v0.5.2: effect interactions (complementary, antagonistic, additive), exposure-source applicability on effects and protocols, and mechanism status with alternative views, all optional). The JSON Schemas, templates and both apps' validators are built from this file. Edit it, then run node scripts/make-kb-schemas.mjs.",
  "dataset_schema": "vlp-knowledge/1",
  "backup_schema": "vlp-knowledge-backup/1",
  "order": [
@@ -235,6 +235,25 @@
      "name": "publications",
      "type": "refs",
      "to": "publications"
+    },
+    {
+     "name": "status",
+     "type": "enum",
+     "enum": "mechanism_status"
+    },
+    {
+     "name": "alternatives",
+     "type": "refs",
+     "to": "mechanisms"
+    },
+    {
+     "name": "contested_by",
+     "type": "refs",
+     "to": "publications"
+    },
+    {
+     "name": "evidence_note",
+     "type": "text"
     }
    ]
   },
@@ -413,6 +432,30 @@
     {
      "name": "attributed_certainty",
      "type": "text"
+    },
+    {
+     "name": "complementary_with",
+     "type": "objects",
+     "struct": "interaction",
+     "min": 1
+    },
+    {
+     "name": "antagonistic_to",
+     "type": "objects",
+     "struct": "interaction",
+     "min": 1
+    },
+    {
+     "name": "additive_with",
+     "type": "objects",
+     "struct": "interaction",
+     "min": 1
+    },
+    {
+     "name": "exposure_sources",
+     "type": "objects",
+     "struct": "source_item",
+     "min": 1
     }
    ]
   },
@@ -670,6 +713,12 @@
      "name": "split_from",
      "type": "ref",
      "to": "protocols"
+    },
+    {
+     "name": "exposure_sources",
+     "type": "objects",
+     "struct": "source_item",
+     "min": 1
     }
    ]
   },
@@ -1053,6 +1102,26 @@
    "range",
    "tolerance",
    "other"
+  ],
+  "exposure_source": [
+   "electronic_display",
+   "dedicated_red_device",
+   "dedicated_nir_device",
+   "natural_daylight",
+   "specialized_equipment"
+  ],
+  "source_applicability": [
+   "used_in_study",
+   "emits_the_band",
+   "partial",
+   "cannot_emit_the_band",
+   "not_assessed"
+  ],
+  "mechanism_status": [
+   "established",
+   "proposed",
+   "contested",
+   "hypothesis"
   ]
  },
  "units": {
@@ -1352,6 +1421,65 @@
     },
     {
      "name": "measurement",
+     "type": "text"
+    }
+   ]
+  },
+  "interaction": {
+   "description": "A relationship between two biological effects (v0.5.2): complementary (one supports or aids recovery from the other), antagonistic (opposite effects) or additive (combined effect larger than either alone). It carries its own sources, evidence class and experimental context and never implies a human outcome.",
+   "fields": [
+    {
+     "name": "effect",
+     "type": "ref",
+     "to": "effects",
+     "required": true
+    },
+    {
+     "name": "publications",
+     "type": "refs",
+     "to": "publications",
+     "required": true,
+     "min": 1
+    },
+    {
+     "name": "evidence",
+     "type": "enum",
+     "enum": "evidence",
+     "required": true
+    },
+    {
+     "name": "context",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "finding",
+     "type": "text"
+    }
+   ]
+  },
+  "source_item": {
+   "description": "Whether one kind of exposure source can deliver the spectral region of the cited study (v0.5.2). It describes spectral capability only: emits_the_band never means the dose, safety or effect is reproduced.",
+   "fields": [
+    {
+     "name": "source",
+     "type": "enum",
+     "enum": "exposure_source",
+     "required": true
+    },
+    {
+     "name": "applicability",
+     "type": "enum",
+     "enum": "source_applicability",
+     "required": true
+    },
+    {
+     "name": "reason",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "calibration",
      "type": "text"
     }
    ]

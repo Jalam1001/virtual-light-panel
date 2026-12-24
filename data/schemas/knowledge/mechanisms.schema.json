@@ -61,6 +61,30 @@
         "pattern": "^PUB-"
       },
       "description": "Ids of publication records"
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/enum_mechanism_status"
+    },
+    "alternatives": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^MEC-"
+      },
+      "description": "Ids of mechanism of interaction records"
+    },
+    "contested_by": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^PUB-"
+      },
+      "description": "Ids of publication records"
+    },
+    "evidence_note": {
+      "type": "string"
     }
   }
 }

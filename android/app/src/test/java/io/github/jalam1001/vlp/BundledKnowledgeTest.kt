@@ -140,7 +140,7 @@ class BundledKnowledgeTest {
     fun fieldStatesAndCompletenessMatchTheWebModel() {
         val v = exp.getJSONObject("v051")
         assertEquals(v.length(), index.order.count { index.records.getValue(it).type in listOf("protocols", "recommendations", "effects") })
-        for (id in v.keys()) V051Parity.checkRecord(spec, index, id, v.getJSONObject(id))
+        for (id in v.keys()) { V051Parity.checkRecord(spec, index, id, v.getJSONObject(id)); V051Parity.checkV052(spec, index, id, v.getJSONObject(id)) }
     }
 
     @Test

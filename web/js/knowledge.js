@@ -1076,6 +1076,41 @@ export const HW_CLASS_LABEL = {
 };
 export const HW_HEADING = 'Study-specific hardware assessment';
 
+// ---------- spectral interactions, exposure sources and mechanism status (v0.5.2) ----------
+
+/** The three kinds of relationship between two effects, as the records carry them. */
+export const INTERACTION_FIELDS = [
+  ['complementary_with', 'Complementary with'],
+  ['antagonistic_to', 'Antagonistic to'],
+  ['additive_with', 'Additive with'],
+];
+export const EXPOSURE_SOURCE_LABEL = {
+  electronic_display: 'Electronic display (phone, tablet, monitor)', dedicated_red_device: 'Dedicated red-light device', dedicated_nir_device: 'Dedicated near-infrared device',
+  natural_daylight: 'Natural daylight', specialized_equipment: 'Other specialised optical equipment',
+};
+export const SOURCE_APPLICABILITY_LABEL = {
+  used_in_study: 'Used in the cited study', emits_the_band: 'Emits this spectral region (output not verified)', partial: 'Covers part of this exposure only',
+  cannot_emit_the_band: 'Cannot emit this spectral region', not_assessed: 'Not assessed',
+};
+export const MECHANISM_STATUS_LABEL = {
+  established: 'Established', proposed: 'Proposed', contested: 'Contested: competing interpretations', hypothesis: 'Hypothesis, untested',
+};
+/** Interactions of one effect: [{ field, label, items }], empty groups dropped. */
+export function interactionGroups(rec) {
+  return INTERACTION_FIELDS.map(([field, label]) => ({ field, label, items: Array.isArray(rec[field]) ? rec[field].filter(isObj) : [] })).filter((g) => g.items.length);
+}
+/** Exposure-source rows of a record, in the spec's order. */
+export function exposureSources(spec, rec) {
+  const order = spec.enums.exposure_source;
+  const items = Array.isArray(rec.exposure_sources) ? rec.exposure_sources.filter(isObj) : [];
+  return [...items].sort((a, b) => order.indexOf(a.source) - order.indexOf(b.source));
+}
+/** True when no listed source other than the study's own can give this exposure. */
+export function displayCannotReproduce(rec) {
+  const d = (Array.isArray(rec.exposure_sources) ? rec.exposure_sources : []).find((x) => isObj(x) && x.source === 'electronic_display');
+  return !!d && d.applicability === 'cannot_emit_the_band';
+}
+
 /**
  * The hardware assessment of a recommendation, grouped by class. A consumer
  * display with a device profile is shown as physically compatible only when
@@ -1207,6 +1242,8 @@ export function structText(index, struct, it) {
     return `${it.label}: ${describeQuantity(it.wavelength)}${extra.length ? `, ${extra.join(', ')}` : ''}`;
   }
   if (struct === 'arm') return `${it.label} (${String(it.role || '').replace(/_/g, ' ')}${Number.isInteger(it.n) ? `, n = ${it.n}` : ''})${isStr(it.description) && it.description ? `: ${it.description}` : ''}${isStr(it.protocol) ? ` [${it.protocol}]` : ''}`;
+  if (struct === 'interaction') return `${t(it.effect)} (${String(it.evidence || '').replace(/_/g, ' ')})${isStr(it.finding) && it.finding ? `: ${it.finding}` : ''}${isStr(it.context) && it.context ? ` [${it.context}]` : ''}`;
+  if (struct === 'source_item') return `${EXPOSURE_SOURCE_LABEL[it.source] || it.source}: ${SOURCE_APPLICABILITY_LABEL[it.applicability] || it.applicability}${isStr(it.reason) && it.reason ? ` (${it.reason})` : ''}${isStr(it.calibration) && it.calibration ? ` Calibration: ${it.calibration}` : ''}`;
   if (struct === 'hardware_item') return `${t(it.hardware)}: ${HW_CLASS_LABEL[it.class] || it.class}${isStr(it.reason) && it.reason ? ` (${it.reason})` : ''}`;
   return '';
 }

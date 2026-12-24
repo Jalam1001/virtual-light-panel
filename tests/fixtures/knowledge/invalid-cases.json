@@ -3351,6 +3351,579 @@
       }
     },
     {
+      "name": "interaction without a supporting publication",
+      "dataset": {
+        "schema": "vlp-knowledge/1",
+        "dataset": {
+          "id": "synthetic-bad",
+          "title": "SYNTHETIC invalid case",
+          "version": "1.0.0",
+          "kind": "full",
+          "synthetic": true,
+          "created_at": "2026-12-23",
+          "license": "MIT (test fixture)",
+          "provenance": {
+            "prepared_by": "SYNTHETIC fixture generator",
+            "source": "scripts/make-kb-fixtures.mjs",
+            "note": "Software test fixture. Not scientific data."
+          }
+        },
+        "effects": [
+          {
+            "id": "EFF-SYN-BAD",
+            "synthetic": true,
+            "verification": {
+              "status": "unreviewed",
+              "note": "SYNTHETIC test record"
+            },
+            "provenance": {
+              "source": "scripts/make-kb-fixtures.mjs",
+              "prepared_by": "SYNTHETIC fixture generator",
+              "note": "Invented for software testing. Not scientific evidence."
+            },
+            "title": "SYNTHETIC red-light effect",
+            "regions": [
+              "red"
+            ],
+            "wavelength": {
+              "status": "reported",
+              "value": 630,
+              "unit": "nm",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC table 1"
+              }
+            },
+            "target": "TGT-SYN-SKIN",
+            "mechanism": "MEC-SYN-ABSORB",
+            "response": "SYNTHETIC response for software testing",
+            "direction": "beneficial",
+            "objectives": [
+              "OBJ-THERAPEUTIC"
+            ],
+            "conditions": [
+              "CON-SYN-X"
+            ],
+            "publications": [
+              "PUB-SYN-A",
+              "PUB-SYN-C"
+            ],
+            "evidence": "controlled_human",
+            "certainty": "not_assessed",
+            "uncertainties": [
+              "SYNTHETIC uncertainty"
+            ],
+            "related_modes": [
+              "L.06"
+            ],
+            "antagonistic_to": [
+              {
+                "effect": "EFF-SYN-A",
+                "publications": [],
+                "evidence": "animal",
+                "context": "SYNTHETIC"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "interaction pointing at a missing effect",
+      "dataset": {
+        "schema": "vlp-knowledge/1",
+        "dataset": {
+          "id": "synthetic-bad",
+          "title": "SYNTHETIC invalid case",
+          "version": "1.0.0",
+          "kind": "full",
+          "synthetic": true,
+          "created_at": "2026-12-23",
+          "license": "MIT (test fixture)",
+          "provenance": {
+            "prepared_by": "SYNTHETIC fixture generator",
+            "source": "scripts/make-kb-fixtures.mjs",
+            "note": "Software test fixture. Not scientific data."
+          }
+        },
+        "effects": [
+          {
+            "id": "EFF-SYN-BAD",
+            "synthetic": true,
+            "verification": {
+              "status": "unreviewed",
+              "note": "SYNTHETIC test record"
+            },
+            "provenance": {
+              "source": "scripts/make-kb-fixtures.mjs",
+              "prepared_by": "SYNTHETIC fixture generator",
+              "note": "Invented for software testing. Not scientific evidence."
+            },
+            "title": "SYNTHETIC red-light effect",
+            "regions": [
+              "red"
+            ],
+            "wavelength": {
+              "status": "reported",
+              "value": 630,
+              "unit": "nm",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC table 1"
+              }
+            },
+            "target": "TGT-SYN-SKIN",
+            "mechanism": "MEC-SYN-ABSORB",
+            "response": "SYNTHETIC response for software testing",
+            "direction": "beneficial",
+            "objectives": [
+              "OBJ-THERAPEUTIC"
+            ],
+            "conditions": [
+              "CON-SYN-X"
+            ],
+            "publications": [
+              "PUB-SYN-A",
+              "PUB-SYN-C"
+            ],
+            "evidence": "controlled_human",
+            "certainty": "not_assessed",
+            "uncertainties": [
+              "SYNTHETIC uncertainty"
+            ],
+            "related_modes": [
+              "L.06"
+            ],
+            "additive_with": [
+              {
+                "effect": "EFF-SYN-NOPE",
+                "publications": [
+                  "PUB-SYN-A"
+                ],
+                "evidence": "animal",
+                "context": "SYNTHETIC"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "exposure source with an unknown applicability",
+      "dataset": {
+        "schema": "vlp-knowledge/1",
+        "dataset": {
+          "id": "synthetic-bad",
+          "title": "SYNTHETIC invalid case",
+          "version": "1.0.0",
+          "kind": "full",
+          "synthetic": true,
+          "created_at": "2026-12-23",
+          "license": "MIT (test fixture)",
+          "provenance": {
+            "prepared_by": "SYNTHETIC fixture generator",
+            "source": "scripts/make-kb-fixtures.mjs",
+            "note": "Software test fixture. Not scientific data."
+          }
+        },
+        "protocols": [
+          {
+            "id": "PRO-SYN-BAD",
+            "synthetic": true,
+            "verification": {
+              "status": "source_verified",
+              "note": "SYNTHETIC: status set only to test the display rule"
+            },
+            "provenance": {
+              "source": "scripts/make-kb-fixtures.mjs",
+              "prepared_by": "SYNTHETIC fixture generator",
+              "note": "Invented for software testing. Not scientific evidence."
+            },
+            "title": "SYNTHETIC protocol: red, met on the validated synthetic panel",
+            "protocol_type": "experimental",
+            "objective": "OBJ-OPTIMIZATION",
+            "conditions": [],
+            "target": "TGT-SYN-RETINA",
+            "publications": [
+              "PUB-SYN-A"
+            ],
+            "regions": [
+              "red"
+            ],
+            "wavelength": {
+              "status": "reported",
+              "value": 630,
+              "unit": "nm",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC table 1"
+              }
+            },
+            "bandwidth": {
+              "status": "unavailable",
+              "value": null,
+              "unit": "nm"
+            },
+            "spd": {
+              "status": "unavailable",
+              "value": null
+            },
+            "irradiance": {
+              "status": "reported",
+              "value": 0.04,
+              "unit": "mW/cm2",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC table 1"
+              }
+            },
+            "illuminance": {
+              "status": "unavailable",
+              "value": null,
+              "unit": "lx"
+            },
+            "luminance": {
+              "status": "unavailable",
+              "value": null,
+              "unit": "cd/m2"
+            },
+            "duration": {
+              "status": "reported",
+              "value": 10,
+              "unit": "min",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC table 1"
+              }
+            },
+            "energy_density": {
+              "status": "reported",
+              "value": 0.024,
+              "unit": "J/cm2",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC table 1"
+              }
+            },
+            "area": {
+              "status": "unavailable",
+              "value": null,
+              "unit": "cm2"
+            },
+            "distance": {
+              "status": "reported",
+              "value": 100,
+              "unit": "mm",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC table 1"
+              }
+            },
+            "orientation": {
+              "status": "unavailable",
+              "value": null
+            },
+            "anatomical_location": {
+              "status": "reported",
+              "value": "SYNTHETIC forearm",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC methods"
+              }
+            },
+            "time_of_day": {
+              "status": "reported",
+              "value": "SYNTHETIC morning",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC methods"
+              }
+            },
+            "frequency": {
+              "status": "reported",
+              "value": "SYNTHETIC daily",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC methods"
+              }
+            },
+            "period": {
+              "status": "unavailable",
+              "value": null
+            },
+            "population": {
+              "status": "reported",
+              "value": "SYNTHETIC adults",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC methods"
+              }
+            },
+            "ocular": false,
+            "outcomes": [
+              "SYNTHETIC outcome"
+            ],
+            "adverse_effects": [],
+            "contraindications": [],
+            "equipment": [
+              "HW-SYN-DISPLAY"
+            ],
+            "evidence": "controlled_human",
+            "certainty": "not_assessed",
+            "consumer_display_feasibility": "unknown",
+            "related_modes": [
+              "L.06"
+            ],
+            "exposure_sources": [
+              {
+                "source": "electronic_display",
+                "applicability": "maybe",
+                "reason": "SYNTHETIC"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "exposure source without a reason",
+      "dataset": {
+        "schema": "vlp-knowledge/1",
+        "dataset": {
+          "id": "synthetic-bad",
+          "title": "SYNTHETIC invalid case",
+          "version": "1.0.0",
+          "kind": "full",
+          "synthetic": true,
+          "created_at": "2026-12-23",
+          "license": "MIT (test fixture)",
+          "provenance": {
+            "prepared_by": "SYNTHETIC fixture generator",
+            "source": "scripts/make-kb-fixtures.mjs",
+            "note": "Software test fixture. Not scientific data."
+          }
+        },
+        "protocols": [
+          {
+            "id": "PRO-SYN-BAD",
+            "synthetic": true,
+            "verification": {
+              "status": "source_verified",
+              "note": "SYNTHETIC: status set only to test the display rule"
+            },
+            "provenance": {
+              "source": "scripts/make-kb-fixtures.mjs",
+              "prepared_by": "SYNTHETIC fixture generator",
+              "note": "Invented for software testing. Not scientific evidence."
+            },
+            "title": "SYNTHETIC protocol: red, met on the validated synthetic panel",
+            "protocol_type": "experimental",
+            "objective": "OBJ-OPTIMIZATION",
+            "conditions": [],
+            "target": "TGT-SYN-RETINA",
+            "publications": [
+              "PUB-SYN-A"
+            ],
+            "regions": [
+              "red"
+            ],
+            "wavelength": {
+              "status": "reported",
+              "value": 630,
+              "unit": "nm",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC table 1"
+              }
+            },
+            "bandwidth": {
+              "status": "unavailable",
+              "value": null,
+              "unit": "nm"
+            },
+            "spd": {
+              "status": "unavailable",
+              "value": null
+            },
+            "irradiance": {
+              "status": "reported",
+              "value": 0.04,
+              "unit": "mW/cm2",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC table 1"
+              }
+            },
+            "illuminance": {
+              "status": "unavailable",
+              "value": null,
+              "unit": "lx"
+            },
+            "luminance": {
+              "status": "unavailable",
+              "value": null,
+              "unit": "cd/m2"
+            },
+            "duration": {
+              "status": "reported",
+              "value": 10,
+              "unit": "min",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC table 1"
+              }
+            },
+            "energy_density": {
+              "status": "reported",
+              "value": 0.024,
+              "unit": "J/cm2",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC table 1"
+              }
+            },
+            "area": {
+              "status": "unavailable",
+              "value": null,
+              "unit": "cm2"
+            },
+            "distance": {
+              "status": "reported",
+              "value": 100,
+              "unit": "mm",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC table 1"
+              }
+            },
+            "orientation": {
+              "status": "unavailable",
+              "value": null
+            },
+            "anatomical_location": {
+              "status": "reported",
+              "value": "SYNTHETIC forearm",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC methods"
+              }
+            },
+            "time_of_day": {
+              "status": "reported",
+              "value": "SYNTHETIC morning",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC methods"
+              }
+            },
+            "frequency": {
+              "status": "reported",
+              "value": "SYNTHETIC daily",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC methods"
+              }
+            },
+            "period": {
+              "status": "unavailable",
+              "value": null
+            },
+            "population": {
+              "status": "reported",
+              "value": "SYNTHETIC adults",
+              "provenance": {
+                "publication": "PUB-SYN-A",
+                "location": "SYNTHETIC methods"
+              }
+            },
+            "ocular": false,
+            "outcomes": [
+              "SYNTHETIC outcome"
+            ],
+            "adverse_effects": [],
+            "contraindications": [],
+            "equipment": [
+              "HW-SYN-DISPLAY"
+            ],
+            "evidence": "controlled_human",
+            "certainty": "not_assessed",
+            "consumer_display_feasibility": "unknown",
+            "related_modes": [
+              "L.06"
+            ],
+            "exposure_sources": [
+              {
+                "source": "natural_daylight",
+                "applicability": "emits_the_band"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "mechanism with an unknown status",
+      "dataset": {
+        "schema": "vlp-knowledge/1",
+        "dataset": {
+          "id": "synthetic-bad",
+          "title": "SYNTHETIC invalid case",
+          "version": "1.0.0",
+          "kind": "full",
+          "synthetic": true,
+          "created_at": "2026-12-23",
+          "license": "MIT (test fixture)",
+          "provenance": {
+            "prepared_by": "SYNTHETIC fixture generator",
+            "source": "scripts/make-kb-fixtures.mjs",
+            "note": "Software test fixture. Not scientific data."
+          }
+        },
+        "targets": [
+          {
+            "id": "TGT-SYN-BAD",
+            "synthetic": true,
+            "verification": {
+              "status": "unreviewed",
+              "note": "SYNTHETIC test record"
+            },
+            "provenance": {
+              "source": "scripts/make-kb-fixtures.mjs",
+              "prepared_by": "SYNTHETIC fixture generator",
+              "note": "Invented for software testing. Not scientific evidence."
+            },
+            "name": "SYNTHETIC retinal target",
+            "system": "circadian_neuroendocrine",
+            "description": "SYNTHETIC",
+            "regions": [
+              "violet_blue"
+            ]
+          }
+        ],
+        "mechanisms": [
+          {
+            "id": "MEC-SYN-BAD",
+            "synthetic": true,
+            "verification": {
+              "status": "unreviewed",
+              "note": "SYNTHETIC test record"
+            },
+            "provenance": {
+              "source": "scripts/make-kb-fixtures.mjs",
+              "prepared_by": "SYNTHETIC fixture generator",
+              "note": "Invented for software testing. Not scientific evidence."
+            },
+            "name": "SYNTHETIC",
+            "targets": [
+              "TGT-SYN-BAD"
+            ],
+            "publications": [],
+            "status": "settled"
+          }
+        ]
+      }
+    },
+    {
       "name": "reference to a missing arm protocol",
       "dataset": {
         "schema": "vlp-knowledge/1",

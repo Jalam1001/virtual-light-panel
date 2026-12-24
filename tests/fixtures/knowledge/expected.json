@@ -629,6 +629,80 @@
     "warnings": []
    },
    {
+    "name": "interaction without a supporting publication",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_EMPTY",
+      "path": "effects[0].antagonistic_to[0].publications",
+      "id": "EFF-SYN-BAD"
+     },
+     {
+      "code": "E_REF_MISSING",
+      "path": "effects[0].antagonistic_to[0].effect",
+      "id": null,
+      "detail": "EFF-SYN-A"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "interaction pointing at a missing effect",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_REF_MISSING",
+      "path": "effects[0].additive_with[0].effect",
+      "id": null,
+      "detail": "EFF-SYN-NOPE"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "exposure source with an unknown applicability",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_ENUM",
+      "path": "protocols[0].exposure_sources[0].applicability",
+      "id": "PRO-SYN-BAD",
+      "detail": "maybe"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "exposure source without a reason",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_REQUIRED",
+      "path": "protocols[0].exposure_sources[0].reason",
+      "id": "PRO-SYN-BAD"
+     }
+    ],
+    "warnings": []
+   },
+   {
+    "name": "mechanism with an unknown status",
+    "ok": false,
+    "action": "rejected",
+    "errors": [
+     {
+      "code": "E_ENUM",
+      "path": "mechanisms[0].status",
+      "id": "MEC-SYN-BAD",
+      "detail": "settled"
+     }
+    ],
+    "warnings": []
+   },
+   {
     "name": "reference to a missing arm protocol",
     "ok": false,
     "action": "rejected",
@@ -6197,7 +6271,10 @@
    },
    "described": {
     "wavelength": "630 nm"
-   }
+   },
+   "interactions": [],
+   "exposure_sources": [],
+   "display_cannot_reproduce": false
   },
   "EFF-SYN-BLUE": {
    "states": {
@@ -6206,7 +6283,10 @@
    },
    "described": {
     "wavelength": "460–490 nm"
-   }
+   },
+   "interactions": [],
+   "exposure_sources": [],
+   "display_cannot_reproduce": false
   },
   "EFF-SYN-UVB": {
    "states": {
@@ -6215,7 +6295,10 @@
    },
    "described": {
     "wavelength": "300 nm"
-   }
+   },
+   "interactions": [],
+   "exposure_sources": [],
+   "display_cannot_reproduce": false
   },
   "PRO-SYN-RED": {
    "states": {
@@ -6272,7 +6355,9 @@
    },
    "legacy_complete": true,
    "study_summary": false,
-   "read_only": false
+   "read_only": false,
+   "exposure_sources": [],
+   "display_cannot_reproduce": false
   },
   "PRO-SYN-AREA": {
    "states": {
@@ -6329,7 +6414,9 @@
    },
    "legacy_complete": true,
    "study_summary": false,
-   "read_only": false
+   "read_only": false,
+   "exposure_sources": [],
+   "display_cannot_reproduce": false
   },
   "PRO-SYN-HIGH": {
    "states": {
@@ -6386,7 +6473,9 @@
    },
    "legacy_complete": true,
    "study_summary": false,
-   "read_only": true
+   "read_only": true,
+   "exposure_sources": [],
+   "display_cannot_reproduce": false
   },
   "PRO-SYN-UVB": {
    "states": {
@@ -6443,7 +6532,9 @@
    },
    "legacy_complete": true,
    "study_summary": false,
-   "read_only": true
+   "read_only": true,
+   "exposure_sources": [],
+   "display_cannot_reproduce": false
   },
   "PRO-SYN-NIR": {
    "states": {
@@ -6500,7 +6591,9 @@
    },
    "legacy_complete": true,
    "study_summary": false,
-   "read_only": false
+   "read_only": false,
+   "exposure_sources": [],
+   "display_cannot_reproduce": false
   },
   "PRO-SYN-NOAMOUNT": {
    "states": {
@@ -6557,7 +6650,9 @@
    },
    "legacy_complete": false,
    "study_summary": false,
-   "read_only": false
+   "read_only": false,
+   "exposure_sources": [],
+   "display_cannot_reproduce": false
   },
   "PRO-SYN-DERIVED": {
    "states": {
@@ -6614,7 +6709,9 @@
    },
    "legacy_complete": true,
    "study_summary": false,
-   "read_only": false
+   "read_only": false,
+   "exposure_sources": [],
+   "display_cannot_reproduce": false
   },
   "PRO-SYN-AMBER": {
    "states": {
@@ -6671,7 +6768,9 @@
    },
    "legacy_complete": true,
    "study_summary": false,
-   "read_only": false
+   "read_only": false,
+   "exposure_sources": [],
+   "display_cannot_reproduce": false
   },
   "PRO-SYN-OCULAR": {
    "states": {
@@ -6728,7 +6827,9 @@
    },
    "legacy_complete": true,
    "study_summary": false,
-   "read_only": true
+   "read_only": true,
+   "exposure_sources": [],
+   "display_cannot_reproduce": false
   },
   "REC-SYN-DRAFT": {
    "states": {
@@ -6752,7 +6853,9 @@
     "time_of_day": "SYNTHETIC evening",
     "frequency": "Not reported (unclassified)"
    },
-   "read_only": false
+   "read_only": false,
+   "exposure_sources": [],
+   "display_cannot_reproduce": false
   },
   "REC-SYN-APPROVED": {
    "states": {
@@ -6776,7 +6879,9 @@
     "time_of_day": "Not reported (unclassified)",
     "frequency": "Not reported (unclassified)"
    },
-   "read_only": false
+   "read_only": false,
+   "exposure_sources": [],
+   "display_cannot_reproduce": false
   },
   "EFF-SYN-SECOND": {
    "states": {
@@ -6785,7 +6890,10 @@
    },
    "described": {
     "wavelength": "520–540 nm"
-   }
+   },
+   "interactions": [],
+   "exposure_sources": [],
+   "display_cannot_reproduce": false
   }
  },
  "features": {
@@ -6829,7 +6937,10 @@
     "HW-SYN-DISPLAY",
     "HW-SYN-UV",
     "PUB-SYN-F",
+    "MEC-SYN-CONTESTED",
+    "MEC-SYN-ALTERNATIVE",
     "EFF-SYN-DETAIL",
+    "EFF-SYN-INHIBIT",
     "EFF-SYN-NULL",
     "PRO-SYN-BLUERED",
     "PRO-SYN-670",
@@ -7430,6 +7541,41 @@
      "PUB-SYN-D"
     ],
     [
+     "MEC-SYN-CONTESTED",
+     "targets",
+     "TGT-SYN-SKIN"
+    ],
+    [
+     "MEC-SYN-CONTESTED",
+     "publications",
+     "PUB-SYN-F"
+    ],
+    [
+     "MEC-SYN-CONTESTED",
+     "alternatives",
+     "MEC-SYN-ALTERNATIVE"
+    ],
+    [
+     "MEC-SYN-CONTESTED",
+     "contested_by",
+     "PUB-SYN-F"
+    ],
+    [
+     "MEC-SYN-ALTERNATIVE",
+     "targets",
+     "TGT-SYN-SKIN"
+    ],
+    [
+     "MEC-SYN-ALTERNATIVE",
+     "publications",
+     "PUB-SYN-F"
+    ],
+    [
+     "MEC-SYN-ALTERNATIVE",
+     "alternatives",
+     "MEC-SYN-CONTESTED"
+    ],
+    [
      "EFF-SYN-DETAIL",
      "regions",
      "REG-red"
@@ -7446,6 +7592,56 @@
     ],
     [
      "EFF-SYN-DETAIL",
+     "publications",
+     "PUB-SYN-F"
+    ],
+    [
+     "EFF-SYN-DETAIL",
+     "complementary_with_effect",
+     "EFF-SYN-NULL"
+    ],
+    [
+     "EFF-SYN-DETAIL",
+     "complementary_with_publications",
+     "PUB-SYN-F"
+    ],
+    [
+     "EFF-SYN-DETAIL",
+     "antagonistic_to_effect",
+     "EFF-SYN-INHIBIT"
+    ],
+    [
+     "EFF-SYN-DETAIL",
+     "antagonistic_to_publications",
+     "PUB-SYN-F"
+    ],
+    [
+     "EFF-SYN-DETAIL",
+     "additive_with_effect",
+     "EFF-SYN-INHIBIT"
+    ],
+    [
+     "EFF-SYN-DETAIL",
+     "additive_with_publications",
+     "PUB-SYN-F"
+    ],
+    [
+     "EFF-SYN-INHIBIT",
+     "regions",
+     "REG-NIR_IRA"
+    ],
+    [
+     "EFF-SYN-INHIBIT",
+     "target",
+     "TGT-SYN-SKIN"
+    ],
+    [
+     "EFF-SYN-INHIBIT",
+     "objectives",
+     "OBJ-OPTIMIZATION"
+    ],
+    [
+     "EFF-SYN-INHIBIT",
      "publications",
      "PUB-SYN-F"
     ],
@@ -7854,14 +8050,97 @@
     },
     "described": {
      "sample_size": "40 count"
-    }
+    },
+    "text_complementary_with": [
+     "SYNTHETIC null result (animal): SYNTHETIC: one exposure limits the damage of the other [SYNTHETIC animal model, 670 nm before a damaging exposure]"
+    ],
+    "text_antagonistic_to": [
+     "SYNTHETIC opposite-direction effect (cellular or laboratory): SYNTHETIC: opposite direction at a nearby wavelength [SYNTHETIC isolated enzyme]"
+    ],
+    "text_additive_with": [
+     "SYNTHETIC opposite-direction effect (cellular or laboratory): SYNTHETIC: combined effect larger than either alone [SYNTHETIC isolated enzyme, both bands together]"
+    ],
+    "text_exposure_sources": [
+     "Electronic display (phone, tablet, monitor): Covers part of this exposure only (SYNTHETIC: a screen gives only the visible part) Calibration: SYNTHETIC: profile not calibrated",
+     "Dedicated red-light device: Used in the cited study (SYNTHETIC: the study used a red LED panel)",
+     "Dedicated near-infrared device: Cannot emit this spectral region (SYNTHETIC: no near-infrared in this exposure)",
+     "Natural daylight: Covers part of this exposure only (SYNTHETIC: daylight carries the band only with the rest of the spectrum)",
+     "Other specialised optical equipment: Not assessed (SYNTHETIC: not assessed)"
+    ],
+    "interactions": [
+     {
+      "field": "complementary_with",
+      "label": "Complementary with",
+      "items": [
+       "SYNTHETIC null result (animal): SYNTHETIC: one exposure limits the damage of the other [SYNTHETIC animal model, 670 nm before a damaging exposure]"
+      ]
+     },
+     {
+      "field": "antagonistic_to",
+      "label": "Antagonistic to",
+      "items": [
+       "SYNTHETIC opposite-direction effect (cellular or laboratory): SYNTHETIC: opposite direction at a nearby wavelength [SYNTHETIC isolated enzyme]"
+      ]
+     },
+     {
+      "field": "additive_with",
+      "label": "Additive with",
+      "items": [
+       "SYNTHETIC opposite-direction effect (cellular or laboratory): SYNTHETIC: combined effect larger than either alone [SYNTHETIC isolated enzyme, both bands together]"
+      ]
+     }
+    ],
+    "exposure_sources": [
+     [
+      "electronic_display",
+      "partial"
+     ],
+     [
+      "dedicated_red_device",
+      "used_in_study"
+     ],
+     [
+      "dedicated_nir_device",
+      "cannot_emit_the_band"
+     ],
+     [
+      "natural_daylight",
+      "partial"
+     ],
+     [
+      "specialized_equipment",
+      "not_assessed"
+     ]
+    ],
+    "display_cannot_reproduce": false
+   },
+   "EFF-SYN-INHIBIT": {
+    "states": {
+     "wavelength": "absent",
+     "sample_size": "absent"
+    },
+    "described": {},
+    "text_exposure_sources": [
+     "Electronic display (phone, tablet, monitor): Cannot emit this spectral region (SYNTHETIC: screens emit no near-infrared) Calibration: SYNTHETIC: profile not calibrated"
+    ],
+    "interactions": [],
+    "exposure_sources": [
+     [
+      "electronic_display",
+      "cannot_emit_the_band"
+     ]
+    ],
+    "display_cannot_reproduce": true
    },
    "EFF-SYN-NULL": {
     "states": {
      "wavelength": "absent",
      "sample_size": "absent"
     },
-    "described": {}
+    "described": {},
+    "interactions": [],
+    "exposure_sources": [],
+    "display_cannot_reproduce": false
    },
    "PRO-SYN-BLUERED": {
     "states": {
@@ -8026,7 +8305,9 @@
     "text_arms": [
      "SYNTHETIC light arm (intervention, n = 20): SYNTHETIC blue and red",
      "SYNTHETIC sham arm (placebo, n = 20) [PRO-SYN-670]"
-    ]
+    ],
+    "exposure_sources": [],
+    "display_cannot_reproduce": false
    },
    "PRO-SYN-670": {
     "states": {
@@ -8183,7 +8464,22 @@
     },
     "legacy_complete": true,
     "study_summary": false,
-    "read_only": false
+    "read_only": false,
+    "text_exposure_sources": [
+     "Electronic display (phone, tablet, monitor): Covers part of this exposure only (SYNTHETIC: a screen's red primary is a broad band, output unmeasured) Calibration: SYNTHETIC: profile not calibrated",
+     "Dedicated red-light device: Emits this spectral region (output not verified) (SYNTHETIC: red devices emit 620 to 750 nm)"
+    ],
+    "exposure_sources": [
+     [
+      "electronic_display",
+      "partial"
+     ],
+     [
+      "dedicated_red_device",
+      "emits_the_band"
+     ]
+    ],
+    "display_cannot_reproduce": false
    },
    "PRO-SYN-BROADBAND": {
     "states": {
@@ -8318,7 +8614,9 @@
     },
     "legacy_complete": true,
     "study_summary": false,
-    "read_only": false
+    "read_only": false,
+    "exposure_sources": [],
+    "display_cannot_reproduce": false
    },
    "PRO-SYN-NARROW": {
     "states": {
@@ -8473,7 +8771,9 @@
     },
     "legacy_complete": false,
     "study_summary": false,
-    "read_only": false
+    "read_only": false,
+    "exposure_sources": [],
+    "display_cannot_reproduce": false
    },
    "PRO-SYN-REVIEW": {
     "states": {
@@ -8530,7 +8830,9 @@
     },
     "legacy_complete": true,
     "study_summary": true,
-    "read_only": false
+    "read_only": false,
+    "exposure_sources": [],
+    "display_cannot_reproduce": false
    },
    "PRO-SYN-UVDOSE": {
     "states": {
@@ -8685,7 +8987,9 @@
     },
     "legacy_complete": false,
     "study_summary": false,
-    "read_only": true
+    "read_only": true,
+    "exposure_sources": [],
+    "display_cannot_reproduce": false
    },
    "PRO-SYN-HEAT": {
     "states": {
@@ -8785,7 +9089,9 @@
     },
     "legacy_complete": false,
     "study_summary": false,
-    "read_only": true
+    "read_only": true,
+    "exposure_sources": [],
+    "display_cannot_reproduce": false
    },
    "REC-SYN-APP": {
     "states": {
@@ -8817,7 +9123,9 @@
      "SYNTHETIC 850 nm panel: Partial or incompatible (SYNTHETIC: 850 nm cannot match a 670 nm requirement)",
      "SYNTHETIC consumer display: Candidate hardware, unverified (SYNTHETIC: red band plausible, output unmeasured at 670 nm)",
      "SYNTHETIC ultraviolet source: Clinical-only or high-risk (SYNTHETIC: ultraviolet, clinical only)"
-    ]
+    ],
+    "exposure_sources": [],
+    "display_cannot_reproduce": false
    }
   },
   "categories": {
@@ -11990,10 +12298,13 @@
    }
   ],
   "summaries": {
-   "EFF-SYN-DETAIL": "## SYNTHETIC effect with study details\n\nRecord EFF-SYN-DETAIL (Biological effect) · dataset synthetic-features · https://jalam1001.github.io/virtual-light-panel/#kb/EFF-SYN-DETAIL\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- regions: red\n- target: TGT-SYN-SKIN\n- response: SYNTHETIC response\n- direction: beneficial\n- objectives: OBJ-THERAPEUTIC\n- publications: PUB-SYN-F\n- evidence: controlled_human\n- certainty: not_assessed\n- population: SYNTHETIC adults\n- sample size: 40 count\n- control: SYNTHETIC sham light\n- endpoint: SYNTHETIC score at week 4\n- result: SYNTHETIC 12 versus 9 points\n- result uncertainty: SYNTHETIC 95% CI 1 to 5\n- result type: positive\n- limitations: SYNTHETIC small sample\n- adverse findings: SYNTHETIC mild warmth\n- attributed certainty: SYNTHETIC GRADE low (the review's own rating)\n- verification: unreviewed\n\nRelated records:\n- objectives: Evidence-supported therapeutic interventions (OBJ-THERAPEUTIC)\n- publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- target: SYNTHETIC skin target (TGT-SYN-SKIN)\n- supporting_effects of: SYNTHETIC application with a hardware assessment (REC-SYN-APP)\n\nReferences:\n- Synthetic Author F1, Synthetic Author F2. SYNTHETIC publication F (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]",
-   "EFF-SYN-NULL": "## SYNTHETIC null result\n\nRecord EFF-SYN-NULL (Biological effect) · dataset synthetic-features · https://jalam1001.github.io/virtual-light-panel/#kb/EFF-SYN-NULL\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- regions: green\n- target: TGT-SYN-RETINA\n- response: SYNTHETIC no difference\n- direction: context_dependent\n- objectives: OBJ-OPTIMIZATION\n- publications: PUB-SYN-F\n- evidence: controlled_human\n- certainty: not_assessed\n- result: SYNTHETIC no difference\n- result type: null\n- verification: unreviewed\n\nRelated records:\n- objectives: Health optimization and physiological performance (OBJ-OPTIMIZATION)\n- publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- target: SYNTHETIC retinal target (TGT-SYN-RETINA)\n\nReferences:\n- Synthetic Author F1, Synthetic Author F2. SYNTHETIC publication F (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]",
+   "MEC-SYN-CONTESTED": "## SYNTHETIC contested mechanism\n\nRecord MEC-SYN-CONTESTED (Mechanism of interaction) · dataset synthetic-features · https://jalam1001.github.io/virtual-light-panel/#kb/MEC-SYN-CONTESTED\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- description: SYNTHETIC\n- targets: TGT-SYN-SKIN\n- publications: PUB-SYN-F\n- status: contested\n- alternatives: MEC-SYN-ALTERNATIVE\n- contested by: PUB-SYN-F\n- evidence note: SYNTHETIC: two reviews disagree\n- verification: unreviewed\n\nRelated records:\n- alternatives: SYNTHETIC alternative mechanism (MEC-SYN-ALTERNATIVE)\n- contested_by: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- targets: SYNTHETIC skin target (TGT-SYN-SKIN)\n- alternatives of: SYNTHETIC alternative mechanism (MEC-SYN-ALTERNATIVE)\n\nReferences:\n- Synthetic Author F1, Synthetic Author F2. SYNTHETIC publication F (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]",
+   "MEC-SYN-ALTERNATIVE": "## SYNTHETIC alternative mechanism\n\nRecord MEC-SYN-ALTERNATIVE (Mechanism of interaction) · dataset synthetic-features · https://jalam1001.github.io/virtual-light-panel/#kb/MEC-SYN-ALTERNATIVE\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- description: SYNTHETIC\n- targets: TGT-SYN-SKIN\n- publications: PUB-SYN-F\n- status: hypothesis\n- alternatives: MEC-SYN-CONTESTED\n- verification: unreviewed\n\nRelated records:\n- alternatives: SYNTHETIC contested mechanism (MEC-SYN-CONTESTED)\n- publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- targets: SYNTHETIC skin target (TGT-SYN-SKIN)\n- alternatives of: SYNTHETIC contested mechanism (MEC-SYN-CONTESTED)\n\nReferences:\n- Synthetic Author F1, Synthetic Author F2. SYNTHETIC publication F (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]",
+   "EFF-SYN-DETAIL": "## SYNTHETIC effect with study details\n\nRecord EFF-SYN-DETAIL (Biological effect) · dataset synthetic-features · https://jalam1001.github.io/virtual-light-panel/#kb/EFF-SYN-DETAIL\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- regions: red\n- target: TGT-SYN-SKIN\n- response: SYNTHETIC response\n- direction: beneficial\n- objectives: OBJ-THERAPEUTIC\n- publications: PUB-SYN-F\n- evidence: controlled_human\n- certainty: not_assessed\n- population: SYNTHETIC adults\n- sample size: 40 count\n- control: SYNTHETIC sham light\n- endpoint: SYNTHETIC score at week 4\n- result: SYNTHETIC 12 versus 9 points\n- result uncertainty: SYNTHETIC 95% CI 1 to 5\n- result type: positive\n- limitations: SYNTHETIC small sample\n- adverse findings: SYNTHETIC mild warmth\n- attributed certainty: SYNTHETIC GRADE low (the review's own rating)\n- complementary with: SYNTHETIC null result (animal): SYNTHETIC: one exposure limits the damage of the other [SYNTHETIC animal model, 670 nm before a damaging exposure]\n- antagonistic to: SYNTHETIC opposite-direction effect (cellular or laboratory): SYNTHETIC: opposite direction at a nearby wavelength [SYNTHETIC isolated enzyme]\n- additive with: SYNTHETIC opposite-direction effect (cellular or laboratory): SYNTHETIC: combined effect larger than either alone [SYNTHETIC isolated enzyme, both bands together]\n- exposure sources: Electronic display (phone, tablet, monitor): Covers part of this exposure only (SYNTHETIC: a screen gives only the visible part) Calibration: SYNTHETIC: profile not calibrated; Dedicated red-light device: Used in the cited study (SYNTHETIC: the study used a red LED panel); Dedicated near-infrared device: Cannot emit this spectral region (SYNTHETIC: no near-infrared in this exposure); Natural daylight: Covers part of this exposure only (SYNTHETIC: daylight carries the band only with the rest of the spectrum); Other specialised optical equipment: Not assessed (SYNTHETIC: not assessed)\n- verification: unreviewed\n\nRelated records:\n- additive_with_effect: SYNTHETIC opposite-direction effect (EFF-SYN-INHIBIT)\n- additive_with_publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- antagonistic_to_effect: SYNTHETIC opposite-direction effect (EFF-SYN-INHIBIT)\n- antagonistic_to_publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- complementary_with_effect: SYNTHETIC null result (EFF-SYN-NULL)\n- complementary_with_publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- objectives: Evidence-supported therapeutic interventions (OBJ-THERAPEUTIC)\n- publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- target: SYNTHETIC skin target (TGT-SYN-SKIN)\n- supporting_effects of: SYNTHETIC application with a hardware assessment (REC-SYN-APP)\n\nReferences:\n- Synthetic Author F1, Synthetic Author F2. SYNTHETIC publication F (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]",
+   "EFF-SYN-INHIBIT": "## SYNTHETIC opposite-direction effect\n\nRecord EFF-SYN-INHIBIT (Biological effect) · dataset synthetic-features · https://jalam1001.github.io/virtual-light-panel/#kb/EFF-SYN-INHIBIT\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- regions: NIR_IRA\n- target: TGT-SYN-SKIN\n- response: SYNTHETIC inhibition\n- direction: context_dependent\n- objectives: OBJ-OPTIMIZATION\n- publications: PUB-SYN-F\n- evidence: cellular_or_laboratory\n- certainty: not_assessed\n- exposure sources: Electronic display (phone, tablet, monitor): Cannot emit this spectral region (SYNTHETIC: screens emit no near-infrared) Calibration: SYNTHETIC: profile not calibrated\n- verification: unreviewed\n\nRelated records:\n- objectives: Health optimization and physiological performance (OBJ-OPTIMIZATION)\n- publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- target: SYNTHETIC skin target (TGT-SYN-SKIN)\n- additive_with_effect of: SYNTHETIC effect with study details (EFF-SYN-DETAIL)\n- antagonistic_to_effect of: SYNTHETIC effect with study details (EFF-SYN-DETAIL)\n\nReferences:\n- Synthetic Author F1, Synthetic Author F2. SYNTHETIC publication F (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]",
+   "EFF-SYN-NULL": "## SYNTHETIC null result\n\nRecord EFF-SYN-NULL (Biological effect) · dataset synthetic-features · https://jalam1001.github.io/virtual-light-panel/#kb/EFF-SYN-NULL\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- regions: green\n- target: TGT-SYN-RETINA\n- response: SYNTHETIC no difference\n- direction: context_dependent\n- objectives: OBJ-OPTIMIZATION\n- publications: PUB-SYN-F\n- evidence: controlled_human\n- certainty: not_assessed\n- result: SYNTHETIC no difference\n- result type: null\n- verification: unreviewed\n\nRelated records:\n- objectives: Health optimization and physiological performance (OBJ-OPTIMIZATION)\n- publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- target: SYNTHETIC retinal target (TGT-SYN-RETINA)\n- complementary_with_effect of: SYNTHETIC effect with study details (EFF-SYN-DETAIL)\n\nReferences:\n- Synthetic Author F1, Synthetic Author F2. SYNTHETIC publication F (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]",
    "PRO-SYN-BLUERED": "## SYNTHETIC protocol: blue and red channels on tissue\n\nRecord PRO-SYN-BLUERED (Exposure protocol) · dataset synthetic-features · https://jalam1001.github.io/virtual-light-panel/#kb/PRO-SYN-BLUERED\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- protocol type: experimental\n- objective: OBJ-OPTIMIZATION\n- target: TGT-SYN-SKIN\n- publications: PUB-SYN-F\n- regions: violet_blue; red\n- wavelength: Not applicable (SYNTHETIC: two discrete channels, see channels)\n- bandwidth: Unavailable\n- spd: Unavailable\n- irradiance: 0.04 mW/cm2 (measured at SYNTHETIC skin surface; sd 0.005 (SYNTHETIC))\n- illuminance: Unavailable\n- luminance: Unavailable\n- duration: 10 min\n- energy density: Unavailable\n- area: Not reported (SYNTHETIC: area not given)\n- distance: 100 mm\n- orientation: Unavailable\n- anatomical location: SYNTHETIC forearm\n- time of day: Unavailable\n- frequency: SYNTHETIC daily\n- period: Unavailable\n- population: Unavailable\n- ocular: false\n- outcomes: SYNTHETIC outcome\n- equipment: HW-SYN-DISPLAY\n- evidence: controlled_human\n- certainty: not_assessed\n- consumer display feasibility: unknown\n- parameter profile: tissue_pbm\n- exposure basis: trial_arm\n- channels: SYNTHETIC blue: 450 nm, bandwidth 20 nm; SYNTHETIC red: 630 nm, bandwidth 20 nm, irradiance 0.04 mW/cm2\n- source dimensions: SYNTHETIC 10 x 10 cm panel\n- pulsing: SYNTHETIC continuous\n- arms: SYNTHETIC light arm (intervention, n = 20): SYNTHETIC blue and red; SYNTHETIC sham arm (placebo, n = 20) [PRO-SYN-670]\n- verification: source_verified\n- completeness: Red or near-infrared on tissue (photobiomodulation): complete for this kind of study\n\nRelated records:\n- arms_protocol: SYNTHETIC protocol: single 670 nm band on tissue (PRO-SYN-670)\n- equipment: SYNTHETIC consumer display (HW-SYN-DISPLAY)\n- objective: Health optimization and physiological performance (OBJ-OPTIMIZATION)\n- publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- target: SYNTHETIC skin target (TGT-SYN-SKIN)\n- hardware_assessment_protocols of: SYNTHETIC application with a hardware assessment (REC-SYN-APP)\n- supporting_protocols of: SYNTHETIC application with a hardware assessment (REC-SYN-APP)\n\nReferences:\n- Synthetic Author F1, Synthetic Author F2. SYNTHETIC publication F (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]",
-   "PRO-SYN-670": "## SYNTHETIC protocol: single 670 nm band on tissue\n\nRecord PRO-SYN-670 (Exposure protocol) · dataset synthetic-features · https://jalam1001.github.io/virtual-light-panel/#kb/PRO-SYN-670\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- protocol type: experimental\n- objective: OBJ-OPTIMIZATION\n- target: TGT-SYN-SKIN\n- publications: PUB-SYN-F\n- regions: red\n- wavelength: 670 nm\n- bandwidth: Unavailable\n- spd: Unavailable\n- irradiance: 0.04 mW/cm2\n- illuminance: Unavailable\n- luminance: Unavailable\n- duration: 600 s\n- energy density: 0.024 J/cm2 (conflicting or unresolved; as printed: SYNTHETIC 24 mJ/cm2; SYNTHETIC: table and text differ)\n- area: 800 cm2\n- distance: Unavailable\n- orientation: Unavailable\n- anatomical location: SYNTHETIC upper back\n- time of day: Unavailable\n- frequency: Unavailable\n- period: SYNTHETIC one session\n- population: Unavailable\n- ocular: false\n- outcomes: SYNTHETIC outcome\n- equipment: HW-SYN-DISPLAY\n- evidence: controlled_human\n- certainty: not_assessed\n- consumer display feasibility: unknown\n- parameter profile: tissue_pbm\n- exposure basis: experimental_condition\n- optical power: 32 mW\n- total energy: 19.2 J\n- split from: PRO-SYN-RED\n- verification: source_verified\n- completeness: Red or near-infrared on tissue (photobiomodulation): complete for this kind of study\n\nRelated records:\n- equipment: SYNTHETIC consumer display (HW-SYN-DISPLAY)\n- objective: Health optimization and physiological performance (OBJ-OPTIMIZATION)\n- publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- split_from: SYNTHETIC protocol: red, met on the validated synthetic panel (PRO-SYN-RED)\n- target: SYNTHETIC skin target (TGT-SYN-SKIN)\n- arms_protocol of: SYNTHETIC protocol: blue and red channels on tissue (PRO-SYN-BLUERED)\n- hardware_assessment_protocols of: SYNTHETIC application with a hardware assessment (REC-SYN-APP)\n- supporting_protocols of: SYNTHETIC application with a hardware assessment (REC-SYN-APP)\n\nReferences:\n- Synthetic Author F1, Synthetic Author F2. SYNTHETIC publication F (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]",
+   "PRO-SYN-670": "## SYNTHETIC protocol: single 670 nm band on tissue\n\nRecord PRO-SYN-670 (Exposure protocol) · dataset synthetic-features · https://jalam1001.github.io/virtual-light-panel/#kb/PRO-SYN-670\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- protocol type: experimental\n- objective: OBJ-OPTIMIZATION\n- target: TGT-SYN-SKIN\n- publications: PUB-SYN-F\n- regions: red\n- wavelength: 670 nm\n- bandwidth: Unavailable\n- spd: Unavailable\n- irradiance: 0.04 mW/cm2\n- illuminance: Unavailable\n- luminance: Unavailable\n- duration: 600 s\n- energy density: 0.024 J/cm2 (conflicting or unresolved; as printed: SYNTHETIC 24 mJ/cm2; SYNTHETIC: table and text differ)\n- area: 800 cm2\n- distance: Unavailable\n- orientation: Unavailable\n- anatomical location: SYNTHETIC upper back\n- time of day: Unavailable\n- frequency: Unavailable\n- period: SYNTHETIC one session\n- population: Unavailable\n- ocular: false\n- outcomes: SYNTHETIC outcome\n- equipment: HW-SYN-DISPLAY\n- evidence: controlled_human\n- certainty: not_assessed\n- consumer display feasibility: unknown\n- parameter profile: tissue_pbm\n- exposure basis: experimental_condition\n- optical power: 32 mW\n- total energy: 19.2 J\n- split from: PRO-SYN-RED\n- exposure sources: Electronic display (phone, tablet, monitor): Covers part of this exposure only (SYNTHETIC: a screen's red primary is a broad band, output unmeasured) Calibration: SYNTHETIC: profile not calibrated; Dedicated red-light device: Emits this spectral region (output not verified) (SYNTHETIC: red devices emit 620 to 750 nm)\n- verification: source_verified\n- completeness: Red or near-infrared on tissue (photobiomodulation): complete for this kind of study\n\nRelated records:\n- equipment: SYNTHETIC consumer display (HW-SYN-DISPLAY)\n- objective: Health optimization and physiological performance (OBJ-OPTIMIZATION)\n- publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- split_from: SYNTHETIC protocol: red, met on the validated synthetic panel (PRO-SYN-RED)\n- target: SYNTHETIC skin target (TGT-SYN-SKIN)\n- arms_protocol of: SYNTHETIC protocol: blue and red channels on tissue (PRO-SYN-BLUERED)\n- hardware_assessment_protocols of: SYNTHETIC application with a hardware assessment (REC-SYN-APP)\n- supporting_protocols of: SYNTHETIC application with a hardware assessment (REC-SYN-APP)\n\nReferences:\n- Synthetic Author F1, Synthetic Author F2. SYNTHETIC publication F (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]",
    "PRO-SYN-BROADBAND": "## SYNTHETIC protocol: broadband white light at the eye\n\nRecord PRO-SYN-BROADBAND (Exposure protocol) · dataset synthetic-features · https://jalam1001.github.io/virtual-light-panel/#kb/PRO-SYN-BROADBAND\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- protocol type: experimental\n- objective: OBJ-OPTIMIZATION\n- target: TGT-SYN-RETINA\n- publications: PUB-SYN-F\n- regions: violet_blue; green; yellow_amber; red\n- wavelength: Not applicable (SYNTHETIC: broadband white light has no single wavelength)\n- bandwidth: Not applicable (SYNTHETIC: broadband)\n- spd: SYNTHETIC 4000 K white LED, spectrum in figure 1\n- irradiance: Not applicable (SYNTHETIC: reported photometrically)\n- illuminance: 100 lx (measured at SYNTHETIC eye level, vertical plane)\n- melanopic edi: 60 lx\n- luminance: Unavailable\n- duration: 2 h\n- energy density: Unavailable\n- area: Unavailable\n- distance: Unavailable\n- orientation: Unavailable\n- anatomical location: Unavailable\n- time of day: SYNTHETIC 2 h before bedtime\n- frequency: SYNTHETIC one evening\n- period: Unavailable\n- population: Unavailable\n- ocular: false\n- outcomes: SYNTHETIC outcome\n- equipment: HW-SYN-DISPLAY\n- evidence: controlled_human\n- certainty: not_assessed\n- consumer display feasibility: unknown\n- parameter profile: broadband_circadian\n- exposure basis: experimental_condition\n- measurement location: SYNTHETIC corneal plane\n- verification: source_verified\n- completeness: Broadband white light or daylight (circadian): complete for this kind of study\n\nRelated records:\n- equipment: SYNTHETIC consumer display (HW-SYN-DISPLAY)\n- objective: Health optimization and physiological performance (OBJ-OPTIMIZATION)\n- publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- target: SYNTHETIC retinal target (TGT-SYN-RETINA)\n\nReferences:\n- Synthetic Author F1, Synthetic Author F2. SYNTHETIC publication F (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]",
    "PRO-SYN-NARROW": "## SYNTHETIC protocol: narrowband green without an amount\n\nRecord PRO-SYN-NARROW (Exposure protocol) · dataset synthetic-features · https://jalam1001.github.io/virtual-light-panel/#kb/PRO-SYN-NARROW\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- protocol type: experimental\n- objective: OBJ-OPTIMIZATION\n- target: TGT-SYN-RETINA\n- publications: PUB-SYN-F\n- regions: green\n- wavelength: 530 nm\n- bandwidth: Unavailable\n- spd: Unavailable\n- irradiance: Source inaccessible (SYNTHETIC: table behind a paywall)\n- illuminance: Not reported (SYNTHETIC: not given)\n- luminance: Unavailable\n- duration: 30 min\n- energy density: Unavailable\n- area: Unavailable\n- distance: 50 cm\n- orientation: Unavailable\n- anatomical location: Unavailable\n- time of day: SYNTHETIC evening\n- frequency: Unavailable\n- period: Unavailable\n- population: Unavailable\n- ocular: false\n- outcomes: SYNTHETIC outcome\n- equipment: HW-SYN-DISPLAY\n- evidence: controlled_human\n- certainty: not_assessed\n- consumer display feasibility: unknown\n- parameter profile: narrowband_visible\n- exposure basis: experimental_condition\n- verification: source_verified\n- completeness: Narrowband visible light: missing Measured optical amount (irradiance: Source inaccessible, illuminance: Not reported, energy density: Not reported (unclassified), spectral irradiance: Not recorded)\n\nRelated records:\n- equipment: SYNTHETIC consumer display (HW-SYN-DISPLAY)\n- objective: Health optimization and physiological performance (OBJ-OPTIMIZATION)\n- publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- target: SYNTHETIC retinal target (TGT-SYN-RETINA)\n\nReferences:\n- Synthetic Author F1, Synthetic Author F2. SYNTHETIC publication F (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]",
    "PRO-SYN-REVIEW": "## SYNTHETIC protocol: pooled review, not one protocol\n\nRecord PRO-SYN-REVIEW (Exposure protocol) · dataset synthetic-features · https://jalam1001.github.io/virtual-light-panel/#kb/PRO-SYN-REVIEW\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- protocol type: experimental\n- objective: OBJ-OPTIMIZATION\n- target: TGT-SYN-RETINA\n- publications: PUB-SYN-F\n- regions: red\n- wavelength: 620–680 nm\n- bandwidth: Unavailable\n- spd: Unavailable\n- irradiance: 0.04 mW/cm2\n- illuminance: Unavailable\n- luminance: Unavailable\n- duration: 10 min\n- energy density: Unavailable\n- area: Unavailable\n- distance: Unavailable\n- orientation: Unavailable\n- anatomical location: Unavailable\n- time of day: Unavailable\n- frequency: Unavailable\n- period: Unavailable\n- population: Unavailable\n- ocular: false\n- outcomes: SYNTHETIC outcome\n- equipment: HW-SYN-DISPLAY\n- evidence: controlled_human\n- certainty: not_assessed\n- consumer display feasibility: unknown\n- parameter profile: observational_or_review\n- exposure basis: evidence_synthesis\n- verification: source_verified\n- completeness: Observational study or review (study-level summary): study-level summary, not a reproducible protocol\n\nRelated records:\n- equipment: SYNTHETIC consumer display (HW-SYN-DISPLAY)\n- objective: Health optimization and physiological performance (OBJ-OPTIMIZATION)\n- publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- target: SYNTHETIC retinal target (TGT-SYN-RETINA)\n\nReferences:\n- Synthetic Author F1, Synthetic Author F2. SYNTHETIC publication F (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]",
@@ -12030,7 +12341,51 @@
     "partial_or_incompatible": "Partial or incompatible",
     "clinical_only": "Clinical-only or high-risk"
    },
-   "heading": "Study-specific hardware assessment"
+   "heading": "Study-specific hardware assessment",
+   "exposure_sources": {
+    "electronic_display": "Electronic display (phone, tablet, monitor)",
+    "dedicated_red_device": "Dedicated red-light device",
+    "dedicated_nir_device": "Dedicated near-infrared device",
+    "natural_daylight": "Natural daylight",
+    "specialized_equipment": "Other specialised optical equipment"
+   },
+   "applicability": {
+    "used_in_study": "Used in the cited study",
+    "emits_the_band": "Emits this spectral region (output not verified)",
+    "partial": "Covers part of this exposure only",
+    "cannot_emit_the_band": "Cannot emit this spectral region",
+    "not_assessed": "Not assessed"
+   },
+   "mechanism_status": {
+    "established": "Established",
+    "proposed": "Proposed",
+    "contested": "Contested: competing interpretations",
+    "hypothesis": "Hypothesis, untested"
+   },
+   "interaction_fields": [
+    [
+     "complementary_with",
+     "Complementary with"
+    ],
+    [
+     "antagonistic_to",
+     "Antagonistic to"
+    ],
+    [
+     "additive_with",
+     "Additive with"
+    ]
+   ]
+  },
+  "mechanisms": {
+   "MEC-SYN-CONTESTED": {
+    "status": "contested",
+    "text": "## SYNTHETIC contested mechanism\n\nRecord MEC-SYN-CONTESTED (Mechanism of interaction) · dataset synthetic-features · https://jalam1001.github.io/virtual-light-panel/#kb/MEC-SYN-CONTESTED\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- description: SYNTHETIC\n- targets: TGT-SYN-SKIN\n- publications: PUB-SYN-F\n- status: contested\n- alternatives: MEC-SYN-ALTERNATIVE\n- contested by: PUB-SYN-F\n- evidence note: SYNTHETIC: two reviews disagree\n- verification: unreviewed\n\nRelated records:\n- alternatives: SYNTHETIC alternative mechanism (MEC-SYN-ALTERNATIVE)\n- contested_by: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- targets: SYNTHETIC skin target (TGT-SYN-SKIN)\n- alternatives of: SYNTHETIC alternative mechanism (MEC-SYN-ALTERNATIVE)\n\nReferences:\n- Synthetic Author F1, Synthetic Author F2. SYNTHETIC publication F (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]"
+   },
+   "MEC-SYN-ALTERNATIVE": {
+    "status": "hypothesis",
+    "text": "## SYNTHETIC alternative mechanism\n\nRecord MEC-SYN-ALTERNATIVE (Mechanism of interaction) · dataset synthetic-features · https://jalam1001.github.io/virtual-light-panel/#kb/MEC-SYN-ALTERNATIVE\n\n**SYNTHETIC test record. Not scientific evidence.**\n\n- description: SYNTHETIC\n- targets: TGT-SYN-SKIN\n- publications: PUB-SYN-F\n- status: hypothesis\n- alternatives: MEC-SYN-CONTESTED\n- verification: unreviewed\n\nRelated records:\n- alternatives: SYNTHETIC contested mechanism (MEC-SYN-CONTESTED)\n- publications: SYNTHETIC publication F (software test record, not a real study) (PUB-SYN-F)\n- targets: SYNTHETIC skin target (TGT-SYN-SKIN)\n- alternatives of: SYNTHETIC contested mechanism (MEC-SYN-CONTESTED)\n\nReferences:\n- Synthetic Author F1, Synthetic Author F2. SYNTHETIC publication F (software test record, not a real study). SYNTHETIC Journal of Test Fixtures. 2001. [SYNTHETIC test record]"
+   }
   }
  }
 }

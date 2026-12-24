@@ -544,6 +544,23 @@ class AppFlowTest {
         assertTrue(compose.onAllNodesWithTag("kb-hw-used_in_study-HW-RED-LED").fetchSemanticsNodes().isNotEmpty())
         assertTrue(compose.onAllNodesWithTag("kb-hw-physically_compatible").fetchSemanticsNodes().isEmpty())
         shot("51-kb-v051-hardware")
+        // v0.5.2: wavelength-specific effects, spectral interactions and exposure-source applicability on bundled records.
+        onMain { ma.kb.selected = "EFF-SANDERSON2018-1" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("kb-struct-antagonistic_to").performScrollTo().assertExists()
+        compose.onNodeWithTag("kb-struct-additive_with").performScrollTo().assertExists()
+        compose.onNodeWithTag("kb-struct-exposure_sources").performScrollTo().assertExists()
+        assertTrue(compose.onAllNodesWithText("Cannot emit this spectral region", substring = true).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(onMain { io.github.jalam1001.vlp.data.Kb.displayCannotReproduce(ma.kb.index.records.getValue("EFF-SANDERSON2018-1").rec) })
+        shot("52-kb-v052-interactions")
+        onMain { ma.kb.selected = "EFF-ALBARRACIN2011-1" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("kb-struct-complementary_with").performScrollTo().assertExists()
+        onMain { ma.kb.selected = "MEC-CCO-PHOTOACCEPTOR" }
+        compose.waitForIdle()
+        assertEquals("contested", onMain { ma.kb.index.records.getValue("MEC-CCO-PHOTOACCEPTOR").rec.optString("status") })
+        assertTrue(compose.onAllNodesWithText("Quirk", substring = true).fetchSemanticsNodes().isNotEmpty())
+        shot("53-kb-v052-mechanism")
         onMain { ma.kb.selected = null }
         val bundledProtocols = onMain { io.github.jalam1001.vlp.data.Kb.search(ma.kb.index, "", io.github.jalam1001.vlp.data.Kb.Filters(types = listOf("protocols"))).size }
         val bundledRecs = onMain { io.github.jalam1001.vlp.data.Kb.search(ma.kb.index, "", io.github.jalam1001.vlp.data.Kb.Filters(types = listOf("recommendations"))).size }

@@ -29,6 +29,10 @@ const v051 = (index, id) => {
   }
   if (r.type === 'protocols' || r.type === 'recommendations') o.read_only = K.readOnly(rec);
   for (const f of spec.types[r.type].fields) if (f.type === 'objects' && Array.isArray(rec[f.name])) o[`text_${f.name}`] = rec[f.name].map((it) => K.structText(index, f.struct, it));
+  // v0.5.2: spectral interactions, exposure-source applicability
+  if (r.type === 'effects') o.interactions = K.interactionGroups(rec).map((g) => ({ field: g.field, label: g.label, items: g.items.map((it) => K.structText(index, 'interaction', it)) }));
+  o.exposure_sources = K.exposureSources(spec, rec).map((x) => [x.source, x.applicability]);
+  o.display_cannot_reproduce = K.displayCannotReproduce(rec);
   return o;
 };
 
@@ -115,7 +119,10 @@ out.v051 = Object.fromEntries(index.order.filter((id) => ['protocols', 'recommen
   fe.related = Object.fromEntries(['PRO-SYN-670', 'PRO-SYN-BLUERED', 'HW-SYN-NIR', 'WL-450', 'PRO-SYN-RED'].map((id) => [id, K.related(fi, id)]));
   fe.search = [['channel', {}], ['sham', {}], ['sauna', {}], ['', { types: ['protocols'] }]].map(([q, f]) => ({ q, f, ids: K.search(fi, q, f) }));
   fe.summaries = Object.fromEntries(mine.filter((id) => !['publications'].includes(fi.records.get(id).type)).map((id) => [id, K.summaryMarkdown(fi, id)]));
-  fe.labels = { states: K.FIELD_STATE_LABEL, profiles: K.PROFILE_LABEL, hardware: K.HW_CLASS_LABEL, heading: K.HW_HEADING };
+  fe.labels = { states: K.FIELD_STATE_LABEL, profiles: K.PROFILE_LABEL, hardware: K.HW_CLASS_LABEL, heading: K.HW_HEADING,
+    exposure_sources: K.EXPOSURE_SOURCE_LABEL, applicability: K.SOURCE_APPLICABILITY_LABEL, mechanism_status: K.MECHANISM_STATUS_LABEL,
+    interaction_fields: K.INTERACTION_FIELDS };
+  fe.mechanisms = Object.fromEntries(mine.filter((id) => fi.records.get(id).type === 'mechanisms').map((id) => [id, { status: fi.records.get(id).rec.status || null, text: K.summaryMarkdown(fi, id) }]));
   out.features = fe;
 }
 writeFileSync(new URL(`${FX}expected.json`, root), `${JSON.stringify(out, null, 1)}\n`);

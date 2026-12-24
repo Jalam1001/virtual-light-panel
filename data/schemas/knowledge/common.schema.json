@@ -608,6 +608,32 @@
         "other"
       ]
     },
+    "enum_exposure_source": {
+      "enum": [
+        "electronic_display",
+        "dedicated_red_device",
+        "dedicated_nir_device",
+        "natural_daylight",
+        "specialized_equipment"
+      ]
+    },
+    "enum_source_applicability": {
+      "enum": [
+        "used_in_study",
+        "emits_the_band",
+        "partial",
+        "cannot_emit_the_band",
+        "not_assessed"
+      ]
+    },
+    "enum_mechanism_status": {
+      "enum": [
+        "established",
+        "proposed",
+        "contested",
+        "hypothesis"
+      ]
+    },
     "q_wavelength": {
       "type": "object",
       "required": [
@@ -2764,6 +2790,65 @@
           "type": "string"
         },
         "measurement": {
+          "type": "string"
+        }
+      }
+    },
+    "struct_interaction": {
+      "type": "object",
+      "description": "A relationship between two biological effects (v0.5.2): complementary (one supports or aids recovery from the other), antagonistic (opposite effects) or additive (combined effect larger than either alone). It carries its own sources, evidence class and experimental context and never implies a human outcome.",
+      "required": [
+        "effect",
+        "publications",
+        "evidence",
+        "context"
+      ],
+      "properties": {
+        "effect": {
+          "type": "string",
+          "pattern": "^EFF-",
+          "description": "Id of a biological effect record"
+        },
+        "publications": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^PUB-"
+          },
+          "description": "Ids of publication records",
+          "minItems": 1
+        },
+        "evidence": {
+          "$ref": "#/$defs/enum_evidence"
+        },
+        "context": {
+          "type": "string"
+        },
+        "finding": {
+          "type": "string"
+        }
+      }
+    },
+    "struct_source_item": {
+      "type": "object",
+      "description": "Whether one kind of exposure source can deliver the spectral region of the cited study (v0.5.2). It describes spectral capability only: emits_the_band never means the dose, safety or effect is reproduced.",
+      "required": [
+        "source",
+        "applicability",
+        "reason"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/enum_exposure_source"
+        },
+        "applicability": {
+          "$ref": "#/$defs/enum_source_applicability"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "calibration": {
           "type": "string"
         }
       }
