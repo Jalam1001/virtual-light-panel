@@ -1,0 +1,108 @@
+[1m[92m   Compiling[0m vlp-core v0.5.2 (/home/runner/work/virtual-light-panel/virtual-light-panel/core)
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 0.92s
+[1m[92m     Running[0m unittests src/lib.rs (core/target/debug/build/vlp-core/c8801b48140c1af1/out/vlp_core-c8801b48140c1af1)
+
+running 87 tests
+test as7341::tests::gain_table ... ok
+test as7341::tests::dark_and_basic_counts ... ok
+test as7341::tests::integration_time_from_datasheet_formula ... ok
+test calc::tests::energy_density_rules ... ok
+test calc::tests::repeatability_and_comparison ... ok
+test calc::tests::melanopic_rules ... ok
+test calc::tests::nothing_measured_means_nothing_available ... ok
+test calc::tests::spectral_rules ... ok
+test calibration::tests::measured_needs_source_and_date ... ok
+test calibration::tests::unavailable_is_never_usable ... ok
+test calibration::tests::provenance_names ... ok
+test cie::tests::tables_are_the_published_ones ... ok
+test cie::tests::narrow_spectrum_outside_the_table_needs_coverage ... ok
+test color::tests::cct_white_is_near_white ... ok
+test color::tests::intensity_scales_linear_light ... ok
+test color::tests::lower_cct_is_warmer ... ok
+test color::tests::mix_endpoints_and_midpoint ... ok
+test color::tests::nan_never_becomes_light ... ok
+test color::tests::pack_unpack ... ok
+test color::tests::planckian_known_points ... ok
+test color::tests::srgb_reference_points ... ok
+test color::tests::srgb_round_trip ... ok
+test compare::tests::reference_example ... ok
+test compare::tests::unknown_uncertainty_stays_unknown ... ok
+test dose::tests::prd_formula ... ok
+test dose::tests::rejects_bad_input ... ok
+test estimate::tests::bands_order_blue_green_red ... ok
+test evidence::tests::bands_are_contiguous ... ok
+test evidence::tests::displays_emit_visible_only ... ok
+test evidence::tests::evidence_codes_round_trip_and_order ... ok
+test evidence::tests::verification_codes_round_trip ... ok
+test feasibility::tests::codes_round_trip_and_bad_codes_are_insufficient ... ok
+test feasibility::tests::display_emits_400_to_750 ... ok
+test feasibility::tests::duration_uses_the_session_limits ... ok
+test feasibility::tests::longer_duration_never_compensates_for_irradiance ... ok
+test feasibility::tests::missing_or_unvalidated_device_data_is_never_a_conclusion ... ok
+test feasibility::tests::partial_and_full ... ok
+test feasibility::tests::ultraviolet_and_infrared_are_not_achievable_without_any_measurement ... ok
+test feasibility::tests::unreported_parameters_are_not_required_and_unknown_never_becomes_zero ... ok
+test feasibility::tests::validated_values_meet_or_miss ... ok
+test estimate::tests::white_is_near_daylight_and_red_is_far_below ... ok
+test ffi::tests::global_session_round_trip ... ok
+test ffi::tests::stats_through_the_abi ... ok
+test ffi::tests::buffers_and_spectral_through_the_abi ... ok
+test ffi::tests::unknown_mode_is_black ... ok
+test ffi::tests::version_packs ... ok
+test jni::tests::wrappers_match_the_c_abi ... ok
+test measure::tests::custom_is_clamped_and_fixed_targets_ignore_custom ... ok
+test measure::tests::intensity_is_linear_light_and_never_brightens ... ok
+test measure::tests::primaries_are_pure ... ok
+test measure::tests::targets_round_trip ... ok
+test modes::tests::amber_has_no_blue_even_if_asked ... ok
+test modes::tests::blue_enriched_allows_all_channels ... ok
+test modes::tests::daylight_cct_clamped ... ok
+test modes::tests::defaults_are_conservative_and_valid ... ok
+test modes::tests::experimental_labels ... ok
+test modes::tests::green_and_red_are_single_channel ... ok
+test modes::tests::six_modes_round_trip ... ok
+test safety::tests::hw_brightness_clamp ... ok
+test safety::tests::thermal_thresholds ... ok
+test session::tests::clock_going_backwards_does_not_add_time ... ok
+test session::tests::duration_is_clamped ... ok
+test session::tests::envelope_fades_in_and_out ... ok
+test session::tests::invalid_transitions_are_refused ... ok
+test session::tests::pause_freezes_time_and_resume_continues ... ok
+test session::tests::start_runs_and_completes ... ok
+test session::tests::stop_is_immediate_from_running_or_paused ... ok
+test spectral::tests::cie_coverage_rule ... ok
+test spectral::tests::flat_spectrum_band_is_exact ... ok
+test spectral::tests::gaussian_reference_value ... ok
+test spectral::tests::no_extrapolation ... ok
+test spectral::tests::trapezoid_is_exact_for_linear_spd_and_cuts_inside_intervals ... ok
+test spectral::tests::validation ... ok
+test spectral::tests::weighted_sum_and_der_with_a_test_weighting ... ok
+test stats::tests::large_offset_precision_analytic_cases ... ok
+test stats::tests::ln_gamma_values ... ok
+test stats::tests::power_law_fit_recovers_exponent_from_points_only ... ok
+test stats::tests::t_quantiles_match_standard_tables ... ok
+test stats::tests::small_samples_and_bad_values ... ok
+test stats::tests::textbook_example ... ok
+test sunrise::tests::profiles_have_expected_shape ... ok
+test sunrise::tests::brightness_never_decreases ... ok
+test sunrise::tests::smooth_steps_are_small ... ok
+test sunrise::tests::starts_dark_and_ends_at_target ... ok
+test sunrise::tests::warm_early_white_late ... ok
+test estimate::tests::range_contains_nominal_and_black_is_unavailable ... ok
+test cie::tests::d65_gives_the_cie_s026_constant_and_der_of_one ... ok
+
+test result: ok. 87 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+[1m[92m     Running[0m tests/golden.rs (core/target/debug/build/vlp-core/81657824b7e70001/out/golden-81657824b7e70001)
+
+running 1 test
+test golden_file_is_current ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+[1m[92m   Doc-tests[0m vlp_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

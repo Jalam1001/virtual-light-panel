@@ -1,0 +1,604 @@
+TAP version 13
+# Subtest: the dataset is valid, a higher version of the same dataset, and keeps every v0.5.0 record id
+ok 1 - the dataset is valid, a higher version of the same dataset, and keeps every v0.5.0 record id
+  ---
+  duration_ms: 3.589941
+  type: 'test'
+  ...
+# Subtest: complete audit: all 82 original protocols, all 17 parameters each
+ok 2 - complete audit: all 82 original protocols, all 17 parameters each
+  ---
+  duration_ms: 4.183011
+  type: 'test'
+  ...
+# Subtest: every missing parameter says why; unknown is never zero
+ok 3 - every missing parameter says why; unknown is never zero
+  ---
+  duration_ms: 2.783825
+  type: 'test'
+  ...
+# Subtest: provenance: every reported or derived value has its source and place; derived values say how
+ok 4 - provenance: every reported or derived value has its source and place; derived values say how
+  ---
+  duration_ms: 2.881508
+  type: 'test'
+  ...
+# Subtest: 3.2 Schöllhorn 2023: condition-level arms, not one averaged value
+ok 5 - 3.2 Schöllhorn 2023: condition-level arms, not one averaged value
+  ---
+  duration_ms: 0.523659
+  type: 'test'
+  ...
+# Subtest: 3.2 Wood 2013: the goggles stimulus belongs to the goggles arm only
+ok 6 - 3.2 Wood 2013: the goggles stimulus belongs to the goggles arm only
+  ---
+  duration_ms: 0.535882
+  type: 'test'
+  ...
+# Subtest: 3.2 Lam 2016: four arms, 122 participants, primary and secondary endpoints kept apart
+ok 7 - 3.2 Lam 2016: four arms, 122 participants, primary and secondary endpoints kept apart
+  ---
+  duration_ms: 0.997555
+  type: 'test'
+  ...
+# Subtest: 3.2 Kemper 2022: spectral irradiance kept apart from broadband irradiance, clinical and read-only
+ok 8 - 3.2 Kemper 2022: spectral irradiance kept apart from broadband irradiance, clinical and read-only
+  ---
+  duration_ms: 0.358259
+  type: 'test'
+  ...
+# Subtest: 3.2 Zadik 2019: the source inconsistency is kept and flagged, not corrected
+ok 9 - 3.2 Zadik 2019: the source inconsistency is kept and flagged, not corrected
+  ---
+  duration_ms: 0.737438
+  type: 'test'
+  ...
+# Subtest: 3.2 Papageorgiou 2000: two discrete peaks, and a red-only source cannot match the blue-plus-red arm
+ok 10 - 3.2 Papageorgiou 2000: two discrete peaks, and a red-only source cannot match the blue-plus-red arm
+  ---
+  duration_ms: 3.624396
+  type: 'test'
+  ...
+# Subtest: 3.2 Powner 2024 and Jeffery 2025: hardware linked to each study condition; 850 nm does not match 670 nm
+ok 11 - 3.2 Powner 2024 and Jeffery 2025: hardware linked to each study condition; 850 nm does not match 670 nm
+  ---
+  duration_ms: 0.653241
+  type: 'test'
+  ...
+# Subtest: completeness criteria: broadband without a wavelength can be complete, reviews are summaries, narrowband without a dose is not
+ok 12 - completeness criteria: broadband without a wavelength can be complete, reviews are summaries, narrowband without a dose is not
+  ---
+  duration_ms: 1.257791
+  type: 'test'
+  ...
+# Subtest: hardware: nothing is physically compatible, no uncalibrated display gives a conclusion, clinical and high-risk stay read-only
+ok 13 - hardware: nothing is physically compatible, no uncalibrated display gives a conclusion, clinical and high-risk stay read-only
+  ---
+  duration_ms: 18.411852
+  type: 'test'
+  ...
+# Subtest: integrity: references resolve, no duplicate ids, DOIs or PubMed ids, no recommendation approved
+ok 14 - integrity: references resolve, no duplicate ids, DOIs or PubMed ids, no recommendation approved
+  ---
+  duration_ms: 1.353009
+  type: 'test'
+  ...
+# Subtest: the dataset is valid, a higher version, and keeps every v0.5.1 record
+ok 15 - the dataset is valid, a higher version, and keeps every v0.5.1 record
+  ---
+  duration_ms: 3.437988
+  type: 'test'
+  ...
+# Subtest: all 53 references of the letter are audited, and every one is either stored or excluded with a reason
+ok 16 - all 53 references of the letter are audited, and every one is either stored or excluded with a reason
+  ---
+  duration_ms: 0.819122
+  type: 'test'
+  ...
+# Subtest: no duplicate references: ids, DOIs and PubMed ids are unique, and a reference already in the dataset was enriched, not copied
+ok 17 - no duplicate references: ids, DOIs and PubMed ids are unique, and a reference already in the dataset was enriched, not copied
+  ---
+  duration_ms: 1.215403
+  type: 'test'
+  ...
+# Subtest: wavelength-specific mitochondrial modulation: 750, 810 and 950 nm are separate records with their own direction
+ok 18 - wavelength-specific mitochondrial modulation: 750, 810 and 950 nm are separate records with their own direction
+  ---
+  duration_ms: 0.65294
+  type: 'test'
+  ...
+# Subtest: spectral interactions are their own relationships, each with sources, evidence and context
+ok 19 - spectral interactions are their own relationships, each with sources, evidence and context
+  ---
+  duration_ms: 1.093114
+  type: 'test'
+  ...
+# Subtest: competing mechanism views are represented: cytochrome c oxidase is contested, not settled
+ok 20 - competing mechanism views are represented: cytochrome c oxidase is contested, not settled
+  ---
+  duration_ms: 0.248875
+  type: 'test'
+  ...
+# Subtest: irradiance, duration and radiant exposure: values only where stated, derivations shown, conflicts kept
+ok 21 - irradiance, duration and radiant exposure: values only where stated, derivations shown, conflicts kept
+  ---
+  duration_ms: 0.82864
+  type: 'test'
+  ...
+# Subtest: every new record carries its evidence class, and animal or laboratory work is never labelled as human
+ok 22 - every new record carries its evidence class, and animal or laboratory work is never labelled as human
+  ---
+  duration_ms: 0.760192
+  type: 'test'
+  ...
+# Subtest: device applicability: every effect and protocol says what each kind of source can do
+ok 23 - device applicability: every effect and protocol says what each kind of source can do
+  ---
+  duration_ms: 4.390008
+  type: 'test'
+  ...
+# Subtest: infrared research is not turned into a screen protocol, and no display reaches any protocol
+ok 24 - infrared research is not turned into a screen protocol, and no display reaches any protocol
+  ---
+  duration_ms: 26.163826
+  type: 'test'
+  ...
+# Subtest: every new claim is linked to a verified source, with its location and quoted text
+ok 25 - every new claim is linked to a verified source, with its location and quoted text
+  ---
+  duration_ms: 3.650585
+  type: 'test'
+  ...
+# Subtest: the new protocols are audited field by field, with a reason for every gap
+ok 26 - the new protocols are audited field by field, with a reason for every gap
+  ---
+  duration_ms: 1.322783
+  type: 'test'
+  ...
+# Subtest: versions agree: core, version.json, sw.js, app.js, Cargo.toml, Android
+ok 27 - versions agree: core, version.json, sw.js, app.js, Cargo.toml, Android
+  ---
+  duration_ms: 3.693299
+  type: 'test'
+  ...
+# Subtest: six modes, all produce light with defaults
+ok 28 - six modes, all produce light with defaults
+  ---
+  duration_ms: 1.187288
+  type: 'test'
+  ...
+# Subtest: unknown mode is black
+ok 29 - unknown mode is black
+  ---
+  duration_ms: 0.222316
+  type: 'test'
+  ...
+# Subtest: mode channel limits hold through the ABI
+ok 30 - mode channel limits hold through the ABI
+  ---
+  duration_ms: 0.957388
+  type: 'test'
+  ...
+# Subtest: intensity is linear-light and clamped
+ok 31 - intensity is linear-light and clamped
+  ---
+  duration_ms: 0.350866
+  type: 'test'
+  ...
+# Subtest: colour temperature runs warm to neutral
+ok 32 - colour temperature runs warm to neutral
+  ---
+  duration_ms: 0.279512
+  type: 'test'
+  ...
+# Subtest: sunrise goes from black to the final colour
+ok 33 - sunrise goes from black to the final colour
+  ---
+  duration_ms: 0.39102
+  type: 'test'
+  ...
+# Subtest: timer start, pause, resume, stop
+ok 34 - timer start, pause, resume, stop
+  ---
+  duration_ms: 0.534438
+  type: 'test'
+  ...
+# Subtest: energy density follows D = I x t / 1000
+ok 35 - energy density follows D = I x t / 1000
+  ---
+  duration_ms: 0.555969
+  type: 'test'
+  ...
+# Subtest: schemas parse and declare draft 2020-12
+ok 36 - schemas parse and declare draft 2020-12
+  ---
+  duration_ms: 5.314539
+  type: 'test'
+  ...
+# Subtest: unknown quantities must carry null, never zero
+ok 37 - unknown quantities must carry null, never zero
+  ---
+  duration_ms: 1.06507
+  type: 'test'
+  ...
+# Subtest: protocols cannot be recommendations; approved recommendations need review
+ok 38 - protocols cannot be recommendations; approved recommendations need review
+  ---
+  duration_ms: 2.689825
+  type: 'test'
+  ...
+# Subtest: the bundled library lists only files that exist in data/knowledge/datasets
+ok 39 - the bundled library lists only files that exist in data/knowledge/datasets
+  ---
+  duration_ms: 37.191584
+  type: 'test'
+  ...
+# Subtest: record schema matches the fields the Android app writes
+ok 40 - record schema matches the fields the Android app writes
+  ---
+  duration_ms: 0.784075
+  type: 'test'
+  ...
+# Subtest: v0.3.0 schemas parse; calculation codes and texts match the core
+ok 41 - v0.3.0 schemas parse; calculation codes and texts match the core
+  ---
+  duration_ms: 1.006371
+  type: 'test'
+  ...
+# Subtest: device profile schema v2; the four test devices stay pending with nothing invented
+ok 42 - device profile schema v2; the four test devices stay pending with nothing invented
+  ---
+  duration_ms: 0.918926
+  type: 'test'
+  ...
+# Subtest: CIE tables in the core are current and the data files match their checksums
+ok 43 - CIE tables in the core are current and the data files match their checksums
+  ---
+  duration_ms: 64.63677
+  type: 'test'
+  ...
+# Subtest: estimate fixture is current (Android checks Estimate.kt against it)
+ok 44 - estimate fixture is current (Android checks Estimate.kt against it)
+  ---
+  duration_ms: 243.066171
+  type: 'test'
+  ...
+# Subtest: daylight uses the D65 reference; screen colours give a range around the nominal value
+ok 45 - daylight uses the D65 reference; screen colours give a range around the nominal value
+  ---
+  duration_ms: 37.743364
+  type: 'test'
+  ...
+# Subtest: verdicts never claim more than the range allows; no lux means no estimate
+ok 46 - verdicts never claim more than the range allows; no lux means no estimate
+  ---
+  duration_ms: 0.374861
+  type: 'test'
+  ...
+# Subtest: the feature fixtures import with no errors or warnings, and every record is labelled synthetic
+ok 47 - the feature fixtures import with no errors or warnings, and every record is labelled synthetic
+  ---
+  duration_ms: 1.929979
+  type: 'test'
+  ...
+# Subtest: old datasets stay valid: every new key is optional and v0.5.0 records keep the v0.5.0 rule
+ok 48 - old datasets stay valid: every new key is optional and v0.5.0 records keep the v0.5.0 rule
+  ---
+  duration_ms: 0.523439
+  type: 'test'
+  ...
+# Subtest: six field states are told apart; zero is never used for unknown
+ok 49 - six field states are told apart; zero is never used for unknown
+  ---
+  duration_ms: 0.723062
+  type: 'test'
+  ...
+# Subtest: a conflicting value keeps its value, its original notation and the reason
+ok 50 - a conflicting value keeps its value, its original notation and the reason
+  ---
+  duration_ms: 1.902426
+  type: 'test'
+  ...
+# Subtest: completeness depends on the kind of study
+ok 51 - completeness depends on the kind of study
+  ---
+  duration_ms: 0.897107
+  type: 'test'
+  ...
+# Subtest: channels are discrete: a red-only device cannot match blue plus red; 850 nm cannot match 670 nm
+ok 52 - channels are discrete: a red-only device cannot match blue plus red; 850 nm cannot match 670 nm
+  ---
+  duration_ms: 3.125804
+  type: 'test'
+  ...
+# Subtest: uncalibrated displays never give a conclusion and are never shown as physically compatible
+ok 53 - uncalibrated displays never give a conclusion and are never shown as physically compatible
+  ---
+  duration_ms: 2.953211
+  type: 'test'
+  ...
+# Subtest: studies, melanopic EDI and high-risk records
+ok 54 - studies, melanopic EDI and high-risk records
+  ---
+  duration_ms: 0.683628
+  type: 'test'
+  ...
+# Subtest: arms, split records and the assessment link records in the graph; effects carry their study details
+ok 55 - arms, split records and the assessment link records in the graph; effects carry their study details
+  ---
+  duration_ms: 2.648691
+  type: 'test'
+  ...
+# Subtest: WASM core matches all 1491 golden values
+ok 56 - WASM core matches all 1491 golden values
+  ---
+  duration_ms: 37.445848
+  type: 'test'
+  ...
+# Subtest: WASM core matches all 17 golden buffer sequences
+ok 57 - WASM core matches all 17 golden buffer sequences
+  ---
+  duration_ms: 9.764325
+  type: 'test'
+  ...
+# Subtest: generated schemas, templates and field reference are current
+ok 58 - generated schemas, templates and field reference are current
+  ---
+  duration_ms: 46.020158
+  type: 'test'
+  ...
+# Subtest: spec vocabularies match the Rust core: 7 evidence classes, 5 verification statuses, 9 regions
+ok 59 - spec vocabularies match the Rust core: 7 evidence classes, 5 verification statuses, 9 regions
+  ---
+  duration_ms: 11.672592
+  type: 'test'
+  ...
+# Subtest: the bundled library lists the light and biology dataset, which validates with no errors or warnings
+ok 60 - the bundled library lists the light and biology dataset, which validates with no errors or warnings
+  ---
+  duration_ms: 36.932357
+  type: 'test'
+  ...
+# Subtest: bundled records are genuine: no synthetic labels, and every publication can be traced to its source
+ok 61 - bundled records are genuine: no synthetic labels, and every publication can be traced to its source
+  ---
+  duration_ms: 1.136735
+  type: 'test'
+  ...
+# Subtest: bundled quantities: every value has a unit and provenance in a cited publication; unknown is null, never zero
+ok 62 - bundled quantities: every value has a unit and provenance in a cited publication; unknown is null, never zero
+  ---
+  duration_ms: 4.531642
+  type: 'test'
+  ...
+# Subtest: bundled protocols are never guidance; no recommendation is shown as reviewed before a scientist approves it
+ok 63 - bundled protocols are never guidance; no recommendation is shown as reviewed before a scientist approves it
+  ---
+  duration_ms: 2.545539
+  type: 'test'
+  ...
+# Subtest: bundled eye-targeted and ultraviolet records are high risk and never runnable
+ok 64 - bundled eye-targeted and ultraviolet records are high risk and never runnable
+  ---
+  duration_ms: 0.744923
+  type: 'test'
+  ...
+# Subtest: bundled feasibility: uncalibrated devices never give a conclusion; UV and infrared are not achievable on any display
+ok 65 - bundled feasibility: uncalibrated devices never give a conclusion; UV and infrared are not achievable on any display
+  ---
+  duration_ms: 14.895268
+  type: 'test'
+  ...
+# Subtest: bundled real applications copy their parameters from one published protocol and every summary number is in the cited records
+ok 66 - bundled real applications copy their parameters from one published protocol and every summary number is in the cited records
+  ---
+  duration_ms: 6.49889
+  type: 'test'
+  ...
+# Subtest: the dataset file is what the builder makes from the extraction files
+ok 67 - the dataset file is what the builder makes from the extraction files
+  ---
+  duration_ms: 272.949008
+  type: 'test'
+  ...
+# Subtest: the synthetic dataset imports, and every record is labelled synthetic
+ok 68 - the synthetic dataset imports, and every record is labelled synthetic
+  ---
+  duration_ms: 0.479547
+  type: 'test'
+  ...
+# Subtest: unknown values stay unknown: a zero for an unavailable quantity is rejected
+ok 69 - unknown values stay unknown: a zero for an unavailable quantity is rejected
+  ---
+  duration_ms: 1.570767
+  type: 'test'
+  ...
+# Subtest: every invalid case is rejected with its own error
+ok 70 - every invalid case is rejected with its own error
+  ---
+  duration_ms: 6.313414
+  type: 'test'
+  ...
+# Subtest: datasets are versioned: re-import is unchanged, an older or same-version change is refused, a patch applies once
+ok 71 - datasets are versioned: re-import is unchanged, an older or same-version change is refused, a patch applies once
+  ---
+  duration_ms: 15.82143
+  type: 'test'
+  ...
+# Subtest: referential integrity across datasets, removal and backup round trip
+ok 72 - referential integrity across datasets, removal and backup round trip
+  ---
+  duration_ms: 4.142075
+  type: 'test'
+  ...
+# Subtest: a genuine dataset cannot refer to a synthetic record
+ok 73 - a genuine dataset cannot refer to a synthetic record
+  ---
+  duration_ms: 0.275706
+  type: 'test'
+  ...
+# Subtest: search works offline over every text field, with filters, accents folded
+ok 74 - search works offline over every text field, with filters, accents folded
+  ---
+  duration_ms: 15.418987
+  type: 'test'
+  ...
+# Subtest: relationships run both ways and the graph links wavelengths to regions
+ok 75 - relationships run both ways and the graph links wavelengths to regions
+  ---
+  duration_ms: 2.131475
+  type: 'test'
+  ...
+# Subtest: protocols stay apart from recommendations; only an approved, reviewed recommendation is guidance
+ok 76 - protocols stay apart from recommendations; only an approved, reviewed recommendation is guidance
+  ---
+  duration_ms: 0.240069
+  type: 'test'
+  ...
+# Subtest: feasibility on the validated synthetic panel (worked out by hand)
+ok 77 - feasibility on the validated synthetic panel (worked out by hand)
+  ---
+  duration_ms: 1.334815
+  type: 'test'
+  ...
+# Subtest: missing or unvalidated measurements never give a feasibility conclusion
+ok 78 - missing or unvalidated measurements never give a feasibility conclusion
+  ---
+  duration_ms: 3.242021
+  type: 'test'
+  ...
+# Subtest: references keep their provenance; exports name synthetic records as such
+ok 79 - references keep their provenance; exports name synthetic records as such
+  ---
+  duration_ms: 1.202368
+  type: 'test'
+  ...
+# Subtest: the model gives exactly expected.json (the file the Android app is checked against)
+ok 80 - the model gives exactly expected.json (the file the Android app is checked against)
+  ---
+  duration_ms: 324.041078
+  type: 'test'
+  ...
+# Subtest: fixtures load, all marked synthetic, on a fictional device only
+ok 81 - fixtures load, all marked synthetic, on a fictional device only
+  ---
+  duration_ms: 2.266878
+  type: 'test'
+  ...
+# Subtest: energy density = I × t / 1000 from a calibrated radiometer (reference example)
+ok 82 - energy density = I × t / 1000 from a calibrated radiometer (reference example)
+  ---
+  duration_ms: 2.148707
+  type: 'test'
+  ...
+# Subtest: uncalibrated irradiance meter: energy density unavailable
+ok 83 - uncalibrated irradiance meter: energy density unavailable
+  ---
+  duration_ms: 0.303618
+  type: 'test'
+  ...
+# Subtest: absolute calibrated flat spectrum: band, blue and fraction reference values
+ok 84 - absolute calibrated flat spectrum: band, blue and fraction reference values
+  ---
+  duration_ms: 8.885722
+  type: 'test'
+  ...
+# Subtest: relative spectrum from an uncalibrated spectrometer: nothing spectral, no mEDI from lux
+ok 85 - relative spectrum from an uncalibrated spectrometer: nothing spectral, no mEDI from lux
+  ---
+  duration_ms: 3.003455
+  type: 'test'
+  ...
+# Subtest: RGB settings and lux alone never enable irradiance, spectrum or mEDI
+ok 86 - RGB settings and lux alone never enable irradiance, spectrum or mEDI
+  ---
+  duration_ms: 0.274623
+  type: 'test'
+  ...
+# Subtest: repeatability statistics (reference: 410.2, 409.1, 411.0)
+ok 87 - repeatability statistics (reference: 410.2, 409.1, 411.0)
+  ---
+  duration_ms: 0.698807
+  type: 'test'
+  ...
+# Subtest: AS7341 counts: dark correction and basic counts, relative only
+ok 88 - AS7341 counts: dark correction and basic counts, relative only
+  ---
+  duration_ms: 4.226893
+  type: 'test'
+  ...
+# Subtest: device calibration stays pending with only synthetic data
+ok 89 - device calibration stays pending with only synthetic data
+  ---
+  duration_ms: 0.649684
+  type: 'test'
+  ...
+# Subtest: comparison only under equivalent conditions
+ok 90 - comparison only under equivalent conditions
+  ---
+  duration_ms: 1.85082
+  type: 'test'
+  ...
+# Subtest: distance series are measured points only; no inverse-square assumption
+ok 91 - distance series are measured points only; no inverse-square assumption
+  ---
+  duration_ms: 3.340335
+  type: 'test'
+  ...
+# Subtest: CSV export and import round-trip every reading
+ok 92 - CSV export and import round-trip every reading
+  ---
+  duration_ms: 6.877348
+  type: 'test'
+  ...
+# Subtest: JSON export round-trips
+ok 93 - JSON export round-trips
+  ---
+  duration_ms: 2.56749
+  type: 'test'
+  ...
+# Subtest: sensor packet log: dark reference and repeats; bad packets rejected
+ok 94 - sensor packet log: dark reference and repeats; bad packets rejected
+  ---
+  duration_ms: 0.917297
+  type: 'test'
+  ...
+# Subtest: spectrum CSV import
+ok 95 - spectrum CSV import
+  ---
+  duration_ms: 0.80252
+  type: 'test'
+  ...
+# Subtest: import never invents values and forces uncalibrated sensors
+ok 96 - import never invents values and forces uncalibrated sensors
+  ---
+  duration_ms: 0.292657
+  type: 'test'
+  ...
+# Subtest: plans: 5 default distances, user distances added and sorted
+ok 97 - plans: 5 default distances, user distances added and sorted
+  ---
+  duration_ms: 5.208576
+  type: 'test'
+  ...
+# Subtest: expected.json for the Android model is current
+ok 98 - expected.json for the Android model is current
+  ---
+  duration_ms: 72.569363
+  type: 'test'
+  ...
+# Subtest: device files: provenance rules, every optical value of the test devices unavailable
+ok 99 - device files: provenance rules, every optical value of the test devices unavailable
+  ---
+  duration_ms: 0.594842
+  type: 'test'
+  ...
+1..99
+# tests 99
+# suites 0
+# pass 99
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1548.124214
