@@ -26,6 +26,7 @@
 //! - [`calc`]: which calculations the available inputs allow.
 //! - [`feasibility`]: whether a device can reproduce a protocol's optical
 //!   parameters (v0.4.0).
+//! - [`lux`]: the Lux Meter's statistics and camera estimate (v0.6.0).
 //! - [`ffi`]: the C ABI exported to WebAssembly.
 //! - [`jni`]: the same functions for Android through JNI (Android builds only).
 
@@ -43,6 +44,7 @@ pub mod feasibility;
 pub mod ffi;
 #[cfg(any(target_os = "android", feature = "jni-host"))]
 pub mod jni;
+pub mod lux;
 pub mod measure;
 pub mod modes;
 pub mod safety;
@@ -52,7 +54,7 @@ pub mod stats;
 pub mod sunrise;
 
 /// Semantic version of the core, kept in step with the app release.
-pub const VERSION: (u32, u32, u32) = (0, 5, 2);
+pub const VERSION: (u32, u32, u32) = (0, 6, 0);
 
 /// Packs a version triple into one integer: major << 16 | minor << 8 | patch.
 pub const fn packed_version() -> u32 {

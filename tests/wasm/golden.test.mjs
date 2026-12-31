@@ -33,6 +33,10 @@ const NAMES = {
   spdMelDer: 'vlp_spd_mel_der', spdMelEdi: 'vlp_spd_mel_edi', stats: 'vlp_stats', logLogFit: 'vlp_loglog_fit',
   feasWavelength: 'vlp_feas_wavelength', feasParam: 'vlp_feas_param', feasEnergy: 'vlp_feas_energy', feasOverall: 'vlp_feas_overall',
   feasEmitted: 'vlp_feas_emitted', feasRole: 'vlp_feas_role',
+  // v0.6.0 Lux Meter.
+  luxStart: 'vlp_lux_start', luxReading: 'vlp_lux_reading', luxStop: 'vlp_lux_stop', luxReset: 'vlp_lux_reset', luxClear: 'vlp_lux_clear',
+  luxGet: 'vlp_lux_get', luxFactorValid: 'vlp_lux_factor_valid', luxApplyFactor: 'vlp_lux_apply_factor', luxIntervalMs: 'vlp_lux_interval_ms',
+  luxCamera: 'vlp_lux_camera', luxCameraDefault: 'vlp_lux_camera_default', luxCalibrate: 'vlp_lux_calibrate',
 };
 const PACKED = new Set(['modeColor', 'cctToRgb', 'sunriseColor', 'measureColor', 'mix', 'scale', 'version']);
 

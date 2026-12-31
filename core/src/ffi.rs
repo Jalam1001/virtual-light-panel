@@ -462,6 +462,122 @@ pub extern "C" fn vlp_as_basic_counts(corrected: f64, again: u32, atime: u32, as
     as7341::basic_counts(corrected, again, atime, astep)
 }
 
+// ---------- v0.6.0: Lux Meter ----------
+// One meter at a time. The state calls return 1 so every export returns a number.
+
+static LUX: Mutex<crate::lux::LuxStats> = Mutex::new(crate::lux::LuxStats::new());
+
+fn with_lux<T>(f: impl FnOnce(&mut crate::lux::LuxStats) -> T) -> T {
+    let mut s = LUX.lock().unwrap_or_else(|e| e.into_inner());
+    f(&mut s)
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_lux_start() -> u32 {
+    with_lux(|s| s.start());
+    1
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_lux_reading(t: f64, v: f64) -> u32 {
+    with_lux(|s| s.reading(t, v));
+    1
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_lux_stop(t: f64) -> u32 {
+    with_lux(|s| s.stop(t));
+    1
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_lux_reset(t: f64) -> u32 {
+    with_lux(|s| s.reset(t));
+    1
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_lux_clear() -> u32 {
+    with_lux(|s| *s = crate::lux::LuxStats::new());
+    1
+}
+
+/// which: 0 running, 1 has a value, 2 latest lux, 3 min, 4 max, 5 readings,
+/// 6 covered seconds, 7 time-weighted average, 8 lux-hours; at time t (s).
+#[no_mangle]
+pub extern "C" fn vlp_lux_get(which: u32, t: f64) -> f64 {
+    with_lux(|s| match which {
+        0 => s.running() as u32 as f64,
+        1 => s.has_value() as u32 as f64,
+        2 => s.last(),
+        3 => s.min(),
+        4 => s.max(),
+        5 => s.count() as f64,
+        6 => s.covered_seconds(t),
+        7 => s.average(t),
+        8 => s.lux_hours(t),
+        _ => f64::NAN,
+    })
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_lux_factor_valid(f: f64) -> u32 {
+    crate::lux::factor_valid(f) as u32
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_lux_apply_factor(lux: f64, f: f64) -> f64 {
+    crate::lux::apply_factor(lux, f)
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_lux_interval_ms(idx: u32) -> f64 {
+    crate::lux::INTERVALS_MS.get(idx as usize).copied().unwrap_or(f64::NAN)
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_lux_camera(y: f64, exposure_s: f64, iso: f64, c: f64) -> f64 {
+    crate::lux::camera_lux(y, exposure_s, iso, c)
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_lux_camera_default() -> f64 {
+    crate::lux::DEFAULT_CAMERA_CONSTANT
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_lux_calibrate(c: f64, estimate: f64, reference: f64) -> f64 {
+    crate::lux::calibrate_constant(c, estimate, reference)
+}
+
+/// Camera frames (web app): the page writes an RGBA frame of up to 160 × 120
+/// pixels at vlp_lux_frame_ptr(), then reads its luminance.
+pub const FRAME_MAX: usize = 4 * 160 * 120;
+static FRAME: Mutex<[u8; FRAME_MAX]> = Mutex::new([0; FRAME_MAX]);
+
+#[no_mangle]
+pub extern "C" fn vlp_lux_frame_ptr() -> *mut u8 {
+    FRAME.lock().unwrap_or_else(|e| e.into_inner()).as_mut_ptr()
+}
+
+#[no_mangle]
+pub extern "C" fn vlp_lux_frame_max() -> u32 {
+    FRAME_MAX as u32
+}
+
+/// which: 0 mean linear luminance (0..1), 1 share of clipped pixels; len in bytes.
+#[no_mangle]
+pub extern "C" fn vlp_lux_frame(len: u32, which: u32) -> f64 {
+    let f = FRAME.lock().unwrap_or_else(|e| e.into_inner());
+    let n = (len as usize).min(FRAME_MAX) / 4 * 4;
+    let (y, clip) = crate::lux::frame_luminance(&f[..n]);
+    match which {
+        0 => y,
+        1 => clip,
+        _ => f64::NAN,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -475,7 +591,7 @@ mod tests {
 
     #[test]
     fn version_packs() {
-        assert_eq!(vlp_version(), 0x000502);
+        assert_eq!(vlp_version(), 0x000600);
     }
 
     #[test]

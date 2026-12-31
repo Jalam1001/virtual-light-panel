@@ -100,6 +100,20 @@ jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_feasOverall() -> i32 => ffi::v
 jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_feasEmitted(lo: f64, hi: f64) -> i32 => ffi::vlp_feas_emitted(lo, hi) as i32);
 jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_feasRole(kind: i32) -> i32 => ffi::vlp_feas_role(kind as u32) as i32);
 
+// v0.6.0: Lux Meter.
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_luxStart() -> i32 => ffi::vlp_lux_start() as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_luxReading(t: f64, v: f64) -> i32 => ffi::vlp_lux_reading(t, v) as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_luxStop(t: f64) -> i32 => ffi::vlp_lux_stop(t) as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_luxReset(t: f64) -> i32 => ffi::vlp_lux_reset(t) as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_luxClear() -> i32 => ffi::vlp_lux_clear() as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_luxGet(which: i32, t: f64) -> f64 => ffi::vlp_lux_get(which as u32, t));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_luxFactorValid(f: f64) -> i32 => ffi::vlp_lux_factor_valid(f) as i32);
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_luxApplyFactor(lux: f64, f: f64) -> f64 => ffi::vlp_lux_apply_factor(lux, f));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_luxIntervalMs(i: i32) -> f64 => ffi::vlp_lux_interval_ms(i as u32));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_luxCamera(y: f64, e: f64, iso: f64, c: f64) -> f64 => ffi::vlp_lux_camera(y, e, iso, c));
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_luxCameraDefault() -> f64 => ffi::vlp_lux_camera_default());
+jni_fn!(Java_io_github_jalam1001_vlp_core_VlpCore_luxCalibrate(c: f64, est: f64, r: f64) -> f64 => ffi::vlp_lux_calibrate(c, est, r));
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -110,7 +124,7 @@ mod tests {
 
     #[test]
     fn wrappers_match_the_c_abi() {
-        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_version(E, C), 0x000502);
+        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_version(E, C), 0x000600);
         assert_eq!(
             Java_io_github_jalam1001_vlp_core_VlpCore_modeColor(E, C, 6, 255.0, 0.0, 0.0, 1.0),
             0xff0000
@@ -132,5 +146,8 @@ mod tests {
         assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_feasParam(E, C, 4, 1, 5.0, 5.0, 1, 0.0, 6.0), 0);
         assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_feasEmitted(E, C, 300.0, 310.0), 0);
         assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_feasRole(E, C, 9), 2);
+        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_luxFactorValid(E, C, 0.0), 0);
+        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_luxCamera(E, C, 1.0, 0.01, 100.0, 4500.0), 4500.0);
+        assert_eq!(Java_io_github_jalam1001_vlp_core_VlpCore_luxIntervalMs(E, C, 0), 250.0);
     }
 }

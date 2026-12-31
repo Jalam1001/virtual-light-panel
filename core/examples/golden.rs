@@ -119,6 +119,37 @@ pub fn vlp_core_sequences() -> Vec<String> {
     sequence(&mut s, "overall: device unavailable", &[(2, vec![1.0, 4.0, 7.0]), (3, vec![3.0, 3.0, 0.0])], &ov);
     sequence(&mut s, "overall: no amount reported", &[(2, vec![1.0, 7.0]), (3, vec![0.0, 0.0])], &ov);
     sequence(&mut s, "overall: mismatched lengths", &[(2, vec![1.0, 4.0]), (3, vec![0.0])], &ov);
+    // v0.6.0 Lux Meter session: the calls run in order on one meter.
+    let lux: Vec<(&str, Vec<f64>, fn(&[f64]) -> f64)> = vec![
+        ("luxClear", vec![], |_| vlp_lux_clear() as f64),
+        ("luxGet", vec![7.0, 0.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxReading", vec![0.0, 50.0], |a| vlp_lux_reading(a[0], a[1]) as f64),
+        ("luxGet", vec![5.0, 0.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxStart", vec![], |_| vlp_lux_start() as f64),
+        ("luxReading", vec![0.0, 100.0], |a| vlp_lux_reading(a[0], a[1]) as f64),
+        ("luxReading", vec![30.0, 400.0], |a| vlp_lux_reading(a[0], a[1]) as f64),
+        ("luxReading", vec![31.0, -5.0], |a| vlp_lux_reading(a[0], a[1]) as f64),
+        ("luxGet", vec![7.0, 40.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxGet", vec![8.0, 40.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxStop", vec![40.0], |a| vlp_lux_stop(a[0]) as f64),
+        ("luxGet", vec![0.0, 50.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxGet", vec![2.0, 50.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxGet", vec![3.0, 50.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxGet", vec![4.0, 50.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxGet", vec![5.0, 50.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxGet", vec![6.0, 50.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxGet", vec![7.0, 50.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxGet", vec![8.0, 50.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxStart", vec![], |_| vlp_lux_start() as f64),
+        ("luxReading", vec![100.0, 0.0], |a| vlp_lux_reading(a[0], a[1]) as f64),
+        ("luxGet", vec![7.0, 110.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxReset", vec![110.0], |a| vlp_lux_reset(a[0]) as f64),
+        ("luxGet", vec![5.0, 120.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxGet", vec![6.0, 120.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxGet", vec![9.0, 120.0], |a| vlp_lux_get(a[0] as u32, a[1])),
+        ("luxClear", vec![], |_| vlp_lux_clear() as f64),
+    ];
+    sequence(&mut s, "Lux Meter session: 100 lx 30 s, 400 lx 10 s, stop, restart at 0 lx, reset", &[], &lux);
     s
 }
 
@@ -241,6 +272,21 @@ pub fn vlp_core_golden() -> String {
     for (lo, hi) in [(280.0, 315.0), (380.0, 410.0), (620.0, 640.0), (749.0, 760.0), (750.0, 1400.0), (500.0, 400.0)] {
         case(&mut c, "feasEmitted", &[lo, hi], vlp_feas_emitted(lo, hi) as f64);
     }
+    // v0.6.0 Lux Meter: pure functions.
+    for (y, e, iso, k) in [(1.0, 0.01, 100.0, 4500.0), (0.18, 1.0 / 120.0, 100.0, 4500.0), (0.5, 0.0, 100.0, 4500.0), (0.3, 0.02, 0.0, 4500.0), (-0.1, 0.01, 100.0, 4500.0), (0.25, 0.004, 400.0, 6750.0)] {
+        case(&mut c, "luxCamera", &[y, e, iso, k], vlp_lux_camera(y, e, iso, k));
+    }
+    for (k, est, r) in [(4500.0, 300.0, 450.0), (4500.0, 0.0, 450.0), (4500.0, 300.0, -1.0), (6750.0, 1210.0, 1000.0)] {
+        case(&mut c, "luxCalibrate", &[k, est, r], vlp_lux_calibrate(k, est, r));
+    }
+    for f in [0.0, 0.009, 0.01, 1.0, 1.25, 100.0, 100.01] {
+        case(&mut c, "luxFactorValid", &[f], vlp_lux_factor_valid(f) as f64);
+        case(&mut c, "luxApplyFactor", &[341.0, f], vlp_lux_apply_factor(341.0, f));
+    }
+    for i in 0..=8u32 {
+        case(&mut c, "luxIntervalMs", &[i as f64], vlp_lux_interval_ms(i));
+    }
+    case(&mut c, "luxCameraDefault", &[], vlp_lux_camera_default());
     let seqs = vlp_core_sequences();
     format!("{{\n  \"about\": \"Golden values from the Rust core. The WASM and Android JNI builds must return exactly these (null means NaN: the calculation is unavailable). Sequences fill the data buffers first. Regenerate with: cargo run --manifest-path core/Cargo.toml --example golden > tests/golden/core-golden.json\",\n  \"cases\": [\n{}\n  ],\n  \"sequences\": [\n{}\n  ]\n}}\n", c.join(",\n"), seqs.join(",\n"))
 }

@@ -75,6 +75,19 @@ class CoreGoldenTest {
             "feasOverall" -> VlpCore.feasOverall().toDouble()
             "feasEmitted" -> VlpCore.feasEmitted(a[0], a[1]).toDouble()
             "feasRole" -> VlpCore.feasRole(i(0)).toDouble()
+            // v0.6.0 Lux Meter.
+            "luxStart" -> VlpCore.luxStart().toDouble()
+            "luxReading" -> VlpCore.luxReading(a[0], a[1]).toDouble()
+            "luxStop" -> VlpCore.luxStop(a[0]).toDouble()
+            "luxReset" -> VlpCore.luxReset(a[0]).toDouble()
+            "luxClear" -> VlpCore.luxClear().toDouble()
+            "luxGet" -> VlpCore.luxGet(i(0), a[1])
+            "luxFactorValid" -> VlpCore.luxFactorValid(a[0]).toDouble()
+            "luxApplyFactor" -> VlpCore.luxApplyFactor(a[0], a[1])
+            "luxIntervalMs" -> VlpCore.luxIntervalMs(i(0))
+            "luxCamera" -> VlpCore.luxCamera(a[0], a[1], a[2], a[3])
+            "luxCameraDefault" -> VlpCore.luxCameraDefault()
+            "luxCalibrate" -> VlpCore.luxCalibrate(a[0], a[1], a[2])
             else -> throw IllegalArgumentException(f)
         }
     }
@@ -102,7 +115,7 @@ class CoreGoldenTest {
             checked++
         }
         assertEquals(cases.length(), checked)
-        assertEquals("0.5.2", VlpCore.versionName)
+        assertEquals("0.6.0", VlpCore.versionName)
         assertEquals(BuildConfig.VERSION_NAME.removeSuffix("-debug"), VlpCore.versionName)
     }
 

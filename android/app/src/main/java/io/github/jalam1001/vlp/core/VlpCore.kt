@@ -116,4 +116,19 @@ object VlpCore {
     const val THERMAL_CONTINUE = 0
     const val THERMAL_WARN = 1
     const val THERMAL_STOP = 2
+
+    // v0.6.0: Lux Meter (core/src/lux.rs). One meter at a time; the state calls return 1.
+    @JvmStatic external fun luxStart(): Int
+    @JvmStatic external fun luxReading(t: Double, v: Double): Int
+    @JvmStatic external fun luxStop(t: Double): Int
+    @JvmStatic external fun luxReset(t: Double): Int
+    @JvmStatic external fun luxClear(): Int
+    /** which: 0 running, 1 has a value, 2 latest, 3 min, 4 max, 5 readings, 6 covered s, 7 average, 8 lux-hours. */
+    @JvmStatic external fun luxGet(which: Int, t: Double): Double
+    @JvmStatic external fun luxFactorValid(f: Double): Int
+    @JvmStatic external fun luxApplyFactor(lux: Double, f: Double): Double
+    @JvmStatic external fun luxIntervalMs(idx: Int): Double
+    @JvmStatic external fun luxCamera(y: Double, exposureS: Double, iso: Double, c: Double): Double
+    @JvmStatic external fun luxCameraDefault(): Double
+    @JvmStatic external fun luxCalibrate(c: Double, estimate: Double, reference: Double): Double
 }
