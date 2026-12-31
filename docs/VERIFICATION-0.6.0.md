@@ -1,0 +1,69 @@
+# Verification report: Virtual Light Panel v0.6.0
+
+Branch `v0.6.0`. Date: 2026-12-31. Baseline: release v0.5.2 (current published release).
+
+This is the self-verification report for the Lux Meter build, written **before** any public release. Nothing is deployed: `main`, the live site and release v0.5.2 are unchanged, and no tag v0.6.0 exists. The front page (`web/home/`) and the new web app go live only after the branch is merged to `main`. The Android app is available as a test APK on branch `apk-drop` for a phone check before publishing.
+
+Every Android result below is from **emulators**. Every web result is from headless Chromium in GitHub Actions. No physical phone or tablet has been tested, no real light sensor or camera was read (the tests feed stand-in readings), and nothing has been calibrated.
+
+## Environment
+
+| Item | Value |
+|---|---|
+| Core and web | GitHub Actions, ubuntu-24.04, Rust stable (`wasm32-unknown-unknown`), Node 22, Playwright headless Chromium at four sizes (tablet landscape 1280 × 800, tablet portrait 800 × 1280, phone Pixel 7, desktop 1600 × 1000) |
+| Android build | GitHub Actions, ubuntu-24.04, JDK 17, Rust stable with cargo-ndk, compileSdk and targetSdk 35, minSdk 33 |
+| Emulators | Android 13 (API 33) `pixel_6` phone; Android 16 (API 36) `pixel_tablet` tablet; Android 16 (API 36) `pixel_7` phone; all Google APIs x86_64 |
+| APK | `io.github.jalam1001.vlp`, versionName 0.6.0, versionCode 600, signed with the committed key (certificate SHA-256 `497ce280…8a3e`, unchanged since v0.2.0) |
+| Local checks | Rust tests and Node tests with a locally built WASM. Playwright's browser and the Android SDK cannot be installed in the development shell, so browser and Android results are from CI only. |
+
+Evidence: branch `ci-evidence` (core, WASM and browser logs, screenshots), branches `evidence/android-api33-phone`, `evidence/android-api36-tablet`, `evidence/android-api36-phone` (unit test XML, instrumentation output, 53 screenshots each, upgrade log, signature report), branch `apk-drop` (test APK, its SHA-256 and the commit it was built from).
+
+## What changed
+
+| Part | Change |
+|---|---|
+| Rust core | New `lux` module, shared by both apps: session statistics (a reading holds until the next one; time-weighted average; minimum; maximum; lux-hours; covered time; reset keeps a running session going), calibration factor check (0.01 to 100), recording intervals, sRGB to linear, frame luminance, camera estimate E = C·Y/(t·ISO) with default C = 4500, and camera calibration from one reference reading. Exposed to the web through WASM and to Android through JNI. Same rules as Pocket Lux Meter. |
+| Web app | New Lux Meter section between Calibration and Experiments, with Measure, Source, Recordings and Settings. Light sensor through Chrome's AmbientLightSensor (needs the flag "Generic Sensor Extra Classes"; Chrome rounds to 50 lx), or the camera estimate, labelled as an estimate. Live graph, session numbers, recordings kept in the browser, CSV export. |
+| Android app | New Lux Meter section (tab on phones, rail on tablets) with the same four parts, reading the device's light sensor directly. Recordings saved as CSV in app storage, shared, or saved to Download/VirtualLightPanel/LuxMeter. |
+| Links | "Use average in Estimate" fills the lux in Calibration > Estimate for estimated melanopic EDI. "Save as a measurement" opens the Calibration reading form with the lux filled and the instrument marked as the uncalibrated light sensor (or camera estimate); nothing is saved until you tap Save. Estimate has a new "Open the lux meter" button. |
+| Front page | New hand-built page at `home/` (HTML, CSS, a little JavaScript), dark background with amber, text contrast at least 7:1. Buttons to open the web app and download the APK, a browser light-sensor check, the Chrome flag steps, a "which app to use" table and the research disclaimer. The web app stays at the site root so existing links keep working. |
+| Version | 0.5.2 → 0.6.0 in every place the version check covers. |
+
+## Results
+
+Runs on commit `b75b657` (CI and Android workflows on branch `v0.6.0`). Two later commits change only Lux Meter styles in `web/css/app.css` (sub-tabs on one line on phones, session numbers in two columns) and add this report; their runs are listed under "Runs".
+
+| Area | Test | Expected | Actual | Result |
+|---|---|---|---|---|
+| Core | Rust unit tests (jni-host), including 5 new lux tests; golden file current (version 0x000600, new lux cases and a Lux Meter session sequence) | all pass | 92 + 1 passed | PASS |
+| Web model | WASM tests: golden values and sequences (lux included), version check across all files, earlier data, model, knowledge and estimate tests | all pass | 99 passed, 0 failed | PASS |
+| Web | Browser tests: 41 earlier tests per size (all of v0.5.2) plus 8 new per size | all pass | 196 passed (49 × 4 sizes) | PASS |
+| Web, new | Section and sub-tabs; light sensor readings, statistics, recording and CSV; links to Estimate and the reading form; settings (intervals, factor check, locked while measuring); camera estimate and calibration; earlier Estimate sensor button still works | all pass | 6 tests × 4 sizes passed | PASS (stand-in sensor and camera) |
+| Front page | Title, both buttons, browser check, every text contrast at least 7:1, no sideways scrolling; visiting it does not replace the web app stored for offline use | all pass | 2 tests × 4 sizes passed | PASS |
+| Android model | JVM unit tests, including new LuxCsvTest (5 tests: header, rows, file name, metadata, numbers) | all pass | all passed | PASS |
+| Android | Instrumented tests: AppFlowTest t01 to t14 (every earlier feature), new t15 (Lux Meter: readings, statistics, graph, recordings, share and delete, links to Estimate and the reading form) and t16 (settings, factor, interval, source); CoreGoldenTest with the lux cases | all pass | 18 of 18 on each of the 3 emulators | PASS (emulator) |
+| Android | Release APK installs over the published v0.5.2 APK without uninstalling, launches, keeps data | versionName 0.6.0, same first install time | as expected on all 3; cold launch 2.1 s | PASS (emulator) |
+| Signing | Release APK certificate | same key as every release since v0.2.0 | `497ce280…8a3e` on all 3 | PASS |
+| Test APK | Direct link on `apk-drop` serves the APK built and tested by CI | HTTP 200, SHA-256 matches, versionName 0.6.0 | 200; 20.7 MB; SHA-256 `6830a929…affe` matches the published checksum (build of `b75b657`) | PASS |
+| Deployment | v0.5.2 site and release untouched | no deploy from `v0.6.0` | Pages deploy and live check run only on `main`; neither ran | PASS |
+| Hardware | A real phone's light sensor, a real camera, the Chrome flag on a real phone, the APK on the OnePlus 8 Pro or Tab A9+ | | | NOT TESTED |
+| Live site | Front page and web app at the published address | | not deployed yet | NOT TESTED |
+
+The test APK on `apk-drop` is rebuilt on every push to this branch. Its `commit.txt` and `.sha256` say which build it is.
+
+### Runs
+
+| Workflow | Commit | Result |
+|---|---|---|
+| CI and Pages | `b75b657` | success, 196 browser tests passed |
+| Android | `b75b657` (run 52870903740) | success: build, 3 emulators, test APK |
+| CI and Pages, Android | latest commit on `v0.6.0` (styles and this report) | filled in below once finished |
+
+## Open defects
+
+None found by the tests. Two things are known limits rather than defects: Chrome rounds the browser light sensor to 50 lx steps, and the camera reading is an estimate until it is calibrated against a real reading. Both are shown in the app.
+
+## What needs Javed
+
+1. Install the test APK on a phone, open Lux Meter, Start, and see a live lux value from the phone's own sensor.
+2. After his pass and his yes: `v0.6.0` is merged to `main`, which deploys the front page and the web app; then he publishes release v0.6.0 from the short publish link.
