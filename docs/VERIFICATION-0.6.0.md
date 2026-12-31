@@ -44,7 +44,7 @@ Runs on commit `b75b657` (CI and Android workflows on branch `v0.6.0`). Two late
 | Android | Instrumented tests: AppFlowTest t01 to t14 (every earlier feature), new t15 (Lux Meter: readings, statistics, graph, recordings, share and delete, links to Estimate and the reading form) and t16 (settings, factor, interval, source); CoreGoldenTest with the lux cases | all pass | 18 of 18 on each of the 3 emulators | PASS (emulator) |
 | Android | Release APK installs over the published v0.5.2 APK without uninstalling, launches, keeps data | versionName 0.6.0, same first install time | as expected on all 3; cold launch 2.1 s | PASS (emulator) |
 | Signing | Release APK certificate | same key as every release since v0.2.0 | `497ce280…8a3e` on all 3 | PASS |
-| Test APK | Direct link on `apk-drop` serves the APK built and tested by CI | HTTP 200, SHA-256 matches, versionName 0.6.0 | 200; 20.7 MB; SHA-256 `6830a929…affe` matches the published checksum (build of `b75b657`) | PASS |
+| Test APK | Direct link on `apk-drop` serves the APK built and tested by CI | HTTP 200, SHA-256 matches, versionName 0.6.0 | 200; 20.7 MB; SHA-256 `ada72489…d030` matches the published checksum (build of `be1b311`) | PASS |
 | Deployment | v0.5.2 site and release untouched | no deploy from `v0.6.0` | Pages deploy and live check run only on `main`; neither ran | PASS |
 | Hardware | A real phone's light sensor, a real camera, the Chrome flag on a real phone, the APK on the OnePlus 8 Pro or Tab A9+ | | | NOT TESTED |
 | Live site | Front page and web app at the published address | | not deployed yet | NOT TESTED |
@@ -57,7 +57,8 @@ The test APK on `apk-drop` is rebuilt on every push to this branch. Its `commit.
 |---|---|---|
 | CI and Pages | `b75b657` | success, 196 browser tests passed |
 | Android | `b75b657` (run 52870903740) | success: build, 3 emulators, test APK |
-| CI and Pages, Android | latest commit on `v0.6.0` (styles and this report) | filled in below once finished |
+| CI and Pages | `be1b311` (styles and this report) | success, 196 browser tests passed |
+| Android | `be1b311` (run 52872982159) | success: build, 18 of 18 on all 3 emulators, upgrade over v0.5.2 PASS, same key, test APK |
 
 ## Open defects
 
