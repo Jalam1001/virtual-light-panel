@@ -702,4 +702,125 @@ class AppFlowTest {
         }
         compose.onNodeWithTag("e-link-uprtek").performScrollTo().assertExists()
     }
+
+    /** v0.6.0: Lux Meter: live lux, statistics from the core, a saved session, settings, and the links to Estimate and Measure. Readings are pushed by the test (no real light). */
+    @Test fun t15_luxMeter() {
+        val ma = main()
+        onMain { app.lux.resetForTests(); app.lux.useHardware = false; ma.section = Section.LUXMETER; ma.luxSub = "measure" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("tab-luxmeter").assertExists()
+        compose.onNodeWithTag("lx-lux").assertTextEquals("–")
+        compose.onNodeWithTag("lx-badge").assertTextEquals("Not calibrated")
+        shot("60-lux-ready")
+        compose.onNodeWithTag("lx-start").performClick()
+        compose.waitForIdle()
+        assertTrue(onMain { app.lux.measuring })
+        onMain { app.lux.onReading(120.0) }
+        compose.waitForIdle()
+        compose.onNodeWithTag("lx-lux").assertTextEquals("120.0")
+        Thread.sleep(1200)
+        onMain { app.lux.onTick(); app.lux.onReading(400.0) }
+        Thread.sleep(800)
+        onMain { app.lux.onTick() }
+        compose.waitForIdle()
+        compose.onNodeWithTag("lx-lux").assertTextEquals("400.0")
+        shot("61-lux-measuring")
+        compose.onNodeWithTag("lx-stop").performClick()
+        compose.waitForIdle()
+        assertFalse(onMain { app.lux.measuring })
+        compose.onNodeWithTag("lx-min").performScrollTo().assertTextEquals("120.0 lx")
+        compose.onNodeWithTag("lx-max").performScrollTo().assertTextEquals("400.0 lx")
+        // The average is time-weighted by the core: between the two readings, nearer 120 (held longer).
+        val avg = onMain { app.lux.averageLux() }
+        assertTrue("average $avg", avg > 150 && avg < 300)
+        assertEquals(onMain { VlpCore.luxGet(7, app.lux.now()) }, avg, 1e-9)
+        compose.onNodeWithTag("lx-avg").performScrollTo().assertTextEquals("${io.github.jalam1001.vlp.ui.LuxState.fmtLux(avg)} lx")
+        compose.onNodeWithTag("lx-count").performScrollTo().assertTextContains("2 (shown every 1 s)", substring = true)
+        shot("62-lux-stopped")
+
+        // The stopped session is saved with its CSV in Pocket Lux Meter's format.
+        val recs = onMain { app.lux.recordings.list() }
+        assertEquals(1, recs.size)
+        val csv = onMain { app.lux.recordings.file(recs[0].name)!!.readText() }
+        assertTrue(csv.contains(io.github.jalam1001.vlp.data.LuxCsv.HEADER))
+        assertTrue(csv.contains("# app: Virtual Light Panel"))
+        assertTrue(csv.lines().any { it.endsWith(",light_sensor") })
+        onMain { ma.luxSub = "recordings" }
+        compose.waitForIdle()
+        assertEquals(1, compose.onAllNodesWithTag("lx-rec").fetchSemanticsNodes().size)
+        compose.onNodeWithTag("lx-savefile").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("lx-saved").performScrollTo().assertTextContains("Download/VirtualLightPanel/LuxMeter", substring = true)
+        shot("63-lux-recordings")
+        compose.onNodeWithTag("lx-delete").performScrollTo().performClick()
+        compose.onNodeWithTag("lx-delete-yes").performClick()
+        compose.waitForIdle()
+        assertEquals(0, compose.onAllNodesWithTag("lx-rec").fetchSemanticsNodes().size)
+
+        // Use the average in Estimate: filled in and labelled, melanopic EDI from the same core.
+        onMain { ma.luxSub = "measure" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("lx-use-estimate").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(Section.CALIBRATION, onMain { ma.section })
+        assertEquals("estimate", onMain { ma.calSub })
+        compose.onNodeWithTag("e-from-lux").performScrollTo().assertTextContains("From Lux Meter: average of", substring = true)
+        compose.onNodeWithTag("e-edi").performScrollTo().assertTextContains("lx (range", substring = true)
+        shot("64-lux-to-estimate")
+        compose.onNodeWithTag("e-open-lux").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(Section.LUXMETER, onMain { ma.section })
+
+        // Save as a measurement: the existing reading form, filled in, saved only on Save.
+        val before = onMain { ma.mstate.measurements.size }
+        compose.onNodeWithTag("lx-use-measure").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("mf-prefill").assertTextContains("Filled in from the Lux Meter", substring = true)
+        assertEquals(before, onMain { ma.mstate.measurements.size })
+        shot("65-lux-to-measure-form")
+        compose.onNodeWithTag("mf-save").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(before + 1, onMain { ma.mstate.measurements.size })
+        val m = onMain { ma.mstate.measurements.first() }
+        assertEquals("android-light-sensor", m.instrument.type)
+        assertEquals("uncalibrated", m.instrument.calibrationStatus)
+        assertEquals(Math.round(avg * 10) / 10.0, m.readings.first().values.first(), 1e-9)
+        assertTrue(m.notes.contains("Lux Meter, average of"))
+        onMain { app.lux.useHardware = true }
+    }
+
+    /** v0.6.0: Lux Meter settings: interval choices, factor checked and applied, locked while measuring; Source shows the sensor. */
+    @Test fun t16_luxMeterSettingsAndSource() {
+        val ma = main()
+        onMain { app.lux.resetForTests(); app.lux.useHardware = false; ma.section = Section.LUXMETER; ma.luxSub = "settings" }
+        compose.waitForIdle()
+        assertEquals(listOf(250L, 500L, 1000L, 2000L, 5000L, 10000L, 30000L, 60000L), onMain { app.lux.intervals })
+        compose.onNodeWithTag("lx-factor").performTextReplacement("0")
+        compose.onNodeWithTag("lx-applyf").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("lx-factor-msg").assertTextContains("from 0.01 to 100", substring = true)
+        compose.onNodeWithTag("lx-factor").performTextReplacement("2")
+        compose.onNodeWithTag("lx-applyf").performClick()
+        compose.waitForIdle()
+        assertEquals(2.0, onMain { app.lux.factor }, 0.0)
+        shot("66-lux-settings")
+        onMain { ma.luxSub = "measure" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("lx-badge").assertTextEquals("Factor ×2")
+        compose.onNodeWithTag("lx-start").performClick()
+        onMain { app.lux.onReading(150.0) }
+        compose.waitForIdle()
+        compose.onNodeWithTag("lx-lux").assertTextEquals("300.0")
+        assertFalse(onMain { app.lux.setFactor(3.0) })
+        onMain { ma.luxSub = "settings" }
+        compose.waitForIdle()
+        compose.onNodeWithTag("lx-lockmsg").assertExists()
+        onMain { app.lux.stop(); app.lux.setFactor(1.0) }
+        onMain { ma.luxSub = "source" }
+        compose.waitForIdle()
+        val hasSensor = onMain { (ma.getSystemService(android.content.Context.SENSOR_SERVICE) as android.hardware.SensorManager).getDefaultSensor(android.hardware.Sensor.TYPE_LIGHT) != null }
+        if (hasSensor) compose.onNodeWithTag("lx-sensor-name").performScrollTo().assertExists() else compose.onNodeWithTag("lx-nosensor").assertExists()
+        shot("67-lux-source")
+        onMain { app.lux.resetForTests(); app.lux.useHardware = true }
+    }
 }

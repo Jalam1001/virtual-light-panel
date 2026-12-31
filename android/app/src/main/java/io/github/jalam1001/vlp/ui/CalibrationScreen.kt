@@ -292,7 +292,7 @@ fun ReadingForm(act: MainActivity, f: PendingForm) {
     var ambient by remember(f) { mutableStateOf<Double?>(null) }
     var temp by remember(f) { mutableStateOf<Double?>(null) }
     var hum by remember(f) { mutableStateOf<Double?>(null) }
-    var notes by remember(f) { mutableStateOf("") }
+    var notes by remember(f) { mutableStateOf(f.notes) }
     var msg by remember(f) { mutableStateOf("") }
     var spectrum by remember(f) { mutableStateOf<MeasureFiles.SpectrumData?>(null) }
     var spectrumName by remember(f) { mutableStateOf("") }
@@ -310,7 +310,8 @@ fun ReadingForm(act: MainActivity, f: PendingForm) {
             Text("${ms.profile(f.step?.let { plan?.profileId } ?: ms.extras.profileId)?.name ?: "No device"} · ${Conditions.text(f.stimulus, f.geometry)} · ${f.stimulus.durationS?.let { "${jsNum(it)} s" } ?: "—"} · light ${f.ended} · ${f.instrument.displayName} (${f.instrument.calibrationStatus})",
                 style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("mf-summary"))
             if (f.step != null && plan != null) Note("Run step ${f.step.index + 1} of ${f.step.total}. Enter ${plan.repeats} repeated readings.", modifier = Modifier.testTag("mf-plan"))
-            if (f.sensorLux != null) Hint("Prefilled from this device's light sensor during the light (uncalibrated).")
+            if (f.prefillNote != null) Note(f.prefillNote, Ok, modifier = Modifier.testTag("mf-prefill"))
+            else if (f.sensorLux != null) Hint("Prefilled from this device's light sensor during the light (uncalibrated).")
             rows.forEachIndexed { i, r ->
                 VCard {
                     Choice("Quantity", MeasureModel.QUANTITIES.map { (k, v) -> k to v.first }, r.quantity, "mf-q$i") { q -> r.quantity = q; r.unit = MeasureModel.QUANTITIES[q]!!.second }

@@ -443,14 +443,17 @@
             <label class="row" for="lx-wake"><span class="lbl">Keep the screen on</span></label>
             <select id="lx-wake"><option value="1">On</option><option value="0">Off</option></select>
             <label class="row" for="lx-factor"><span class="lbl">Calibration factor (light sensor)</span></label>
-            <div class="inline lx-inrow"><input id="lx-factor" type="text" inputmode="decimal" value="1.0" autocomplete="off"><button id="lx-applyf" class="primary">Apply</button><button id="lx-resetf">Use 1.0</button></div>
+            <input id="lx-factor" class="lx-field" type="text" inputmode="decimal" value="1.0" autocomplete="off">
+            <div class="lx-btns two"><button id="lx-applyf" class="primary">Apply</button><button id="lx-resetf">Use 1.0</button></div>
             <p class="hint">Shown lux = sensor lux × factor (0.01 to 100). Leave it at 1.0 unless you have compared this device with a calibrated lux meter: factor = meter reading ÷ this app's reading.</p>
             <p class="warn" id="lx-lockmsg" hidden>Stop measuring to change these settings.</p>
           </div>
           <div class="card">
             <h2>Camera calibration</h2>
             <p class="desc">Measure with the camera estimate, hold a reference (the Android app or a lux meter) at the same spot, then type its reading.</p>
-            <div class="inline lx-inrow"><input id="lx-refl" type="text" inputmode="decimal" placeholder="lux" autocomplete="off"><button id="lx-calib" class="primary">Calibrate</button><button id="lx-calreset">Use default</button></div>
+            <label class="row" for="lx-refl"><span class="lbl">Reference reading (lux)</span></label>
+            <input id="lx-refl" class="lx-field" type="text" inputmode="decimal" placeholder="for example 500" autocomplete="off">
+            <div class="lx-btns two"><button id="lx-calib" class="primary">Calibrate</button><button id="lx-calreset">Use default</button></div>
             <p class="desc" id="lx-calstat">Status: not calibrated</p>
           </div>
           <div class="card">

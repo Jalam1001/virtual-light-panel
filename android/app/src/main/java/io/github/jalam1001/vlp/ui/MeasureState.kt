@@ -59,6 +59,9 @@ data class PendingForm(
     val sensorLux: Double? = null,
     val legacyRecordId: String? = null,
     val entry: String = "manual",
+    /** v0.6.0: notes and a line shown at the top when the Lux Meter filled the form in. */
+    val notes: String = "",
+    val prefillNote: String? = null,
 )
 
 /** Device profiles, measurements, the run plan and the reading form. */

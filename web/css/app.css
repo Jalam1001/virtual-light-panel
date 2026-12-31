@@ -257,8 +257,8 @@ ul.feas-notes { padding-left: 18px; }
 .lx-otext { font-size: 0.88rem; color: var(--text); }
 .lx-otext:empty { display: none; }
 #tab-luxmeter button.wide { width: 100%; margin-top: 10px; }
-.lx-inrow { margin-top: 8px; }
-.lx-inrow input { width: 6.5em; flex: none; font-family: var(--mono); }
+input.lx-field { display: block; width: 100%; margin-top: 6px; font-family: var(--mono); }
+#tab-luxmeter .lx-btns.two { margin-top: 10px; }
 .lx-rec { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); margin-top: 10px; }
 .lx-rec .t { font-weight: 700; }
 .lx-rec .m { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }

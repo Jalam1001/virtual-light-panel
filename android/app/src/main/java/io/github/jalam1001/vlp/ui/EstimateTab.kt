@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.foundation.border
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -42,6 +44,11 @@ fun EstimateTab(act: MainActivity) {
     var lux by remember { mutableStateOf<Double?>(null) }
     var reading by remember { mutableStateOf(false) }
     var sensorMsg by remember { mutableStateOf("") }
+    var fromLux by remember { mutableStateOf("") }
+    // v0.6.0: an average sent from the Lux Meter.
+    LaunchedEffect(act.estimateFromLux) {
+        act.estimateFromLux?.let { (v, text) -> lux = v; fromLux = text; sensorMsg = ""; act.estimateFromLux = null }
+    }
     val sm = remember { act.getSystemService(Context.SENSOR_SERVICE) as? SensorManager }
     val light = remember { sm?.getDefaultSensor(Sensor.TYPE_LIGHT) }
 
@@ -65,6 +72,7 @@ fun EstimateTab(act: MainActivity) {
             else {
                 val mean = got.average()
                 lux = Math.round(mean * 10) / 10.0
+                fromLux = ""
                 sensorMsg = "Read ${got.size} value${if (got.size == 1) "" else "s"} in 2 s from ${light.name}; average ${Estimate.fmt(mean)} lx. The sensor is not calibrated."
             }
             reading = false
@@ -85,11 +93,14 @@ fun EstimateTab(act: MainActivity) {
                 Box(Modifier.weight(1f)) { NumberField("G", g, 0, 255, "e-g") { g = it } }
                 Box(Modifier.weight(1f)) { NumberField("B", b, 0, 255, "e-b") { b = it } }
             }
-            DecimalField("Illuminance at your eye (lux)", lux, "e-lux") { lux = it?.takeIf { v -> v >= 0 } }
+            DecimalField("Illuminance at your eye (lux)", lux, "e-lux") { lux = it?.takeIf { v -> v >= 0 }; fromLux = "" }
+            if (fromLux.isNotEmpty()) Text(fromLux, color = io.github.jalam1001.vlp.ui.theme.Ok, style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.border(1.dp, io.github.jalam1001.vlp.ui.theme.Ok, androidx.compose.foundation.shape.RoundedCornerShape(8.dp)).padding(horizontal = 10.dp, vertical = 6.dp).testTag("e-from-lux"))
             if (light != null) {
                 Button(onClick = { sensorMsg = "Reading…"; reading = true }, enabled = !reading, modifier = Modifier.testTag("e-sensor")) { Text("Read the light sensor") }
                 Hint("Hold this phone where your eyes would be, screen facing the light (the sensor is at the top front of most phones), then tap. If this phone is also showing the light, use a second phone or type a reading.")
             } else Hint("This device has no light sensor. Type a lux reading from another phone or a light meter.")
+            OutlinedButton(onClick = { act.section = Section.LUXMETER }, modifier = Modifier.testTag("e-open-lux")) { Text("Open the lux meter") }
             if (sensorMsg.isNotEmpty()) Text(sensorMsg, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("e-sensor-msg"))
             ValueRow("Melanopic DER (factor)", res.der?.let { "${Estimate.fmt(it.n)} (range ${Estimate.fmt(it.lo)} to ${Estimate.fmt(it.hi)})${if (source == "daylight") ", D65 by definition; real daylight varies" else ", modelled"}" } ?: "unavailable (black)", valueTag = "e-der")
             ValueRow("Illuminance you entered", res.lux?.let { "${Estimate.fmt(it)} lx (not calibrated)" } ?: "not entered")

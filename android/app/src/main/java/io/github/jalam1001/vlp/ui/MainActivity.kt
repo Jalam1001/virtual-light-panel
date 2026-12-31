@@ -48,6 +48,8 @@ import io.github.jalam1001.vlp.session.SessionActivity
 import io.github.jalam1001.vlp.ui.theme.Bg
 import io.github.jalam1001.vlp.ui.theme.Muted
 import io.github.jalam1001.vlp.ui.theme.VlpTheme
+import io.github.jalam1001.vlp.data.LuxRecordings
+import io.github.jalam1001.vlp.data.Instrument
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId
@@ -58,6 +60,7 @@ enum class Section(val key: String, val label: String, val short: String, val ic
     PROTOCOLS("protocols", "Protocols", "Protocols", VIcons.ListAlt),
     PANEL("panel", "Light Panel", "Panel", VIcons.Sun),
     CALIBRATION("calibration", "Calibration", "Calibration", VIcons.Gauge),
+    LUXMETER("luxmeter", "Lux Meter", "Lux Meter", VIcons.Lux),
     EXPERIMENTS("experiments", "Experiments", "Experiments", VIcons.Flask),
     SETTINGS("settings", "Settings", "Settings", VIcons.Gear),
 }
@@ -75,6 +78,10 @@ class MainActivity : ComponentActivity() {
     lateinit var mstate: MeasureState
         private set
     var calSub by mutableStateOf("measure")
+    var luxSub by mutableStateOf("measure")
+    /** v0.6.0: a Lux Meter average on its way to Calibration > Estimate (lux, where it came from). */
+    var estimateFromLux by mutableStateOf<Pair<Double, String>?>(null)
+    val lux: LuxState get() = (application as VlpApp).lux
     var expSub by mutableStateOf("dashboard")
     lateinit var kb: KbState
         private set
@@ -251,6 +258,56 @@ class MainActivity : ComponentActivity() {
         saveLauncher.launch(c.first)
     }
 
+    // ---------- v0.6.0: Lux Meter links ----------
+
+    private fun luxAverage(): Double? = lux.averageLux().takeIf { it.isFinite() }?.let { Math.round(it * 10) / 10.0 }
+
+    /** Puts the Lux Meter average into Calibration > Estimate without an instrument and opens it. */
+    fun useLuxInEstimate() {
+        val v = luxAverage() ?: return
+        estimateFromLux = v to "From Lux Meter: average of ${LuxState.longTime(lux.coveredSeconds())}"
+        section = Section.CALIBRATION
+        calSub = "estimate"
+    }
+
+    /** Opens the existing reading form with the Lux Meter average filled in; nothing is saved until Save. */
+    fun saveLuxAsMeasurement() {
+        val v = luxAverage() ?: return
+        val req = state.measurementRequest()
+        val t = MeasureModel.TARGETS.firstOrNull { it.id == req.target } ?: MeasureModel.TARGETS[3]
+        val hw = if (req.hwBrightness < 0) null else req.hwBrightness
+        val time = LuxState.longTime(lux.coveredSeconds())
+        mstate.form = PendingForm(
+            stimulus = mstate.stimulusFrom(t.key, req.custom, req.intensity, hw, null),
+            geometry = mstate.geometry(),
+            instrument = Instrument("android-light-sensor", null, "light sensor (Lux Meter)", null, "uncalibrated", null, null),
+            ended = "measured with the Lux Meter",
+            sensorLux = v,
+            notes = "Lux Meter, average of $time.",
+            prefillNote = "Filled in from the Lux Meter: average of $time from this device's light sensor (uncalibrated). Check it and tap Save.",
+        )
+        section = Section.CALIBRATION
+        calSub = "measure"
+    }
+
+    fun shareLuxRecording(name: String) {
+        val f = lux.recordings.file(name) ?: return
+        val uri = FileProvider.getUriForFile(this, "$packageName.files", f)
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/csv"
+            putExtra(Intent.EXTRA_STREAM, uri)
+            putExtra(Intent.EXTRA_SUBJECT, f.name)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        startActivity(Intent.createChooser(send, "Share ${f.name}"))
+    }
+
+    /** Copies a recording to Download/VirtualLightPanel/LuxMeter; returns a line for the screen. */
+    fun saveLuxRecording(name: String): String {
+        val f = lux.recordings.file(name) ?: return "That recording is gone."
+        return LuxRecordings.saveToDownloads(this, f)?.let { "Saved to $it" } ?: "The file could not be saved to Downloads."
+    }
+
     @Composable
     private fun App() {
         val wide = LocalConfiguration.current.screenWidthDp >= 600
@@ -318,6 +375,7 @@ class MainActivity : ComponentActivity() {
                 Section.PROTOCOLS -> ProtocolsScreen(this@MainActivity)
                 Section.PANEL -> PanelScreen(this@MainActivity, state)
                 Section.CALIBRATION -> CalibrationScreen(this@MainActivity, state)
+                Section.LUXMETER -> LuxMeterScreen(this@MainActivity)
                 Section.EXPERIMENTS -> ExperimentsScreen(this@MainActivity, state)
                 Section.SETTINGS -> SettingsScreen(this@MainActivity, state)
             }

@@ -75,4 +75,18 @@ object VIcons {
         }
         circle(12f, 12f, 6f)
     }
+
+    /** v0.6.0 Lux Meter: a small sun over a meter scale. */
+    val Lux = icon("lux") {
+        circle(12f, 9f, 3.5f)
+        for (k in 0 until 8) {
+            val a = Math.PI * k / 4
+            moveTo(12f + 5.5f * cos(a).toFloat(), 9f + 5.5f * sin(a).toFloat())
+            lineTo(12f + 7.5f * cos(a).toFloat(), 9f + 7.5f * sin(a).toFloat())
+        }
+        moveTo(4f, 20.5f); lineTo(20f, 20.5f)
+        moveTo(6f, 20.5f); lineTo(6f, 18.5f)
+        moveTo(12f, 20.5f); lineTo(12f, 18f)
+        moveTo(18f, 20.5f); lineTo(18f, 18.5f)
+    }
 }
