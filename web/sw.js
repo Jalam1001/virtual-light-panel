@@ -66,16 +66,27 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   const url = new URL(req.url);
-  const networkFirst = req.mode === 'navigate' || url.pathname.endsWith('/version.json') || url.pathname.endsWith('/index.html');
+  // v0.6.0: the front page (home/) is its own page; only the app's own page is stored as index.html.
+  const root = new URL('./', self.registration.scope).pathname;
+  const appPage = url.pathname === root || url.pathname === `${root}index.html`;
+  const nav = req.mode === 'navigate';
+  if (nav && !appPage) {
+    e.respondWith(fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+      return res;
+    }).catch(() => caches.match(req, { ignoreSearch: true })));
+    return;
+  }
+  const networkFirst = nav || url.pathname.endsWith('/version.json') || url.pathname.endsWith('/index.html');
   if (networkFirst) {
     e.respondWith(
       fetch(req).then((res) => {
         if (res.ok) {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req.mode === 'navigate' ? 'index.html' : req, copy));
+          caches.open(CACHE).then((c) => c.put(nav ? 'index.html' : req, copy));
         }
         return res;
-      }).catch(() => caches.match(req.mode === 'navigate' ? 'index.html' : req, { ignoreSearch: true })),
+      }).catch(() => caches.match(nav ? 'index.html' : req, { ignoreSearch: true })),
     );
     return;
   }

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0f12">
+<meta name="description" content="Virtual Light Panel turns an ordinary phone, tablet or monitor into a programmable light panel for light research: six lighting modes, measurement and calibration, a source-checked light and biology database, and a lux meter. Web app and Android app.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Virtual Light Panel: your screen as a light instrument</title>
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap herogrid">
+    <div>
+      <p class="kicker">Light research on the devices you already own</p>
+      <h1>Virtual Light Panel</h1>
+      <p class="lead">Turn a phone, tablet or monitor into a programmable light panel. Shine steady, measured light, look up what the research says about it, and now measure the light around you with the built-in lux meter.</p>
+      <div class="ctas">
+        <a class="cta a" id="open-app" href="../">Open the web app</a>
+        <a class="cta b" id="get-apk" href="https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk">Download the Android app (APK)</a>
+      </div>
+      <p class="small">The web app runs in your browser with nothing to install. The Android app (Android 13 and later) adds hardware screen brightness and reads the phone's light sensor directly. Both work offline, with no account and nothing sent anywhere.</p>
+    </div>
+    <div class="panel-art" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6dc"/><stop offset=".45" stop-color="#ffb547"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+          <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1cf"/><stop offset="1" stop-color="#ffb547"/></linearGradient>
+        </defs>
+        <circle cx="150" cy="150" r="146" fill="url(#glow)" opacity=".35"/>
+        <rect x="78" y="40" width="144" height="220" rx="22" fill="#161a20" stroke="#e9edf2" stroke-width="5"/>
+        <rect x="92" y="62" width="116" height="176" rx="10" fill="url(#screen)"/>
+        <g stroke="#ffb547" stroke-width="9" stroke-linecap="round"><path d="M40 150h22M238 150h22M58 70l16 14M226 216l16 14M58 230l16-14M226 84l16-14"/></g>
+        <text x="150" y="160" text-anchor="middle" font-size="34" font-weight="800" fill="#1a1206" font-family="system-ui, sans-serif">lux</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card new" id="new">
+    <p class="tag">New in v0.6.0</p>
+    <h2>A lux meter, in both apps</h2>
+    <p>The Lux Meter section shows live lux, a graph, minimum, maximum, time-weighted average and lux-hours, and saves each session as a CSV file. One tap sends the average to the melanopic EDI estimate, or into a measurement record.</p>
+    <p id="check" class="big-line">Checking your browser…</p>
+    <p id="check-more" class="small"></p>
+  </section>
+
+  <section class="features">
+    <div class="feat"><h3>Six light modes</h3><p>Daylight white, blue-enriched, sunrise, evening amber, and experimental green and red, all full screen with a timer and an intensity limit.</p></div>
+    <div class="feat"><h3>Measure and calibrate</h3><p>Record what a light meter or spectrometer reads, run distance and brightness series, and keep device profiles.</p></div>
+    <div class="feat"><h3>Light and biology database</h3><p>136 publications checked at their sources, with effects, published exposure protocols and evidence levels, from UV to infrared.</p></div>
+    <div class="feat"><h3>Lux meter</h3><p>The phone's light sensor in the Android app; the browser's sensor or a camera estimate in the web app. Clearly labelled as uncalibrated.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Which app to use</h2>
+    <table>
+      <tr><th scope="row">Light modes and sessions</th><td>Both</td></tr>
+      <tr><th scope="row">Hardware screen brightness</th><td>Android app</td></tr>
+      <tr><th scope="row">Lux meter, light sensor</th><td>Android app; Chrome after one setting</td></tr>
+      <tr><th scope="row">Lux meter, camera estimate</th><td>Web app, Chrome on Android</td></tr>
+      <tr><th scope="row">Knowledge base and protocols</th><td>Both</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Turn the light sensor on in Chrome</h2>
+    <ol class="steps">
+      <li>Type <code>chrome://flags</code> in the address bar</li>
+      <li>Search for <b>Generic Sensor Extra Classes</b> and set it to <b>Enabled</b></li>
+      <li>Tap <b>Relaunch</b>, then open the web app and its Lux Meter</li>
+    </ol>
+    <p class="small">Chrome rounds the sensor to steps of 50 lux. Without the setting, the web app's Lux Meter can use the back camera as an estimate instead.</p>
+  </section>
+
+  <section class="card">
+    <h2>What the numbers mean</h2>
+    <p>Virtual Light Panel is a research instrument, not a medical device. It makes no therapeutic claim and does not replace prescribed treatment. Screens are not calibrated light sources, phone light sensors are not calibrated meters, and an ordinary display cannot produce useful ultraviolet or infrared light. The apps label every estimate as an estimate and never invent a measurement.</p>
+  </section>
+
+  <section class="card">
+    <h2>Private by design</h2>
+    <p>No account, no server, no tracking. The Android app has no internet permission. The web app keeps its data in your browser until you export or delete it, and its calculations run on your device in WebAssembly.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><a href="https://github.com/Jalam1001/virtual-light-panel">Source code on GitHub</a> · <a href="https://github.com/Jalam1001/virtual-light-panel/releases/latest">Release notes</a> · <span id="ver">Version 0.6.0</span></p>
+  <p class="small">Idea, requirements and testing: Javed. Built with Claude (Anthropic). The lux meter comes from <a href="https://jalam1001.github.io/pocket-lux-meter/">Pocket Lux Meter</a>.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
