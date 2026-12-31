@@ -211,7 +211,7 @@ test('full screen is requested when a session starts', async ({ page }) => {
 test('every section is live; the knowledge base reports the bundled scientific dataset; references are listed', async ({ page }) => {
   await open(page, { clock: false });
   await expect(page.locator('html[data-kb-ready="1"]')).toHaveCount(1, { timeout: 20_000 });
-  await expect(page.locator('.tabs button')).toHaveText(['Knowledge Base', 'Protocols', 'Light Panel', 'Calibration', 'Experiments', 'Settings']);
+  await expect(page.locator('.tabs button')).toHaveText(['Knowledge Base', 'Protocols', 'Light Panel', 'Calibration', 'Lux Meter', 'Experiments', 'Settings']);
   for (const tab of ['knowledge', 'protocols', 'calibration', 'experiments']) {
     await page.locator(`[data-tab="${tab}"]`).click();
     await expect(page.locator(`#tab-${tab} .placeholder`)).toHaveCount(0);

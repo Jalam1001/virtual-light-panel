@@ -283,7 +283,8 @@ function addReadingRow(r) {
   const unit = el('input', { className: 'ru', type: 'text', maxLength: 20, value: r.unit || M.QUANTITIES[r.quantity || 'illuminance'].unit, ariaLabel: 'Unit' });
   unit.setAttribute('list', 'units-list');
   const values = el('input', { className: 'rv', type: 'text', inputMode: 'decimal', placeholder: r.repeats ? `${r.repeats} readings, separated by commas` : 'readings, separated by commas', ariaLabel: 'Readings', value: (r.values || []).join(', ') });
-  const prov = el('select', { className: 'rp', ariaLabel: 'Provenance' }, opt('measured', 'Measured', true), opt('manufacturer', 'Manufacturer value'), opt('estimated', 'Estimated'));
+  const pv = r.provenance || 'measured';
+  const prov = el('select', { className: 'rp', ariaLabel: 'Provenance' }, opt('measured', 'Measured', pv === 'measured'), opt('manufacturer', 'Manufacturer value', pv === 'manufacturer'), opt('estimated', 'Estimated', pv === 'estimated'));
   const unc = el('input', { className: 'runc', type: 'number', step: 'any', inputMode: 'decimal', placeholder: 'Uncertainty (±, optional)', ariaLabel: 'Standard uncertainty of one reading' });
   const del = el('button', { type: 'button', className: 'quiet', textContent: 'Remove' });
   del.addEventListener('click', () => row.remove());
@@ -293,7 +294,7 @@ function addReadingRow(r) {
   return row;
 }
 
-function openForm({ stimulus, ended, step = null, as7341 = null, instrument = null }) {
+function openForm({ stimulus, ended, step = null, as7341 = null, instrument = null, prefill = null }) {
   form = { stimulus, step, as7341, spectrum: null, ended, instrument: instrument || { ...mc.instrument } };
   const p = profileById(mc.profile_id);
   const g = { distance_cm: step ? step.distance_cm : mc.distance_cm, orientation: mc.orientation, angle_deg: mc.angle_deg };
@@ -302,10 +303,10 @@ function openForm({ stimulus, ended, step = null, as7341 = null, instrument = nu
   $('#mf-plan').hidden = !step;
   if (step) $('#mf-plan').textContent = `Run step ${step.index + 1} of ${step.total}. Enter ${plan.repeats} repeated readings.`;
   $('#mf-rows').replaceChildren();
-  if (!as7341) addReadingRow(step ? { quantity: plan.quantity, unit: plan.unit, repeats: plan.repeats } : { quantity: defaultQuantity(form.instrument.type) });
+  if (!as7341) addReadingRow(prefill ? prefill.row : step ? { quantity: plan.quantity, unit: plan.unit, repeats: plan.repeats } : { quantity: defaultQuantity(form.instrument.type) });
   $('#mf-as7341').hidden = !as7341;
   if (as7341) $('#mf-as7341').textContent = `AS7341 counts attached: ${as7341.packets} reading(s), gain ${core.as.gain(as7341.again)}×, ${fmt(core.as.integrationMs(as7341.atime, as7341.astep), 4)} ms${as7341.dark ? ', with a dark reading' : ', no dark reading (counts stay raw)'}. Relative units only.`;
-  $('#mf-notes').value = '';
+  $('#mf-notes').value = prefill && prefill.notes ? prefill.notes : '';
   $('#mf-spectrum').value = '';
   $('#mf-spectrum-msg').textContent = '';
   $('#mf-msg').textContent = '';
@@ -840,7 +841,26 @@ function renderCompare() {
 // Exposed for automated tests only.
 
 // ---------- v0.5.0: estimate without an instrument ----------
+// v0.6.0: links from the Lux Meter.
+/** Puts a Lux Meter average into Estimate without an instrument and opens it. */
+export function useLuxInEstimate(lux, text) {
+  document.querySelector('.tabs button[data-tab="calibration"]')?.click();
+  showSub('calibration', 'estimate');
+  $('#e-lux').value = String(lux);
+  const n = $('#e-from-lux'); n.textContent = text; n.hidden = false;
+  renderEstimate();
+  $('#e-lux').scrollIntoView({ block: 'center' });
+}
+
+/** Opens the Measure reading form with a Lux Meter reading filled in (nothing is saved until Save). */
+export function openLuxMeasurement({ value, provenance, instrument, notes }) {
+  document.querySelector('.tabs button[data-tab="calibration"]')?.click();
+  openForm({ stimulus: currentStimulus(), ended: 'measured with the Lux Meter', instrument, prefill: { row: { quantity: 'illuminance', unit: 'lx', values: [value], provenance }, notes } });
+}
+
 function wireEstimate() {
+  $('#e-open-lux').addEventListener('click', () => document.querySelector('.tabs button[data-tab="luxmeter"]')?.click());
+  $('#e-lux').addEventListener('input', () => { $('#e-from-lux').hidden = true; });
   const sel = $('#e-source');
   sel.replaceChildren(...E.SOURCES.map((x) => el('option', { value: x.key, textContent: x.name })));
   ['#e-source', '#e-r', '#e-g', '#e-b', '#e-lux'].forEach((q) => $(q).addEventListener('input', renderEstimate));
@@ -850,7 +870,7 @@ function wireEstimate() {
     b.addEventListener('click', () => {
       try {
         const s = new window.AmbientLightSensor();
-        s.addEventListener('reading', () => { $('#e-lux').value = String(Math.round(s.illuminance * 10) / 10); s.stop(); renderEstimate(); });
+        s.addEventListener('reading', () => { $('#e-lux').value = String(Math.round(s.illuminance * 10) / 10); $('#e-from-lux').hidden = true; s.stop(); renderEstimate(); });
         s.addEventListener('error', () => { $('#e-sensor-note').textContent = 'This browser would not give the light sensor reading. Type the lux instead.'; });
         s.start();
       } catch { $('#e-sensor-note').textContent = 'This browser would not give the light sensor reading. Type the lux instead.'; }

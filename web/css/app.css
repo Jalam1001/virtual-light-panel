@@ -228,3 +228,40 @@ ul.feas-notes { padding-left: 18px; }
   table.data.stack td { display: block; border: 0; padding: 2px 0; overflow-wrap: anywhere; }
   table.data.stack td::before { content: attr(data-label) ": "; color: var(--muted); font-weight: 600; }
 }
+
+/* ---------- v0.6.0: Lux Meter ---------- */
+.lx-live { text-align: center; }
+.lx-big { font-size: clamp(4rem, 18vw, 6.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 6px; }
+.lx-unit { font-size: 1.2rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
+.lx-state { margin-top: 14px; font-weight: 600; color: var(--muted); }
+.lx-state.on { color: var(--ok); }
+.lx-state.on::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--ok); margin-right: 8px; vertical-align: -1px; }
+.lx-source { margin-top: 6px; font-size: 0.95rem; }
+.lx-badge { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 8px; background: #3a2a10; border: 1px solid #a8741f; color: #ffe2b0; font-weight: 600; font-size: 0.85rem; }
+.lx-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.lx-btns.two { grid-template-columns: 1fr 1fr; }
+.lx-btns button { width: 100%; font-size: 1rem; font-weight: 600; }
+.lx-graph { width: 100%; height: 220px; display: block; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+@media (min-width: 760px) { .lx-graph { height: 260px; } }
+.lx-stats dd { font-weight: 600; }
+.lx-stats .lx-hl { color: var(--accent); }
+#tab-luxmeter button.big + button.big { margin-top: 10px; }
+#lx-camview video { width: 100%; max-height: 220px; border-radius: 10px; background: #000; object-fit: cover; }
+.lx-opt { display: grid; grid-template-columns: 28px 1fr; column-gap: 12px; row-gap: 4px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); cursor: pointer; margin-top: 10px; }
+.lx-opt.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.lx-opt input { grid-row: span 4; width: 24px; height: 24px; accent-color: var(--accent); margin: 2px 0 0; }
+.lx-otitle { font-weight: 700; font-size: 1.02rem; }
+.lx-ostate { font-weight: 600; font-size: 0.88rem; color: var(--muted); }
+.lx-ostate.ok { color: var(--ok); }
+.lx-ostate.no { color: var(--warn); }
+.lx-otext { font-size: 0.88rem; color: var(--text); }
+.lx-otext:empty { display: none; }
+#tab-luxmeter button.wide { width: 100%; margin-top: 10px; }
+.lx-inrow { margin-top: 8px; }
+.lx-inrow input { width: 6.5em; flex: none; font-family: var(--mono); }
+.lx-rec { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); margin-top: 10px; }
+.lx-rec .t { font-weight: 700; }
+.lx-rec .m { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+.lx-recbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.lx-from { margin: 8px 0 0; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--ok); background: #10281a; color: var(--ok); font-weight: 600; font-size: 0.88rem; }
+#e-open-lux { margin-top: 10px; }

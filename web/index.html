@@ -26,6 +26,7 @@
       <button role="tab" data-tab="protocols">Protocols</button>
       <button role="tab" data-tab="panel" aria-selected="true">Light Panel</button>
       <button role="tab" data-tab="calibration">Calibration</button>
+      <button role="tab" data-tab="luxmeter">Lux Meter</button>
       <button role="tab" data-tab="experiments">Experiments</button>
       <button role="tab" data-tab="settings">Settings</button>
     </nav>
@@ -307,8 +308,10 @@
             </div>
             <label class="row" for="e-lux"><span class="lbl">Illuminance at your eye (lux)</span></label>
             <input id="e-lux" type="number" min="0" step="any" inputmode="decimal" placeholder="for example 120">
-            <p class="hint" id="e-sensor-note">A web page cannot read a phone's light sensor in most browsers. Read the lux with the Android app (Calibration, Estimate without an instrument, Read the light sensor) or any light meter app, and type it here.</p>
+            <p class="hint" id="e-sensor-note">Type a lux reading, or measure one with the Lux Meter (its light sensor needs a Chrome setting; its camera estimate works in most phone browsers) and send the average here.</p>
+            <p class="lx-from" id="e-from-lux" hidden></p>
             <button id="e-sensor" hidden>Read the light sensor</button>
+            <button id="e-open-lux">Open the lux meter</button>
             <dl class="readout" id="e-out"></dl>
             <ul class="list small" id="e-levels"></ul>
           </div>
@@ -325,6 +328,134 @@
               <li><strong>Free option:</strong> a phone's light sensor with this estimate.</li>
             </ol>
             <p class="hint">Prices were not checked; look them up before buying anything. Full reference: docs/CALIBRATION-EQUIPMENT.md in the repository.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LUX METER (v0.6.0), from Pocket Lux Meter -->
+    <section id="tab-luxmeter" class="tab" data-section="luxmeter" hidden>
+      <nav class="subtabs" role="tablist" aria-label="Lux Meter">
+        <button role="tab" data-sub="measure" aria-selected="true">Measure</button>
+        <button role="tab" data-sub="source">Source</button>
+        <button role="tab" data-sub="recordings">Recordings</button>
+        <button role="tab" data-sub="settings">Settings</button>
+      </nav>
+      <p id="lx-msg" class="warn" role="status" hidden></p>
+
+      <div class="subsec" data-subsection="measure">
+        <div class="grid">
+          <div class="card lx-live">
+            <div class="lx-big" id="lx-lux" aria-live="polite">–</div>
+            <div class="lx-unit">lux</div>
+            <div class="lx-state" id="lx-state">Ready</div>
+            <div class="lx-source" id="lx-source">Choose a source on the Source tab</div>
+            <div class="lx-badge" id="lx-badge">Not calibrated</div>
+            <div class="lx-btns">
+              <button id="lx-start" class="primary">Start</button>
+              <button id="lx-stop" class="danger" disabled>Stop</button>
+              <button id="lx-reset">Reset</button>
+            </div>
+            <p class="hint" id="lx-calhint" hidden>The camera estimate is not calibrated. Set it against one known reading in Settings for better numbers.</p>
+            <p class="warn" id="lx-nosource" hidden>Neither the light sensor nor the camera can be used in this browser. The Android app reads the phone's light sensor directly.</p>
+          </div>
+          <div class="card" id="lx-camview" hidden>
+            <h2>Camera</h2>
+            <video id="lx-video" playsinline muted></video>
+            <p class="hint" id="lx-camstat"></p>
+          </div>
+          <div class="card">
+            <h2>Lux over time</h2>
+            <canvas id="lx-graph" class="lx-graph" aria-label="Lux over time graph"></canvas>
+          </div>
+          <div class="card">
+            <h2>This session</h2>
+            <dl class="readout lx-stats">
+              <dt>Minimum</dt><dd id="lx-min">–</dd>
+              <dt>Maximum</dt><dd id="lx-max">–</dd>
+              <dt>Average (time-weighted)</dt><dd id="lx-avg" class="lx-hl">–</dd>
+              <dt>Lux-hours</dt><dd id="lx-hours">–</dd>
+              <dt>Run time</dt><dd id="lx-time">0:00</dd>
+              <dt>Readings</dt><dd id="lx-count">0</dd>
+            </dl>
+          </div>
+          <div class="card">
+            <h2>Use this reading</h2>
+            <button id="lx-use-estimate" class="primary big" disabled>Use average in Estimate</button>
+            <button id="lx-use-measure" class="big" disabled>Save as a measurement</button>
+            <p class="hint">Estimate turns the average into estimated melanopic EDI (Calibration, Estimate without an instrument). A saved measurement opens the Calibration reading form with the lux filled in and the source marked uncalibrated; you check it and tap Save.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsec" data-subsection="source" hidden>
+        <div class="grid">
+          <div class="card">
+            <h2>Light source</h2>
+            <label class="lx-opt" id="lx-opt-sensor">
+              <input type="radio" name="lx-src" value="sensor">
+              <span class="lx-otitle">Light sensor</span>
+              <span id="lx-sensor-state" class="lx-ostate">checking…</span>
+              <span class="lx-otext">Best choice: the same sensor chip the Android app reads. Readings come in steps of 50 lux.</span>
+              <span id="lx-sensor-steps" class="lx-otext" hidden>Needs Chrome, Edge or Opera with one setting on: 1. Type <code>chrome://flags</code> in the address bar. 2. Find <b>Generic Sensor Extra Classes</b> and set it to Enabled. 3. Tap Relaunch, then open this page again.</span>
+              <span id="lx-sensor-why" class="lx-otext"></span>
+            </label>
+            <button id="lx-recheck" class="wide">Check again</button>
+            <label class="lx-opt" id="lx-opt-camera">
+              <input type="radio" name="lx-src" value="camera">
+              <span class="lx-otitle">Camera estimate</span>
+              <span id="lx-camera-state" class="lx-ostate">not checked yet</span>
+              <span class="lx-otext">Back camera, with exposure time and ISO fixed by the app. Hold a sheet of white paper over the lens, or point the camera at a white card where you want the reading. <b>Estimate, not calibrated</b>; set it against one known reading in Settings.</span>
+              <span id="lx-camera-why" class="lx-otext"></span>
+            </label>
+            <button id="lx-camcheck" class="wide">Check the camera</button>
+            <button id="lx-gomeasure" class="primary big" hidden>Start measuring</button>
+          </div>
+          <div class="card">
+            <h2>This browser</h2>
+            <p class="desc" id="lx-browserinfo"></p>
+            <p class="hint">Nothing is sent anywhere. The camera picture is only used for the reading on this device and is never saved or uploaded.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsec" data-subsection="recordings" hidden>
+        <div class="card">
+          <h2>Saved sessions</h2>
+          <p class="hint">Kept in this browser only. Download a CSV to keep a session (it goes to your Downloads folder).</p>
+          <div id="lx-reclist"><p class="hint">No recordings yet.</p></div>
+          <div class="lx-btns two">
+            <button id="lx-dlall">Download all</button>
+            <button id="lx-delall" class="danger">Delete all…</button>
+          </div>
+          <p class="hint">The CSV columns are the same as Pocket Lux Meter's, with a last column that names the source (light_sensor or camera_estimate).</p>
+        </div>
+      </div>
+
+      <div class="subsec" data-subsection="settings" hidden>
+        <div class="grid">
+          <div class="card">
+            <h2>Recording</h2>
+            <label class="row" for="lx-interval"><span class="lbl">Recording interval</span></label>
+            <select id="lx-interval"></select>
+            <label class="row" for="lx-save"><span class="lbl">Save each session</span></label>
+            <select id="lx-save"><option value="1">On</option><option value="0">Off</option></select>
+            <label class="row" for="lx-wake"><span class="lbl">Keep the screen on</span></label>
+            <select id="lx-wake"><option value="1">On</option><option value="0">Off</option></select>
+            <label class="row" for="lx-factor"><span class="lbl">Calibration factor (light sensor)</span></label>
+            <div class="inline lx-inrow"><input id="lx-factor" type="text" inputmode="decimal" value="1.0" autocomplete="off"><button id="lx-applyf" class="primary">Apply</button><button id="lx-resetf">Use 1.0</button></div>
+            <p class="hint">Shown lux = sensor lux × factor (0.01 to 100). Leave it at 1.0 unless you have compared this device with a calibrated lux meter: factor = meter reading ÷ this app's reading.</p>
+            <p class="warn" id="lx-lockmsg" hidden>Stop measuring to change these settings.</p>
+          </div>
+          <div class="card">
+            <h2>Camera calibration</h2>
+            <p class="desc">Measure with the camera estimate, hold a reference (the Android app or a lux meter) at the same spot, then type its reading.</p>
+            <div class="inline lx-inrow"><input id="lx-refl" type="text" inputmode="decimal" placeholder="lux" autocomplete="off"><button id="lx-calib" class="primary">Calibrate</button><button id="lx-calreset">Use default</button></div>
+            <p class="desc" id="lx-calstat">Status: not calibrated</p>
+          </div>
+          <div class="card">
+            <h2>Device details</h2>
+            <div id="lx-details" class="small"></div>
           </div>
         </div>
       </div>

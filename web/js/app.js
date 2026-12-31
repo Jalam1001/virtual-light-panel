@@ -1,6 +1,7 @@
 import { loadCore, MODES, PROFILES, hex, unpack } from './core.js';
 import { store } from './store.js';
-import { initCalibration, __test as calTest } from './calibration.js';
+import { initCalibration, useLuxInEstimate, openLuxMeasurement, __test as calTest } from './calibration.js';
+import { initLuxMeter, __test as luxTest } from './luxmeter.js';
 import { initKnowledge, modeKnowledge, __test as kbTest } from './kbui.js';
 
 export const APP_VERSION = '0.6.0';
@@ -560,12 +561,14 @@ async function boot() {
   wireLight();
   renderAll();
   initCalibration({ core, store, appVersion: APP_VERSION, limit }).catch((e) => { console.error(e); const n = $('#cal-loading'); if (n) n.textContent = `Calibration could not start: ${e.message}`; });
+  initLuxMeter({ core, appVersion: APP_VERSION, useInEstimate: useLuxInEstimate, saveAsMeasurement: openLuxMeasurement })
+    .catch((e) => { console.error(e); const n = $('#lx-msg'); if (n) { n.textContent = `The Lux Meter could not start: ${e.message}`; n.hidden = false; } });
   initKnowledge({ core, store, appVersion: APP_VERSION, onChange: () => renderModeKnowledge() })
     .then(() => {
       renderModeKnowledge();
       // Embedding (for example in the Human Vitality monograph): ?embed=knowledge or ?embed=protocols shows that section without the app's header.
       const embed = new URLSearchParams(location.search).get('embed');
-      if (embed && ['knowledge', 'protocols', 'panel', 'calibration', 'experiments'].includes(embed)) {
+      if (embed && ['knowledge', 'protocols', 'panel', 'calibration', 'luxmeter', 'experiments'].includes(embed)) {
         document.body.classList.add('embed');
         document.querySelector(`.tabs button[data-tab="${embed}"]`)?.click();
       }
@@ -579,6 +582,6 @@ async function boot() {
 }
 
 // Exposed for automated tests only.
-window.__vlp = { cfg, get core() { return core; }, get live() { return live; }, endSession, togglePause, nudge, cal: calTest, kb: kbTest };
+window.__vlp = { cfg, get core() { return core; }, get live() { return live; }, endSession, togglePause, nudge, cal: calTest, kb: kbTest, lux: luxTest };
 
 boot();
