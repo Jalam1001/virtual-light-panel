@@ -265,3 +265,11 @@ input.lx-field { display: block; width: 100%; margin-top: 6px; font-family: var(
 .lx-recbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 .lx-from { margin: 8px 0 0; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--ok); background: #10281a; color: var(--ok); font-weight: 600; font-size: 0.88rem; }
 #e-open-lux { margin-top: 10px; }
+/* Lux Meter: four tabs on one row on a phone; statistics as label and value on one line. */
+#tab-luxmeter .subtabs { flex-wrap: nowrap; }
+#tab-luxmeter .subtabs button { flex: 1 1 auto; padding: 8px 10px; }
+.lx-stats { grid-template-columns: 1fr auto; column-gap: 16px; row-gap: 0; }
+.lx-stats dt, .lx-stats dd { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 1rem; }
+.lx-stats dt:last-of-type, .lx-stats dd:last-of-type { border-bottom: 0; }
+.lx-stats dt { color: var(--muted); }
+#lx-details .readout { grid-template-columns: auto 1fr; column-gap: 12px; }
