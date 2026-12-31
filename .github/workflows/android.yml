@@ -130,3 +130,30 @@ jobs:
           git add -A
           git commit -qm "Android evidence ${{ matrix.name }} for ${GITHUB_SHA}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/evidence/android-${{ matrix.name }}"
+
+  # v0.6.0: a test APK for the phone, published only after every emulator job
+  # passed, as a direct download on the apk-drop branch (before any release).
+  apk-drop:
+    needs: [build, emulator]
+    if: github.event_name == 'push' && github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: apks
+          path: .
+      - name: Push the release APK to apk-drop
+        run: |
+          set -e
+          V="${GITHUB_REF_NAME#v}"
+          mkdir -p drop && cp apks/app-release.apk "drop/virtual-light-panel-${V}-test.apk"
+          (cd drop && sha256sum "virtual-light-panel-${V}-test.apk" > "virtual-light-panel-${V}-test.apk.sha256")
+          echo "${GITHUB_SHA}" > drop/commit.txt
+          cd drop
+          git init -q -b apk-drop
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Test APK ${V} from ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apk-drop
+          cat "virtual-light-panel-${V}-test.apk.sha256"

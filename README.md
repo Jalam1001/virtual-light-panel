@@ -2,6 +2,7 @@
 
 A software-defined optical instrument: it turns an ordinary phone, tablet, laptop or monitor into a programmable visible-light panel for health-related lighting research, wellness and scientific experiments.
 
+**Front page:** https://jalam1001.github.io/virtual-light-panel/home/
 **Live app:** https://jalam1001.github.io/virtual-light-panel/
 **Android app:** [Download the APK](https://github.com/Jalam1001/virtual-light-panel/releases/latest/download/virtual-light-panel.apk) (Android 13 and later)
 **Status:** v0.5.0: web light generator and native Android app on the same core, with optical measurement and calibration (v0.3.0), a scientific knowledge and exposure-protocol database (v0.4.0) and now its first scientific dataset: 92 publications checked at their sources, 87 biological effects, 82 published exposure protocols and 20 proposed recommendations, 12 of them real applications by hardware, across UVC to longer-wave infrared. The records are source verified but not yet scientifically reviewed, and no device has been calibrated yet.
@@ -12,6 +13,10 @@ A software-defined optical instrument: it turns an ordinary phone, tablet, lapto
 > Research instrument, not a medical device. It makes no therapeutic claim and does not replace prescribed treatment. Ordinary displays cannot produce meaningful therapeutic ultraviolet (UVB), near-infrared or far-infrared output.
 
 The research question: *how much of the functionality of commercial health-related lighting equipment can ordinary consumer displays reproduce?* The project keeps three things apart: a perceived colour, a required optical spectrum, and a biologically effective dose.
+
+## Lux Meter (v0.6.0)
+
+Both apps have a Lux Meter section, built on [Pocket Lux Meter](https://github.com/Jalam1001/pocket-lux-meter): live lux, a graph, minimum, maximum, time-weighted average and lux-hours, with every session saved as a CSV. The APK reads the phone's light sensor; the web app reads the browser's light sensor (Chrome, Edge or Opera after turning on Generic Sensor Extra Classes in chrome://flags; 50 lux steps) or estimates lux from the back camera with a fixed exposure. The statistics run in the shared Rust core (`core/src/lux.rs`). "Use average in Estimate" sends the average to Calibration > Estimate without an instrument; "Save as a measurement" fills in the Calibration reading form. Readings are uncalibrated unless you set a calibration factor from a calibrated meter.
 
 ## What the six modes are
 

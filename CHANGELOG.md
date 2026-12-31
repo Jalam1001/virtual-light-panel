@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.6.0 (in preparation, not released): Lux Meter in both apps, front page
+
+- Lux Meter section (APK and web app), from Pocket Lux Meter: Measure (live lux, graph, minimum, maximum, time-weighted average, lux-hours, run time, readings), Source (APK: the phone's light sensor and its details; web: the browser's light sensor behind the Chrome setting Generic Sensor Extra Classes, or a camera estimate with fixed exposure), Recordings (CSV in Pocket Lux Meter's format plus a source column; share, save to Download/VirtualLightPanel/LuxMeter, delete with a confirm) and Settings (interval 0.25 to 60 s, save each session, keep the screen on, calibration factor 0.01 to 100, camera calibration on the web).
+- Core: `core/src/lux.rs` (statistics of a reading that holds until the next one, factor, camera estimate E = C·Y/(t·ISO), calibration), exported to WebAssembly and JNI; golden values and a golden session sequence checked by both builds.
+- Links: "Use average in Estimate" (Calibration, Estimate without an instrument, estimated melanopic EDI) and "Save as a measurement" (the existing reading form, filled in, uncalibrated); Estimate gets "Open the lux meter". Its own light sensor button stays.
+- Front page at `home/` (hand-built HTML, CSS and JavaScript); the web app stays at the site root so existing links and embeds keep working. The service worker keeps the app's stored page separate from the front page.
+- Tests: Rust unit tests, golden values, browser tests with test-only sensor and camera stand-ins, Android unit and emulator tests with readings pushed by the test, and the upgrade test from v0.5.2.
+- Verification: [docs/VERIFICATION-0.6.0.md](docs/VERIFICATION-0.6.0.md).
+
 ## v0.5.2 (in preparation, not released): scientific knowledge base expansion (Veto 2020 and its references)
 
 - Dataset `light-biology` 1.2.0: Peter Veto, "Daylighting: why infra-red should be explored" (Lighting Res Technol 2020;52(3):443-447) and all 53 of its references audited. 41 publications added, 2 already in the dataset and enriched, 10 excluded with a reason (7 with no light-exposure content, 1 retracted in 2020, 1 ecological correlation only, 1 unverifiable from allowed sources). Now 136 publications, 135 effects, 101 protocols, 40 targets, 28 mechanisms, 44 conditions, 32 researchers, 31 hardware records.
