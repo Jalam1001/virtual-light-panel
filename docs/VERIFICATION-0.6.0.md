@@ -2,7 +2,7 @@
 
 Branch `v0.6.0`. Date: 2026-12-31. Baseline: release v0.5.2 (current published release).
 
-This is the self-verification report for the Lux Meter build, written **before** any public release. Nothing is deployed: `main`, the live site and release v0.5.2 are unchanged, and no tag v0.6.0 exists. The front page (`web/home/`) and the new web app go live only after the branch is merged to `main`. The Android app is available as a test APK on branch `apk-drop` for a phone check before publishing.
+This is the self-verification report for the Lux Meter build. It was written before release, while `main` and the live site were still at v0.5.2. After both phone steps passed, Javed said "Yes, go live" on 2027-01-01, and `v0.6.0` was merged into `main` (commit `8f090f6`). That deployed the front page and the new web app; see "Live site" below. The Android app was checked first as a test APK on branch `apk-drop`.
 
 Every Android result below is from **emulators**. Every web result is from headless Chromium in GitHub Actions. The automated tests feed stand-in sensor and camera readings. On 2027-01-01 Javed checked the test APK on his own phone (steps 1 and 2, below). Nothing has been calibrated.
 
@@ -45,11 +45,11 @@ Runs on commit `b75b657` (CI and Android workflows on branch `v0.6.0`). Two late
 | Android | Release APK installs over the published v0.5.2 APK without uninstalling, launches, keeps data | versionName 0.6.0, same first install time | as expected on all 3; cold launch 2.1 s | PASS (emulator) |
 | Signing | Release APK certificate | same key as every release since v0.2.0 | `497ce280…8a3e` on all 3 | PASS |
 | Test APK | Direct link on `apk-drop` serves the APK built and tested by CI | HTTP 200, SHA-256 matches, versionName 0.6.0 | 200; 20.7 MB; SHA-256 `ada72489…d030` matches the published checksum (build of `be1b311`) | PASS |
-| Deployment | v0.5.2 site and release untouched | no deploy from `v0.6.0` | Pages deploy and live check run only on `main`; neither ran | PASS |
+| Deployment | v0.5.2 site untouched until his yes | no deploy from the `v0.6.0` branch | no deploy ran until the merge into `main` on 2027-01-01 | PASS |
 | Hardware, step 1 | Javed's phone: test APK installed over his current version, Lux Meter, Start, cover the top of the phone | a live lux number that changes | his words on 2027-01-01: "Yes, it changes" | PASS (his phone) |
 | Hardware, step 2 | Javed's phone: Stop, then Use average in Estimate | Calibration > Estimate opens with the session average filled in and a line naming the Lux Meter | his screenshot on 2027-01-01: header v0.6.0, Calibration > Estimate, illuminance 417.2 lux, green line "From Lux Meter: average of 2 min 15 s" | PASS (his phone) |
 | Hardware, other | The camera estimate, the Chrome flag on a real phone, the web app on a real device | | | NOT TESTED |
-| Live site | Front page and web app at the published address | | not deployed yet | NOT TESTED |
+| Live site | The same 196 browser tests run against https://jalam1001.github.io/virtual-light-panel/ after the deploy of `8f090f6`, front page included | all pass, version v0.6.0 | 196 passed | PASS |
 
 The test APK on `apk-drop` is rebuilt on every push to this branch. Its `commit.txt` and `.sha256` say which build it is.
 
@@ -69,4 +69,4 @@ None found by the tests. Two things are known limits rather than defects: Chrome
 ## What needs Javed
 
 1. Install the test APK on a phone, open Lux Meter, Start, and see a live lux value from the phone's own sensor.
-2. After his pass and his yes: `v0.6.0` is merged to `main`, which deploys the front page and the web app; then he publishes release v0.6.0 from the short publish link.
+2. Done 2027-01-01: after his pass and his yes, `v0.6.0` was merged into `main` and the site deployed. Left: he publishes release v0.6.0 from the short publish link. Until then the front page's APK button serves the latest release, v0.5.2.
