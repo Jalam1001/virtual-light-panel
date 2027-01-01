@@ -70,3 +70,18 @@ None found by the tests. Two things are known limits rather than defects: Chrome
 
 1. Install the test APK on a phone, open Lux Meter, Start, and see a live lux value from the phone's own sensor.
 2. Done 2027-01-01: after his pass and his yes, `v0.6.0` was merged into `main` and the site deployed. Left: he publishes release v0.6.0 from the short publish link. Until then the front page's APK button serves the latest release, v0.5.2.
+
+## Release check (after publishing)
+
+Javed published release v0.6.0 on 2027-01-01 at 14:40 UTC; the tag points at `9ca73c4`, the head of `main`. The release workflow ("Release assets v0.6.0") finished successfully and attached the files.
+
+| Check | Expected | Actual | Result |
+|---|---|---|---|
+| Files on the release | the same 9 files as v0.5.2 | APK-SIGNATURE.txt, SHA256SUMS.txt, VERIFICATION-0.6.0.md, virtual-light-panel-0.6.0.apk, virtual-light-panel.apk, virtual-light-panel-web-0.6.0.zip, vlp_core-0.6.0.wasm, light-biology-dataset-0.6.0.json, light-biology-science-0.6.0.zip | PASS |
+| Checksums | every file matches SHA256SUMS.txt | 8 of 8 OK | PASS |
+| Signing key | certificate SHA-256 `497ce280…8a3e`, as since v0.2.0 | `497ce280…8a3e` | PASS |
+| Latest release | releases/latest = v0.6.0, so the front page's Download APK button serves v0.6.0 | latest = v0.6.0; the button's link downloads a file identical to virtual-light-panel-0.6.0.apk | PASS |
+| Web zip | version 0.6.0, Lux Meter and front page included | version.json 0.6.0; js/luxmeter.js and home/index.html present | PASS |
+| Dataset and report files | equal to the files on `main` | equal | PASS |
+
+The release APK was built by the release workflow from the tag, so its checksum differs from the test APK on `apk-drop`; it is signed with the same key and installs over it.
