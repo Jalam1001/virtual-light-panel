@@ -4,7 +4,7 @@ Branch `v0.6.0`. Date: 2026-12-31. Baseline: release v0.5.2 (current published r
 
 This is the self-verification report for the Lux Meter build, written **before** any public release. Nothing is deployed: `main`, the live site and release v0.5.2 are unchanged, and no tag v0.6.0 exists. The front page (`web/home/`) and the new web app go live only after the branch is merged to `main`. The Android app is available as a test APK on branch `apk-drop` for a phone check before publishing.
 
-Every Android result below is from **emulators**. Every web result is from headless Chromium in GitHub Actions. No physical phone or tablet has been tested, no real light sensor or camera was read (the tests feed stand-in readings), and nothing has been calibrated.
+Every Android result below is from **emulators**. Every web result is from headless Chromium in GitHub Actions. The automated tests feed stand-in sensor and camera readings. On 2027-01-01 Javed checked the test APK on his own phone (step 1, below). Nothing has been calibrated.
 
 ## Environment
 
@@ -46,7 +46,8 @@ Runs on commit `b75b657` (CI and Android workflows on branch `v0.6.0`). Two late
 | Signing | Release APK certificate | same key as every release since v0.2.0 | `497ce280…8a3e` on all 3 | PASS |
 | Test APK | Direct link on `apk-drop` serves the APK built and tested by CI | HTTP 200, SHA-256 matches, versionName 0.6.0 | 200; 20.7 MB; SHA-256 `ada72489…d030` matches the published checksum (build of `be1b311`) | PASS |
 | Deployment | v0.5.2 site and release untouched | no deploy from `v0.6.0` | Pages deploy and live check run only on `main`; neither ran | PASS |
-| Hardware | A real phone's light sensor, a real camera, the Chrome flag on a real phone, the APK on the OnePlus 8 Pro or Tab A9+ | | | NOT TESTED |
+| Hardware, step 1 | Javed's phone: test APK installed over his current version, Lux Meter, Start, cover the top of the phone | a live lux number that changes | his words on 2027-01-01: "Yes, it changes" | PASS (his phone) |
+| Hardware, other | The camera estimate, the Chrome flag on a real phone, the web app on a real device | | | NOT TESTED |
 | Live site | Front page and web app at the published address | | not deployed yet | NOT TESTED |
 
 The test APK on `apk-drop` is rebuilt on every push to this branch. Its `commit.txt` and `.sha256` say which build it is.
