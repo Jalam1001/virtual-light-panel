@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.jalam1001.vlp.RecordExportTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2027-01-01T11:46:19" hostname="runnervmdxvd2" time="0.009">
+  <properties/>
+  <testcase name="configsRoundTrip" classname="io.github.jalam1001.vlp.RecordExportTest" time="0.004"/>
+  <testcase name="csvHeaderAndQuoting" classname="io.github.jalam1001.vlp.RecordExportTest" time="0.003"/>
+  <testcase name="jsonHasEveryRequiredField" classname="io.github.jalam1001.vlp.RecordExportTest" time="0.0"/>
+  <testcase name="csvMarksUnavailableValues" classname="io.github.jalam1001.vlp.RecordExportTest" time="0.0"/>
+  <testcase name="jsonRoundTrip" classname="io.github.jalam1001.vlp.RecordExportTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

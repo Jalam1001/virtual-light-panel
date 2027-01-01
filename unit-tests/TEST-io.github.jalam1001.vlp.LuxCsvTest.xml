@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.jalam1001.vlp.LuxCsvTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2027-01-01T11:46:19" hostname="runnervmdxvd2" time="0.044">
+  <properties/>
+  <testcase name="headerMatchesTheWebApp" classname="io.github.jalam1001.vlp.LuxCsvTest" time="0.009"/>
+  <testcase name="shownFormats" classname="io.github.jalam1001.vlp.LuxCsvTest" time="0.016"/>
+  <testcase name="graphHistoryKeepsFixedMemory" classname="io.github.jalam1001.vlp.LuxCsvTest" time="0.0"/>
+  <testcase name="rowAndNames" classname="io.github.jalam1001.vlp.LuxCsvTest" time="0.014"/>
+  <testcase name="numbersHaveNoExponentAndADot" classname="io.github.jalam1001.vlp.LuxCsvTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

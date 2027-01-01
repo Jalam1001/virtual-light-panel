@@ -1,0 +1,810 @@
+--------- beginning of main
+01-01 11:52:52.695  3121  3121 I abb     : StartCommandInProcess(73657474696e67730067657400676c6f settings.get.glo [truncated])
+01-01 11:52:52.692   643   643 W binder:643_15: type=1400 audit(0.0:58): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+01-01 11:52:52.705  3121  3121 I abb     : StartCommandInProcess(7061636b61676500696e7374616c6c00 package.install. [truncated])
+01-01 11:52:52.692   643   643 W binder:643_15: type=1400 audit(0.0:59): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+01-01 11:52:52.692   643   643 W binder:643_15: type=1400 audit(0.0:60): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+01-01 11:52:52.763   643   673 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:52.799  1179  1429 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: No service published for: persistent_data_block
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: persistent_data_block
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:203)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$82.createService(SystemServiceRegistry.java:1110)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$82.createService(SystemServiceRegistry.java:1107)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$StaticServiceFetcher.getService(SystemServiceRegistry.java:2405)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1918)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2315)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at android.content.Context.getSystemService(Context.java:4630)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at com.android.server.pm.PackageInstallerSession.markAsSealed(PackageInstallerSession.java:2449)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at com.android.server.pm.PackageInstallerSession.commit(PackageInstallerSession.java:2198)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at android.content.pm.PackageInstaller$Session.commit(PackageInstaller.java:1988)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at com.android.server.pm.PackageManagerShellCommand.doCommitSession(PackageManagerShellCommand.java:4316)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at com.android.server.pm.PackageManagerShellCommand.doRunInstall(PackageManagerShellCommand.java:1641)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at com.android.server.pm.PackageManagerShellCommand.runInstall(PackageManagerShellCommand.java:1562)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:246)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at android.os.ShellCommand.exec(ShellCommand.java:38)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(PackageManagerService.java:6684)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at android.os.Binder.shellCommand(Binder.java:1151)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at android.os.Binder.onTransact(Binder.java:953)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4729)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6668)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at android.os.Binder.execTransactInternal(Binder.java:1426)
+01-01 11:52:52.891   643  1970 E SystemServiceRegistry: 	at android.os.Binder.execTransact(Binder.java:1365)
+01-01 11:52:52.884   643   643 W binder:643_15: type=1400 audit(0.0:61): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+--------- beginning of system
+01-01 11:52:52.895   643  1970 E SystemServiceRegistry: Manager wrapper not available: persistent_data_block
+01-01 11:52:52.937   643   667 D FileSystemUtils: Total number of LOAD segments 3
+01-01 11:52:52.938   643   667 D FileSystemUtils: Size before punching holes st_blocks: 40392, st_blksize: 4096, st_size: 20676491
+01-01 11:52:52.938   643   667 D FileSystemUtils: Size after punching holes st_blocks: 40392, st_blksize: 4096, st_size: 20676491
+01-01 11:52:52.938   643   667 D FileSystemUtils: Extra field length: 5569,  Size before punching holes st_blocks: 40392, st_blksize: 4096, st_size: 20676491
+01-01 11:52:52.938   643   667 D FileSystemUtils: Extra field length: 5569 content near offset: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+01-01 11:52:52.938   643   667 D FileSystemUtils: Punching hole in file - start: 19394560 len:4096
+01-01 11:52:52.938   643   667 D FileSystemUtils: punchHolesInApk:: Size after punching holes st_blocks: 40384, st_blksize: 4096, st_size: 20676491
+01-01 11:52:52.938   643   667 D FileSystemUtils: Total number of LOAD segments 3
+01-01 11:52:52.938   643   667 D FileSystemUtils: Size before punching holes st_blocks: 40384, st_blksize: 4096, st_size: 20676491
+01-01 11:52:52.938   643   667 D FileSystemUtils: Size after punching holes st_blocks: 40384, st_blksize: 4096, st_size: 20676491
+01-01 11:52:52.938   643   667 D FileSystemUtils: Extra field length: 15459,  Size before punching holes st_blocks: 40384, st_blksize: 4096, st_size: 20676491
+01-01 11:52:52.938   643   667 D FileSystemUtils: Extra field length: 15459 content near offset: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+01-01 11:52:52.938   643   667 D FileSystemUtils: Punching hole in file - start: 19369984 len:12288
+01-01 11:52:52.938   643   667 D FileSystemUtils: punchHolesInApk:: Size after punching holes st_blocks: 40360, st_blksize: 4096, st_size: 20676491
+01-01 11:52:52.939   643   721 D InstallDependencyHelper: No missing dependency for io.github.jalam1001.vlp
+01-01 11:52:52.941   643   699 V Configuration: Updating configuration, locales updated from [] to [en_US]
+01-01 11:52:52.941   643   699 I system_server: AssetManager2(0x7c9abe170e58) locale list changing from [] to [en-US]
+01-01 11:52:52.943   643   699 I PackageManager: Update package io.github.jalam1001.vlp code path from /data/app/~~QSI8rmiq_o00SSboeJ9wvg==/io.github.jalam1001.vlp-Eu-PmDp55TZiyW4cqlEjGA== to /data/app/vmdl1520129234.tmp; Retain data and using new
+01-01 11:52:52.948  5650  5654 I artd    : Merge skipped because there are no existing profiles
+01-01 11:52:52.948   643  3257 I ArtService: Adjusting the compiler filter for 'io.github.jalam1001.vlp' from 'speed-profile' to 'verify' because there is no valid profile
+01-01 11:52:52.948  5650  5654 I artd    : GetBestInfo: /data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==/base.apk has no usable artifacts
+01-01 11:52:52.949  5650  5654 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==/base.apk --oat-fd=8 --oat-location=/data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context=PCL[] --classpath-dir=/data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:io.github.jalam1001.vlp,app-version-name:0.6.0,app-version-code:600,art-version:360527520
+01-01 11:52:52.949  5650  5654 I artd    : Opened FDs: 7:/data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==/base.apk 8:/data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==/oat/x86_64/base.odex.siBpPS.tmp 9:/data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==/oat/x86_64/base.vdex.IXhBrI.tmp 10:/data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==/oat/x86_64/base.odex.swap.ntbEAg.tmp 
+01-01 11:52:52.955  5746  5746 W libprocessgroup: A JoinCgroup action in the SystemMemoryProcess profile is used for controller memory in the cgroup v2 hierarchy and will be ignored
+01-01 11:52:52.986  5746  5746 W dex2oat64: Unexpected CPU variant for x86: x86_64.
+01-01 11:52:52.986  5746  5746 W dex2oat64: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+01-01 11:52:52.987  5746  5746 W dex2oat64: Mismatch between dex2oat instruction set features to use (ISA: X86_64 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those from CPP defines (ISA: X86_64 Feature string: ssse3,sse4.1,sse4.2,-avx,-avx2,popcnt) for the command line:
+01-01 11:52:52.987  5746  5746 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==/base.apk --oat-fd=8 --oat-location=/data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context=PCL[] --classpath-dir=/data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:io.github.jalam1001.vlp,app-version-name:0.6.0,app-version-code:600,art-version:360527520
+01-01 11:52:52.987  5746  5746 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw== --compiler-filter=verify --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-name:io.github.jalam1001.vlp,app-version-name:0.6.0,app-version-code:600,art-version:360527520
+01-01 11:52:53.071  5746  5746 I dex2oat64: Using CollectorTypeCMC GC.
+01-01 11:52:53.174  5746  5746 W dex2oat64: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+01-01 11:52:53.174  5746  5746 W dex2oat64: Common causes for lock verification issues are non-optimized dex code
+01-01 11:52:53.174  5746  5746 W dex2oat64: and incorrect proguard optimizations.
+01-01 11:52:53.174  5746  5746 W dex2oat64: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+01-01 11:52:53.174  5746  5748 W dex2oat64: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateMap.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+01-01 11:52:53.174  5746  5748 W dex2oat64: Method void androidx.compose.runtime.snapshots.SnapshotStateMap.update(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+01-01 11:52:53.174  5746  5746 W dex2oat64: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+01-01 11:52:53.175  5746  5746 W dex2oat64: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+01-01 11:52:53.175  5746  5746 W dex2oat64: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+01-01 11:52:53.175  5746  5748 W dex2oat64: Method boolean androidx.compose.runtime.snapshots.SnapshotStateMap.removeIf$runtime_release(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+01-01 11:52:53.239  5746  5746 I dex2oat64: dex2oat took 253.483ms (324.652ms cpu) (threads: 2) arena alloc=0B (0B) java alloc=7443KB (7621696B) native alloc=2179KB (2232304B) free=1003KB (1027584B)
+01-01 11:52:53.244  5650  5654 I artd    : dex2oat returned code 0
+01-01 11:52:53.246   643  3257 I ArtService: Dexopt result: [packageName = io.github.jalam1001.vlp] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==/base.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify, status=PERFORMED, dex2oatWallTimeMillis=294, dex2oatCpuTimeMillis=330, sizeBytes=390768, sizeBeforeBytes=0, extendedStatusFlags=[]}
+01-01 11:52:53.247   643   699 I AppsFilter: interaction: PackageSetting{56cf53e com.android.microdroid.empty_payload/10196} -> PackageSetting{caee6d7 io.github.jalam1001.vlp/10218} BLOCKED
+01-01 11:52:53.247   643   699 I AppsFilter: interaction: PackageSetting{abb5724 io.github.jalam1001.vlp.debug/10216} -> PackageSetting{caee6d7 io.github.jalam1001.vlp/10218} BLOCKED
+01-01 11:52:53.247   643   699 I AppsFilter: interaction: PackageSetting{3169099 io.github.jalam1001.vlp.debug.test/10217} -> PackageSetting{caee6d7 io.github.jalam1001.vlp/10218} BLOCKED
+01-01 11:52:53.248   643   699 I AppsFilter: interaction: PackageSetting{56cf53e com.android.microdroid.empty_payload/10196} -> PackageSetting{809b2f io.github.jalam1001.vlp/10218} BLOCKED
+01-01 11:52:53.248   643   699 I AppsFilter: interaction: PackageSetting{abb5724 io.github.jalam1001.vlp.debug/10216} -> PackageSetting{809b2f io.github.jalam1001.vlp/10218} BLOCKED
+01-01 11:52:53.248   643   699 I AppsFilter: interaction: PackageSetting{3169099 io.github.jalam1001.vlp.debug.test/10217} -> PackageSetting{809b2f io.github.jalam1001.vlp/10218} BLOCKED
+01-01 11:52:53.261   643   699 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+01-01 11:52:53.261   643   699 D PackageManager: Clear ephemeral installer activity
+01-01 11:52:53.262   643   674 I ActivityManager: Force stopping io.github.jalam1001.vlp appid=10218 user=-1: installPackageLI
+01-01 11:52:53.264   643   674 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.265   643   699 I PackageManager: installation completed for package:io.github.jalam1001.vlp. Final code path: /data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==
+01-01 11:52:53.265   643   699 I AppsFilter: interaction: PackageSetting{abe90f5 com.android.microdroid.empty_payload/10196} -> PackageSetting{daee792 io.github.jalam1001.vlp/10218} BLOCKED
+01-01 11:52:53.265   643   699 I AppsFilter: interaction: PackageSetting{442ecfb io.github.jalam1001.vlp.debug/10216} -> PackageSetting{daee792 io.github.jalam1001.vlp/10218} BLOCKED
+01-01 11:52:53.265   643   699 I AppsFilter: interaction: PackageSetting{9d59118 io.github.jalam1001.vlp.debug.test/10217} -> PackageSetting{daee792 io.github.jalam1001.vlp/10218} BLOCKED
+--------- beginning of kernel
+01-01 11:52:53.408     0     0 I logd    : start watching /data/system/packages.list ...
+01-01 11:52:53.410     0     0 I logd    : ReadPackageList, total packages: 226
+01-01 11:52:53.268   643   699 I ActivityManager: Force stopping io.github.jalam1001.vlp appid=10218 user=0: pkg removed
+01-01 11:52:53.269   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.271   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.271   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.271   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.271   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.271   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.271   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.271   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.271   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.271   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.271   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.271   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.271   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.271   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.271   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.271   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.272   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.278   643   668 I system_server: AssetManager2(0x7c9abe166598) locale list changing from [] to [en-US]
+01-01 11:52:53.278   643   949 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_REMOVED on user 0
+01-01 11:52:53.279   643   963 D ShortcutService: received package broadcast intent: Intent { act=android.intent.action.PACKAGE_REMOVED dat=package: flg=0x4000010 (has extras) }
+01-01 11:52:53.280   643   927 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 11:52:53.286  1179  1179 E SmsApplication: com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 11:52:53.287   643   643 D ActivityManager: sync unfroze 3339 com.android.dynsystem:dynsystem for 10
+01-01 11:52:53.287   643   643 D ActivityManager: sync unfroze 3294 com.android.dynsystem for 10
+01-01 11:52:53.287   643   643 D ActivityManager: sync unfroze 1903 com.android.keychain for 10
+01-01 11:52:53.288   643   643 D ActivityManager: sync unfroze 2139 com.android.localtransport for 10
+01-01 11:52:53.290   643   984 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10142, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.291  1285  1291 W System  : A resource failed to call release. 
+01-01 11:52:53.291  1285  1291 W System  : A resource failed to call release. 
+01-01 11:52:53.291  1285  1291 W System  : A resource failed to call release. 
+01-01 11:52:53.298  1179  1429 I SatelliteAppTracker: onPackageUpdateFinished : io.github.jalam1001.vlp
+01-01 11:52:53.298  1179  1429 I SatelliteAppTracker: onPackageModified : io.github.jalam1001.vlp
+01-01 11:52:53.304   643   970 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10218, mPackageName='io.github.jalam1001.vlp, mAppProcessToken='null'}
+01-01 11:52:53.305   643   949 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_ADDED on user 0
+01-01 11:52:53.315  1011  1011 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 11:52:53.317  1011  1011 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 11:52:53.322   643   963 D ShortcutService: received package broadcast intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 (has extras) }
+01-01 11:52:53.322   643   963 D ShortcutService: replacing package: io.github.jalam1001.vlp userId=0
+01-01 11:52:53.323   643   771 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.jalam1001.vlp and userId: 0
+01-01 11:52:53.323   643   965 D BackgroundInstallControlService: Package event received: 0
+01-01 11:52:53.327   643   984 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.333   643  2259 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.334   643  2259 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.334   643  2259 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.334   643  1127 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.335   643   965 D BackgroundInstallControlService: Package event received: 0
+01-01 11:52:53.348   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.348  1285  1285 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.350  1593  1593 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.350  1179  1179 D CarrierSvcBindHelper: onPackageUpdateFinished: io.github.jalam1001.vlp
+01-01 11:52:53.350  1903  1903 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.350  1755  1755 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.353  1352  1352 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.353  1645  1645 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.353   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.353  5058  5058 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.353  3650  3650 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.353  1727  1727 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.353  5550  5550 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.353   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354  1270  1270 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.354  1718  1718 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.354   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.355   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.355   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.355   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.355   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.355   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.355   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.355  3339  3339 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.355  3996  3996 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.355  1490  1490 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.356  4154  4154 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.356  1179  1179 D CarrierSvcBindHelper: No carrier app for: 0
+01-01 11:52:53.356  1014  1014 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.356  1179  1179 D CarrierSvcBindHelper: onPackageModified: io.github.jalam1001.vlp
+01-01 11:52:53.356   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.356   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.356   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.356   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.356  3294  3294 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.356   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.356   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.356   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.357  2139  2139 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.357   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.357   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.357   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.357   643   699 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.357  1011  1011 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.357  1179  1179 D CarrierSvcBindHelper: No carrier app for: 0
+01-01 11:52:53.358  1169  1169 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.358  1770  1770 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.360  1084  1084 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.360  1179  1179 E SmsApplication: com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 11:52:53.361   643  2260 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10142, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.364  1011  1011 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+01-01 11:52:53.364   643   970 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10218, mPackageName='io.github.jalam1001.vlp, mAppProcessToken='null'}
+01-01 11:52:53.372  1903  5754 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 11:52:53.374   643   643 I Telecom : CarModeTracker: Package io.github.jalam1001.vlp is not tracked.: SSH.oR@ATg🔒
+01-01 11:52:53.374   643   984 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.374   643   984 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.374   643   984 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.374   643   984 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.375   643   984 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.375  3933  3933 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.376   643   643 I Telecom : InCallController: updateCarModeForConnections: car mode apps: : SSH.oR@ATg🔒
+01-01 11:52:53.376   643   643 I Telecom : InCallController: update carmode current:UserHandle{0} parent:null: SSH.oR@ATg🔒
+01-01 11:52:53.377   643   643 D AppSearchAppsIndexerManagerS: userid in package receiver: 10218
+01-01 11:52:53.379  1903  5754 W KeyChain: Creating new DB.
+01-01 11:52:53.380   643   747 I RoleService: Granting default roles...
+01-01 11:52:53.380   643   699 D PackageInstallerSession: Marking session 1520129234 as applied
+01-01 11:52:53.380  1179  1179 E SmsApplication: com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 11:52:53.381   445   476 I netd    : tetherGetStats() -> {[]} <0.26ms>
+01-01 11:52:53.382  1903  5754 W KeyChain: Existing alias: com.android.server.locksettings.recoverablekeystore/application/0/10146/com.google.android.gms.auth.folsom/v1/1798804191165/7AEE9ABD0DBAB15B50A3FBE8E18FECA3
+01-01 11:52:53.382  1014  1014 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: io.github.jalam1001.vlp, current user: UserHandle{0}, packageChangeEvent: UPDATE, intent user: UserHandle{0}
+01-01 11:52:53.383  1903  5754 W KeyChain: Marking as selectable: com.android.server.locksettings.recoverablekeystore/application/0/10146/com.google.android.gms.auth.folsom/v1/1798804191165/7AEE9ABD0DBAB15B50A3FBE8E18FECA3
+01-01 11:52:53.384   643   643 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.385  1903  5754 W KeyChain: Existing alias: com.android.server.locksettings.recoverablekeystore/platform/0/1001000/decrypt
+01-01 11:52:53.385  1903  5754 W KeyChain: Marking as selectable: com.android.server.locksettings.recoverablekeystore/platform/0/1001000/decrypt
+01-01 11:52:53.385  1903  5754 W KeyChain: Existing alias: com.android.server.locksettings.recoverablekeystore/platform/0/1001000/encrypt
+01-01 11:52:53.385  1903  5754 W KeyChain: Marking as selectable: com.android.server.locksettings.recoverablekeystore/platform/0/1001000/encrypt
+01-01 11:52:53.387   643   721 D InstallDependencyHelper: Session complete for 1520129234
+01-01 11:52:53.388   643   984 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10142, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.388  1014  1033 I PermissionControllerServiceImpl: Updating user sensitive for uid 10218
+01-01 11:52:53.388   643   984 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.388   643   984 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.388   643   984 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.388   643   984 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.388   643   984 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+01-01 11:52:53.384   643   643 W binder:643_15: type=1400 audit(0.0:62): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+01-01 11:52:53.394   643   643 D AppSearchAppsIndexerManagerS: userid in package receiver: 10218
+01-01 11:52:53.537     0     0 W audit   : audit_lost=5 audit_rate_limit=5 audit_backlog_limit=64
+01-01 11:52:53.395  1179  1427 D ImsResolver: maybeAddedImsService, packageName: io.github.jalam1001.vlp
+01-01 11:52:53.395  1179  1427 V ImsResolver: searchForImsServices: package=io.github.jalam1001.vlp, users=[UserHandle{0}]
+01-01 11:52:53.395  1179  1427 V ImsResolver: searchForImsServices: package=io.github.jalam1001.vlp, users=[UserHandle{0}]
+01-01 11:52:53.399   643   643 W AlarmManager: Package io.github.jalam1001.vlp, uid 10218 lost permission to set exact alarms!
+01-01 11:52:53.401  1179  1179 W VvmPkgInstalledRcvr: carrierVvmPkgAdded: carrier vvm packages doesn't contain io.github.jalam1001.vlp
+01-01 11:52:53.548     0     0 E audit   : rate limit exceeded
+01-01 11:52:53.403  1179  1179 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:52:53.404  1179  1179 D SatelliteController: packageStateChanged: package:io.github.jalam1001.vlp DefaultSmsPackageName:com.google.android.apps.messaging
+01-01 11:52:53.407  1179  1179 V SatelliteController: Neither SMS or SatelliteGateway package
+01-01 11:52:53.436   643  2259 W ActivityTaskManager: callingPackage for (uid=2000, pid=5757) has no WPC
+01-01 11:52:53.437   643  2259 D CompatChangeReporter: Compat change id reported: 151861875; UID 10218; state: ENABLED
+01-01 11:52:53.440   643   655 I system_server: Background concurrent mark compact GC freed 16MB AllocSpace bytes, 44(1132KB) LOS objects, 44% free, 29MB/53MB, paused 1.013ms,2.505ms total 161.341ms
+01-01 11:52:53.448   643   673 I system_server: AssetManager2(0x7c9abe16ef18) locale list changing from [] to [en-US]
+01-01 11:52:53.449   643   668 W system_server: Long monitor contention with owner android.bg (673) at android.util.Pair android.app.ResourcesManager.updateResourceImplAssetsWithRegisteredLibs(android.content.res.AssetManager, boolean)(ResourcesManager.java:197) waiters=0 in android.content.res.Resources android.app.ResourcesManager.createResources(android.content.res.ResourcesKey, java.lang.ClassLoader, android.app.ResourcesManager$ApkAssetsSupplier) for 134ms
+01-01 11:52:53.449   643   668 I system_server: AssetManager2(0x7c9abe172118) locale list changing from [] to [en-US]
+01-01 11:52:53.449   643   668 I system_server: AssetManager2(0x7c9abe0da818) locale list changing from [] to [en-US]
+01-01 11:52:53.451   643  1767 I system_server: AssetManager2(0x7c9abe0dae58) locale list changing from [] to [en-US]
+01-01 11:52:53.451   643   765 I system_server: AssetManager2(0x7c9abe0c5ff8) locale list changing from [] to [en-US]
+01-01 11:52:53.452   643  1106 W SignedPackage: Package doesn't have required signing certificate: com.google.android.retaildemo
+01-01 11:52:53.454   643  2259 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10218, packageName = null, attributionTag = null, token = android.os.Binder@557f368, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+01-01 11:52:53.454   643   673 I system_server: AssetManager2(0x7c9abe16e298) locale list changing from [] to [en-US]
+01-01 11:52:53.454   643  2259 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+01-01 11:52:53.455   643  2259 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+01-01 11:52:53.455   643  2259 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+01-01 11:52:53.456   643  2259 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+01-01 11:52:53.457   643  1106 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 11:52:53.458   643  1106 W SignedPackage: Package doesn't have required signing certificate: com.google.android.apps.work.clouddpc
+01-01 11:52:53.467   643   768 I system_server: AssetManager2(0x7c9abe164978) locale list changing from [] to [en-US]
+01-01 11:52:53.468   643   768 I system_server: AssetManager2(0x7c9abe164fb8) locale list changing from [] to [en-US]
+01-01 11:52:53.468   643   768 I system_server: AssetManager2(0x7c9abe16aa58) locale list changing from [] to [en-US]
+01-01 11:52:53.468   643   768 I system_server: AssetManager2(0x7c9abe16b3b8) locale list changing from [] to [en-US]
+01-01 11:52:53.471   643  2259 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+01-01 11:52:53.472   643  2259 V SplashScreenExceptionList: SplashScreen checking exception for package io.github.jalam1001.vlp (target sdk:35) -> false
+01-01 11:52:53.474  1011  1107 I ndroid.systemui: AssetManager2(0x7c9abe0d88d8) locale list changing from [] to [en-US]
+01-01 11:52:53.482   643   673 I system_server: AssetManager2(0x7c9abe0de698) locale list changing from [] to [en-US]
+01-01 11:52:53.483  1011  1079 V WindowManagerShell: Transition requested (#87): android.os.BinderProxy@430d3b0 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=41 effectiveUid=10218 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.jalam1001.vlp/.ui.MainActivity } baseActivity=ComponentInfo{io.github.jalam1001.vlp/io.github.jalam1001.vlp.ui.MainActivity} topActivity=ComponentInfo{io.github.jalam1001.vlp/io.github.jalam1001.vlp.ui.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.jalam1001.vlp/io.github.jalam1001.vlp.ui.MainActivity} numActivities=1 lastActiveTime=268958 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@369f229} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{9ac9ae io.github.jalam1001.vlp.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(892, 102 - 1668, 1482) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= true topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 2560, 1600) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 87 }
+01-01 11:52:53.483   643  1127 D CompatChangeReporter: Compat change id reported: 309578419; UID 10218; state: ENABLED
+01-01 11:52:53.483  1011  1079 D ShellSplitScreen: logExit: no-op, mLoggerSessionId is null
+01-01 11:52:53.484   643   768 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+01-01 11:52:53.487   643   673 I system_server: AssetManager2(0x7c9abe1701d8) locale list changing from [] to [en-US]
+01-01 11:52:53.489   643  2259 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=io.github.jalam1001.vlp/.ui.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 11:52:53.494   643   668 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10218, packageName = null, attributionTag = null, token = android.os.Binder@557f368, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+01-01 11:52:53.495   643   768 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 11:52:53.495  1285  1319 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[io.github.jalam1001.vlp], user=UserHandle{0}
+01-01 11:52:53.500  1285  1285 W SplitSelectStateCtor: Missing session instanceIds
+01-01 11:52:53.500  1285  1285 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+01-01 11:52:53.501   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.501   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.501   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.501   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.501   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.501   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.501   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.501   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.501   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.501   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.501   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.502  1011  1079 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=false, height=202
+01-01 11:52:53.506   643   768 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+01-01 11:52:53.507   643   965 D BackgroundInstallControlService: Package event received: 0
+01-01 11:52:53.507   586   628 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.508   520   520 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+01-01 11:52:53.508   643  1990 I AppsFilter: interaction: PackageSetting{abe90f5 com.android.microdroid.empty_payload/10196} -> PackageSetting{5b34826 io.github.jalam1001.vlp/10218} BLOCKED
+01-01 11:52:53.516   643  1990 I AppsFilter: interaction: PackageSetting{442ecfb io.github.jalam1001.vlp.debug/10216} -> PackageSetting{5b34826 io.github.jalam1001.vlp/10218} BLOCKED
+01-01 11:52:53.516   643  1990 I AppsFilter: interaction: PackageSetting{9d59118 io.github.jalam1001.vlp.debug.test/10217} -> PackageSetting{5b34826 io.github.jalam1001.vlp/10218} BLOCKED
+01-01 11:52:53.519  1011  1109 D SplashScreenView: Build android.window.SplashScreenView{3f66086 V.E...... ......ID 0,0-0,0}
+01-01 11:52:53.519  1011  1109 D SplashScreenView: Icon: view: android.widget.ImageView{ef41d47 V.ED..... ......I. 0,0-0,0 #1020542 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@ac64974 size: 384
+01-01 11:52:53.519  1011  1109 D SplashScreenView: Branding: view: android.view.View{486ce9d G.ED..... ......I. 0,0-0,0 #1020541 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+01-01 11:52:53.519  1727  5597 I AiAiEcho: AppIndexer Package:[io.github.jalam1001.vlp] UserProfile:[0] Enabled:[true].
+01-01 11:52:53.519  1727  5597 I AiAiEcho: AppFetcherImplV2 updateApps package:[io.github.jalam1001.vlp], userId:[0], reason:[package is updated.].
+01-01 11:52:53.529   643  1127 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_DISPLAY_ORIENTATION_OVERRIDE
+01-01 11:52:53.529   448   448 D Zygote  : Forked child process 5761
+01-01 11:52:53.529   643   675 I ActivityManager: Start proc 5761:io.github.jalam1001.vlp/u0a218 for next-top-activity {io.github.jalam1001.vlp/io.github.jalam1001.vlp.ui.MainActivity}
+01-01 11:52:53.529   643   675 I ActivityManager: ProcessObserver broadcast disabled
+01-01 11:52:53.533   643   768 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 11:52:53.539   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.539   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.539   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.539   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.540  5761  5761 I b.jalam1001.vlp: Using CollectorTypeCMC GC.
+01-01 11:52:53.540   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.541   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.541   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.541   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.541   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.541   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.541   643   643 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:53.543  5761  5761 W b.jalam1001.vlp: Unexpected CPU variant for x86: x86_64.
+01-01 11:52:53.543  5761  5761 W b.jalam1001.vlp: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+01-01 11:52:53.546  5761  5761 E b.jalam1001.vlp: Not starting debugger since process cannot load the jdwp agent.
+01-01 11:52:53.546   643   949 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+01-01 11:52:53.546   643   949 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10218 package io.github.jalam1001.vlp isStopped false
+01-01 11:52:53.548  5761  5761 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+01-01 11:52:53.548  1727  5597 I ogle.android.as: AssetManager2(0x7c9abe0f2558) locale list changing from [] to [en-US]
+01-01 11:52:53.555   643  1106 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 11:52:53.565   643  1106 I system_server: AssetManager2(0x7c9abe16d2f8) locale list changing from [] to [en-US]
+01-01 11:52:53.565   643  1106 W SignedPackage: Cannot get ApplicationInfo for package: com.google.android.devicelockcontroller
+01-01 11:52:53.570  1285  1319 I s.nexuslauncher: AssetManager2(0x7c9abe124b98) locale list changing from [] to [en-US]
+01-01 11:52:53.571   643   965 D BackgroundInstallControlService: Package event received: 0
+01-01 11:52:53.667  1011  4776 V WindowManagerShell: onTransitionReady(transaction=2761663974240)
+01-01 11:52:53.673   643   665 V WindowManager: Sent Transition (#87) createdAt=01-01 11:52:53.456 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=41 effectiveUid=10218 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.jalam1001.vlp/.ui.MainActivity } baseActivity=ComponentInfo{io.github.jalam1001.vlp/io.github.jalam1001.vlp.ui.MainActivity} topActivity=ComponentInfo{io.github.jalam1001.vlp/io.github.jalam1001.vlp.ui.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.jalam1001.vlp/io.github.jalam1001.vlp.ui.MainActivity} numActivities=1 lastActiveTime=268958 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{2d267f3 Task{f272ba9 #41 type=standard A=10218:io.github.jalam1001.vlp}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{8347cb0 io.github.jalam1001.vlp.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(892, 102 - 1668, 1482) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= true topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 2560, 1600) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 87 }
+01-01 11:52:53.673   643   665 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+01-01 11:52:53.673   643   665 V WindowManager:     info={id=87 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+01-01 11:52:53.673   643   665 V WindowManager:         {WCT{RemoteToken{2d267f3 Task{f272ba9 #41 type=standard A=10218:io.github.jalam1001.vlp}}} m=OPEN f=NONE leash=Surface(name=Task=41)/@0x590252d sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) epz=Point(2560, 1600) d=0 taskParent=-1},
+01-01 11:52:53.673   643   665 V WindowManager:         {WCT{RemoteToken{b51b679 Task{830ac90 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x3a339e1 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) epz=Point(2560, 1600) d=0 taskParent=-1},
+01-01 11:52:53.673   643   665 V WindowManager:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{24f3064 showWhenLocked=false})/@0x5e6eaa4 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) epz=Point(2560, 1600) d=0}
+01-01 11:52:53.673   643   665 V WindowManager:     ]}
+01-01 11:52:53.681  5761  5761 D nativeloader: Configuring clns-9 for other apk /data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==/lib/x86_64:/data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jalam1001.vlp
+01-01 11:52:53.686  5761  5761 D CompatChangeReporter: Compat change id reported: 202956589; UID 10218; state: ENABLED
+01-01 11:52:53.690  5761  5761 I b.jalam1001.vlp: AssetManager2(0x7c9abe0c14f8) locale list changing from [] to [en-US]
+01-01 11:52:53.721  1011  1079 W Looper  : Slow dispatch took 58ms wmshell.main app=com.android.systemui main=false group=TOP_APP h=android.os.Handler c=com.android.wm.shell.common.ShellExecutor$$ExternalSyntheticLambda1@25d990d m=0
+01-01 11:52:53.722  1011  1079 V WindowManagerShell: onTransitionReady (#87) android.os.BinderProxy@430d3b0: {id=87 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+01-01 11:52:53.722  1011  1079 V WindowManagerShell:         {m=OPEN f=NONE leash=Surface(name=Task=41)/@0x98293f8 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) epz=Point(2560, 1600) d=0 taskParent=-1},
+01-01 11:52:53.722  1011  1079 V WindowManagerShell:         {m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xf7ec0d1 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) epz=Point(2560, 1600) d=0 taskParent=-1},
+01-01 11:52:53.722  1011  1079 V WindowManagerShell:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{24f3064 showWhenLocked=false})/@0xa5df736 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) epz=Point(2560, 1600) d=0}
+01-01 11:52:53.722  1011  1079 V WindowManagerShell:     ]}
+01-01 11:52:53.726  5761  5761 V GraphicsEnvironment: Currently set values for:
+01-01 11:52:53.726  1011  1079 V WindowManagerShell: Playing animation for (#87) android.os.BinderProxy@430d3b0@0
+01-01 11:52:53.728  5761  5761 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+01-01 11:52:53.728  5761  5761 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+01-01 11:52:53.728  5761  5761 V GraphicsEnvironment: io.github.jalam1001.vlp is not listed in per-application setting
+01-01 11:52:53.728  5761  5761 V GraphicsEnvironment: ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+01-01 11:52:53.728  5761  5761 V GraphicsEnvironment: io.github.jalam1001.vlp is not listed in ANGLE allowlist or settings, returning default
+01-01 11:52:53.728  5761  5761 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+01-01 11:52:53.732  1011  1079 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+01-01 11:52:53.739  1011  1079 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=87 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=NONE leash=Surface(name=Task=41)/@0x98293f8 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) epz=Point(2560, 1600) d=0 taskParent=-1},{m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xf7ec0d1 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) epz=Point(2560, 1600) d=0 taskParent=-1},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{24f3064 showWhenLocked=false})/@0xa5df736 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) epz=Point(2560, 1600) d=0}]}
+01-01 11:52:53.739  1011  1079 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@edd1095 windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@76ba5aa, appThread = android.app.IApplicationThread$Stub$Proxy@cb859b, debugName = overlayBackTransition }}
+01-01 11:52:53.739  1011  1079 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a3f4d38, appThread = android.app.IApplicationThread$Stub$Proxy@7cb2111, debugName = LauncherToDream }}
+01-01 11:52:53.739  1011  1079 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9b67276, appThread = android.app.IApplicationThread$Stub$Proxy@6d2e077, debugName = QuickstepLaunchHome }}
+01-01 11:52:53.740  1011  1079 V WindowManagerShell:  Delegate animation for (#87) to null
+01-01 11:52:53.746  1011  1079 V WindowManagerShell: start default transition animation, info = {id=87 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=NONE leash=Surface(name=Task=41)/@0x98293f8 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) epz=Point(2560, 1600) d=0 taskParent=-1},{m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xf7ec0d1 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) epz=Point(2560, 1600) d=0 taskParent=-1},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{24f3064 showWhenLocked=false})/@0xa5df736 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) epz=Point(2560, 1600) d=0}]}
+01-01 11:52:53.747  1011  1079 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@9d7b909 animAttr=0x13 type=OPEN isEntrance=false
+01-01 11:52:53.763  1011  1079 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@1d1973c animAttr=0x12 type=OPEN isEntrance=true
+01-01 11:52:53.784  1755  1755 I faht    : (REDACTED) O received %s
+01-01 11:52:53.785  1011  1079 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@b3804e4
+01-01 11:52:53.785  1011  1079 W Looper  : Slow delivery took 36ms wmshell.main app=com.android.systemui main=false group=TOP_APP h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@6b9dcc5 m=0
+01-01 11:52:53.785  1011  1079 W Looper  : Slow dispatch took 63ms wmshell.main app=com.android.systemui main=false group=TOP_APP h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@6b9dcc5 m=0
+01-01 11:52:53.792  5761  5761 D CompatChangeReporter: Compat change id reported: 279646685; UID 10218; state: ENABLED
+01-01 11:52:53.833  1285  1285 I s.nexuslauncher: AssetManager2(0x7c9abe127758) locale list changing from [] to [en-US]
+01-01 11:52:53.833   643   984 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 11:52:53.841   643  1127 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ENABLE_FAKE_FOCUS
+01-01 11:52:53.841   643  1127 D CompatChangeReporter: Compat change id reported: 324203798; UID 10218; state: ENABLED
+01-01 11:52:53.851  1755  1755 I faht    : (REDACTED) O received %s
+01-01 11:52:53.856  1011  1079 W Looper  : Slow dispatch took 71ms wmshell.main app=com.android.systemui main=false group=TOP_APP h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda7@f39cb27 m=0
+01-01 11:52:53.857  1011  1079 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#87) android.os.BinderProxy@430d3b0@0
+01-01 11:52:53.859   643   665 V WindowManager: Finish Transition (#87): created at 01-01 11:52:53.456 collect-started=0.056ms request-sent=25.325ms started=38.973ms ready=177.895ms sent=206.264ms commit=164.149ms finished=401.346ms
+01-01 11:52:53.864   643   965 D BackgroundInstallControlService: Package event received: 0
+01-01 11:52:53.864   643   965 D BackgroundInstallControlService: Package event received: 0
+01-01 11:52:53.864   643   965 D BackgroundInstallControlService: Package event received: 0
+01-01 11:52:53.876  1011  1079 V WindowManagerShell: Track 0 became idle
+01-01 11:52:53.876  1011  1079 V WindowManagerShell: All active transition animations finished
+01-01 11:52:53.900  1755  1755 I faht    : (REDACTED) O received %s
+01-01 11:52:53.901  5761  5775 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+01-01 11:52:53.915  1011  1079 W Looper  : Drained
+01-01 11:52:53.931  5761  5761 I b.jalam1001.vlp: AssetManager2(0x7c9abe0c0878) locale list changing from [] to [en-US]
+01-01 11:52:53.977  1718  1718 W MediaProvider: WorkProfileOwnerApps cache is empty
+01-01 11:52:53.977  1718  1718 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@f0c9166[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 11:52:53.977  1718  1718 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@f0c9166[Locked by thread main]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 11:52:53.977  1718  1718 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@f0c9166[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 11:52:54.027  5761  5761 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 11:52:54.042  1285  1285 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+01-01 11:52:54.060  1285  1285 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+01-01 11:52:54.071  5761  5775 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+01-01 11:52:54.071  5761  5775 I EGL_emulation: Opening libGLESv2_emulation.so
+01-01 11:52:54.092  1352  5786 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+01-01 11:52:54.093  1490  5781 I Auth    : [SupervisedAccountIntentOperationV2] onHandleIntent: android.intent.action.PACKAGE_ADDED [CONTEXT service_id=42 ]
+01-01 11:52:54.096  5761  5761 D CompatChangeReporter: Compat change id reported: 309578419; UID 10218; state: ENABLED
+01-01 11:52:54.096  1285  1319 W HWUI    : Image decoding logging dropped!
+01-01 11:52:54.097  1285  1319 D AlphabeticIndexCompat: computeSectionName: cs: Virtual Light Panel sectionName: V
+01-01 11:52:54.114  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0de9b8) locale list changing from [] to [en-US]
+01-01 11:52:54.121  5761  5761 D DesktopModeFlags: Toggle override initialized to: OVERRIDE_UNSET
+01-01 11:52:54.124  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0de058) locale list changing from [] to [en-US]
+01-01 11:52:54.125  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e1578) locale list changing from [] to [en-US]
+01-01 11:52:54.125  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0c8578) locale list changing from [] to [en-US]
+01-01 11:52:54.125  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e1898) locale list changing from [] to [en-US]
+01-01 11:52:54.125  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d7f78) locale list changing from [] to [en-US]
+01-01 11:52:54.127  1352  5777 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) io.github.jalam1001.vlp
+01-01 11:52:54.128  1285  1285 D AllAppsStore: setApps: apps.length=20
+01-01 11:52:54.128  1285  1285 D AllAppsStore: notifyUpdate: notifying listeners
+01-01 11:52:54.128  1285  1285 D ActivityAllAppsContainerView: onAppsUpdated; number of apps: 20
+01-01 11:52:54.128  1285  1285 D ActivityAllAppsContainerView: rebindAdapters: force: false
+01-01 11:52:54.128  1285  1285 D ActivityAllAppsContainerView: rebindAdapters: Not needed.
+01-01 11:52:54.128  1285  1285 D StatsLog: LAUNCHER_ALLAPPS_COUNT
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: Clearing FastScrollerSections.
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: false
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: C with appInfoTitle: Calendar
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Drive
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Files
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Gmail
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: M with appInfoTitle: Maps
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: P with appInfoTitle: Phone
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: S with appInfoTitle: Safety
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: T with appInfoTitle: TMoble
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Virtual Light Panel
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Y with appInfoTitle: YouTube
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: Adding FastScrollSection duplicate to scroll to the bottom.
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: Clearing FastScrollerSections.
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: false
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: C with appInfoTitle: Calendar
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Drive
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Files
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Gmail
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: M with appInfoTitle: Maps
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: P with appInfoTitle: Phone
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: S with appInfoTitle: Safety
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: T with appInfoTitle: TMoble
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Virtual Light Panel
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Y with appInfoTitle: YouTube
+01-01 11:52:54.128  1285  1285 D AlphabeticalAppsList: Adding FastScrollSection duplicate to scroll to the bottom.
+01-01 11:52:54.134  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e37d8) locale list changing from [] to [en-US]
+01-01 11:52:54.135  1352  5777 I .gms.persistent: AssetManager2(0x7c9abe0c8bb8) locale list changing from [] to [en-US]
+01-01 11:52:54.139  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0deff8) locale list changing from [] to [en-US]
+01-01 11:52:54.139  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e2b58) locale list changing from [] to [en-US]
+01-01 11:52:54.139  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0ddd38) locale list changing from [] to [en-US]
+01-01 11:52:54.140  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e3af8) locale list changing from [] to [en-US]
+01-01 11:52:54.140  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e0f38) locale list changing from [] to [en-US]
+01-01 11:52:54.140  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0dca78) locale list changing from [] to [en-US]
+01-01 11:52:54.141  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e3e18) locale list changing from [] to [en-US]
+01-01 11:52:54.142  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e1ed8) locale list changing from [] to [en-US]
+01-01 11:52:54.142  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0dc758) locale list changing from [] to [en-US]
+01-01 11:52:54.144  1352  5801 I FontLog : Package io.github.jalam1001.vlp has no metadata [CONTEXT service_id=132 ]
+01-01 11:52:54.147  5761  5761 D nativeloader: Load /data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==/base.apk!/lib/x86_64/libvlp_core.so using class loader ns clns-9 (caller=/data/app/~~bW_SyQLQYMB1itOD-qoInA==/io.github.jalam1001.vlp-x9DeVtBmX09FJ7wmvNnFaw==/base.apk!classes2.dex): ok
+01-01 11:52:54.154  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0dfc78) locale list changing from [] to [en-US]
+01-01 11:52:54.155  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0dc438) locale list changing from [] to [en-US]
+01-01 11:52:54.158  1285  1285 D b/387844520: getOutlineOffsetX: measured width = 132, mNormalizedIconSize = 121, last updated width = 132
+01-01 11:52:54.160  1490  5625 I gle.android.gms: AssetManager2(0x7c9abe0d59f8) locale list changing from [] to [en-US]
+01-01 11:52:54.162  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0c9b58) locale list changing from [] to [en-US]
+01-01 11:52:54.162  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e05d8) locale list changing from [] to [en-US]
+01-01 11:52:54.166  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0decd8) locale list changing from [] to [en-US]
+01-01 11:52:54.166  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e08f8) locale list changing from [] to [en-US]
+01-01 11:52:54.166  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e1bb8) locale list changing from [] to [en-US]
+01-01 11:52:54.167  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0df318) locale list changing from [] to [en-US]
+01-01 11:52:54.169  1285  1285 D b/387844520: getOutlineOffsetX: measured width = 132, mNormalizedIconSize = 121, last updated width = 132
+01-01 11:52:54.171  5761  5775 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 11:52:54.173  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e0c18) locale list changing from [] to [en-US]
+01-01 11:52:54.173  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e02b8) locale list changing from [] to [en-US]
+01-01 11:52:54.173  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0de698) locale list changing from [] to [en-US]
+01-01 11:52:54.174  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0dda18) locale list changing from [] to [en-US]
+01-01 11:52:54.183  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0c14f8) locale list changing from [] to [en-US]
+01-01 11:52:54.192  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0bd358) locale list changing from [] to [en-US]
+01-01 11:52:54.199  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0be938) locale list changing from [] to [en-US]
+01-01 11:52:54.201  5058  5288 W achh    : Abort, client detached.
+01-01 11:52:54.202  5058  5288 W achh    : Abort, client detached.
+01-01 11:52:54.202  5058  5288 W achh    : Abort, client detached.
+01-01 11:52:54.205  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0ce018) locale list changing from [] to [en-US]
+01-01 11:52:54.227  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0c5698) locale list changing from [] to [en-US]
+01-01 11:52:54.228  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0c5cd8) locale list changing from [] to [en-US]
+01-01 11:52:54.243  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0c8258) locale list changing from [] to [en-US]
+01-01 11:52:54.251  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0c3118) locale list changing from [] to [en-US]
+01-01 11:52:54.264  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0cf5f8) locale list changing from [] to [en-US]
+01-01 11:52:54.267  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0cc718) locale list changing from [] to [en-US]
+01-01 11:52:54.277  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d4a58) locale list changing from [] to [en-US]
+01-01 11:52:54.278  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d59f8) locale list changing from [] to [en-US]
+01-01 11:52:54.283  1490  5783 W SQLiteLog: (28) double-quoted string literal: "io.github.jalam1001.vlp"
+01-01 11:52:54.283  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d6998) locale list changing from [] to [en-US]
+01-01 11:52:54.284  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d72f8) locale list changing from [] to [en-US]
+01-01 11:52:54.285  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d88d8) locale list changing from [] to [en-US]
+01-01 11:52:54.287  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0dab38) locale list changing from [] to [en-US]
+01-01 11:52:54.287  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0c5378) locale list changing from [] to [en-US]
+01-01 11:52:54.287  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0c9838) locale list changing from [] to [en-US]
+01-01 11:52:54.288  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0ccd58) locale list changing from [] to [en-US]
+01-01 11:52:54.288  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0cba98) locale list changing from [] to [en-US]
+01-01 11:52:54.291  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d0598) locale list changing from [] to [en-US]
+01-01 11:52:54.291  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0da1d8) locale list changing from [] to [en-US]
+01-01 11:52:54.292  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0dbad8) locale list changing from [] to [en-US]
+01-01 11:52:54.292  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0dae58) locale list changing from [] to [en-US]
+01-01 11:52:54.295  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d7618) locale list changing from [] to [en-US]
+01-01 11:52:54.299  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d27f8) locale list changing from [] to [en-US]
+01-01 11:52:54.299  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d6cb8) locale list changing from [] to [en-US]
+01-01 11:52:54.299  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0da818) locale list changing from [] to [en-US]
+01-01 11:52:54.299  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d6fd8) locale list changing from [] to [en-US]
+01-01 11:52:54.300  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d9238) locale list changing from [] to [en-US]
+01-01 11:52:54.300  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d7938) locale list changing from [] to [en-US]
+01-01 11:52:54.301  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d9878) locale list changing from [] to [en-US]
+01-01 11:52:54.301  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0cb458) locale list changing from [] to [en-US]
+01-01 11:52:54.302  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d5d18) locale list changing from [] to [en-US]
+01-01 11:52:54.303  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d5098) locale list changing from [] to [en-US]
+01-01 11:52:54.303  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0c9e78) locale list changing from [] to [en-US]
+01-01 11:52:54.304  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0c5ff8) locale list changing from [] to [en-US]
+01-01 11:52:54.307  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d3dd8) locale list changing from [] to [en-US]
+01-01 11:52:54.308  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0c59b8) locale list changing from [] to [en-US]
+01-01 11:52:54.310  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0c0558) locale list changing from [] to [en-US]
+01-01 11:52:54.311  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0c5058) locale list changing from [] to [en-US]
+01-01 11:52:54.311  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0cec98) locale list changing from [] to [en-US]
+01-01 11:52:54.311  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d3158) locale list changing from [] to [en-US]
+01-01 11:52:54.312  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d21b8) locale list changing from [] to [en-US]
+01-01 11:52:54.313  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0cd6b8) locale list changing from [] to [en-US]
+01-01 11:52:54.315  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0cca38) locale list changing from [] to [en-US]
+01-01 11:52:54.315  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d1e98) locale list changing from [] to [en-US]
+01-01 11:52:54.315  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0cdcf8) locale list changing from [] to [en-US]
+01-01 11:52:54.315  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0ce978) locale list changing from [] to [en-US]
+01-01 11:52:54.316  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0cd398) locale list changing from [] to [en-US]
+01-01 11:52:54.316  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d24d8) locale list changing from [] to [en-US]
+01-01 11:52:54.316  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d3798) locale list changing from [] to [en-US]
+01-01 11:52:54.317  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d0bd8) locale list changing from [] to [en-US]
+01-01 11:52:54.318  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0ce338) locale list changing from [] to [en-US]
+01-01 11:52:54.318  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0cf2d8) locale list changing from [] to [en-US]
+01-01 11:52:54.318  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0dc118) locale list changing from [] to [en-US]
+01-01 11:52:54.319  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d1538) locale list changing from [] to [en-US]
+01-01 11:52:54.321  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d2e38) locale list changing from [] to [en-US]
+01-01 11:52:54.322  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0dbdf8) locale list changing from [] to [en-US]
+01-01 11:52:54.323  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d0278) locale list changing from [] to [en-US]
+01-01 11:52:54.324  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0d9eb8) locale list changing from [] to [en-US]
+01-01 11:52:54.324  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0cfc38) locale list changing from [] to [en-US]
+01-01 11:52:54.327  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0c6958) locale list changing from [] to [en-US]
+01-01 11:52:54.328  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0dd6f8) locale list changing from [] to [en-US]
+01-01 11:52:54.328  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e1258) locale list changing from [] to [en-US]
+01-01 11:52:54.328  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e5718) locale list changing from [] to [en-US]
+01-01 11:52:54.331  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e6398) locale list changing from [] to [en-US]
+01-01 11:52:54.333  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e7fb8) locale list changing from [] to [en-US]
+01-01 11:52:54.333  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0ea858) locale list changing from [] to [en-US]
+01-01 11:52:54.334  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0eb7f8) locale list changing from [] to [en-US]
+01-01 11:52:54.335  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e5d58) locale list changing from [] to [en-US]
+01-01 11:52:54.339  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e4db8) locale list changing from [] to [en-US]
+01-01 11:52:54.339  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e9ef8) locale list changing from [] to [en-US]
+01-01 11:52:54.340  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e69d8) locale list changing from [] to [en-US]
+01-01 11:52:54.341  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0eab78) locale list changing from [] to [en-US]
+01-01 11:52:54.342  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e8f58) locale list changing from [] to [en-US]
+01-01 11:52:54.342  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e4778) locale list changing from [] to [en-US]
+01-01 11:52:54.343  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0ea218) locale list changing from [] to [en-US]
+01-01 11:52:54.344  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e82d8) locale list changing from [] to [en-US]
+01-01 11:52:54.351  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e4a98) locale list changing from [] to [en-US]
+01-01 11:52:54.351  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e9598) locale list changing from [] to [en-US]
+01-01 11:52:54.351  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e98b8) locale list changing from [] to [en-US]
+01-01 11:52:54.352  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e7658) locale list changing from [] to [en-US]
+01-01 11:52:54.352  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e4138) locale list changing from [] to [en-US]
+01-01 11:52:54.352  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e9bd8) locale list changing from [] to [en-US]
+01-01 11:52:54.352  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e85f8) locale list changing from [] to [en-US]
+01-01 11:52:54.353  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0e5a38) locale list changing from [] to [en-US]
+01-01 11:52:54.353  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0ea538) locale list changing from [] to [en-US]
+01-01 11:52:54.353  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0eb1b8) locale list changing from [] to [en-US]
+01-01 11:52:54.354  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0ebb18) locale list changing from [] to [en-US]
+01-01 11:52:54.364   643   915 D WifiClientModeImpl[28226:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=6 freq=2437 RxLinkSpeed=2
+01-01 11:52:54.365   643   915 D WifiDataStall: tx tput in kbps: 37000
+01-01 11:52:54.365   643   915 D WifiDataStall: rx tput in kbps: 37000
+01-01 11:52:54.365   643   915 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+01-01 11:52:54.365   643   915 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+01-01 11:52:54.365   643   915 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+01-01 11:52:54.365   643   915 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+01-01 11:52:54.365   643   915 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+01-01 11:52:54.365   643   915 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+01-01 11:52:54.365   643   915 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+01-01 11:52:54.365   643   915 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+01-01 11:52:54.365   643   915 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+01-01 11:52:54.365   643   915 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 1150416436 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 6Mbps, Tx Link speed: 6Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+01-01 11:52:54.365   643   915 D WifiScoreCard: txRate: 1 txSpeed: 6
+01-01 11:52:54.365   643   915 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1403445454 RSSI -50 txSpeed -1
+01-01 11:52:54.365   643   915 D WifiClientModeImpl[28226:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 3 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=6 tx=0.2, 0.0, 0.0 rx=0.2 bcn=0 [on:0 tx:0 rx:0 period:3002] from screen [on:0 period:141461] score=60
+01-01 11:52:54.371  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0f3818) locale list changing from [] to [en-US]
+01-01 11:52:54.371  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0ed0f8) locale list changing from [] to [en-US]
+01-01 11:52:54.373  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0ee3b8) locale list changing from [] to [en-US]
+01-01 11:52:54.374  5761  5761 D CompatChangeReporter: Compat change id reported: 352594277; UID 10218; state: ENABLED
+01-01 11:52:54.379  5761  5761 D CompatChangeReporter: Compat change id reported: 349153669; UID 10218; state: ENABLED
+01-01 11:52:54.379  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0ee6d8) locale list changing from [] to [en-US]
+01-01 11:52:54.379  5761  5761 W HWUI    : Unknown dataspace 0
+01-01 11:52:54.526     0     0 I servicemanager: Caller(pid=5761,uid=10218,sid=u:r:untrusted_app:s0:c218,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+01-01 11:52:54.529     0     0 I servicemanager: Caller(pid=5761,uid=10218,sid=u:r:untrusted_app:s0:c218,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+01-01 11:52:54.387  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0ec158) locale list changing from [] to [en-US]
+01-01 11:52:54.388  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0f0f78) locale list changing from [] to [en-US]
+01-01 11:52:54.533     0     0 I servicemanager: Caller(pid=5761,uid=10218,sid=u:r:untrusted_app:s0:c218,c256,c512,c768) Found mapper/ranchu in device VINTF manifest.
+01-01 11:52:54.400   643   745 D ActivityManager: freezing 3650 com.google.android.packageinstaller
+01-01 11:52:54.400   643   921 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+01-01 11:52:54.401   643   921 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+01-01 11:52:54.401   643   921 D InetDiagMessage: Destroyed live tcp sockets for uids={10104} in 1ms
+01-01 11:52:54.417   643   726 D CoreBackPreview: Window{90554ed u0 io.github.jalam1001.vlp/io.github.jalam1001.vlp.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9e03f70, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+01-01 11:52:54.429  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0edd78) locale list changing from [] to [en-US]
+01-01 11:52:54.431  1645  1762 I .apps.wellbeing: AssetManager2(0x7c9abe0effd8) locale list changing from [] to [en-US]
+01-01 11:52:54.470  5761  5761 W b.jalam1001.vlp: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+01-01 11:52:54.470  5761  5761 W b.jalam1001.vlp: Common causes for lock verification issues are non-optimized dex code
+01-01 11:52:54.470  5761  5761 W b.jalam1001.vlp: and incorrect proguard optimizations.
+01-01 11:52:54.470  5761  5761 W b.jalam1001.vlp: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+01-01 11:52:54.470  5761  5761 W b.jalam1001.vlp: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+01-01 11:52:54.470  5761  5761 W b.jalam1001.vlp: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+01-01 11:52:54.470  5761  5761 W b.jalam1001.vlp: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+01-01 11:52:54.979  5761  5761 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+01-01 11:52:54.986   643   665 I ActivityTaskManager: Displayed io.github.jalam1001.vlp/.ui.MainActivity for user 0: +1s546ms
+01-01 11:52:55.003  1285  1285 D BaseDepthController: setSurface:
+01-01 11:52:55.003  1285  1285 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+01-01 11:52:55.003  1285  1285 D BaseDepthController: 	mBaseSurface: null
+01-01 11:52:55.003  1285  1285 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+01-01 11:52:55.004  1285  1285 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+01-01 11:52:55.004  1285  1285 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:4)
+01-01 11:52:55.004  1285  1285 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:1)
+01-01 11:52:55.004  1285  1285 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:34)
+01-01 11:52:55.008  1285  1285 D StatsLog: LAUNCHER_ONSTOP
+01-01 11:52:55.008   643  2259 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+01-01 11:52:55.009  1285  1285 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+01-01 11:52:55.017   643   668 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:55.018  1352  2193 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+01-01 11:52:55.018  1352  2193 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}, isVf false} [CONTEXT service_id=132 ]
+01-01 11:52:55.018  1352  2193 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}, isVf false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+01-01 11:52:55.022  1352  2193 I FontLog : Pulling font file for id = 22, cache size = 10 [CONTEXT service_id=132 ]
+01-01 11:52:55.024   586  4863 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:55.031  1352  2193 I FontLog : Pulling font file for id = 22, cache size = 10 [CONTEXT service_id=132 ]
+01-01 11:52:55.039   445   476 I netd    : tetherGetStats() -> {[]} <0.32ms>
+01-01 11:52:55.063   643   764 I ImeTracker: io.github.jalam1001.vlp:b0278d3b: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 11:52:55.066   643   965 D BackgroundInstallControlService: Package event received: 0
+01-01 11:52:55.071  1593  1593 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2043 
+01-01 11:52:55.071   643   726 I ImeTracker: system_server:d8ddb31a: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+01-01 11:52:55.071  1593  1593 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+01-01 11:52:55.072  1593  1593 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=io.github.jalam1001.vlp, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 11:52:55.072   643   668 I ImeTracker: system_server:d8ddb31a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 11:52:55.072  1593  1593 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+01-01 11:52:55.072   643   726 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.jalam1001.vlp and userId: 0
+01-01 11:52:55.078  5761  5761 D InsetsController: hide(ime(), fromIme=false)
+01-01 11:52:55.078  5761  5761 I ImeTracker: io.github.jalam1001.vlp:b0278d3b: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-01 11:52:55.095   643   673 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:52:55.395  1490  1490 D BoundBrokerSvc: onUnbind: Intent { act=com.google.firebase.dynamiclinks.service.START xflg=0x4 pkg=com.google.android.gms }
+01-01 11:52:56.363   643  3041 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-01 11:52:57.368   643   915 D WifiClientModeImpl[28226:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=6 freq=2437 RxLinkSpeed=2
+01-01 11:52:57.368   643   915 D WifiDataStall: tx tput in kbps: 37000
+01-01 11:52:57.369   643   915 D WifiDataStall: rx tput in kbps: 37000
+01-01 11:52:57.369   643   915 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+01-01 11:52:57.369   643   915 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+01-01 11:52:57.369   643   915 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+01-01 11:52:57.369   643   915 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+01-01 11:52:57.369   643   915 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+01-01 11:52:57.369   643   915 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+01-01 11:52:57.369   643   915 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+01-01 11:52:57.369   643   915 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+01-01 11:52:57.369   643   915 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+01-01 11:52:57.369   643   915 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 1150416436 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 6Mbps, Tx Link speed: 6Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+01-01 11:52:57.369   643   915 D WifiScoreCard: txRate: 1 txSpeed: 6
+01-01 11:52:57.369   643   915 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1403445454 RSSI -50 txSpeed -1
+01-01 11:52:57.369   643   915 D WifiClientModeImpl[28226:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 3 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=6 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3003] from screen [on:0 period:144465] score=60
+01-01 11:52:57.672   643   674 D OomAdjuster: Not killing cached processes
+01-01 11:52:57.914   643   684 I WifiService: isFeatureSupported uid=1000 returns [WIFI_FEATURE_INFRA, WIFI_FEATURE_P2P, WIFI_FEATURE_MOBILE_HOTSPOT, WIFI_FEATURE_WPA3_SAE, WIFI_FEATURE_WPA3_SUITE_B, WIFI_FEATURE_OWE, WIFI_FEATURE_DPP, WIFI_FEATURE_AP_RAND_MAC, WIFI_FEATURE_MBO, WIFI_FEATURE_FILS_SHA256, WIFI_FEATURE_FILS_SHA384, WIFI_FEATURE_SAE_PK, WIFI_FEATURE_DPP_ENROLLEE_RESPONDER, WIFI_FEATURE_PASSPOINT_TERMS_AND_CONDITIONS, WIFI_FEATURE_WFD_R2, WIFI_FEATURE_DECORATED_IDENTITY, WIFI_FEATURE_TRUST_ON_FIRST_USE, WIFI_FEATURE_SET_TLS_MINIMUM_VERSION, WIFI_FEATURE_TLS_V1_3, WIFI_FEATURE_WEP, WIFI_FEATURE_WPA_PERSONAL]
+01-01 11:52:59.771  5761  5816 D ProfileInstaller: Installing profile for io.github.jalam1001.vlp
+01-01 11:53:00.330  1593  1593 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdownVoiceInternal():139 shutdownVoiceInternal()
+01-01 11:53:00.330  1593  1593 W NotificationCenter: NotificationCenter.unregisterListener():480 Listener guw@88ba069 was not registered for notification class luj
+01-01 11:53:00.330  1490  1490 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+01-01 11:53:00.373   643   915 D WifiClientModeImpl[28226:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=6 freq=2437 RxLinkSpeed=2
+01-01 11:53:00.373   643   915 D WifiDataStall: tx tput in kbps: 37000
+01-01 11:53:00.373   643   915 D WifiDataStall: rx tput in kbps: 37000
+01-01 11:53:00.373   643   915 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+01-01 11:53:00.373   643   915 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+01-01 11:53:00.373   643   915 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+01-01 11:53:00.373   643   915 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+01-01 11:53:00.373   643   915 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+01-01 11:53:00.373   643   915 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+01-01 11:53:00.374   643   915 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+01-01 11:53:00.374   643   915 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+01-01 11:53:00.374   643   915 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+01-01 11:53:00.374   643   915 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 1150416436 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 6Mbps, Tx Link speed: 6Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+01-01 11:53:00.374   643   915 D WifiScoreCard: txRate: 1 txSpeed: 6
+01-01 11:53:00.374   643   915 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1403445454 RSSI -50 txSpeed -1
+01-01 11:53:00.374   643   915 D WifiClientModeImpl[28226:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 3 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=6 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3005] from screen [on:0 period:147470] score=60
+01-01 11:53:00.469   643   915 D WifiNetworkSelector: Current connected network: 0
+01-01 11:53:00.470   643   915 V WifiConnectivityManager: No full band scan because current network is sufficient
+01-01 11:53:00.470   643   915 V WifiConnectivityManager: schedulePeriodicScanTimer intervalMs 160000
+01-01 11:53:00.470   643   919 I WifiScanningService: Registering listener= com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@7ba6739 uid=1000 packageName=null workSource=WorkSource{1000}
+01-01 11:53:00.470   643   919 I WifiScanningService: start scan: ClientInfo[uid=1000, package=null, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@7ba6739] package null AttributionTag null
+01-01 11:53:00.470   643   919 I WifiScanningService: addSingleScanRequest: ClientInfo[uid=1000, package=null, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@7ba6739],WorkSource{1010}, ScanSettings {  type:HIGH ACCURACY band:unspecified ignoreLocationSettings:false period:0 reportEvents:3 numBssidsPerScan:0 maxScansToCache:0 rnrSetting:2 6GhzPscOnlyEnabled:false channels:[ 2437  ]  } 
+01-01 11:53:00.470   643   919 D WifiScanningService: replySucceeded onSuccess
+01-01 11:53:00.472  1234  1234 D wpa_supplicant: nl80211: Drv Event 33 (NL80211_CMD_TRIGGER_SCAN) received for wlan0
+01-01 11:53:00.472  1234  1234 D wpa_supplicant: wlan0: nl80211: Scan trigger
+01-01 11:53:00.472  1234  1234 D wpa_supplicant: wlan0: Event SCAN_STARTED (47) received
+01-01 11:53:00.472  1234  1234 D wpa_supplicant: wlan0: External program started a scan
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: nl80211: Drv Event 34 (NL80211_CMD_NEW_SCAN_RESULTS) received for wlan0
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: wlan0: nl80211: New scan results available
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: nl80211: Scan probed for SSID ''
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: nl80211: Scan included frequencies: 2437
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: wlan0: Event SCAN_RESULTS (3) received
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: nl80211: Received scan results (1 BSSes)
+01-01 11:53:00.523   643   726 D WifiNl80211Manager: Scan result ready event
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: nl80211: Scan results indicate BSS status with 02:15:b2:00:00:01 as associated
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: wlan0: BSS: Start scan result update 11
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: BSS: last_scan_res_used=1/32
+01-01 11:53:00.523   643   726 D WifiNative: Scan result ready event
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: wlan0: New scan results available (own=0 ext=1)
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: wlan0: Do not use results from externally requested scan operation for network selection
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: p2p-dev-wlan0: Updating scan results from sibling
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: nl80211: Received scan results (1 BSSes)
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: p2p-dev-wlan0: BSS: Start scan result update 11
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: BSS: last_scan_res_used=1/32
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: p2p-dev-wlan0: New scan results available (own=0 ext=1)
+01-01 11:53:00.523  1234  1234 D wpa_supplicant: p2p-dev-wlan0: Do not use results from externally requested scan operation for network selection
+01-01 11:53:00.523   643   919 D WifiNl80211Manager: get 1 scan results from wificond
+01-01 11:53:00.523   643   919 D WifiNative: get 1 scan results from wificond
+01-01 11:53:00.524   643   919 I WifiScanningService: singleScanResults: ClientInfo[uid=1000, package=null, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@7ba6739],results=1
+01-01 11:53:00.524   643   919 I WifiScanningService: singleScanResults listener: ClientInfo[uid=1000, package=android, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@a8654f9],results=1
+01-01 11:53:00.524   643   919 I WifiScanningService: singleScanResults listener: ClientInfo[uid=1000, package=android, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@bfa17ec],results=1
+01-01 11:53:00.524   643   919 I WifiScanningService: singleScanResults listener: ClientInfo[uid=1000, package=android, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@7c448bb],results=1
+01-01 11:53:00.524   643   919 I WifiScanningService: singleScanResults listener: ClientInfo[uid=10146, package=com.google.android.gms, attributionTag=network_location_provider, android.net.wifi.IWifiScannerListener$Stub$Proxy@b40669],results=1
+01-01 11:53:00.524   643   919 I WifiScanningService: Unregistering listener= com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@7ba6739 uid=1000 packageName=null workSource=WorkSource{1000}
+01-01 11:53:00.524  1352  2193 I WifiScanner: onFullResults
+01-01 11:53:00.524   643   915 D WifiScanRequestProxy: Scan results received
+01-01 11:53:00.524   643   915 D WifiScanRequestProxy: Received 1 scan results
+01-01 11:53:00.525   643   915 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+01-01 11:53:00.525   643   915 V WifiConnectivityManager: AllSingleScanListener onResults: start network selection
+01-01 11:53:00.525   643   915 V WifiConfigManager: getSavedNetworkFromScanResult Found "AndroidWifi"NONE for AndroidWifi[[ESS]]
+01-01 11:53:00.525   643   915 D WifiNetworkSelector: Current connected network: 0
+01-01 11:53:00.525   643   915 D WifiNetworkSelector: wlan0: Current connected network already sufficient. Skip network selection.
+01-01 11:53:00.525   643   915 V WifiLastResortWatchdog: updateAvailableNetworks: size = 0
+01-01 11:53:00.525   643   915 V WifiLastResortWatchdog: mWatchdogFeatureEnabled: true
+01-01 11:53:00.525   643   915 V WifiLastResortWatchdog: mWatchdogAllowedToTrigger: true
+01-01 11:53:00.525   643   915 V WifiLastResortWatchdog: mRecentAvailableNetworks: 0
+01-01 11:53:00.525   643   915 V WifiLastResortWatchdog: mSsidFailureCount:
+01-01 11:53:00.525   643   915 V WifiConnectivityManager: AllSingleScanListener:  No candidates
+01-01 11:53:00.960  5058  5180 D nativeloader: Load /product/priv-app/Velvet/Velvet.apk!/lib/x86_64/libelements.so using class loader ns product-clns-10 (caller=/product/priv-app/Velvet/Velvet.apk!classes2.dex): ok
+01-01 11:53:00.966   643   726 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:53:00.966   643   726 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 11:53:00.966  1755  1755 I fnwz    : (REDACTED) Created gRPC endpoint for service %s
+01-01 11:53:00.967   643   726 D ActivityManager: sync unfroze 4607 com.google.android.googlequicksearchbox:googleapp for 27
+01-01 11:53:00.967   643   726 D ActivityManager: sync unfroze 4658 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 27
+01-01 11:53:00.973  5058  5180 I fsoa    : (REDACTED) Scoped context discovery schemas: %s.
+01-01 11:53:00.974  4658  4658 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:53:00.981  4607  4607 D ActivityThread: Package [io.github.jalam1001.vlp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 11:53:00.987  4607  4607 I fnwz    : (REDACTED) Created gRPC endpoint for service %s
+01-01 11:53:01.019   643   726 D FileUtils: Rounded bytes from 4110614528 to 8000000000
+01-01 11:53:01.028  5058  5671 V ClearcutMetricXmitter: Transmission is done.
+01-01 11:53:01.055   445   476 I netd    : tetherGetStats() -> {[]} <0.29ms>
+01-01 11:53:01.094  5829  5829 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+01-01 11:53:01.094  5829  5829 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 11:53:01.094  5829  5829 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 11:53:01.095   520   532 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-01 11:53:01.095   520   532 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+01-01 11:53:01.247     0     0 I servicemanager: Caller(pid=5829,uid=2000,sid=u:r:shell:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+01-01 11:53:01.255     0     0 I servicemanager: Caller(pid=5829,uid=2000,sid=u:r:shell:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+01-01 11:53:01.260     0     0 I servicemanager: Caller(pid=5829,uid=2000,sid=u:r:shell:s0) Found mapper/ranchu in device VINTF manifest.
