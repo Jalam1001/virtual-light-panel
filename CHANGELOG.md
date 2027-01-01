@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.6.0 (in preparation, not released): Lux Meter in both apps, front page
+## v0.6.0 (2027-01-01): Lux Meter in both apps, front page
 
 - Lux Meter section (APK and web app), from Pocket Lux Meter: Measure (live lux, graph, minimum, maximum, time-weighted average, lux-hours, run time, readings), Source (APK: the phone's light sensor and its details; web: the browser's light sensor behind the Chrome setting Generic Sensor Extra Classes, or a camera estimate with fixed exposure), Recordings (CSV in Pocket Lux Meter's format plus a source column; share, save to Download/VirtualLightPanel/LuxMeter, delete with a confirm) and Settings (interval 0.25 to 60 s, save each session, keep the screen on, calibration factor 0.01 to 100, camera calibration on the web).
 - Core: `core/src/lux.rs` (statistics of a reading that holds until the next one, factor, camera estimate E = C·Y/(t·ISO), calibration), exported to WebAssembly and JNI; golden values and a golden session sequence checked by both builds.
@@ -9,7 +9,7 @@
 - Tests: Rust unit tests, golden values, browser tests with test-only sensor and camera stand-ins, Android unit and emulator tests with readings pushed by the test, and the upgrade test from v0.5.2.
 - Verification: [docs/VERIFICATION-0.6.0.md](docs/VERIFICATION-0.6.0.md).
 
-## v0.5.2 (in preparation, not released): scientific knowledge base expansion (Veto 2020 and its references)
+## v0.5.2 (2026-12-24): scientific knowledge base expansion (Veto 2020 and its references)
 
 - Dataset `light-biology` 1.2.0: Peter Veto, "Daylighting: why infra-red should be explored" (Lighting Res Technol 2020;52(3):443-447) and all 53 of its references audited. 41 publications added, 2 already in the dataset and enriched, 10 excluded with a reason (7 with no light-exposure content, 1 retracted in 2020, 1 ecological correlation only, 1 unverifiable from allowed sources). Now 136 publications, 135 effects, 101 protocols, 40 targets, 28 mechanisms, 44 conditions, 32 researchers, 31 hardware records.
 - Wavelength-specific mitochondrial modulation (Sanderson et al. 2018): 750 nm, 810 nm and 950 nm are separate records with their own direction and evidence class, with the additive 750 + 950 nm result and the rat outcome as their own records. Laboratory and animal work stays labelled as such.
@@ -20,7 +20,7 @@
 - Reference check in CI (`scripts/check-references.mjs`, `.github/workflows/refcheck.yml`): every DOI resolved at doi.org and compared with Crossref, every PubMed id checked at NCBI, every source page requested. 138 of 138 DOIs registered; 19 PubMed ids confirmed by DOI lookup and added.
 - Reports: [docs/science/REFERENCE-AUDIT.md](docs/science/REFERENCE-AUDIT.md) (one row per reference) and [docs/science/INTERACTIONS.md](docs/science/INTERACTIONS.md).
 - No new application features, no interface redesign, no new dependencies; web/PWA and Android show the new fields identically and the service worker updates the cached dataset.
-- Verification: [docs/VERIFICATION-0.5.2.md](docs/VERIFICATION-0.5.2.md) (submitted for review; not released).
+- Verification: [docs/VERIFICATION-0.5.2.md](docs/VERIFICATION-0.5.2.md).
 
 ## v0.5.1 (2026-12-24): scientific database improvement
 
