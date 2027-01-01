@@ -4,7 +4,7 @@ Branch `v0.6.0`. Date: 2026-12-31. Baseline: release v0.5.2 (current published r
 
 This is the self-verification report for the Lux Meter build, written **before** any public release. Nothing is deployed: `main`, the live site and release v0.5.2 are unchanged, and no tag v0.6.0 exists. The front page (`web/home/`) and the new web app go live only after the branch is merged to `main`. The Android app is available as a test APK on branch `apk-drop` for a phone check before publishing.
 
-Every Android result below is from **emulators**. Every web result is from headless Chromium in GitHub Actions. The automated tests feed stand-in sensor and camera readings. On 2027-01-01 Javed checked the test APK on his own phone (step 1, below). Nothing has been calibrated.
+Every Android result below is from **emulators**. Every web result is from headless Chromium in GitHub Actions. The automated tests feed stand-in sensor and camera readings. On 2027-01-01 Javed checked the test APK on his own phone (steps 1 and 2, below). Nothing has been calibrated.
 
 ## Environment
 
@@ -47,6 +47,7 @@ Runs on commit `b75b657` (CI and Android workflows on branch `v0.6.0`). Two late
 | Test APK | Direct link on `apk-drop` serves the APK built and tested by CI | HTTP 200, SHA-256 matches, versionName 0.6.0 | 200; 20.7 MB; SHA-256 `ada72489…d030` matches the published checksum (build of `be1b311`) | PASS |
 | Deployment | v0.5.2 site and release untouched | no deploy from `v0.6.0` | Pages deploy and live check run only on `main`; neither ran | PASS |
 | Hardware, step 1 | Javed's phone: test APK installed over his current version, Lux Meter, Start, cover the top of the phone | a live lux number that changes | his words on 2027-01-01: "Yes, it changes" | PASS (his phone) |
+| Hardware, step 2 | Javed's phone: Stop, then Use average in Estimate | Calibration > Estimate opens with the session average filled in and a line naming the Lux Meter | his screenshot on 2027-01-01: header v0.6.0, Calibration > Estimate, illuminance 417.2 lux, green line "From Lux Meter: average of 2 min 15 s" | PASS (his phone) |
 | Hardware, other | The camera estimate, the Chrome flag on a real phone, the web app on a real device | | | NOT TESTED |
 | Live site | Front page and web app at the published address | | not deployed yet | NOT TESTED |
 
