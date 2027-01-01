@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.jalam1001.vlp.BundledKnowledgeTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2027-01-01T11:46:08" hostname="ip-10-0-139-20" time="3.008">
+  <properties/>
+  <testcase name="referencesAndSummariesMatchTheWebModel" classname="io.github.jalam1001.vlp.BundledKnowledgeTest" time="1.073"/>
+  <testcase name="bundledDatasetsValidateAndAreGenuine" classname="io.github.jalam1001.vlp.BundledKnowledgeTest" time="0.458"/>
+  <testcase name="fieldStatesAndCompletenessMatchTheWebModel" classname="io.github.jalam1001.vlp.BundledKnowledgeTest" time="0.498"/>
+  <testcase name="feasibilityOnTheBundledDeviceProfilesMatchesTheWebModel" classname="io.github.jalam1001.vlp.BundledKnowledgeTest" time="0.433"/>
+  <testcase name="searchRelationsGraphAndCategoriesMatchTheWebModel" classname="io.github.jalam1001.vlp.BundledKnowledgeTest" time="0.543"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

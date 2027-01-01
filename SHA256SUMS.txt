@@ -1,0 +1,3 @@
+b297f349f27b5db4a32cfb92e101ea27f9e756eeed7c0570d7f45f849188f3cd  apks/app-debug-androidTest.apk
+d1421d4340f74daecd74f7c00ce391b4090d8cb359d893dfb4afeef3ef75bbfc  apks/app-debug.apk
+6be99cdf8f074f805559437b2f7e5b6fd8d99ba7e795cd8355fcf9f7a4023ff0  apks/app-release.apk

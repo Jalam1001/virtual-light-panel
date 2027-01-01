@@ -1,0 +1,10 @@
+Starting: Intent { cmp=io.github.jalam1001.vlp/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.jalam1001.vlp/.ui.MainActivity
+TotalTime: 1844
+WaitTime: 1846
+Complete
+release app running, pid 5772
+    versionCode=600 minSdk=33 targetSdk=35
+    versionName=0.6.0

@@ -1,0 +1,7 @@
+release=16
+sdk=36
+model=sdk_gphone64_x86_64
+abi=x86_64
+size=Physical size: 1080x2400
+density=Physical density: 420
+emulator=yes
